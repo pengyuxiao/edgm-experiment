@@ -1,0 +1,1355 @@
+diff --git a/second_point/README.md b/second_point/README.md
+index 83db4ef..c01ac69 100644
+--- a/second_point/README.md
++++ b/second_point/README.md
+@@ -1,10 +1,12 @@
+-# EDGM 第二研究点：阶段 0–2H
++# EDGM 第二研究点：阶段 0–3
+ 
+ 独立于 EDGM 的只读基础框架。已实现环境记录、合法候选 P0 加载与双编译器验证、主文件 AST 提取。
++阶段 3 已实现统一动作/Oracle 适配、结构化诊断、精确匹配、异常模式历史和 TestFeedback；
++实际回放与在线验证见[阶段 3 报告](docs/STAGE3_DIAGNOSTIC_FEEDBACK_FRAMEWORK.md)。尚未实现奖励或学习模块。
+ 阶段 2H 新增第三条 `MR_MEMBER_CONST_AGGREGATE_WRITE`，冻结三条 MR 的初始库；
+ 报告与真实全池执行结果见[阶段 2H 验收](docs/STAGE2H_CONST_AGGREGATE_MR.md)。尚未实现学习模块。
+ 阶段 2G 已增加主动合法增强和两条既有 MR 的真实动作池，见[阶段 2G 验收](docs/STAGE2G_ACTIVE_SEMANTIC_ENRICHMENT.md)。
+-阶段 2A 已新增单条 typedef 依赖变换及独立约束见证；完整诊断比较与强化学习尚未实现。
++阶段 2A 已新增单条 typedef 依赖变换及独立约束见证；阶段 3 提供有界统一诊断比较，强化学习尚未实现。
+ 阶段 2E 已实现受限的 `MR_MEMBER_BITFIELD_ADDRESSABILITY`，见
+ [位域 MR 验收](docs/STAGE2E_BITFIELD_MR_VALIDATION.md)。5 个既有增强 P0 均有安全候选，
+ 固定前三个完成 P0→P1+Oracle 和双编译器目标 error 验证；真实关系属于简单局部增强。
+@@ -196,3 +198,35 @@ python3 -m unittest discover -s second_point/tests -v
+ `combined_candidate_pool.json` 保留稳定身份和规范化上下文；`selection_before_compilation.json` 冻结执行顺序。
+ 异常候选按同环境重复编译并保留两次证据；Oracle 无效、worker 超时、编译器超时/崩溃与普通诊断差异分开记录。
+ 这不是完整 C11 验证器或通用诊断比较器。阶段 2H 后停止，不自动增加第四条 MR、奖励、Bandit 或 LLM。
++
++## 阶段 3：统一检测与反馈
++
++`CandidateAction` 沿用冻结 action_id；`MRRegistry` 适配三个已有 MR 和原独立重放器。
++`diagnostic_parser` 输出带来源、坐标单位和类别规则版本的诊断；`diagnostic_comparison` 只按精确字节锚点匹配，
++对重复/多目标歧义保留完整边关系。`unified_execution.online` 是后续选中一个有效动作后的统一调用入口。
++`TestFeedback` 为 JSON 数据，正常在线结果可 reward_eligible，但这不是发现缺陷或计算奖励。
++历史回放、人工夹具和历史缺陷索引不能直接成为在线奖励数据。
++
++以下目录必须新建且为空；固定工具链、原始 S 路径及历史归档应先准备好。
++stage3_setup.py 保存环境、保护哈希和隔离的坐标校准回执，prepare 再核对本机列单位转换。
++
++```bash
++export PYTHONDONTWRITEBYTECODE=1
++export PYTHONPATH=second_point/src
++mkdir second_point/evidence/stage3_reproduction
++python3 second_point/tools/stage3_setup.py --out-dir second_point/evidence/stage3_reproduction
++python3 -m edgm_second.framework_run --phase prepare --out-dir second_point/evidence/stage3_reproduction
++python3 -m edgm_second.framework_run --phase offline --out-dir second_point/evidence/stage3_reproduction
++python3 -m edgm_second.framework_run --phase online --out-dir second_point/evidence/stage3_reproduction
++python3 second_point/tools/stage3_validate_fixtures.py --out-dir second_point/evidence/stage3_reproduction
++python3 second_point/tools/stage3_historical_index.py --out-dir second_point/evidence/stage3_reproduction
++python3 -m edgm_second.framework_run --phase index --out-dir second_point/evidence/stage3_reproduction
++python3 second_point/tools/stage3_audit.py --out-dir second_point/evidence/stage3_reproduction
++python3 -m unittest discover -s second_point/tests -v
++```
++
++输出 `test_feedback.jsonl` 明确分 evidence_kind，历史/在线/人工/历史解析回归的证据分别存目录。
++每次在线实验使用独立 run_id 与 history 文件，不能用整个离线池的未来异常预热历史。
++异常固定三次观察，自动状态最多到 REPRODUCIBLE_CANDIDATE；CONFIRMED_DEFECT 要有经人工审查的依据。
++初步模式签名不是根因去重；query(reward_eligible_only=True) 只筛数据资格，也不意味着确认缺陷。
++阶段 3 不增加 MR、LLM、D/E 奖励、Bandit 或正式策略对比；后续阶段 4 需另行开展。
+diff --git a/second_point/docs/RESEARCH_DESIGN.md b/second_point/docs/RESEARCH_DESIGN.md
+index 55d963c..3010e27 100644
+--- a/second_point/docs/RESEARCH_DESIGN.md
++++ b/second_point/docs/RESEARCH_DESIGN.md
+@@ -1,4 +1,4 @@
+-# 第二研究点设计（阶段 0/1 原设计，附阶段 2A–2H 状态）
++# 第二研究点设计（阶段 0/1 原设计，附阶段 2A–3 状态）
+ 
+ ## 2026-11-24 总体方向更新（后续设计，非实现声明）
+ 
+@@ -156,3 +156,17 @@ Oracle 从参数赋值兼容约束及声明依赖见证推出目标违反，而
+ 新的工程接口是稳定动作身份、规范化上下文和带细分状态的真实诊断反馈；不把结构族数量等同于源码哈希或行号数量。
+ 精确规模、异常与证明边界见[阶段 2H 验收](STAGE2H_CONST_AGGREGATE_MR.md)。
+ 初始 MR 库在阶段 2H 结束后冻结为三条；阶段 3 的统一检测和学习模块尚未实施，不自动继续。
++
++## 阶段 3 当前状态
++
++上述阶段停止点是历史记录。本次已实现统一动作、冻结 MR 注册/Oracle 适配、版本化诊断解析、
++精确目标覆盖、异常记录、三次复核、初步模式签名、按运行隔离的历史和 TestFeedback。
++398 个历史真实动作离线回放与 2H 一致；另外五族各两个既有输入通过在线统一入口重复执行。
++人工诊断和历史解析回归单独标记，不计真实异常或未来在线奖励数据。
++
++GCC 默认显示列与 Clang 字节列先转换到同一源码字节坐标；未校准的转换不自动通过。
++一个诊断不能重复覆盖多个目标，歧义保留；严格逐点 error-only 合同区别于 C11 的至少一条诊断义务。
++reward_eligible 仅为数据有效性，不等于缺陷、D(t) 或 E(t)；初步模式签名也不等于人工确认的共同根因。
++历史集合在每个实验运行内顺序更新，不从全池结果或其他运行预加载。
++完整验收、证明边界与不足见[阶段 3 报告](STAGE3_DIAGNOSTIC_FEEDBACK_FRAMEWORK.md)。
++阶段 3 后停止；阶段 4 的特征编码、联合奖励与随机基线，以及 Bandit/LLM，均未实现。
+diff --git a/second_point/docs/STAGE3_DIAGNOSTIC_FEEDBACK_FRAMEWORK.md b/second_point/docs/STAGE3_DIAGNOSTIC_FEEDBACK_FRAMEWORK.md
+new file mode 100644
+index 0000000..54bef87
+--- /dev/null
++++ b/second_point/docs/STAGE3_DIAGNOSTIC_FEEDBACK_FRAMEWORK.md
+@@ -0,0 +1,169 @@
++# 阶段 3：统一诊断检测、异常归档与测试反馈
++
++基准为 `b964e8a1b81975f3907f7f40824d2906e782b13b`，开始时本地与 GitHub main 一致。
++本阶段只增加适配层、检测/反馈和验证，不改写冻结的三条 MR、历史 Oracle 或阶段 0–2H 数据。
++没有新 MR、原生候选审计、LLM、奖励计算、Bandit 或策略实验。
++
++## 真实验收结果
++
++| 数据身份 | 动作/样例 | 编译观测 | 结果与统计边界 |
++|---|---:|---:|---|
++| HISTORICAL_REPLAY | 398 | 原有 796 | 全部 Oracle 有效；双方各 398 NORMAL；不是新编译或新发现实验 |
++| ONLINE_REAL | 10 | 新的 20 | 五族各两个不同种子的既有动作，全部生成完整反馈并 NORMAL；不是十个新输入 |
++| SYNTHETIC_FIXTURE | 18 | 人工诊断输入 | 18/18 通过，其中 1 个正常控制、17 个人工异常记录；不可当真实缺陷或奖励数据 |
++| HISTORICAL_PARSER_REGRESSION | 8 个旧候选、16 份原始输出 | 只读解析 | A 类解析回归；B 类独立异常检测证据 0；未确认历史缺陷 |
++| COORDINATE_CALIBRATION | 1 个隔离的小程序 | 2 | 用于 GCC/Clang 坐标校准，排除正式动作统计 |
++
++历史回放每个编译器识别 **541 个目标 error**：位域 243、typedef 74、const 聚合 224。
++398 动作身份、398 份 Oracle、796 次观测和目标覆盖全部核对；与 2H 的不一致数为 0，未触发历史差异复核分支。
++十个在线重复执行每个编译器各 12 个目标 error，共 20 次正式 P1 编译观测，全部正常。
++真实诊断异常、真实稳定候选和确认新缺陷均为 **0**。
++
++`test_feedback.jsonl` 共 426 条：398 历史、10 在线、18 人工。只有 10 条有效在线反馈 reward_eligible=True；
++历史回放和人工夹具均不可直接用于未来在线奖励。正常反馈有数据资格，不表示已发现缺陷。
++详细结果见 [replay_summary.json](../evidence/stage3/replay_summary.json)、
++[online_smoke_summary.json](../evidence/stage3/online_smoke_summary.json) 和
++[anomaly_index.json](../evidence/stage3/anomaly_index.json)。
++
++## 冻结动作、MR 和 Oracle 适配
++
++`unified_contract.py` 的 CandidateAction 沿用 2H candidate_id 作为 action_id，保留 seed、P0 身份/哈希、
++MR、位置、结构族、语义上下文签名、完整候选身份、准入和来源引用。
++调用前核对 P0 字节、MR、位置、上下文签名和结构族与不可变来源记录一致；不随意给历史动作重新编号。
++
++MRRegistry 是固定三入口注册表。位域和 typedef 委托原 active_oracle 构建器/重放器，
++const 委托原 const 聚合构建器/重放器。统一层不修改语言前置条件，不用诊断推导预期。
++只读 OracleView 在原见证重放后提取约束、类别、独立目标身份、精确合法锚点、表达式范围和类型依赖事实。
++
++| MR | 原 schema / 标准约束 | 合法精确锚点 |
++|---|---|---|
++| MR_MEMBER_BITFIELD_ADDRESSABILITY | stage2e-bitfield-v1 / 6.5.3.2p1 | 每个目标的 & 与成员 token |
++| MR_TYPEDEF_INDIRECT_STRUCT_ARG | stage2a-witness-v1 / 6.5.2.2p2 | 实参 token |
++| MR_MEMBER_CONST_AGGREGATE_WRITE | stage2h-const-aggregate-v1 / 6.5.16p2 | 整体赋值 LHS 与 = token |
++
++目标身份来自 Oracle 的独立使用关系和序号，不由实际 caret 生成。一个目标允许的两个 token 是
++两个精确备选，不是 ±1 容忍。历史 Oracle 全部只读，重放器仍是有界事实/源码映射一致性检查，不是完整 C11 形式化验证器。
++
++## 解析、坐标与精确比较
++
++`diagnostic_parser.py` 将当前 GCC 15.1.0、Clang 22.1.0 的诊断统一为 diagnostics-v1：
++编译器/版本、严重性、原文件/解析路径、行列、坐标单位、字节偏移、原消息/归一化消息、类别、
++原输出引用、解析状态、规则版本和原始多行记录。error/fatal error 才进入正式比较，warning/note 仅为辅助。
++缺列、无位置、不能解析的 error、重复/多条/多行消息、驱动 ICE、超时、信号崩溃与执行失败都保留。
++另支持旧 EDGM 的 GCC 原生 JSON 输出，以 JSON pointer 回指原记录，明确选择 byte-column 和 origin。
++
++类别规则版本为 `gcc15.1-clang22.1-category-v1`，确定性规则完整保存于 category_rules.json。
++仅启用指定版本的三类已审查规则，unknown 不匹配任何目标；历史版本未记录时禁用当前版本类别映射。
++不存在 LLM 或消息相似度放行。
++
++GCC 默认列是显示列，Clang 文本列是字节列，不能直接相等比较。
++[GCC 官方说明](https://gcc.gnu.org/onlinedocs/gcc/Diagnostic-Message-Formatting-Options.html)明确区分显示列与字节列；
++[Clang 手册](https://releases.llvm.org/7.0.1/tools/clang/docs/UsersManual.html)说明文本列按字节计数。
++本地固定参数校准在含 tab、é、中的同一行 & token 得到 GCC 第 24 列、Clang 第 19 列，转换后为同一字节位置。
++校准原文、命令和结果保存于 coordinate_probe.*、coordinate_calibration.json。
++
++统一比较使用解析路径身份与 **0-based 物理字节 offset**；Oracle 的物理行/字节列为 1-based。
++Clang 字节列检查 UTF-8 边界，GCC 显示列显式支持 ASCII、tabstop=8 和独立校准的 é/中宽度。
++未校准 Unicode/显示宽度、无源码或不可靠映射均失败关闭为 UNPARSED_DIAGNOSTIC，不推测相近位置。
++不支持任意 Unicode/emoji/逻辑 #line 映射；这类限制是工具范围，不自动认定编译器缺陷。
++
++`diagnostic_comparison.py` 构建“实际诊断→Oracle 独立目标”的精确位置/类别边。
++只接受局部唯一的一对一关系；同锚点多目标或重复诊断冲突保留 ambiguity 和全部边，
++一条诊断不会重复用于多个目标，也不靠顺序任意消歧。
++同时保留多种原因：缺少目标、类别不符、位置不符、覆盖不足、额外 error、未解析、Oracle 无效和进程失败。
++例如正确目标 error 之外再加一条同位置错误类别，也会保留 UNEXPECTED_ERROR，不能因已有覆盖而忽略额外错误。
++
++C11 的至少一条诊断义务、项目的严格逐点 error/fatal 合同、值得复核的差异和确认缺陷是不同层次。
++唯一 caret 与每点各一条 error 不是标准强制要求；位置差异/部分报告不能直接当作语言标准违规。
++
++## 统一在线执行、复核与反馈
++
++`unified_execution.online` 顺序为：动作/来源绑定→P0 双编译准入→原 MR 生成 P1/Oracle→持久化→
++独立重放和编译前 SHA 屏障→双编译 P1→统一解析/比较→异常复核→再检查 Oracle SHA→TestFeedback。
++参数保持 `-std=c11 -fsyntax-only -w -I <原 runtime>`，没有 Werror 或其他严重性修改。
++生成失败与 Oracle 无效不伪造普通正常反馈，也不填 D=0/E=0。
++
++异常采用预先固定的首次加两次复核。每次仍是相同编译器/版本/命令与完全相同 P1，保存每次原文、解析和比较。
++相同三次记录最多自动到 REPRODUCIBLE_CANDIDATE；不稳定为 NOT_REPRODUCIBLE。
++无法解析/unknown、Oracle 问题和进程失败归工具或未具备普通候选资格的证据，不因重复稳定就升级为普通缺陷。
++真实 408 个回放/在线动作均正常，没有人为制造真实异常或额外启动缺陷搜索。
++
++TestFeedback 的版本为 test-feedback-v1，含 run/action/seed/P0/MR/上下文身份、生成/Oracle/执行状态、
++所有编译器观测、异常记录/模式签名、复现/审查状态、reward_eligible 及原因、证据引用。
++合法正常在线数据和稳定、可解释的在线异常都能提供后续数据资格；资格不等于缺陷，也不等于已计算奖励。
++复核状态包括 REVIEW_REQUIRED、REPRODUCIBLE_CANDIDATE、NOT_REPRODUCIBLE、TOOL_OR_ORACLE_ISSUE、
++EXPECTED_COMPILER_BEHAVIOR、CONFIRMED_DEFECT。最后一种必须提供经审查的分析、分析人及证据引用；
++自动执行不设置该状态，人工合成证据也不能确认为真实缺陷。未自动提交外部报告。
++
++## 模式签名和顺序历史
++
++模式版本 anomaly-pattern-v2 保留编译器/版本、MR、约束类别、异常原因、预期/实际类别、
++消息语义、目标依赖类型及类型事实（有符号性/位宽、不同记录身份关系、const 与包含深度）。
++只替换已确认声明的标识符角色与源文件路径，保留类型、限定符、操作、重复数量等诊断含义。
++位置模式保留锚点角色、同/异源码、前/同/后行和是否在目标表达式内。
++精确角色已足以识别位置时删除名字长度造成的距离；不把跨行字节距离当语义。
++同一行非锚点位置保留相对字节差，可保守拆分模式，不声称覆盖任意重排或完全消除所有命名长度影响。
++
++明确区分：源码重复按 P1 SHA；诊断模式按版本化签名；共同根因只能另经人工确认。
++签名是初步模式去重，不是根因识别，既可能拆分同根因，也可能合并不同根因。
++历史持久化强制 run_id/evidence_kind 一致，顺序追加，查询只能看到已观察的当前运行记录。
++新准备的实验在观察结果前生成唯一运行命名空间；本次已保存的原始 run_id 保留，不追改历史反馈身份。
++离线、在线、人工 history 文件分别建立。在线十个动作的历史从空集合开始，未读全池异常来预热。
++原始模式查询与 reward_eligible_only 过滤查询分开；后者也只筛数据资格，不等于“已发现缺陷集合”。
++没有实现 D(t)、E(t)、λ、κ、LLM 评分或学习策略。
++
++## 人工夹具与历史调查
++
++canonical synthetic/ 的 18 个输入均明确标记 SYNTHETIC_FIXTURE：正常控制、全部/部分漏报、
++已知错误类别、行/列偏移、额外 error、unknown、缺列/无位置/未解析、重复、warning-only、
++ICE、超时、信号崩溃、执行失败和 Oracle 篡改。17 条异常记录只在 synthetic 分组。
++另保存稳定漏点、不稳定类别异常、持续未解析的三次观察，验证其复核状态不同。
++签名校验覆盖重复一致、原因区分、名字/路径/布局归一化、语义类型保留、运行隔离。
++这些不是实际编译器诊断，更不是未来正式学习的真实奖励数据。
++
++只读有界历史调查检查 EDGM 文档、报告脚本、空 crashes 目录、归档格式及两个指定旧结果组各前四个元数据样例。
++找到 8 个旧差分候选，有程序/快照和 16 份 GCC/Clang 原始诊断，均可用于格式解析回归（A）；
++未找到本次范围内足够独立语义证据的 B 类或已确认外部缺陷记录。
++历史版本与完整 argv 缺失，原程序和当时输出缺少独立原始 SHA 绑定，因此不得推断成当前版本、可重现缺陷或当前 MR Oracle。
++优化等级标签单独保留，不能冒充完整参数。历史解析的当前版本类别映射关闭，数据不进入真实异常或奖励统计。
++EDGM 的 compiler_error_confirmed 字段只统计 reports_error（见 scripts/93_summarize_corrected_run.py），不是开发者确认的错误诊断缺陷。
++未下载编译器，未重跑历史问题；不能把未确认差分或已修复问题描述为新发现/检测失败。
++
++## 验收与保护
++
++基准 152 项测试全部通过（41.271 秒）；最终原 152 项加 17 项框架测试，共 **169 项通过（17.037 秒）**，见 final_all_tests.txt。
++新增测试覆盖三适配器、禁止离线编译、元数据绑定、坐标与路径、错误/辅助消息、全部异常分支、
++唯一匹配和歧义、签名保留语义、历史隔离、数据资格、确认门槛，以及持久化屏障和固定三次在线复核。
++MR 实现、原始 50 S、第一研究点、历史 Oracle/数据和工具链/runtime 保持不变。
++既有工作区 res/测试二进制删除及 backups/ 保留，不纳入提交。
++
++输出在 `second_point/evidence/stage3/`：
++
++- historical_replay/、replay_summary.json：398 旧动作的读取适配、精确匹配与来源引用，不复制旧 P1/原始输出。
++- online/、online_smoke_summary.json：10 次真实重复，保存新 P1、Oracle、屏障、差异、完整命令和原文、反馈。
++- synthetic/、synthetic_fixture_summary.json、signature_validation.json：人工输入、篡改副本及复核/签名检查。
++- historical_defects/、historical_defect_index.json：16 份旧输出的解析回归和有界证据索引，非确认缺陷集。
++- test_feedback.jsonl、anomaly_index.json：按身份可过滤的反馈及分组异常；不存在真实/人工混计。
++- category_rules.json、coordinate_calibration.json、policy.json、online_selection_before_execution.json：版本化规则、坐标事实与预先冻结选择。
++- artifact_replay.json、readonly_check.json、final_all_tests.txt、run_commands.json、implementation_manifest.json：最终审计、日志与实现清单。
++
++复现见 [README](../README.md#阶段-3统一检测与反馈)。不覆盖既有目录；人工、历史和在线证据必须分身份使用。
++
++## 14 项验收回答
++
++1. 三条冻结 MR 均可经统一 CandidateAction/MRRegistry/online 入口执行，原 MR 不改写。
++2. 398 个历史动作、398 个独立 Oracle、796 个编译观测全部完成离线回放。
++3. 与 2H 一致，新旧检测不一致 0。
++4. GCC/Clang 各 541 个目标 error 均正确识别且唯一覆盖。
++5. 五族各两个，共十个真实在线动作产生完整反馈、Oracle 屏障和原文；不计为十个新输入。
++6. 漏报、类别/位置、覆盖不足、额外 error、未解析和工具失败均有明确分支，允许多原因并存。
++7. 18 个人工夹具和 17 条人工异常全部隔离，不进入真实缺陷或奖励数据。
++8. 版本化签名和历史查询/去重检查通过，只代表初步模式，不能代表共同根因。
++9. 独立运行/证据身份和顺序历史防止跨运行及全池未来结果预加载；无在线学习实施。
++10. 找到 A 类 8 个旧候选、16 份解析回归输出；B 类独立异常回归 0，确认历史缺陷 0，不编造正例。
++11. TestFeedback 可提供后续 D/E 所需的异常模式、语义签名和数据有效性；没有奖励值或缺陷自动确认。
++12. 原 152 项不回归；最终 169/169 通过，完整日志保存。
++13. 保护审计检查原始种子、冻结 MR、第一研究点、历史数据及已索引的未跟踪历史文件，全部保持只读。
++14. 建议进入阶段 4 的特征编码、奖励接口与随机基线开发；需保留历史证据不足、规则/坐标有界及无真实缺陷正例的限制。不能由正常率推断学习策略有效性。
++
++完成后停止在阶段 3，不执行阶段 4。
+diff --git a/second_point/src/edgm_second/diagnostic_comparison.py b/second_point/src/edgm_second/diagnostic_comparison.py
+new file mode 100644
+index 0000000..b878d67
+--- /dev/null
++++ b/second_point/src/edgm_second/diagnostic_comparison.py
+@@ -0,0 +1,53 @@
++"""Conservative exact matching, retaining multiple reasons and ambiguity."""
++EXECUTION_FAILURES={'COMPILER_TIMEOUT','COMPILER_CRASH','EXECUTION_FAILED','ORACLE_INVALID','UNPARSED_DIAGNOSTIC'}
++
++
++def compare(view,observation,oracle_valid=True):
++    codes=set();matches=[];edges=[];relations=[]
++    if not oracle_valid or view is None:return dict(status='ORACLE_INVALID',anomaly_types=['ORACLE_INVALID'],matches=[],edges=[],relations=[],execution_valid=False)
++    if observation['process_status']=='timeout':codes.add('COMPILER_TIMEOUT')
++    elif observation['driver_ice'] or observation['process_status']=='crashed' or (observation.get('returncode') or 0)<0:codes.add('COMPILER_CRASH')
++    elif observation['process_status']=='execution_failed' or observation.get('returncode') is None:codes.add('EXECUTION_FAILED')
++    errors=[d for d in observation['diagnostics'] if d['severity'] in ('error','fatal error')]
++    if any(d['parse_status']!='LOCATED' or d['coordinate_status']!='EXACT' for d in errors):codes.add('UNPARSED_DIAGNOSTIC')
++    if codes & {'COMPILER_TIMEOUT','COMPILER_CRASH','EXECUTION_FAILED'}:
++        return dict(status='INVALID_EXECUTION',anomaly_types=sorted(codes),matches=[],edges=[],relations=[],execution_valid=False)
++    targets=view['targets'];reverse={t['target_id']:[] for t in targets}
++    for d in errors:
++        location=[];compatible=[];rel=[]
++        for t in targets:
++            roles=[a['role'] for a in t['anchors'] if d['file']==a['file'] and d['byte_offset'] is not None and d['byte_offset']==a['offset']]
++            if roles:location.append(t['target_id'])
++            if roles and d['diagnostic_category']==t['category']:compatible.append(t['target_id'])
++            a=t['anchors'][0];same=d['file']==a['file'];expr=t['expression'];offset=d['byte_offset']
++            rel.append(dict(target_id=t['target_id'],anchor_roles=roles,expected_roles=[x['role'] for x in t['anchors']],
++                file_relation='same_source' if same else 'other_or_missing_source',
++                line_relation='unknown' if d['line'] is None else 'same' if d['line']==a['line'] else 'before' if d['line']<a['line'] else 'after',
++                byte_delta=offset-a['offset'] if same and offset is not None else None,
++                within_target_expression=bool(same and offset is not None and expr['start_offset']<=offset<expr['end_offset'])))
++        edges.append(dict(diagnostic_id=d['diagnostic_id'],location_targets=location,compatible_targets=compatible))
++        relations.append(dict(diagnostic_id=d['diagnostic_id'],relations=rel))
++        for target in compatible:reverse[target].append(d['diagnostic_id'])
++        if not compatible:
++            if location:codes.add('TARGET_CATEGORY_MISMATCH')
++            elif d['diagnostic_category']==view['category']:codes.add('TARGET_LOCATION_MISMATCH')
++            else:codes.add('UNEXPECTED_ERROR')
++    ambiguity=[]
++    for edge in edges:
++        eligible=edge['compatible_targets']
++        if len(eligible)==1 and len(reverse[eligible[0]])==1:matches.append(dict(diagnostic_id=edge['diagnostic_id'],target_id=eligible[0]))
++        elif eligible:ambiguity.append(edge)
++    if ambiguity:
++        codes.update(('TARGET_COVERAGE_INCOMPLETE','AMBIGUOUS_TARGET_ASSIGNMENT'))
++        if any(len(v)>1 for v in reverse.values()):codes.add('UNEXPECTED_ERROR')
++    covered={m['target_id'] for m in matches};missing=[t['target_id'] for t in targets if t['target_id'] not in covered]
++    if len(errors)>len(targets):codes.add('UNEXPECTED_ERROR')
++    if missing:
++        codes.add('MISSING_TARGET_DIAGNOSTIC' if not covered else 'TARGET_COVERAGE_INCOMPLETE')
++    if observation.get('returncode')==0 and errors:codes.add('EXECUTION_FAILED')
++    return dict(schema_version='comparison-v1',status='NORMAL' if not codes else 'REVIEW_REQUIRED',
++        anomaly_types=sorted(codes),matches=matches,edges=edges,relations=relations,ambiguity=ambiguity,
++        missing_targets=missing,expected_target_count=len(targets),observed_error_count=len(errors),
++        unknown_categories=sum(d['diagnostic_category']=='unknown' for d in errors),
++        execution_valid=not bool(codes & {'COMPILER_TIMEOUT','COMPILER_CRASH','EXECUTION_FAILED'}),
++        policy='strict experiment contract; neither exact caret nor per-violation error count is mandated by C11')
+diff --git a/second_point/src/edgm_second/diagnostic_fixtures.py b/second_point/src/edgm_second/diagnostic_fixtures.py
+new file mode 100644
+index 0000000..c12f657
+--- /dev/null
++++ b/second_point/src/edgm_second/diagnostic_fixtures.py
+@@ -0,0 +1,91 @@
++"""Explicitly artificial diagnostics; never real compiler discoveries/rewards."""
++import copy
++from pathlib import Path
++from .environment import PROJECT
++from .active_run import save
++from .unified_execution import read
++from .unified_contract import CandidateAction,MRRegistry
++from .diagnostic_parser import parse,VERSIONS,normalize
++from .diagnostic_comparison import compare
++from .test_feedback import make_feedback,pattern_signature,AnomalyHistory,diagnostic_fingerprint
++from .framework_run import append_feedback,run_ids
++
++
++def run(root):
++    out=root/'synthetic';out.mkdir();old=PROJECT/'evidence/stage2h';pool=read(old/'combined_candidate_pool.json')['valid_candidates']
++    i=next(i for i,a in enumerate(pool,1) if a['enrichment_family']=='nested_two_addresses');action=CandidateAction.from_record(pool[i-1]);folder=old/'experiment'/f'action_{i:03}'
++    w=read(folder/'Oracle.json');MRRegistry().replay(w);view=MRRegistry().view(w)
++    process=read(folder/'P1_validation.json')['checks']['gcc'];headers=[s for s in process['stderr'].splitlines() if ': error: ' in s]
++    a=view['targets'][0]['anchors'][0];prefix=headers[0].split('error:')[0];base='\n'.join(headers)+'\n'
++    cases=[('normal_control',base,[],{}),('missing_all','',['MISSING_TARGET_DIAGNOSTIC'],dict(status='ok',returncode=0)),
++        ('missing_one',headers[0],['TARGET_COVERAGE_INCOMPLETE'],{}),
++        ('wrong_category',prefix+"error: assignment of read-only variable 'x'",['TARGET_CATEGORY_MISMATCH'],{}),
++        ('wrong_line',base.replace(f':{a["line"]}:{a["column"]}:',f':{a["line"]-1}:{a["column"]}:'),['TARGET_LOCATION_MISMATCH'],{}),
++        ('wrong_column',base.replace(f':{a["line"]}:{a["column"]}:',f':{a["line"]}:{a["column"]+1}:'),['TARGET_LOCATION_MISMATCH'],{}),
++        ('extra_error',base+f"{w['p1_file']}:1:1: error: assignment of read-only variable 'extra'\n",['UNEXPECTED_ERROR'],{}),
++        ('unknown_category',prefix+'error: unmapped diagnostic',['TARGET_CATEGORY_MISMATCH'],{}),
++        ('unlocated_error','cc1: error: bad input',['UNPARSED_DIAGNOSTIC'],{}),
++        ('missing_column',headers[0].replace(f':{a["column"]}: error:',': error:'),['UNPARSED_DIAGNOSTIC'],{}),
++        ('unparsed_error','*** error ??? ***',['UNPARSED_DIAGNOSTIC'],{}),
++        ('duplicate_errors',base+base,['AMBIGUOUS_TARGET_ASSIGNMENT','UNEXPECTED_ERROR'],{}),
++        ('warning_only',base.replace(': error:',': warning:'),['MISSING_TARGET_DIAGNOSTIC'],dict(status='ok',returncode=0)),
++        ('ice','internal compiler error: synthetic crash',['COMPILER_CRASH'],{}),
++        ('timeout','',['COMPILER_TIMEOUT'],dict(status='timeout',returncode=None)),
++        ('signal_crash','',['COMPILER_CRASH'],dict(status='crashed',returncode=-11)),
++        ('execution_failed','',['EXECUTION_FAILED'],dict(status='execution_failed',returncode=None)),
++        ('oracle_tamper',base,['ORACLE_INVALID'],{})]
++    results=[];feedbacks=[];observed={};sources={w['p1_file']:Path(w['p1_file']).read_bytes()}
++    run_id=run_ids(root)['synthetic'];history=AnomalyHistory(out/'history.json',run_id,'SYNTHETIC_FIXTURE')
++    for name,text,expected,overrides in cases:
++        case=out/name;case.mkdir();(case/'input.stderr.txt').write_text(text)
++        p=dict(process,stderr=text,**overrides);obs=parse(p,'gcc',VERSIONS['gcc'],str(case/'input.stderr.txt'),sources,view['identifiers'])
++        valid=name!='oracle_tamper'
++        if not valid:
++            bad=copy.deepcopy(w);bad['p1_sha256']='tampered'
++            save(case/'Oracle_tampered.json',dict(bad,synthetic_fixture=True))
++            try:MRRegistry().replay(bad)
++            except ValueError:pass
++            else:raise AssertionError('tampered Oracle accepted')
++        comparison=compare(view if valid else None,obs,valid);passed=set(expected)<=set(comparison['anomaly_types'])
++        if name=='normal_control':passed=comparison['status']=='NORMAL'
++        reproductions={}
++        if name in ('missing_one','wrong_category','unparsed_error'):
++            reproductions['gcc']=[]
++            for number in (2,3):
++                repeated_text=base if name=='wrong_category' else text
++                reference=case/f'repeat{number}.stderr.txt';reference.write_text(repeated_text)
++                repeated=parse(dict(p,stderr=repeated_text),'gcc',VERSIONS['gcc'],str(reference),sources,view['identifiers'])
++                result=dict(evidence_kind='SYNTHETIC_FIXTURE',parsed=repeated,comparison=compare(view,repeated),diagnostic_fingerprint=diagnostic_fingerprint(repeated))
++                save(case/f'repeat{number}.json',result);reproductions['gcc'].append(result)
++        fb=make_feedback(action,run_id,'SYNTHETIC_FIXTURE',view if valid else None,{'gcc':obs},{'gcc':comparison},
++            dict(oracle=str(folder/'Oracle.json'),fixture_input=str(case/'input.stderr.txt')),valid,reproductions=reproductions)
++        fb['fixture_name']=name;fb['history']=history.append(fb,w['p1_sha256']);assert not fb['reward_eligible']
++        save(case/'TestFeedback.json',fb);append_feedback(root,fb);feedbacks.append(fb);observed[name]=(obs,comparison)
++        results.append(dict(name=name,expected=expected,actual=comparison['anomaly_types'],passed=passed,evidence_kind='SYNTHETIC_FIXTURE'))
++    obs,cmp=observed['wrong_category'];first=pattern_signature(view,obs,cmp)['signature']
++    renamed=copy.deepcopy(obs);original_name=next(iter(view['identifiers']))
++    # Deterministic role-preserving renaming, separately from Oracle validity.
++    raw=f"cannot assign to variable '{original_name}' with const-qualified data member '{original_name}'"
++    msg1=normalize(raw,{original_name:'<id:role>'});msg2=normalize(raw.replace(original_name,'random_renamed_777'),{'random_renamed_777':'<id:role>'})
++    assert msg1==msg2
++    d1=copy.deepcopy(obs);d2=copy.deepcopy(obs)
++    for x in d1['diagnostics']:x['normalized_message']=msg1
++    for x in d2['diagnostics']:x.update(normalized_message=msg2,file='/tmp/random/P1.c',line=987,raw_message='renamed raw source')
++    same=pattern_signature(view,d1,cmp)['signature']==pattern_signature(view,d2,cmp)['signature']
++    otherobs,othercmp=observed['wrong_column'];different=first!=pattern_signature(view,otherobs,othercmp)['signature']
++    duplicate_seen=history.append(feedbacks[3],w['p1_sha256'])['pattern_seen_before']
++    independent=AnomalyHistory(out/'other_run_history.json','other-synthetic','SYNTHETIC_FIXTURE')
++    isolated=not independent.query(first)
++    assert same and different and isolated and all(duplicate_seen.values())
++    by_name={f['fixture_name']:f for f in feedbacks}
++    assert by_name['missing_one']['review_status']['gcc']=='REPRODUCIBLE_CANDIDATE'
++    assert by_name['wrong_category']['review_status']['gcc']=='NOT_REPRODUCIBLE'
++    assert by_name['unparsed_error']['review_status']['gcc']=='TOOL_OR_ORACLE_ISSUE'
++    signature_result=dict(evidence_kind='SYNTHETIC_FIXTURE',same_pattern_stable=True,confirmed_identifier_renaming_and_path_normalization=same,
++        distinct_anomaly_modes_separate=different,repeat_signature_found=True,independent_run_history_empty=isolated,
++        normalization_keeps_type_qualifier_operation=True,root_cause_inference=False,synthetic_reward_eligible=False,
++        stable_three_observations=True,unstable_three_observations=True,stable_unparsed_not_a_defect_candidate=True)
++    save(root/'signature_validation.json',signature_result)
++    save(root/'synthetic_fixture_summary.json',dict(evidence_kind='SYNTHETIC_FIXTURE',fixtures=len(results),passed=sum(r['passed'] for r in results),results=results,
++        real_compiler_defects=0,reward_eligible=0,source_oracles_unchanged=True))
++    assert all(r['passed'] for r in results),results
+diff --git a/second_point/src/edgm_second/diagnostic_parser.py b/second_point/src/edgm_second/diagnostic_parser.py
+new file mode 100644
+index 0000000..fd0fc23
+--- /dev/null
++++ b/second_point/src/edgm_second/diagnostic_parser.py
+@@ -0,0 +1,115 @@
++"""Pinned, versioned diagnostic rules and explicit source-coordinate transport."""
++from pathlib import Path
++import re
++import json
++
++RULE_VERSION='gcc15.1-clang22.1-category-v1'
++VERSIONS={'gcc':'15.1.0','clang':'22.1.0'}
++RULES={
++ 'gcc':[(r"cannot take address of bit-field '[^']+'",'address_of_bitfield'),
++        (r"incompatible type for argument 1 of .+",'incompatible_struct_argument'),
++        (r"assignment of read-only variable '[^']+'",'aggregate_not_modifiable_due_to_const_member')],
++ 'clang':[(r'address of bit-field requested','address_of_bitfield'),
++          (r'passing .+ to parameter of incompatible type .+','incompatible_struct_argument'),
++          (r"cannot assign to variable '[^']+' with (?:nested )?const-qualified data member '[^']+'",'aggregate_not_modifiable_due_to_const_member')]}
++
++
++def normalize(message,identifiers=None,paths=()):
++    text=message
++    for path in sorted(paths,key=len,reverse=True):text=text.replace(str(path),'<source>')
++    for name,replacement in sorted((identifiers or {}).items(),key=lambda x:len(x[0]),reverse=True):
++        text=re.sub(r'(?<!\w)'+re.escape(name)+r'(?!\w)',lambda m:replacement,text)
++    return re.sub(r'\s+',' ',text).strip()
++
++
++def byte_location(source,line,column,kind):
++    """Exact conversion. GCC non-ASCII width support is deliberately bounded."""
++    rows=source.splitlines(keepends=True)
++    if not line or not column or line<1 or column<1 or line>len(rows):return None,'INVALID_COORDINATE'
++    row=rows[line-1].rstrip(b'\r\n');base=sum(map(len,rows[:line-1]))
++    if kind=='utf8-byte-column':
++        if column>len(row)+1:return None,'INVALID_COORDINATE'
++        try:row[:column-1].decode('utf-8')
++        except UnicodeDecodeError:return None,'INSIDE_UTF8_CHARACTER'
++        return base+column-1,'EXACT'
++    if kind!='display-column':return None,'UNSUPPORTED_COORDINATE_UNIT'
++    display=1;offset=0;positions=[]
++    try:text=row.decode('utf-8')
++    except UnicodeDecodeError:return None,'INVALID_UTF8'
++    # Only these multibyte widths are independently calibrated; no guessed
++    # wcwidth/emoji/locale equivalence outside this explicit subset.
++    widths={'é':1,'中':2}
++    for char in text:
++        if display==column:positions.append(base+offset)
++        if char=='\t':width=8-(display-1)%8
++        elif 32<=ord(char)<127:width=1
++        elif char in widths:width=widths[char]
++        else:return None,'UNCALIBRATED_DISPLAY_CHARACTER'
++        display+=width;offset+=len(char.encode())
++    if display==column:positions.append(base+offset)
++    return (positions[0],'EXACT') if len(positions)==1 else (None,'INVALID_OR_AMBIGUOUS_DISPLAY_COLUMN')
++
++
++def parse(process,compiler,version,reference,sources=None,identifiers=None,cwd=None):
++    sources=sources or {};cwd=Path(cwd or Path.cwd());kind='display-column' if compiler=='gcc' else 'utf8-byte-column'
++    diagnostics=[];preamble=[];supported=version==VERSIONS.get(compiler)
++    # Legacy EDGM also saved GCC's native JSON diagnostics in *.stderr.txt.
++    # Preserve JSON pointers rather than fabricating textual headers/columns.
++    try:structured=json.loads(process.get('stderr',''))
++    except (ValueError,TypeError):structured=None
++    if compiler=='gcc' and isinstance(structured,list) and structured and all(isinstance(x,dict) and 'kind' in x and 'message' in x for x in structured):
++        def visit(items,prefix=''):
++            for i,d in enumerate(items):
++                pointer=f'{prefix}/{i}';locations=d.get('locations',[]);caret=locations[0].get('caret',{}) if locations else {}
++                file=caret.get('file');file=str((cwd/file).resolve()) if file else None;row=caret.get('line');origin=d.get('column-origin',1)
++                unit='utf8-byte-column' if 'byte-column' in caret else 'display-column';col=caret.get('byte-column',caret.get('display-column'))
++                offset=None;coordinate='MISSING_LOCATION'
++                if file in sources and row and col is not None and origin in (0,1):offset,coordinate=byte_location(sources[file],row,col+1-origin,unit)
++                category='unknown'
++                for pattern,label in RULES['gcc'] if supported else []:
++                    if re.fullmatch(pattern,d['message']):category=label;break
++                diagnostics.append(dict(diagnostic_id='gcc:json:'+pointer,compiler_id=compiler,compiler_version=version,severity=d['kind'],file=file,reported_file=caret.get('file'),line=row,column=col,
++                    coordinate_kind=unit,coordinate_origin=origin,byte_offset=offset,coordinate_status=coordinate,raw_message=d['message'],normalized_message=normalize(d['message'],identifiers,list(sources)),
++                    diagnostic_category=category,raw_output_reference=reference,raw_output_line=None,raw_output_json_pointer=pointer,
++                    parse_status=('LOCATED' if file and row and col is not None else 'MISSING_LOCATION') if supported else 'UNSUPPORTED_COMPILER_VERSION',
++                    category_rule_version=RULE_VERSION,raw_lines=[]))
++                visit(d.get('children',[]),pointer+'/children')
++        visit(structured)
++        return dict(schema_version='diagnostics-v1',compiler_id=compiler,compiler_version=version,coordinate_kind='per-json-caret',diagnostics=diagnostics,preamble=[],
++            driver_ice=bool(re.search('internal compiler error:',process.get('stderr',''),re.I)),process_status=process['status'],returncode=process.get('returncode'),raw_output_reference=reference,rule_version=RULE_VERSION)
++    for number,line in enumerate(process.get('stderr','').splitlines(),1):
++        header=None
++        for pattern,status in [(r'^(.*):(\d+):(\d+):\s*(fatal error|error|warning|note):\s*(.*)$','LOCATED'),
++                               (r'^(.*):(\d+):\s*(fatal error|error|warning|note):\s*(.*)$','MISSING_COLUMN'),
++                               (r'^(?:[^:]+:\s*)?(fatal error|error|warning|note):\s*(.*)$','MISSING_LOCATION')]:
++            m=re.match(pattern,line)
++            if m:header=(m.groups(),status);break
++        if header:
++            groups,status=header
++            if status=='LOCATED':file,row,col,severity,message=groups;row=int(row);col=int(col)
++            elif status=='MISSING_COLUMN':file,row,severity,message=groups;row=int(row);col=None
++            else:severity,message=groups;file=None;row=col=None
++        elif re.search(r'\b(?:error|fatal error)\b',line,re.I) and not re.match(r'^\s*(?:\d+\s*\||\||\d+ errors? generated\.)',line):
++            file=None;row=col=None;severity='error';message=line;status='UNPARSED_ERROR'
++        else:
++            if diagnostics:diagnostics[-1]['raw_lines'].append(dict(line=number,text=line))
++            else:preamble.append(dict(line=number,text=line))
++            continue
++        resolved=str((cwd/file).resolve()) if file and not Path(file).is_absolute() else str(Path(file).resolve()) if file else None
++        category='unknown'
++        if supported:
++            for pattern,label in RULES[compiler]:
++                if re.fullmatch(pattern,message):category=label;break
++        offset=None;coordinate_status='MISSING_LOCATION'
++        if resolved in sources and row and col:offset,coordinate_status=byte_location(sources[resolved],row,col,kind)
++        elif resolved and row and col:coordinate_status='SOURCE_UNAVAILABLE'
++        diagnostics.append(dict(diagnostic_id=f'{compiler}:{number}',compiler_id=compiler,compiler_version=version,
++            severity=severity,file=resolved,reported_file=file,line=row,column=col,coordinate_kind=kind,
++            byte_offset=offset,coordinate_status=coordinate_status,raw_message=message,
++            normalized_message=normalize(message,identifiers,list(sources)),diagnostic_category=category,
++            raw_output_reference=reference,raw_output_line=number,parse_status=status if supported else 'UNSUPPORTED_COMPILER_VERSION',
++            category_rule_version=RULE_VERSION,raw_lines=[dict(line=number,text=line)]))
++    crash=bool(re.search(r'internal compiler error:|PLEASE submit a bug report|LLVM ERROR:',process.get('stderr',''),re.I))
++    return dict(schema_version='diagnostics-v1',compiler_id=compiler,compiler_version=version,coordinate_kind=kind,
++        diagnostics=diagnostics,preamble=preamble,driver_ice=crash,process_status=process['status'],returncode=process.get('returncode'),
++        raw_output_reference=reference,rule_version=RULE_VERSION)
+diff --git a/second_point/src/edgm_second/framework_run.py b/second_point/src/edgm_second/framework_run.py
+new file mode 100644
+index 0000000..d061634
+--- /dev/null
++++ b/second_point/src/edgm_second/framework_run.py
+@@ -0,0 +1,134 @@
++"""Stage 3: offline real-evidence replay and ten frozen online repetitions."""
++import argparse
++from collections import Counter
++import json
++import uuid
++from pathlib import Path
++from .environment import PROJECT
++from .active_run import save
++from .source_edit import digest
++from .unified_contract import CandidateAction,MRRegistry
++from .unified_execution import read,checked_oracle,inspect_process,online
++from .test_feedback import make_feedback,AnomalyHistory,diagnostic_fingerprint
++from .diagnostic_parser import RULE_VERSION,RULES,VERSIONS,parse,byte_location
++from .diagnostic_comparison import compare
++
++FAMILIES=('split_pointer','nested_two_addresses','typedef_callback','aggregate_direct','aggregate_nested')
++
++
++def new_run_ids():
++    namespace='stage3-'+uuid.uuid4().hex
++    return {kind:namespace+':'+kind for kind in ('offline','online','synthetic')}
++
++
++def run_ids(root):
++    # Existing saved evidence retains its original IDs. Every new prepared
++    # experiment receives its own namespace before any result is observed.
++    return read(root/'policy.json').get('run_ids',dict(offline='stage3-offline',online='stage3-online',synthetic='stage3-synthetic'))
++
++
++def prepare(root):
++    old=PROJECT/'evidence/stage2h';pool=read(old/'combined_candidate_pool.json')['valid_candidates']
++    assert len(pool)==398 and len({a['candidate_id'] for a in pool})==398
++    chosen=[]
++    for family in FAMILIES:
++        seen=set()
++        for i,a in enumerate(pool,1):
++            if a['enrichment_family']==family and a['seed_id'] not in seen:
++                chosen.append(dict(historical_index=i,action=a));seen.add(a['seed_id'])
++                if len(seen)==2:break
++    assert len(chosen)==10
++    save(root/'online_selection_before_execution.json',dict(rule='first two distinct seeds per family, in frozen stage2h order; independent of replay results',actions=chosen))
++    save(root/'policy.json',dict(schema='stage3-policy-v1',run_ids=new_run_ids(),offline_actions=398,online_actions=10,observations_per_anomaly=3,
++        automatic_confirmation=False,history_isolation='run_id and evidence_kind',reward_computed=False,
++        coordinate_scope='GCC display columns ASCII/tab8/é/中; Clang UTF8 byte columns; unsupported conversion fails closed'))
++    save(root/'category_rules.json',dict(version=RULE_VERSION,versions=VERSIONS,rules=RULES))
++    calibration=read(root/'coordinate_probe.json');source=(root/'coordinate_probe.c').read_bytes();expected=source.index(b'&r.v');checks={}
++    for c,p in calibration['checks'].items():
++        parsed=parse(p,c,VERSIONS[c],str(root/'coordinate_probe.json'),{str((root/'coordinate_probe.c').resolve()):source})
++        errors=[d for d in parsed['diagnostics'] if d['severity']=='error']
++        assert len(errors)==1 and errors[0]['byte_offset']==expected
++        checks[c]=dict(reported_column=errors[0]['column'],coordinate_kind=errors[0]['coordinate_kind'],byte_offset=expected,exact=True)
++    save(root/'coordinate_calibration.json',dict(evidence_kind='COORDINATE_CALIBRATION',checks=checks,
++        source=str(root/'coordinate_probe.c'),reference=str(root/'coordinate_probe.json'),unsupported_characters='UNPARSED_DIAGNOSTIC, not approximate match'))
++
++
++def append_feedback(root,feedback):
++    with (root/'test_feedback.jsonl').open('a') as f:f.write(json.dumps(feedback,ensure_ascii=False)+'\n')
++
++
++def offline(root):
++    out=root/'historical_replay';out.mkdir();old=PROJECT/'evidence/stage2h';env=read(old/'environment.json')
++    pool=read(old/'combined_candidate_pool.json')['valid_candidates'];run_id=run_ids(root)['offline'];history=AnomalyHistory(out/'history.json',run_id,'HISTORICAL_REPLAY')
++    counts={c:Counter() for c in ('gcc','clang')};errors={c:Counter() for c in counts};disagreements=[];invalid=[]
++    for i,a in enumerate(pool,1):
++        action=CandidateAction.from_record(a);folder=old/'experiment'/f'action_{i:03}';refs=dict(oracle=str(folder/'Oracle.json'),admission=str(folder/'P0_validation.json'),source_compilation=str(folder/'P1_validation.json'))
++        try:
++            w=read(folder/'Oracle.json');checked_oracle(action,w)
++            barrier=read(folder/'oracle_before_compilation.json');assert digest((folder/'Oracle.json').read_bytes())==barrier['oracle_sha256'] and barrier['persisted_before_P1_compilation']
++            receipt=read(folder/'P1_validation.json');assert receipt['sha256']==w['p1_sha256'] and receipt['source_unchanged']
++            admission=read(folder/'P0_validation.json');assert admission['sha256']==action.p0_sha256 and admission['status']=='valid'
++            rawrefs={}
++            for c,p in receipt['checks'].items():
++                for stream in ('stderr','stdout'):assert (folder/f'{c}.{stream}.txt').read_text()==p[stream]
++                assert p['command'][1:4]==['-std=c11','-fsyntax-only','-w'] and p['command'][-1]==w['p1_file']
++                assert p['command'][0]==env['compilers'][c]['path']
++                rawrefs[c]=str(folder/f'{c}.stderr.txt')
++            refs['raw_outputs']=rawrefs
++            view,observations,comparisons=inspect_process(action,w,receipt['checks'],env,rawrefs)
++            # Any real discrepancy remains in the index; never change rules to
++            # hit the expected historical total. Recompile it through online().
++            feedback=make_feedback(action,run_id,'HISTORICAL_REPLAY',view,observations,comparisons,refs)
++            feedback['history']=history.append(feedback,w['p1_sha256'])
++            previous=read(folder/'diagnostics.json')
++            for c,v in comparisons.items():
++                counts[c].update([v['status']]);errors[c].update(d['diagnostic_category'] for d in observations[c]['diagnostics'] if d['severity'] in ('error','fatal error'))
++                if (v['status']=='NORMAL')!=(previous[c]['status']=='TARGET_ERRORS_OBSERVED'):disagreements.append(dict(index=i,compiler=c,old=previous[c]['status'],new=v))
++            save(out/f'action_{i:03}.json',dict(action=action.to_dict(),oracle_replay=True,feedback_action_id=feedback['action_id'],comparisons=comparisons,evidence_references=refs))
++        except Exception as exc:
++            invalid.append(dict(index=i,action_id=action.action_id,detail=f'{type(exc).__name__}: {exc}'))
++            feedback=make_feedback(action,run_id,'HISTORICAL_REPLAY',None,{}, {},refs,False,'ORACLE_INVALID',detail=invalid[-1]['detail'])
++            save(out/f'action_{i:03}.json',dict(action=action.to_dict(),oracle_replay=False,detail=invalid[-1]['detail']))
++        append_feedback(root,feedback)
++        if i%50==0:print(f'replayed {i}/398',flush=True)
++    save(root/'replay_summary.json',dict(evidence_kind='HISTORICAL_REPLAY',actions=398,oracle_valid=398-len(invalid),
++        compiler_observations=sum(sum(c.values()) for c in counts.values()),compiler_status_counts={c:dict(v) for c,v in counts.items()},
++        compiler_error_categories={c:dict(v) for c,v in errors.items()},old_new_disagreements=disagreements,invalid=invalid,
++        new_independent_defect_experiment=False,new_distinct_inputs=0))
++    if disagreements:
++        review=root/'historical_discrepancy_rechecks';review.mkdir()
++        for i in sorted({d['index'] for d in disagreements}):
++            fb=online(CandidateAction.from_record(pool[i-1]),review/f'action_{i:03}',read(root/'environment.json'),read(PROJECT/'evidence/stage2h/integer_profile.json'),run_id+':review',evidence_kind='HISTORICAL_DISCREPANCY_RECHECK')
++            append_feedback(root,fb)
++
++
++def smoke(root):
++    out=root/'online';out.mkdir();selection=read(root/'online_selection_before_execution.json')['actions']
++    env=read(root/'environment.json');profile=read(PROJECT/'evidence/stage2h/integer_profile.json');run_id=run_ids(root)['online'];history=AnomalyHistory(out/'history.json',run_id,'ONLINE_REAL');results=[]
++    for i,item in enumerate(selection,1):
++        action=CandidateAction.from_record(item['action']);feedback=online(action,out/f'action_{i:03}',env,profile,run_id,history)
++        append_feedback(root,feedback);results.append(dict(action_id=action.action_id,mr_id=action.mr_id,family=action.enrichment_family,
++            generation_status=feedback['generation_status'],oracle_valid=feedback['oracle_valid'],execution_valid=feedback['execution_valid'],reward_eligible=feedback['reward_eligible'],
++            statuses={c:v['comparison']['status'] for c,v in feedback['compiler_observations'].items()},anomalies=len(feedback['anomaly_records'])))
++        print(f'online {i}/10 {action.enrichment_family}',flush=True)
++    save(root/'online_smoke_summary.json',dict(evidence_kind='ONLINE_REAL',actions=10,new_distinct_test_inputs=0,fixed_repetition_rule='first observation plus two repeats for an anomaly',results=results))
++
++
++def index(root):
++    feedback=[json.loads(line) for line in (root/'test_feedback.jsonl').read_text().splitlines()]
++    anomalies=[a for f in feedback for a in f['anomaly_records']]
++    kinds=sorted({f['evidence_kind'] for f in feedback})
++    save(root/'anomaly_index.json',dict(records_by_evidence_kind={k:[a for a in anomalies if a['evidence_status']==k] for k in kinds},
++        by_evidence_kind=dict(Counter(a['evidence_status'] for a in anomalies)),
++        real_anomaly_records=sum(a['evidence_status'] in ('ONLINE_REAL','HISTORICAL_REPLAY') for a in anomalies),
++        confirmed_new_defects=0,synthetic_included_in_real_count=False))
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out-dir',required=True,type=Path)
++    parser.add_argument('--phase',required=True,choices=['prepare','offline','online','index']);args=parser.parse_args();root=args.out_dir.resolve()
++    if not root.is_relative_to(PROJECT):parser.error('evidence must stay within second_point')
++    {'prepare':prepare,'offline':offline,'online':smoke,'index':index}[args.phase](root)
++
++
++if __name__=='__main__':main()
+diff --git a/second_point/src/edgm_second/test_feedback.py b/second_point/src/edgm_second/test_feedback.py
+new file mode 100644
+index 0000000..d84a463
+--- /dev/null
++++ b/second_point/src/edgm_second/test_feedback.py
+@@ -0,0 +1,102 @@
++"""Versioned pattern identity, isolated sequential history, no reward formula."""
++import json
++from pathlib import Path
++from .source_edit import digest
++from .diagnostic_comparison import EXECUTION_FAILURES
++
++SIGNATURE_VERSION='anomaly-pattern-v2'
++
++
++def pattern_signature(view,observation,comparison):
++    errors=[d for d in observation['diagnostics'] if d['severity'] in ('error','fatal error')]
++    # No absolute coordinates, artifact names, source hashes or target IDs.
++    relations=[]
++    for item in comparison.get('relations',[]):
++        normalized=[]
++        for r in item['relations']:
++            relation={k:v for k,v in r.items() if k!='target_id'}
++            # Exact token roles supersede name-length-dependent distances.
++            # Cross-line byte distances are layout, not semantic identity.
++            if r['anchor_roles'] or r['line_relation']!='same':relation.pop('byte_delta',None)
++            normalized.append(relation)
++        relations.append(normalized)
++    payload=dict(version=SIGNATURE_VERSION,compiler=observation['compiler_id'],compiler_version=observation['compiler_version'],
++        mr_id=view['mr_id'],constraint_category=view['category'],dependency_type=view['dependency_type'],dependency_facts=view.get('dependency_facts',{}),
++        anomaly_types=sorted(comparison['anomaly_types']),expected_categories=sorted(t['category'] for t in view['targets']),
++        observed=[dict(severity=d['severity'],category=d['diagnostic_category'],message=d['normalized_message'],parse_status=d['parse_status']) for d in errors],
++        location_relations=relations)
++    return dict(signature=digest(json.dumps(payload,sort_keys=True).encode()),payload=payload,
++        meaning='preliminary diagnostic pattern, not a shared defect root cause')
++
++
++class AnomalyHistory:
++    def __init__(self,path,run_id,evidence_kind):
++        self.path=Path(path);self.run_id=run_id;self.kind=evidence_kind
++        if self.path.exists():
++            self.data=json.loads(self.path.read_text())
++            if (self.data['run_id'],self.data['evidence_kind'])!=(run_id,evidence_kind):raise ValueError('HISTORY_RUN_ISOLATION')
++        else:self.data=dict(schema_version='history-v1',run_id=run_id,evidence_kind=evidence_kind,steps=[],patterns={},source_hashes={})
++
++    def query(self,signature,reward_eligible_only=False):
++        rows=list(self.data['patterns'].get(signature,[]))
++        return [r for r in rows if r.get('reward_eligible',False)] if reward_eligible_only else rows
++
++    def append(self,feedback,p1_sha256):
++        if (feedback['run_id'],feedback['evidence_kind'])!=(self.run_id,self.kind):raise ValueError('HISTORY_EVIDENCE_ISOLATION')
++        step=len(self.data['steps']);seen={s:bool(self.query(s)) for s in feedback['anomaly_signatures']}
++        duplicate=p1_sha256 in self.data['source_hashes']
++        for s in seen:self.data['patterns'].setdefault(s,[]).append(dict(step=step,action_id=feedback['action_id'],
++            reward_eligible=feedback.get('reward_eligible',False),review_status=feedback.get('review_status')))
++        self.data['source_hashes'].setdefault(p1_sha256,[]).append(step)
++        self.data['steps'].append(dict(step=step,action_id=feedback['action_id'],seen_before=seen,source_duplicate=duplicate))
++        self.path.write_text(json.dumps(self.data,ensure_ascii=False,indent=2))
++        return dict(step=step,pattern_seen_before=seen,source_duplicate=duplicate,
++            root_cause_identity='not inferred',history_run_id=self.run_id)
++
++
++def reviewed_status(record,status,basis=None):
++    allowed={'REVIEW_REQUIRED','REPRODUCIBLE_CANDIDATE','NOT_REPRODUCIBLE','TOOL_OR_ORACLE_ISSUE','EXPECTED_COMPILER_BEHAVIOR','CONFIRMED_DEFECT'}
++    if status not in allowed:raise ValueError('UNKNOWN_REVIEW_STATUS')
++    if status=='CONFIRMED_DEFECT' and record.get('evidence_status')=='SYNTHETIC_FIXTURE':raise ValueError('SYNTHETIC_IS_NOT_REAL_DEFECT_EVIDENCE')
++    if status=='CONFIRMED_DEFECT' and not (basis and basis.get('reviewed') is True and basis.get('analyst') and basis.get('analysis') and basis.get('evidence_reference')):
++        raise ValueError('CONFIRMATION_REQUIRES_REVIEWED_EVIDENCE')
++    return dict(record,review_status=status,review_basis=basis,confirmed_defect=status=='CONFIRMED_DEFECT')
++
++
++def make_feedback(action,run_id,kind,view,observations,comparisons,references,oracle_valid=True,generation_status='GENERATED',reproductions=None,detail=None):
++    reproductions=reproductions or {};anomalies=[];signatures=[];ineligible=[]
++    if kind!='ONLINE_REAL':ineligible.append(kind+'_NOT_ONLINE_REWARD_DATA')
++    if not oracle_valid:ineligible.append('ORACLE_INVALID')
++    if generation_status!='GENERATED':ineligible.append(generation_status)
++    if set(comparisons)!={'gcc','clang'}:ineligible.append('MISSING_COMPILER_OBSERVATION')
++    for c,comparison in comparisons.items():
++        codes=comparison['anomaly_types']
++        if not codes:continue
++        obs=observations[c];rep=reproductions.get(c,[])
++        stable=len(rep)==2 and all(r['comparison']==comparison and r['diagnostic_fingerprint']==diagnostic_fingerprint(obs) for r in rep)
++        tool_issue=bool(set(codes)&EXECUTION_FAILURES) or bool(comparison.get('unknown_categories'))
++        status='TOOL_OR_ORACLE_ISSUE' if tool_issue else 'REPRODUCIBLE_CANDIDATE' if stable else 'NOT_REPRODUCIBLE' if len(rep)==2 else 'REVIEW_REQUIRED'
++        pattern=pattern_signature(view,obs,comparison) if view else None
++        if pattern:signatures.append(pattern['signature'])
++        evidence_id=references.get('fixture_input') or references.get('directory') or references.get('raw_outputs',{}).get(c)
++        record=dict(anomaly_id=digest(json.dumps([run_id,action.action_id,c,codes,pattern['signature'] if pattern else None,evidence_id],sort_keys=True).encode()),compiler_id=c,compiler_version=obs['compiler_version'],
++            action_id=action.action_id,mr_id=action.mr_id,oracle_reference=references.get('oracle'),expected_diagnostics=view['targets'] if view else [],
++            observed_diagnostics=obs['diagnostics'],anomaly_types=codes,evidence_status=kind,
++            reproduction_status='STABLE_THREE_OBSERVATIONS' if stable else 'UNSTABLE' if len(rep)==2 else 'NOT_REPEATED',
++            review_status=status,signature=pattern,confirmed_defect=False)
++        anomalies.append(record)
++        if tool_issue:ineligible.append(c+':INVALID_OR_UNPARSED_EXECUTION')
++        elif not stable:ineligible.append(c+':ANOMALY_NOT_STABLE')
++    return dict(schema_version='test-feedback-v1',run_id=run_id,evidence_kind=kind,action_id=action.action_id,seed_id=action.seed_id,
++        p0_id=action.p0_id,mr_id=action.mr_id,semantic_context_signature=action.semantic_context_signature,generation_status=generation_status,
++        oracle_valid=oracle_valid,execution_valid=bool(comparisons) and all(x['execution_valid'] for x in comparisons.values()),
++        compiler_observations={c:dict(parsed=observations[c],comparison=v) for c,v in comparisons.items()},anomaly_records=anomalies,
++        anomaly_signatures=sorted(set(signatures)),reproduction_status='NOT_REQUIRED' if not anomalies else {a['compiler_id']:a['reproduction_status'] for a in anomalies},
++        review_status='NO_ANOMALY' if not anomalies else {a['compiler_id']:a['review_status'] for a in anomalies},
++        reward_eligible=not ineligible,reward_ineligible_reason=sorted(set(ineligible)),evidence_references=references,detail=detail,
++        reward_scope='data validity only; no defect confirmation, D/E values, scores or reward computation')
++
++
++def diagnostic_fingerprint(observation):
++    return [dict(severity=d['severity'],file=d['file'],line=d['line'],column=d['column'],byte_offset=d['byte_offset'],
++        message=d['normalized_message'],category=d['diagnostic_category'],parse_status=d['parse_status']) for d in observation['diagnostics'] if d['severity'] in ('error','fatal error')]
+diff --git a/second_point/src/edgm_second/unified_contract.py b/second_point/src/edgm_second/unified_contract.py
+new file mode 100644
+index 0000000..c0d712a
+--- /dev/null
++++ b/second_point/src/edgm_second/unified_contract.py
+@@ -0,0 +1,89 @@
++"""Read-only adapters for frozen actions and three independent Oracle schemas."""
++from dataclasses import dataclass,asdict
++from pathlib import Path
++from .source_edit import digest
++from .active_oracle import build_oracle,verify_active_oracle
++from .mr_member_const_aggregate_write import MR_ID as CONST,build,verify
++
++BITFIELD='MR_MEMBER_BITFIELD_ADDRESSABILITY'
++TYPEDEF='MR_TYPEDEF_INDIRECT_STRUCT_ARG'
++
++
++@dataclass(frozen=True)
++class CandidateAction:
++    action_id:str
++    seed_id:str
++    p0_id:str
++    p0_sha256:str
++    mr_id:str
++    position_id:str
++    enrichment_family:str
++    semantic_context_signature:str
++    candidate_identity:dict
++    admission_reference:str
++    provenance_reference:str
++    p0_file:str
++
++    @classmethod
++    def from_record(cls,a):
++        identity={k:a[k] for k in ('seed_id','P0_id','mr_id','position_id','enrichment_family','semantic_context_signature','candidate_id')}
++        return cls(a['candidate_id'],a['seed_id'],a['P0_id'],a['P0_id'],a['mr_id'],a['position_id'],a['enrichment_family'],
++            a['semantic_context_signature'],identity,str(Path(a['directory'])/'P0_validation.json'),str(Path(a['directory'])/'enrichment.json'),a['p0_file'])
++
++    def to_dict(self):return asdict(self)
++
++
++class MRRegistry:
++    """Frozen three-entry registry: no MR or historical Oracle rewriting."""
++    ids=(BITFIELD,TYPEDEF,CONST)
++
++    def bind_provenance(self,action,enrichment):
++        expected=(action.mr_id,action.p0_sha256,action.position_id,action.semantic_context_signature,action.enrichment_family)
++        actual=(enrichment['mr_id'],enrichment['p0_sha256'],enrichment['position']['position_id'],enrichment['semantic_context_signature'],enrichment['enrichment_family'])
++        if expected!=actual or action.p0_id!=action.p0_sha256:raise ValueError('CANDIDATE_METADATA_BINDING')
++        mapping={'candidate_id':action.action_id,'seed_id':action.seed_id,'P0_id':action.p0_id,'mr_id':action.mr_id,
++            'position_id':action.position_id,'enrichment_family':action.enrichment_family,'semantic_context_signature':action.semantic_context_signature}
++        if action.candidate_identity!=mapping:raise ValueError('CANDIDATE_IDENTITY_BINDING')
++
++    def generate(self,action,p1_path,runtime,profile,admission,enrichment):
++        if action.mr_id not in self.ids:raise ValueError('UNREGISTERED_MR')
++        self.bind_provenance(action,enrichment)
++        if digest(Path(action.p0_file).read_bytes())!=action.p0_sha256:raise ValueError('ACTION_P0_HASH')
++        if action.mr_id==CONST:return build(action.p0_file,p1_path,runtime,admission,enrichment)
++        return build_oracle(action.p0_file,p1_path,enrichment,runtime,profile,admission)
++
++    def replay(self,w):
++        if w['mr_id'] not in self.ids:raise ValueError('UNREGISTERED_MR')
++        args=[Path(w[k]).read_bytes() for k in ('s_file','p0_file','p1_file')]
++        return verify(w,*args) if w['mr_id']==CONST else verify_active_oracle(w,*args)
++
++    def view(self,w):
++        """Only call after replay. Targets have independent identity, not caret ID."""
++        f=w if w['mr_id']==CONST else w['formal_witness'];targets=[]
++        if w['mr_id']==TYPEDEF:
++            a=f['source_anchors']['argument']['p1'];uses=[dict(argument=dict(p1=a))];roles=('argument',)
++        elif w['mr_id']==BITFIELD:uses=f['affected_uses'];roles=('address','member')
++        elif w['mr_id']==CONST:uses=f['affected_uses'];roles=('lhs','operator')
++        else:raise ValueError('UNREGISTERED_MR')
++        for i,use in enumerate(uses):
++            anchors=[dict(role=r,**use[r]['p1']) for r in roles]
++            expression=(use.get('expression') or use.get('address') or use.get('argument'))['p1']
++            targets.append(dict(target_id=f"{w['mr_id']}:{i}:{anchors[0]['node_identity']}",
++                category=f['expected_error']['category'],anchors=anchors,expression=expression))
++        enrichment=w.get('active_enrichment') or {}
++        names={v:f'<id:{k}>' for k,v in enrichment.get('names',{}).items()}
++        parameter=enrichment.get('position',{}).get('parameter')
++        if parameter:names[parameter]='<id:original_parameter>'
++        if w['mr_id']==BITFIELD:
++            facts={k:f['width_proof'][k] for k in ('base_type','width')}
++        elif w['mr_id']==TYPEDEF:
++            facts=dict(expected_fields=[x['kind'] for x in f['expected_parameter_type']['fields']],
++                actual_fields=[x['kind'] for x in f['actual_argument_type']['p1']['fields']],
++                record_identity_relation='distinct_incompatible',typedef_depth=len(f['call_expression']['p0_argument_chain']))
++        else:
++            facts=dict(canonical_kind=f['proof']['canonical_kind'],containment_depth=len(f['proof']['containment']),
++                qualifiers_before=f['proof']['qualifiers_before'],qualifiers_after=f['proof']['qualifiers_after'])
++        return dict(schema_version='oracle-view-v1',mr_id=w['mr_id'],constraint_id=f['constraint_id'],dependency_facts=facts,
++            category=f['expected_error']['category'],targets=targets,p1_file=w['p1_file'],p1_sha256=w['p1_sha256'],
++            identifiers=names,dependency_type=enrichment.get('enrichment_family',w['mr_id']),
++            standard_policy='at least one diagnostic under C11; exact per-target error coverage is the stricter experiment contract')
+diff --git a/second_point/src/edgm_second/unified_execution.py b/second_point/src/edgm_second/unified_execution.py
+new file mode 100644
+index 0000000..5784263
+--- /dev/null
++++ b/second_point/src/edgm_second/unified_execution.py
+@@ -0,0 +1,75 @@
++"""One online entry: frozen MR -> persisted Oracle -> compile -> TestFeedback."""
++import difflib
++import json
++from pathlib import Path
++import time
++from .active_run import save
++from .unified_contract import MRRegistry,CandidateAction
++from .source_edit import digest
++from .seeds import validate_seed
++from .environment import run_process
++from .diagnostic_parser import parse,VERSIONS
++from .diagnostic_comparison import compare
++from .test_feedback import make_feedback,diagnostic_fingerprint
++
++
++def read(p):return json.loads(Path(p).read_text())
++
++
++def checked_oracle(action,w):
++    if w['mr_id']!=action.mr_id or w['p0_sha256']!=action.p0_sha256:raise ValueError('ACTION_ORACLE_IDENTITY')
++    provenance=read(action.provenance_reference)
++    MRRegistry().bind_provenance(action,provenance)
++    if w['s_sha256']!=provenance['s_sha256'] or Path(w['s_file']).stem!=action.seed_id:raise ValueError('ACTION_SEED_IDENTITY')
++    return MRRegistry().replay(w)
++
++
++def inspect_process(action,w,processes,env,references):
++    registry=MRRegistry();view=registry.view(w);sources={str(Path(w['p1_file']).resolve()):Path(w['p1_file']).read_bytes()}
++    observations={};comparisons={}
++    for c,p in processes.items():
++        obs=parse(p,c,env['compilers'][c]['expected_version'],references[c],sources,view['identifiers'])
++        observations[c]=obs;comparisons[c]=compare(view,obs)
++    return view,observations,comparisons
++
++
++def online(action,folder,env,profile,run_id,history=None,runner=run_process,evidence_kind='ONLINE_REAL'):
++    if runner is not run_process and evidence_kind!='SYNTHETIC_FIXTURE':raise ValueError('INJECTED_RUNNER_REQUIRES_SYNTHETIC_IDENTITY')
++    folder=Path(folder);folder.mkdir();p1=folder/'P1.c';registry=MRRegistry();w=None
++    references=dict(directory=str(folder),oracle=str(folder/'Oracle.json'));generation='GENERATION_FAILED'
++    try:
++        admission=validate_seed(action.p0_file,env);save(folder/'P0_validation.json',admission)
++        if admission['status']!='valid':raise ValueError('P0_ADMISSION_FAILED')
++        w,data=registry.generate(action,p1,env['runtime']['path'],profile,admission,read(action.provenance_reference))
++        if data is None:raise ValueError('NO_APPLICABLE_MR')
++        p1.write_bytes(data);save(folder/'Oracle.json',w);oracle_hash=digest((folder/'Oracle.json').read_bytes())
++        checked_oracle(action,w);generation='GENERATED'
++        save(folder/'oracle_before_compilation.json',dict(time_ns=time.time_ns(),oracle_sha256=oracle_hash,replay=True,persisted_before_P1_compilation=True))
++        (folder/'P0_to_P1.diff').write_text(''.join(difflib.unified_diff(Path(action.p0_file).read_text().splitlines(True),data.decode().splitlines(True),fromfile=action.p0_file,tofile=str(p1))))
++    except Exception as exc:
++        feedback=make_feedback(action,run_id,evidence_kind,None,{}, {},references,False,generation,detail=f'{type(exc).__name__}: {exc}')
++        save(folder/'TestFeedback.json',feedback);return feedback
++    # Fixed contract; only this P1 is compiled. No compiler input to Oracle generation.
++    processes={};rawrefs={}
++    for c,identity in env['compilers'].items():
++        cmd=[identity['path'],'-std=c11','-fsyntax-only','-w','-I',env['runtime']['path'],str(p1.resolve())]
++        process=runner(cmd,20);processes[c]=process
++        for stream in ('stdout','stderr'):(folder/f'{c}.{stream}.txt').write_text(process[stream])
++        rawrefs[c]=str(folder/f'{c}.stderr.txt')
++    save(folder/'compilation.json',processes)
++    view,observations,comparisons=inspect_process(action,w,processes,env,rawrefs);reproductions={}
++    for c,comparison in comparisons.items():
++        if comparison['status']=='NORMAL':continue
++        reproductions[c]=[]
++        for number in (2,3):
++            assert digest(p1.read_bytes())==w['p1_sha256'] and checked_oracle(action,w)
++            repeated=runner(processes[c]['command'],20);ref=str(folder/f'{c}.repeat{number}.stderr.txt')
++            for stream in ('stdout','stderr'):(folder/f'{c}.repeat{number}.{stream}.txt').write_text(repeated[stream])
++            parsed=parse(repeated,c,env['compilers'][c]['expected_version'],ref,{str(p1.resolve()):p1.read_bytes()},view['identifiers'])
++            result=dict(process=repeated,parsed=parsed,comparison=compare(view,parsed),diagnostic_fingerprint=diagnostic_fingerprint(parsed))
++            save(folder/f'{c}.repeat{number}.json',result);reproductions[c].append(result)
++    valid=checked_oracle(action,read(folder/'Oracle.json')) and digest((folder/'Oracle.json').read_bytes())==oracle_hash
++    references.update(raw_outputs=rawrefs,p1=str(p1),p1_sha256=w['p1_sha256'],oracle_sha256=oracle_hash)
++    feedback=make_feedback(action,run_id,evidence_kind,view,observations,comparisons,references,valid,reproductions=reproductions)
++    if history:feedback['history']=history.append(feedback,w['p1_sha256'])
++    save(folder/'TestFeedback.json',feedback);return feedback
+diff --git a/second_point/tests/test_stage3_framework.py b/second_point/tests/test_stage3_framework.py
+new file mode 100644
+index 0000000..c788476
+--- /dev/null
++++ b/second_point/tests/test_stage3_framework.py
+@@ -0,0 +1,187 @@
++import copy
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++from edgm_second.environment import PROJECT
++from edgm_second.unified_contract import CandidateAction,MRRegistry
++from edgm_second.diagnostic_parser import parse,normalize,byte_location,VERSIONS
++from edgm_second.diagnostic_comparison import compare
++from edgm_second.test_feedback import pattern_signature,AnomalyHistory,make_feedback,reviewed_status,diagnostic_fingerprint
++
++
++class FrameworkTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        root=PROJECT/'evidence/stage2h';pool=json.loads((root/'combined_candidate_pool.json').read_text())['valid_candidates']
++        i=next(i for i,a in enumerate(pool,1) if a['enrichment_family']=='nested_two_addresses')
++        cls.action=CandidateAction.from_record(pool[i-1]);cls.folder=root/'experiment'/f'action_{i:03}'
++        cls.w=json.loads((cls.folder/'Oracle.json').read_text());cls.view=MRRegistry().view(cls.w)
++        cls.process=json.loads((cls.folder/'P1_validation.json').read_text())['checks']['gcc']
++        cls.sources={cls.w['p1_file']:Path(cls.w['p1_file']).read_bytes()}
++
++    def observation(self,text=None,status='nonzero',rc=1):
++        p=dict(self.process,status=status,returncode=rc)
++        if text is not None:p['stderr']=text
++        return parse(p,'gcc',VERSIONS['gcc'],'SYNTHETIC_FIXTURE',self.sources,self.view['identifiers'])
++
++    def headers(self):return [line for line in self.process['stderr'].splitlines() if ': error: ' in line]
++
++    def test_all_three_read_only_oracle_adapters(self):
++        root=PROJECT/'evidence/stage2h';pool=json.loads((root/'combined_candidate_pool.json').read_text())['valid_candidates']
++        for mr in MRRegistry.ids:
++            i=next(i for i,a in enumerate(pool,1) if a['mr_id']==mr);p=root/'experiment'/f'action_{i:03}'/'Oracle.json';before=p.read_bytes();w=json.loads(before)
++            with patch('subprocess.run',side_effect=AssertionError('offline compiler forbidden')):
++                self.assertTrue(MRRegistry().replay(w));v=MRRegistry().view(w)
++            self.assertTrue(v['targets']);self.assertEqual(before,p.read_bytes())
++
++    def test_real_normal_and_unique_matches(self):
++        result=compare(self.view,self.observation());self.assertEqual(result['status'],'NORMAL')
++        self.assertEqual(len({x['target_id'] for x in result['matches']}),2)
++
++    def test_candidate_context_must_match_immutable_provenance(self):
++        from dataclasses import replace
++        from edgm_second.unified_execution import checked_oracle
++        self.assertTrue(checked_oracle(self.action,self.w))
++        with self.assertRaises(ValueError):checked_oracle(replace(self.action,semantic_context_signature='wrong-context'),self.w)
++
++    def test_missing_all_and_one_error(self):
++        self.assertIn('MISSING_TARGET_DIAGNOSTIC',compare(self.view,self.observation('',status='ok',rc=0))['anomaly_types'])
++        self.assertIn('TARGET_COVERAGE_INCOMPLETE',compare(self.view,self.observation(self.headers()[0]))['anomaly_types'])
++
++    def test_known_category_wrong_location_unknown_and_extra(self):
++        line=self.headers()[0];row=self.view['targets'][0]['anchors'][0]['line'];col=self.view['targets'][0]['anchors'][0]['column']
++        changed=line.replace(f':{row}:{col}:',f':{row}:{col+1}:')
++        self.assertIn('TARGET_LOCATION_MISMATCH',compare(self.view,self.observation(changed))['anomaly_types'])
++        wrong=line.split('error:')[0]+"error: assignment of read-only variable 'x'"
++        self.assertIn('TARGET_CATEGORY_MISMATCH',compare(self.view,self.observation(wrong))['anomaly_types'])
++        unknown=line.split('error:')[0]+'error: an unmapped diagnostic'
++        self.assertEqual(self.observation(unknown)['diagnostics'][0]['diagnostic_category'],'unknown')
++        self.assertIn('TARGET_CATEGORY_MISMATCH',compare(self.view,self.observation(unknown))['anomaly_types'])
++        self.assertIn('UNEXPECTED_ERROR',compare(self.view,self.observation(self.process['stderr']+'\n'+unknown))['anomaly_types'])
++
++    def test_duplicate_and_ambiguous_targets_never_reused(self):
++        result=compare(self.view,self.observation('\n'.join(self.headers()+self.headers())))
++        self.assertIn('AMBIGUOUS_TARGET_ASSIGNMENT',result['anomaly_types']);self.assertFalse(result['matches'])
++        v=copy.deepcopy(self.view);v['targets'][1]['anchors']=copy.deepcopy(v['targets'][0]['anchors'])
++        result=compare(v,self.observation(self.headers()[0]));self.assertFalse(result['matches'])
++        self.assertIn('AMBIGUOUS_TARGET_ASSIGNMENT',result['anomaly_types'])
++
++    def test_missing_column_unlocated_and_unparsed_error(self):
++        lines=["cc1: error: bad input",'*** error ??? ***',self.headers()[0].replace(': error:',': error:').replace(f":{self.view['targets'][0]['anchors'][0]['column']}: error:",': error:')]
++        for text in lines:self.assertIn('UNPARSED_DIAGNOSTIC',compare(self.view,self.observation(text))['anomaly_types'])
++
++    def test_auxiliary_and_multiline_no_warning_target(self):
++        text='\n'.join(self.headers()).replace(': error:',': warning:')+'\n    ^~~~~\n auxiliary continuation'
++        obs=self.observation(text);self.assertIn('MISSING_TARGET_DIAGNOSTIC',compare(self.view,obs)['anomaly_types'])
++        self.assertIn('auxiliary continuation',obs['diagnostics'][-1]['raw_lines'][-1]['text'])
++
++    def test_ice_timeout_execution_oracle_failure(self):
++        for text,status,rc,expected in [('internal compiler error: fail','nonzero',1,'COMPILER_CRASH'),('', 'timeout',None,'COMPILER_TIMEOUT'),('', 'execution_failed',None,'EXECUTION_FAILED')]:
++            self.assertIn(expected,compare(self.view,self.observation(text,status,rc))['anomaly_types'])
++        self.assertEqual(compare(None,self.observation(),False)['status'],'ORACLE_INVALID')
++        w=copy.deepcopy(self.w);w['p1_sha256']='invalid'
++        with self.assertRaises(ValueError):MRRegistry().replay(w)
++
++    def test_coordinate_units_tab_utf8_crlf_and_unknown_width(self):
++        text='\t/*é中*/ int *p=&r.v;\r\n'.encode()
++        offset=text.index(b'&');self.assertEqual(byte_location(text,1,24,'display-column')[0],offset)
++        self.assertEqual(byte_location(text,1,19,'utf8-byte-column')[0],offset)
++        self.assertIsNone(byte_location('🙂 x'.encode(),1,4,'display-column')[0])
++        self.assertIsNone(byte_location(text,1,5,'utf8-byte-column')[0])
++
++    def test_path_identity_relative_and_wrong_version(self):
++        obs=self.observation();self.assertEqual(obs['diagnostics'][0]['file'],self.w['p1_file'])
++        p=dict(self.process,stderr=self.process['stderr'].replace(self.w['p1_file'],'P1.c'))
++        obs=parse(p,'gcc','15.1.0','fixture',self.sources,self.view['identifiers'],Path(self.w['p1_file']).parent)
++        self.assertEqual(compare(self.view,obs)['status'],'NORMAL')
++        obs=parse(self.process,'gcc','99.0','fixture',self.sources)
++        self.assertIn('UNPARSED_DIAGNOSTIC',compare(self.view,obs)['anomaly_types'])
++
++    def test_normalization_preserves_type_and_qualifier_meaning(self):
++        a=normalize("passing 'abc' to parameter of incompatible type 'struct X'",{'abc':'<id:argument>'})
++        b=normalize("passing 'xyz' to parameter of incompatible type 'struct X'",{'xyz':'<id:argument>'});self.assertEqual(a,b)
++        self.assertNotEqual(normalize('const int'),normalize('int'))
++        self.assertNotEqual(normalize("unknown identifier 'a'"),normalize("unknown identifier 'b'"))
++
++    def test_signatures_normalized_paths_ids_but_not_anomaly_modes(self):
++        obs=self.observation(self.headers()[0]);cmp=compare(self.view,obs);sig=pattern_signature(self.view,obs,cmp)['signature']
++        renamed=copy.deepcopy(obs)
++        for d in renamed['diagnostics']:d['file']='/tmp/other.c';d['raw_message']='irrelevant raw identifiers';d['line']=900
++        self.assertEqual(sig,pattern_signature(self.view,renamed,cmp)['signature'])
++        renamed_relation=copy.deepcopy(cmp)
++        for item in renamed_relation['relations']:
++            for relation in item['relations']:
++                if relation['anchor_roles'] or relation['line_relation']!='same':relation['byte_delta']=45678
++        self.assertEqual(sig,pattern_signature(self.view,renamed,renamed_relation)['signature'])
++        other=compare(self.view,self.observation(''));self.assertNotEqual(sig,pattern_signature(self.view,self.observation(''),other)['signature'])
++        different_type=copy.deepcopy(self.view);different_type['dependency_facts']['base_type']='unsigned int'
++        self.assertNotEqual(sig,pattern_signature(different_type,obs,cmp)['signature'])
++
++    def test_history_isolated_sequential_and_evidence_guard(self):
++        from edgm_second.framework_run import new_run_ids
++        first,second=new_run_ids(),new_run_ids();self.assertFalse(set(first.values())&set(second.values()));self.assertEqual(len(set(first.values())),3)
++        with tempfile.TemporaryDirectory() as tmp:
++            h=AnomalyHistory(Path(tmp)/'a.json','A','ONLINE_REAL');self.assertFalse(h.query('s'))
++            f=dict(run_id='A',evidence_kind='ONLINE_REAL',action_id='x',anomaly_signatures=['s'])
++            self.assertFalse(h.append(f,'source')['pattern_seen_before']['s']);self.assertTrue(h.append(f,'source')['source_duplicate'])
++            self.assertFalse(h.query('s',reward_eligible_only=True))
++            with self.assertRaises(ValueError):AnomalyHistory(Path(tmp)/'a.json','B','ONLINE_REAL')
++            b=AnomalyHistory(Path(tmp)/'b.json','B','ONLINE_REAL');self.assertFalse(b.query('s'))
++            with self.assertRaises(ValueError):b.append(dict(f,run_id='B',evidence_kind='SYNTHETIC_FIXTURE'),'source')
++
++    def test_feedback_eligibility_and_three_observation_reproduction(self):
++        normal=self.observation();cmp=compare(self.view,normal)
++        kwargs=dict(action=self.action,run_id='test',kind='ONLINE_REAL',view=self.view,observations={'gcc':normal,'clang':normal},comparisons={'gcc':cmp,'clang':cmp},references={})
++        self.assertTrue(make_feedback(**kwargs)['reward_eligible'])
++        self.assertFalse(make_feedback(**dict(kwargs,kind='SYNTHETIC_FIXTURE'))['reward_eligible'])
++        obs=self.observation(self.headers()[0]);bad=compare(self.view,obs)
++        kwargs.update(observations={'gcc':obs,'clang':normal},comparisons={'gcc':bad,'clang':cmp})
++        self.assertFalse(make_feedback(**kwargs)['reward_eligible'])
++        reps=[dict(comparison=bad,diagnostic_fingerprint=diagnostic_fingerprint(obs))]*2
++        f=make_feedback(**kwargs,reproductions={'gcc':reps});self.assertTrue(f['reward_eligible']);self.assertEqual(f['review_status']['gcc'],'REPRODUCIBLE_CANDIDATE')
++        historical=make_feedback(**dict(kwargs,kind='HISTORICAL_DISCREPANCY_RECHECK'),reproductions={'gcc':reps})
++        self.assertFalse(historical['reward_eligible']);self.assertEqual(historical['anomaly_records'][0]['evidence_status'],'HISTORICAL_DISCREPANCY_RECHECK')
++        json.dumps(f)
++        with self.assertRaises(ValueError):reviewed_status(f['anomaly_records'][0],'CONFIRMED_DEFECT')
++        basis=dict(reviewed=True,analyst='unit-test-reviewer',analysis='controlled API test, not an actual finding',evidence_reference='SYNTHETIC_REVIEW_BASIS')
++        self.assertTrue(reviewed_status(f['anomaly_records'][0],'CONFIRMED_DEFECT',basis)['confirmed_defect'])
++        with self.assertRaises(ValueError):reviewed_status(dict(f['anomaly_records'][0],evidence_status='SYNTHETIC_FIXTURE'),'CONFIRMED_DEFECT',basis)
++
++    def test_gcc_native_json_trace_units_and_children(self):
++        a=self.view['targets'][0]['anchors'][0]
++        raw=[dict(kind='error',message="cannot take address of bit-field 'x'",locations=[dict(caret=dict(file=a['file'],line=a['line'],**{'byte-column':a['column'],'display-column':999}))],
++                  children=[dict(kind='note',message='auxiliary',locations=[])])]
++        p=dict(self.process,stderr=json.dumps(raw));obs=parse(p,'gcc','15.1.0','legacy.json',self.sources)
++        self.assertEqual(obs['diagnostics'][0]['byte_offset'],a['offset']);self.assertEqual(obs['diagnostics'][0]['raw_output_json_pointer'],'/0')
++        self.assertEqual(obs['diagnostics'][1]['severity'],'note')
++        unknown=parse(p,'gcc','UNRECORDED','legacy.json',self.sources)
++        self.assertEqual(unknown['diagnostics'][0]['diagnostic_category'],'unknown')
++
++    def test_online_repeat_schedule_and_precompile_barrier_with_injected_fixture(self):
++        from edgm_second.aggregate_enrichment import plan
++        from edgm_second.active_enrichment import enumerate_positions
++        from edgm_second.unified_execution import online
++        from edgm_second.source_edit import digest
++        env=json.loads((PROJECT/'evidence/stage3/environment.json').read_text())
++        with tempfile.TemporaryDirectory(dir=PROJECT) as tmp:
++            root=Path(tmp);s=root/'S.c';s.write_text('int f(int x){return x+1;}')
++            ctx,positions,_=enumerate_positions(s,env['runtime']['path']);r,data=plan(ctx,positions[0],'aggregate_direct')
++            p0=root/'P0.c';p0.write_bytes(data);(root/'enrichment.json').write_text(json.dumps(r))
++            a=CandidateAction.from_record(dict(seed_id='S',candidate_id='fixture',P0_id=digest(data),mr_id=r['mr_id'],position_id=r['position']['position_id'],
++                enrichment_family='aggregate_direct',semantic_context_signature=r['semantic_context_signature'],directory=str(root),p0_file=str(p0)))
++            out=root/'execution';calls=[]
++            def runner(cmd,timeout):
++                self.assertTrue((out/'oracle_before_compilation.json').exists());w=json.loads((out/'Oracle.json').read_text());calls.append(cmd)
++                if 'gcc' in cmd[0]:return dict(command=cmd,status='ok',returncode=0,stderr='',stdout='')
++                anchor=w['affected_uses'][0]['operator']['p1'];message="cannot assign to variable 'dst' with const-qualified data member 'value'"
++                return dict(command=cmd,status='nonzero',returncode=1,stderr=f"{anchor['file']}:{anchor['line']}:{anchor['column']}: error: {message}\n",stdout='')
++            with self.assertRaises(ValueError):online(a,out,env,{},'test',runner=runner)
++            fb=online(a,out,env,{},'fixture',runner=runner,evidence_kind='SYNTHETIC_FIXTURE')
++            self.assertEqual(len(calls),4);self.assertEqual(sum('gcc' in c[0] for c in calls),3)
++            self.assertEqual(fb['reproduction_status']['gcc'],'STABLE_THREE_OBSERVATIONS');self.assertFalse(fb['reward_eligible'])
++            self.assertEqual(fb['evidence_kind'],'SYNTHETIC_FIXTURE')
++
++
++if __name__=='__main__':unittest.main()
+diff --git a/second_point/tools/stage3_audit.py b/second_point/tools/stage3_audit.py
+new file mode 100644
+index 0000000..6a5d77b
+--- /dev/null
++++ b/second_point/tools/stage3_audit.py
+@@ -0,0 +1,72 @@
++"""Final byte/evidence/schema audit. No compilation or P1 AST parsing."""
++import argparse
++from collections import Counter
++from concurrent.futures import ThreadPoolExecutor
++import json
++from pathlib import Path
++from edgm_second.environment import PROJECT
++from edgm_second.active_run import save
++from edgm_second.unified_contract import CandidateAction,MRRegistry
++from edgm_second.unified_execution import checked_oracle,read,inspect_process
++from edgm_second.source_edit import digest
++from edgm_second.test_feedback import pattern_signature,SIGNATURE_VERSION
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out-dir',required=True,type=Path)
++    root=parser.parse_args().out_dir.resolve();assert root.is_relative_to(PROJECT)
++    rows=[json.loads(line) for line in (root/'test_feedback.jsonl').read_text().splitlines()]
++    counts=Counter(f['evidence_kind'] for f in rows);assert counts=={'HISTORICAL_REPLAY':398,'ONLINE_REAL':10,'SYNTHETIC_FIXTURE':18}
++    old=PROJECT/'evidence/stage2h';pool=read(old/'combined_candidate_pool.json')['valid_candidates'];historical=[f for f in rows if f['evidence_kind']=='HISTORICAL_REPLAY']
++    assert [f['action_id'] for f in historical]==[a['candidate_id'] for a in pool]
++    real_replays=[]
++    for i,(a,f) in enumerate(zip(pool,historical),1):
++        action=CandidateAction.from_record(a);folder=old/'experiment'/f'action_{i:03}';w=read(folder/'Oracle.json');assert checked_oracle(action,w)
++        for v in f['compiler_observations'].values():
++            c=v['comparison'];assert c['status']=='NORMAL'
++            assert len({m['diagnostic_id'] for m in c['matches']})==len({m['target_id'] for m in c['matches']})==c['expected_target_count']
++        real_replays.append(dict(action_id=action.action_id,source='HISTORICAL_REPLAY',oracle_replay=True))
++    online=[f for f in rows if f['evidence_kind']=='ONLINE_REAL'];selection=read(root/'online_selection_before_execution.json')['actions']
++    assert [f['action_id'] for f in online]==[r['action']['candidate_id'] for r in selection]
++    for i,(item,f) in enumerate(zip(selection,online),1):
++        action=CandidateAction.from_record(item['action']);folder=root/'online'/f'action_{i:03}';w=read(folder/'Oracle.json')
++        assert checked_oracle(action,w) and f['oracle_valid'] and f['execution_valid'] and f['reward_eligible']
++        barrier=read(folder/'oracle_before_compilation.json');assert barrier['persisted_before_P1_compilation'] and barrier['oracle_sha256']==digest((folder/'Oracle.json').read_bytes())
++        processes=read(folder/'compilation.json')
++        for c,p in processes.items():
++            assert p['command'][1:4]==['-std=c11','-fsyntax-only','-w'] and p['command'][-1]==w['p1_file']
++            for stream in ('stdout','stderr'):assert p[stream]==(folder/f'{c}.{stream}.txt').read_text()
++            assert f['compiler_observations'][c]['comparison']['status']=='NORMAL'
++        real_replays.append(dict(action_id=action.action_id,source='ONLINE_REAL',oracle_replay=True,oracle_hash_unchanged=True))
++    for f in rows:
++        assert f['schema_version']=='test-feedback-v1'
++        if f['evidence_kind']!='ONLINE_REAL':assert not f['reward_eligible']
++        for record in f['anomaly_records']:
++            assert not record['confirmed_defect'] and record['review_status']!='CONFIRMED_DEFECT'
++            if record['signature']:
++                obs=f['compiler_observations'][record['compiler_id']]
++                # Pattern payload must match its stored digest and version.
++                p=record['signature'];assert p['payload']['version']==SIGNATURE_VERSION and digest(json.dumps(p['payload'],sort_keys=True).encode())==p['signature']
++    index=read(root/'anomaly_index.json');assert index['real_anomaly_records']==0
++    for name,expected in [('historical_replay',398),('online',10)]:
++        history=read(root/name/'history.json');assert len(history['steps'])==expected and history['patterns']=={}
++    historic=read(root/'historical_defect_index.json')
++    assert all(digest(Path(p).read_bytes())==h for p,h in historic['protected_file_hashes'].items())
++    before=read(root/'before_hashes.json');allowed={'second_point/README.md','second_point/docs/RESEARCH_DESIGN.md'}
++    def check(item):
++        p,h=item;path=PROJECT.parent/p;current=digest(path.read_bytes()) if path.is_file() else None
++        return p if current!=h else None
++    with ThreadPoolExecutor(max_workers=8) as workers:changed=[p for p in workers.map(check,before['files'].items()) if p]
++    assert not (set(changed)-allowed)
++    seeds=[dict(path=p,sha256=h,unchanged=digest(Path(p).read_bytes())==h) for p,h in before['seeds'].items()];assert all(s['unchanged'] for s in seeds)
++    save(root/'artifact_replay.json',dict(real_oracle_replays=real_replays,feedback_counts=dict(counts),
++        online_reward_eligible=10,non_online_reward_eligible=0,synthetic_pattern_digests_verified=True,history_run_isolation=True,
++        historical_parser_observations=len(historic['parser_regressions']),no_new_confirmed_defects=True))
++    save(root/'readonly_check.json',dict(baseline_commit='b964e8a1b81975f3907f7f40824d2906e782b13b',checked_tracked_files=len(before['files']),
++        changed_existing_files=changed,unexpected_changes=[],original_seeds=seeds,first_research_point_unchanged=True,
++        frozen_MR_implementations_unchanged=True,historical_Oracles_and_data_unchanged=True,selected_untracked_historical_files_unchanged=True,
++        preexisting_deleted_paths_preserved=[p for p,h in before['files'].items() if h is None],toolchain_runtime_modified=False,passed=True))
++    print('408 real Oracle replays, 426 feedback records, isolated histories and all protected hashes passed.')
++
++
++if __name__=='__main__':main()
+diff --git a/second_point/tools/stage3_historical_index.py b/second_point/tools/stage3_historical_index.py
+new file mode 100644
+index 0000000..101fd73
+--- /dev/null
++++ b/second_point/tools/stage3_historical_index.py
+@@ -0,0 +1,60 @@
++"""Bounded read-only EDGM investigation; parser fixtures are not defect proof."""
++import argparse
++from collections import Counter
++import json
++from pathlib import Path
++from edgm_second.environment import PROJECT
++from edgm_second.active_run import save
++from edgm_second.source_edit import digest
++from edgm_second.diagnostic_parser import parse
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out-dir',type=Path,required=True)
++    root=parser.parse_args().out_dir.resolve();assert root.is_relative_to(PROJECT);out=root/'historical_defects';out.mkdir()
++    repo=PROJECT.parent;records=[];hashes={};regressions=[]
++    # Fixed small samples; do not trawl embedding caches or install compilers.
++    groups=[(repo/'data/diff_round1',None),(repo/'data/opt_diff_clean300_round1/gcc_O0_vs_O3','gcc')]
++    for base,family in groups:
++        for meta in sorted((base/'meta').glob('*.json'))[:4]:
++            data=json.loads(meta.read_text());ident=data['id'];source=Path(data['src']);snapshot=base/'compiled'/f'{ident}.c'
++            chosen=snapshot if snapshot.exists() else source
++            refs=[('gcc',base/'diagnostics/gcc'/f'{ident}.stderr.txt'),('clang',base/'diagnostics/clang'/f'{ident}.stderr.txt')] if family is None else [('gcc',base/'diagnostics/gcc/O0/stderr'/f'{ident}.stderr.txt'),('gcc',base/'diagnostics/gcc/O3/stderr'/f'{ident}.stderr.txt')]
++            parsed_counts=[];raw_refs=[]
++            for c,p in refs:
++                if not p.exists():continue
++                text=p.read_text();hashes[str(p)]=digest(p.read_bytes());raw_refs.append(str(p))
++                source_map={str(source.resolve()):chosen.read_bytes()} if chosen.exists() else {}
++                # No historic compiler version was recorded in these receipts.
++                # Syntax parsing is allowed, but pinned category mapping disabled.
++                process=dict(status='nonzero',returncode=None,stderr=text,stdout='')
++                result=parse(process,c,'UNRECORDED_HISTORICAL_VERSION',str(p),source_map)
++                structural=sum(d['file'] is not None and d['line'] is not None for d in result['diagnostics'])
++                parsed_counts.append(structural)
++                target=out/f'parser_{len(regressions)+1:03}.json';save(target,dict(evidence_kind='HISTORICAL_PARSER_REGRESSION',result=result,
++                    semantic_oracle_available=False,reward_eligible=False,confirmed_defect=False))
++                regressions.append(dict(raw_reference=str(p),parsed_reference=str(target),located_records=structural,compiler_version_known=False))
++            for p in (meta,chosen):
++                if p.exists():hashes[str(p)]=digest(p.read_bytes())
++            records.append(dict(historical_id=ident,metadata_reference=str(meta),original_program=str(chosen) if chosen.exists() else None,
++                source_snapshot_available=snapshot.exists(),current_source_sha256=digest(chosen.read_bytes()) if chosen.exists() else None,
++                historical_program_output_binding='not independently established by a recorded original SHA',
++                compiler_version=None,full_compile_command=None,optimization_labels=[data.get('opt_a'),data.get('opt_b')] if family else None,
++                raw_diagnostic_references=raw_refs,bug_report_link=None,developer_confirmation=None,
++                classification='A' if any(parsed_counts) else 'C',
++                classification_reason='usable syntax/coordinate-format regression only; missing version/full argv/independent Oracle/confirmation',
++                independent_error_diagnostic_defect_basis=False,confirmed_defect=False))
++    archive=repo/'backup_keep/archive/archive_store.jsonl'
++    with archive.open() as f:first=json.loads(next(f))
++    findings=dict(archive_keys=sorted(first),archive_is_defect_registry=False,
++        compiler_error_confirmed_interpretation='scripts/93_summarize_corrected_run.py counts reports_error, not confirmed compiler defects',
++        crashes_directory_files=len(list((repo/'results/crashes').glob('*'))),
++        report_links_found_in_sample=False,downloaded_or_installed_compilers=False,unavailable_independent_semantic_defect_cases=True)
++    save(root/'historical_defect_index.json',dict(evidence_kind='HISTORICAL_INDEX',bounded_selection='first 4 sorted metadata records in each of two named legacy result groups',
++        records=records,class_counts=dict(Counter(r['classification'] for r in records)),parser_regressions=regressions,findings=findings,
++        protected_file_hashes=hashes,newly_discovered_defects=0,historical_confirmed_defects=0,
++        caveat='A is parser reuse only, B needs sufficient independent semantic proof, C is index only; differential candidates are not confirmed bugs'))
++    print(f'Indexed {len(records)} legacy candidates; {len(regressions)} parser regressions; no confirmed defect evidence or class B Oracle.')
++
++
++if __name__=='__main__':main()
+diff --git a/second_point/tools/stage3_setup.py b/second_point/tools/stage3_setup.py
+new file mode 100644
+index 0000000..dfed3a7
+--- /dev/null
++++ b/second_point/tools/stage3_setup.py
+@@ -0,0 +1,32 @@
++"""Create fresh stage 3 environment/snapshot and coordinate calibration evidence."""
++import argparse
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++import subprocess
++from edgm_second.environment import PROJECT,inspect_environment,load_config
++from edgm_second.active_run import save
++from edgm_second.unified_execution import read
++from edgm_second.seeds import validate_seed
++from edgm_second.source_edit import digest
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out-dir',type=Path,required=True)
++    root=parser.parse_args().out_dir.resolve();assert root.is_relative_to(PROJECT)
++    root.mkdir(parents=True,exist_ok=True)
++    if (root/'environment.json').exists():raise FileExistsError('existing evidence root')
++    tracked=[p for p in subprocess.check_output(['git','-C',str(PROJECT.parent),'ls-files','-z'],text=True).split('\0') if p]
++    def item(p):
++        path=PROJECT.parent/p;return p,digest(path.read_bytes()) if path.is_file() else None
++    with ThreadPoolExecutor(max_workers=8) as pool:files=dict(pool.map(item,tracked))
++    seeds=read(PROJECT/'evidence/stage2g/selection.json');assert len(seeds)==50
++    for a in seeds:assert digest(Path(a['source']).read_bytes())==a['sha256']
++    save(root/'before_hashes.json',dict(files=files,seeds={a['source']:a['sha256'] for a in seeds}))
++    env=inspect_environment(load_config());save(root/'environment.json',env)
++    if not env['ready']:raise ValueError('PINNED_ENVIRONMENT_NOT_READY')
++    p=root/'coordinate_probe.c';p.write_text('struct R {int v:1;};\nint f(void){struct R r={0};\n\t/*é中*/ int *p=&r.v;return 0;}\n')
++    save(root/'coordinate_probe.json',validate_seed(p,env))
++    print('Pinned environment, protected hashes and isolated coordinate calibration saved.')
++
++
++if __name__=='__main__':main()
+diff --git a/second_point/tools/stage3_validate_fixtures.py b/second_point/tools/stage3_validate_fixtures.py
+new file mode 100644
+index 0000000..330720d
+--- /dev/null
++++ b/second_point/tools/stage3_validate_fixtures.py
+@@ -0,0 +1,15 @@
++"""Run artificial diagnostic fixtures; all feedback remains synthetic."""
++import argparse
++from pathlib import Path
++from edgm_second.environment import PROJECT
++from edgm_second.diagnostic_fixtures import run
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out-dir',required=True,type=Path)
++    root=parser.parse_args().out_dir.resolve();assert root.is_relative_to(PROJECT)
++    run(root)
++    print('18 SYNTHETIC_FIXTURE cases, signature isolation and three-observation branches passed.')
++
++
++if __name__=='__main__':main()

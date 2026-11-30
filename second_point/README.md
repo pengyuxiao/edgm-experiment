@@ -1,10 +1,12 @@
-# EDGM 第二研究点：阶段 0–2H
+# EDGM 第二研究点：阶段 0–3
 
 独立于 EDGM 的只读基础框架。已实现环境记录、合法候选 P0 加载与双编译器验证、主文件 AST 提取。
+阶段 3 已实现统一动作/Oracle 适配、结构化诊断、精确匹配、异常模式历史和 TestFeedback；
+实际回放与在线验证见[阶段 3 报告](docs/STAGE3_DIAGNOSTIC_FEEDBACK_FRAMEWORK.md)。尚未实现奖励或学习模块。
 阶段 2H 新增第三条 `MR_MEMBER_CONST_AGGREGATE_WRITE`，冻结三条 MR 的初始库；
 报告与真实全池执行结果见[阶段 2H 验收](docs/STAGE2H_CONST_AGGREGATE_MR.md)。尚未实现学习模块。
 阶段 2G 已增加主动合法增强和两条既有 MR 的真实动作池，见[阶段 2G 验收](docs/STAGE2G_ACTIVE_SEMANTIC_ENRICHMENT.md)。
-阶段 2A 已新增单条 typedef 依赖变换及独立约束见证；完整诊断比较与强化学习尚未实现。
+阶段 2A 已新增单条 typedef 依赖变换及独立约束见证；阶段 3 提供有界统一诊断比较，强化学习尚未实现。
 阶段 2E 已实现受限的 `MR_MEMBER_BITFIELD_ADDRESSABILITY`，见
 [位域 MR 验收](docs/STAGE2E_BITFIELD_MR_VALIDATION.md)。5 个既有增强 P0 均有安全候选，
 固定前三个完成 P0→P1+Oracle 和双编译器目标 error 验证；真实关系属于简单局部增强。
@@ -196,3 +198,35 @@ python3 -m unittest discover -s second_point/tests -v
 `combined_candidate_pool.json` 保留稳定身份和规范化上下文；`selection_before_compilation.json` 冻结执行顺序。
 异常候选按同环境重复编译并保留两次证据；Oracle 无效、worker 超时、编译器超时/崩溃与普通诊断差异分开记录。
 这不是完整 C11 验证器或通用诊断比较器。阶段 2H 后停止，不自动增加第四条 MR、奖励、Bandit 或 LLM。
+
+## 阶段 3：统一检测与反馈
+
+`CandidateAction` 沿用冻结 action_id；`MRRegistry` 适配三个已有 MR 和原独立重放器。
+`diagnostic_parser` 输出带来源、坐标单位和类别规则版本的诊断；`diagnostic_comparison` 只按精确字节锚点匹配，
+对重复/多目标歧义保留完整边关系。`unified_execution.online` 是后续选中一个有效动作后的统一调用入口。
+`TestFeedback` 为 JSON 数据，正常在线结果可 reward_eligible，但这不是发现缺陷或计算奖励。
+历史回放、人工夹具和历史缺陷索引不能直接成为在线奖励数据。
+
+以下目录必须新建且为空；固定工具链、原始 S 路径及历史归档应先准备好。
+stage3_setup.py 保存环境、保护哈希和隔离的坐标校准回执，prepare 再核对本机列单位转换。
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=second_point/src
+mkdir second_point/evidence/stage3_reproduction
+python3 second_point/tools/stage3_setup.py --out-dir second_point/evidence/stage3_reproduction
+python3 -m edgm_second.framework_run --phase prepare --out-dir second_point/evidence/stage3_reproduction
+python3 -m edgm_second.framework_run --phase offline --out-dir second_point/evidence/stage3_reproduction
+python3 -m edgm_second.framework_run --phase online --out-dir second_point/evidence/stage3_reproduction
+python3 second_point/tools/stage3_validate_fixtures.py --out-dir second_point/evidence/stage3_reproduction
+python3 second_point/tools/stage3_historical_index.py --out-dir second_point/evidence/stage3_reproduction
+python3 -m edgm_second.framework_run --phase index --out-dir second_point/evidence/stage3_reproduction
+python3 second_point/tools/stage3_audit.py --out-dir second_point/evidence/stage3_reproduction
+python3 -m unittest discover -s second_point/tests -v
+```
+
+输出 `test_feedback.jsonl` 明确分 evidence_kind，历史/在线/人工/历史解析回归的证据分别存目录。
+每次在线实验使用独立 run_id 与 history 文件，不能用整个离线池的未来异常预热历史。
+异常固定三次观察，自动状态最多到 REPRODUCIBLE_CANDIDATE；CONFIRMED_DEFECT 要有经人工审查的依据。
+初步模式签名不是根因去重；query(reward_eligible_only=True) 只筛数据资格，也不意味着确认缺陷。
+阶段 3 不增加 MR、LLM、D/E 奖励、Bandit 或正式策略对比；后续阶段 4 需另行开展。

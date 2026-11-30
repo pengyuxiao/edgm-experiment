@@ -1,0 +1,42 @@
+{
+  "source": "/home/pyx/edgm-experiment/second_point/evidence/stage3/coordinate_probe.c",
+  "status": "rejected",
+  "checks": {
+    "gcc": {
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage3/coordinate_probe.c"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage3/coordinate_probe.c: In function 'f':\n/home/pyx/edgm-experiment/second_point/evidence/stage3/coordinate_probe.c:3:24: error: cannot take address of bit-field 'v'\n    3 |         /*\u00e9\u4e2d*/ int *p=&r.v;return 0;}\n      |                        ^\n",
+      "status": "nonzero",
+      "exception": null,
+      "elapsed_seconds": 0.019311701180413365
+    },
+    "clang": {
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage3/coordinate_probe.c"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage3/coordinate_probe.c:3:19: error: address of bit-field requested\n    3 |         /*\u00e9\u4e2d*/ int *p=&r.v;return 0;}\n      |                        ^~~~\n1 error generated.\n",
+      "status": "nonzero",
+      "exception": null,
+      "elapsed_seconds": 0.018615769920870662
+    }
+  },
+  "sha256": "2a533041bb36c5f873e1498c8216c4fcb2461c3765fbd81bb5e8bc07506a367c",
+  "source_unchanged": true
+}

@@ -1,0 +1,126 @@
+{
+  "cwd": "/home/pyx/edgm-experiment",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "second_point/src"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "second_point/tests",
+        "-v"
+      ],
+      "log": "baseline_all_tests.txt",
+      "exitcode": 0,
+      "tests": 152
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "edgm_second.framework_run",
+        "--phase",
+        "prepare",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "log": "prepare_stdout.txt",
+      "exitcode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "edgm_second.framework_run",
+        "--phase",
+        "offline",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "log": "replay_stdout.txt",
+      "exitcode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "edgm_second.framework_run",
+        "--phase",
+        "online",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "log": "online_stdout.txt",
+      "exitcode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "edgm_second.framework_run",
+        "--phase",
+        "index",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "log": null,
+      "exitcode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "second_point/tools/stage3_validate_fixtures.py",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "actual_invocation": "Python run(Path(...)) API; same validated wrapper",
+      "log": "fixtures_validated_stdout.txt",
+      "exitcode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "second_point/tools/stage3_historical_index.py",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "log": "historical_index_stdout.txt",
+      "exitcode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "second_point/tests",
+        "-v"
+      ],
+      "log": "final_all_tests.txt",
+      "exitcode": 0,
+      "tests": 169
+    },
+    {
+      "command": [
+        "python3",
+        "second_point/tools/stage3_audit.py",
+        "--out-dir",
+        "second_point/evidence/stage3"
+      ],
+      "log": "audit_stdout.txt",
+      "exitcode": 0
+    }
+  ],
+  "initial_setup": "direct Python inspect_environment/validate_seed probe and git-tracked SHA snapshot; equivalent stage3_setup CLI also smoke-tested in a temporary fresh root",
+  "entrypoint_smoke": "entrypoint_smoke.txt",
+  "historical_P1_recompiled": false,
+  "online_distinct_new_inputs": 0,
+  "diff_check": "source/tests/tools/docs passed; raw Csmith evidence whitespace preserved",
+  "development_note": "early unit failure exposed an extra-error classification gap; fixed to retain UNEXPECTED_ERROR without relaxing Oracle/category/location rules; development logs retained"
+}

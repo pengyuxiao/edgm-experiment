@@ -1,0 +1,37 @@
+{
+  "version": "gcc15.1-clang22.1-category-v1",
+  "versions": {
+    "gcc": "15.1.0",
+    "clang": "22.1.0"
+  },
+  "rules": {
+    "gcc": [
+      [
+        "cannot take address of bit-field '[^']+'",
+        "address_of_bitfield"
+      ],
+      [
+        "incompatible type for argument 1 of .+",
+        "incompatible_struct_argument"
+      ],
+      [
+        "assignment of read-only variable '[^']+'",
+        "aggregate_not_modifiable_due_to_const_member"
+      ]
+    ],
+    "clang": [
+      [
+        "address of bit-field requested",
+        "address_of_bitfield"
+      ],
+      [
+        "passing .+ to parameter of incompatible type .+",
+        "incompatible_struct_argument"
+      ],
+      [
+        "cannot assign to variable '[^']+' with (?:nested )?const-qualified data member '[^']+'",
+        "aggregate_not_modifiable_due_to_const_member"
+      ]
+    ]
+  }
+}

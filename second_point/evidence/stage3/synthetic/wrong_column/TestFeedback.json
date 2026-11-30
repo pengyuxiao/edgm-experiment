@@ -1,0 +1,482 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage3-synthetic",
+  "evidence_kind": "SYNTHETIC_FIXTURE",
+  "action_id": "a33c67ce2ba370f7bb9714d45fdd17e5d8888eac0e2cbb1074926f297b1bbae1",
+  "seed_id": "seed_0002_1430124932",
+  "p0_id": "dfdfc52cd321d18068bbade03d3ab5fc151d5d83d5e1eec1629d2768b77c63ac",
+  "mr_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY",
+  "semantic_context_signature": "9a70470986a5e6b3251072a1601ae3000e7286fda69125baec089c64e5d1e7ca",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+            "line": 2261,
+            "column": 39,
+            "coordinate_kind": "display-column",
+            "byte_offset": 224852,
+            "coordinate_status": "EXACT",
+            "raw_message": "cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'",
+            "normalized_message": "cannot take address of bit-field '<id:value>'",
+            "diagnostic_category": "address_of_bitfield",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage3/synthetic/wrong_column/input.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c:2261:39: error: cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+            "line": 2262,
+            "column": 39,
+            "coordinate_kind": "display-column",
+            "byte_offset": 224954,
+            "coordinate_status": "EXACT",
+            "raw_message": "cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'",
+            "normalized_message": "cannot take address of bit-field '<id:value>'",
+            "diagnostic_category": "address_of_bitfield",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage3/synthetic/wrong_column/input.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c:2262:39: error: cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage3/synthetic/wrong_column/input.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "TARGET_COVERAGE_INCOMPLETE",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:1::UNARY_OPERATOR:224942"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [],
+            "compatible_targets": []
+          },
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR_MEMBER_BITFIELD_ADDRESSABILITY:1::UNARY_OPERATOR:224942"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_BITFIELD_ADDRESSABILITY:1::UNARY_OPERATOR:224942"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:224839",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 1,
+                "within_target_expression": true
+              },
+              {
+                "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:1::UNARY_OPERATOR:224942",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "before",
+                "byte_delta": -102,
+                "within_target_expression": false
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:224839",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "after",
+                "byte_delta": 103,
+                "within_target_expression": false
+              },
+              {
+                "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:1::UNARY_OPERATOR:224942",
+                "anchor_roles": [
+                  "address"
+                ],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:224839"
+        ],
+        "expected_target_count": 2,
+        "observed_error_count": 2,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "b763e90e93415747faeb7ea7fc2a3b2b5fb4907129b8226e9b38ed4652751cf4",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "a33c67ce2ba370f7bb9714d45fdd17e5d8888eac0e2cbb1074926f297b1bbae1",
+      "mr_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:224839",
+          "category": "address_of_bitfield",
+          "anchors": [
+            {
+              "role": "address",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+              "line": 2261,
+              "column": 38,
+              "offset": 224851,
+              "start_offset": 224851,
+              "end_offset": 224914,
+              "node_identity": ":UNARY_OPERATOR:224839",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "&ag_074a51ddf7_224640_1_0_object.ag_074a51ddf7_224640_1_0_value",
+              "p1_ast_observed": false,
+              "referenced_usr": "",
+              "usr": "",
+              "kind": "UNARY_OPERATOR"
+            },
+            {
+              "role": "member",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+              "line": 2261,
+              "column": 71,
+              "offset": 224884,
+              "start_offset": 224852,
+              "end_offset": 224914,
+              "node_identity": "c:P0.c@224585@F@main@S@ag_074a51ddf7_224640_1_0_record@FI@ag_074a51ddf7_224640_1_0_value:MEMBER_REF_EXPR:224840",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "ag_074a51ddf7_224640_1_0_object.ag_074a51ddf7_224640_1_0_value",
+              "p1_ast_observed": false,
+              "referenced_usr": "c:P0.c@224585@F@main@S@ag_074a51ddf7_224640_1_0_record@FI@ag_074a51ddf7_224640_1_0_value",
+              "usr": "",
+              "kind": "MEMBER_REF_EXPR"
+            }
+          ],
+          "expression": {
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+            "line": 2261,
+            "column": 38,
+            "offset": 224851,
+            "start_offset": 224851,
+            "end_offset": 224914,
+            "node_identity": ":UNARY_OPERATOR:224839",
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "source_text": "&ag_074a51ddf7_224640_1_0_object.ag_074a51ddf7_224640_1_0_value",
+            "p1_ast_observed": false,
+            "referenced_usr": "",
+            "usr": "",
+            "kind": "UNARY_OPERATOR"
+          }
+        },
+        {
+          "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:1::UNARY_OPERATOR:224942",
+          "category": "address_of_bitfield",
+          "anchors": [
+            {
+              "role": "address",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+              "line": 2262,
+              "column": 39,
+              "offset": 224954,
+              "start_offset": 224954,
+              "end_offset": 225017,
+              "node_identity": ":UNARY_OPERATOR:224942",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "&ag_074a51ddf7_224640_1_0_object.ag_074a51ddf7_224640_1_0_value",
+              "p1_ast_observed": false,
+              "referenced_usr": "",
+              "usr": "",
+              "kind": "UNARY_OPERATOR"
+            },
+            {
+              "role": "member",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+              "line": 2262,
+              "column": 72,
+              "offset": 224987,
+              "start_offset": 224955,
+              "end_offset": 225017,
+              "node_identity": "c:P0.c@224585@F@main@S@ag_074a51ddf7_224640_1_0_record@FI@ag_074a51ddf7_224640_1_0_value:MEMBER_REF_EXPR:224943",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "ag_074a51ddf7_224640_1_0_object.ag_074a51ddf7_224640_1_0_value",
+              "p1_ast_observed": false,
+              "referenced_usr": "c:P0.c@224585@F@main@S@ag_074a51ddf7_224640_1_0_record@FI@ag_074a51ddf7_224640_1_0_value",
+              "usr": "",
+              "kind": "MEMBER_REF_EXPR"
+            }
+          ],
+          "expression": {
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+            "line": 2262,
+            "column": 39,
+            "offset": 224954,
+            "start_offset": 224954,
+            "end_offset": 225017,
+            "node_identity": ":UNARY_OPERATOR:224942",
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "source_text": "&ag_074a51ddf7_224640_1_0_object.ag_074a51ddf7_224640_1_0_value",
+            "p1_ast_observed": false,
+            "referenced_usr": "",
+            "usr": "",
+            "kind": "UNARY_OPERATOR"
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "gcc:1",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+          "line": 2261,
+          "column": 39,
+          "coordinate_kind": "display-column",
+          "byte_offset": 224852,
+          "coordinate_status": "EXACT",
+          "raw_message": "cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'",
+          "normalized_message": "cannot take address of bit-field '<id:value>'",
+          "diagnostic_category": "address_of_bitfield",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage3/synthetic/wrong_column/input.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c:2261:39: error: cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'"
+            }
+          ]
+        },
+        {
+          "diagnostic_id": "gcc:2",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c",
+          "line": 2262,
+          "column": 39,
+          "coordinate_kind": "display-column",
+          "byte_offset": 224954,
+          "coordinate_status": "EXACT",
+          "raw_message": "cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'",
+          "normalized_message": "cannot take address of bit-field '<id:value>'",
+          "diagnostic_category": "address_of_bitfield",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage3/synthetic/wrong_column/input.stderr.txt",
+          "raw_output_line": 2,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 2,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/P1.c:2262:39: error: cannot take address of bit-field 'ag_074a51ddf7_224640_1_0_value'"
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "TARGET_COVERAGE_INCOMPLETE",
+        "TARGET_LOCATION_MISMATCH"
+      ],
+      "evidence_status": "SYNTHETIC_FIXTURE",
+      "reproduction_status": "NOT_REPEATED",
+      "review_status": "REVIEW_REQUIRED",
+      "signature": {
+        "signature": "cec4facc9559966667acf4bb51d89553905f6774e28da79f6a8939eec0a91bd0",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY",
+          "constraint_category": "address_of_bitfield",
+          "dependency_type": "nested_two_addresses",
+          "dependency_facts": {
+            "base_type": "signed int",
+            "width": 32
+          },
+          "anomaly_types": [
+            "TARGET_COVERAGE_INCOMPLETE",
+            "TARGET_LOCATION_MISMATCH"
+          ],
+          "expected_categories": [
+            "address_of_bitfield",
+            "address_of_bitfield"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "address_of_bitfield",
+              "message": "cannot take address of bit-field '<id:value>'",
+              "parse_status": "LOCATED"
+            },
+            {
+              "severity": "error",
+              "category": "address_of_bitfield",
+              "message": "cannot take address of bit-field '<id:value>'",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 1,
+                "within_target_expression": true
+              },
+              {
+                "anchor_roles": [],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "before",
+                "within_target_expression": false
+              }
+            ],
+            [
+              {
+                "anchor_roles": [],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "after",
+                "within_target_expression": false
+              },
+              {
+                "anchor_roles": [
+                  "address"
+                ],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "cec4facc9559966667acf4bb51d89553905f6774e28da79f6a8939eec0a91bd0"
+  ],
+  "reproduction_status": {
+    "gcc": "NOT_REPEATED"
+  },
+  "review_status": {
+    "gcc": "REVIEW_REQUIRED"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "MISSING_COMPILER_OBSERVATION",
+    "SYNTHETIC_FIXTURE_NOT_ONLINE_REWARD_DATA",
+    "gcc:ANOMALY_NOT_STABLE"
+  ],
+  "evidence_references": {
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage2h/experiment/action_002/Oracle.json",
+    "fixture_input": "/home/pyx/edgm-experiment/second_point/evidence/stage3/synthetic/wrong_column/input.stderr.txt"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation",
+  "fixture_name": "wrong_column",
+  "history": {
+    "step": 5,
+    "pattern_seen_before": {
+      "cec4facc9559966667acf4bb51d89553905f6774e28da79f6a8939eec0a91bd0": false
+    },
+    "source_duplicate": true,
+    "root_cause_identity": "not inferred",
+    "history_run_id": "stage3-synthetic"
+  }
+}
