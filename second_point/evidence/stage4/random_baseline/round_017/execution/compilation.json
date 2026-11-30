@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_017/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_017/execution/P1.c: In function 'main':\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_017/execution/P1.c:2257:38: error: cannot take address of bit-field 'ag_074a51ddf7_224640_0_0_value'\n 2257 | int *ag_074a51ddf7_224640_0_0_left = &ag_074a51ddf7_224640_0_0_object.ag_074a51ddf7_224640_0_0_value;\n      |                                      ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06524771894328296
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_017/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_017/execution/P1.c:2257:38: error: address of bit-field requested\n 2257 | int *ag_074a51ddf7_224640_0_0_left = &ag_074a51ddf7_224640_0_0_object.ag_074a51ddf7_224640_0_0_value;\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.10914653213694692
+  }
+}

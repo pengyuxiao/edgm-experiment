@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c: In function 'func_43':\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c:1039:46: error: cannot take address of bit-field 'ag_fe81a3e7f2_61692_1_0_value'\n 1039 | unsigned int *ag_fe81a3e7f2_61692_1_0_left = &ag_fe81a3e7f2_61692_1_0_object.ag_fe81a3e7f2_61692_1_0_value;\n      |                                              ^\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c:1040:47: error: cannot take address of bit-field 'ag_fe81a3e7f2_61692_1_0_value'\n 1040 | unsigned int *ag_fe81a3e7f2_61692_1_0_right = &ag_fe81a3e7f2_61692_1_0_object.ag_fe81a3e7f2_61692_1_0_value;\n      |                                               ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03382014809176326
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c:1039:46: error: address of bit-field requested\n 1039 | unsigned int *ag_fe81a3e7f2_61692_1_0_left = &ag_fe81a3e7f2_61692_1_0_object.ag_fe81a3e7f2_61692_1_0_value;\n      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_086/execution/P1.c:1040:47: error: address of bit-field requested\n 1040 | unsigned int *ag_fe81a3e7f2_61692_1_0_right = &ag_fe81a3e7f2_61692_1_0_object.ag_fe81a3e7f2_61692_1_0_value;\n      |                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04698135191574693
+  }
+}

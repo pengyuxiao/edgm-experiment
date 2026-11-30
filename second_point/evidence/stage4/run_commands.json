@@ -1,0 +1,58 @@
+{
+  "cwd": "/home/pyx/edgm-experiment",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "second_point/src"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s second_point/tests -v",
+      "stdout_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/baseline_all_tests.txt",
+      "exit_code": 0,
+      "scope": "169 tests"
+    },
+    {
+      "command": "python3 -m edgm_second.context_run batch second_point/evidence/stage4",
+      "stdout_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/feature_extraction.txt",
+      "exit_code": 0,
+      "scope": "398 extracted, initial 48-dimensional draft"
+    },
+    {
+      "command": "python3 -m edgm_second.context_run refine second_point/evidence/stage4",
+      "stdout_reference": null,
+      "exit_code": 0,
+      "scope": "static-only redundancy refinement to 44, before online"
+    },
+    {
+      "command": "python3 -m edgm_second.stage4_audit seal second_point/evidence/stage4",
+      "stdout_reference": null,
+      "exit_code": 0,
+      "scope": "feature boundary before run"
+    },
+    {
+      "command": "python3 -m edgm_second.random_baseline --root second_point/evidence/stage4/random_baseline --budget 100 --seed 20261130 --weight 0.8",
+      "stdout_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_online.txt",
+      "exit_code": 0,
+      "scope": "100 ONLINE_REAL engineering repeats"
+    },
+    {
+      "command": "python3 -m unittest discover -s second_point/tests -v",
+      "stdout_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/final_all_tests.txt",
+      "exit_code": 0,
+      "scope": "192 tests, final schema and generic pool interface"
+    },
+    {
+      "command": "python3 -m edgm_second.stage4_audit audit second_point/evidence/stage4",
+      "stdout_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/final_audit.txt",
+      "exit_code": 0,
+      "scope": "all100, original-stderr reparse and readonly hash audit"
+    }
+  ],
+  "seed": 20261130,
+  "budget": 100,
+  "lambda_value": 0.8,
+  "intermediate_failure": {
+    "log": "schema_test_correction_all_tests.txt",
+    "reason": "stale test asserted encoding check on removed in_return feature; corrected to active in_if_condition"
+  }
+}

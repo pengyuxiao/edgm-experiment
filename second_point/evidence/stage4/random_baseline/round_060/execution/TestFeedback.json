@@ -1,0 +1,243 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage4-random-220cde16dc5c4cc186e7093ba37d4b3d",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "b34ccea0eeee3d5b593af03bd0aeca02f55c1da5e0101ebec28490cf1aad1136",
+  "seed_id": "seed_0025_1831379652",
+  "p0_id": "0eb79edb0af3c130e0ccfb85b1f9631cdb9df9b9692f0af0e550050aa66634cd",
+  "mr_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY",
+  "semantic_context_signature": "03147b9569ccce99b91cbf2f8f6459107edc1e24882c3bb6ace9c2559fd4868a",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c",
+            "line": 352,
+            "column": 37,
+            "coordinate_kind": "display-column",
+            "byte_offset": 44652,
+            "coordinate_status": "EXACT",
+            "raw_message": "cannot take address of bit-field 'ag_9f6bac5ada_46655_0_0_value'",
+            "normalized_message": "cannot take address of bit-field '<id:value>'",
+            "diagnostic_category": "address_of_bitfield",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c:352:37: error: cannot take address of bit-field 'ag_9f6bac5ada_46655_0_0_value'"
+              },
+              {
+                "line": 3,
+                "text": "  352 | int *ag_9f6bac5ada_46655_0_0_left = &ag_9f6bac5ada_46655_0_0_object.ag_9f6bac5ada_46655_0_0_value;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                     ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c: In function 'func_12':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640",
+                "anchor_roles": [
+                  "address"
+                ],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c",
+            "line": 352,
+            "column": 37,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 44652,
+            "coordinate_status": "EXACT",
+            "raw_message": "address of bit-field requested",
+            "normalized_message": "address of bit-field requested",
+            "diagnostic_category": "address_of_bitfield",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c:352:37: error: address of bit-field requested"
+              },
+              {
+                "line": 2,
+                "text": "  352 | int *ag_9f6bac5ada_46655_0_0_left = &ag_9f6bac5ada_46655_0_0_object.ag_9f6bac5ada_46655_0_0_value;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_BITFIELD_ADDRESSABILITY:0::UNARY_OPERATOR:44640",
+                "anchor_roles": [
+                  "address"
+                ],
+                "expected_roles": [
+                  "address",
+                  "member"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_060/execution/P1.c",
+    "p1_sha256": "96c0845e7da1a8417e9547e694b93ccf6e7ba3ea98756a00918b248e976f5422",
+    "oracle_sha256": "a007a573716ec50c546e5cc0ae4132fc8cb9846ff290051c5a654126933f8e81"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

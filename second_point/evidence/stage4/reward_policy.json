@@ -1,0 +1,20 @@
+{
+  "version": "joint-reward-v1",
+  "lambda": 0.8,
+  "defect": "I * (0.2 + 0.8 * N)",
+  "exploration": "1/sqrt(1+prior_valid_signature_visits)",
+  "qualification": "ONLINE_REAL, matched identity, valid Oracle/execution, stable three observations, independent reviewed substantive evidence; Stage3 reward_eligible alone insufficient",
+  "excluded": [
+    "unreviewed anomaly",
+    "contract-only location/partial coverage differences",
+    "unknown/unparsed diagnostic",
+    "tool/Oracle failure",
+    "crash/timeout",
+    "historical replay",
+    "synthetic fixture"
+  ],
+  "novelty": "current run trusted signatures BEFORE consume",
+  "invalid": "D/E/R null; attempts retained; no visits/patterns update",
+  "confirmed_defects": "not inferred from reward",
+  "evidence_boundary": "External semantic review is required for positive production D. This module is not a C11 diagnostic completeness prover."
+}

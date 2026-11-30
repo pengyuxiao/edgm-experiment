@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c: In function 'func_14':\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c:219:37: error: cannot take address of bit-field 'ag_3dd9d57378_18045_1_0_value'\n  219 | int *ag_3dd9d57378_18045_1_0_left = &ag_3dd9d57378_18045_1_0_object.ag_3dd9d57378_18045_1_0_value;\n      |                                     ^\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c:220:38: error: cannot take address of bit-field 'ag_3dd9d57378_18045_1_0_value'\n  220 | int *ag_3dd9d57378_18045_1_0_right = &ag_3dd9d57378_18045_1_0_object.ag_3dd9d57378_18045_1_0_value;\n      |                                      ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.043102432042360306
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c:219:37: error: address of bit-field requested\n  219 | int *ag_3dd9d57378_18045_1_0_left = &ag_3dd9d57378_18045_1_0_object.ag_3dd9d57378_18045_1_0_value;\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_035/execution/P1.c:220:38: error: address of bit-field requested\n  220 | int *ag_3dd9d57378_18045_1_0_right = &ag_3dd9d57378_18045_1_0_object.ag_3dd9d57378_18045_1_0_value;\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06760712689720094
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_009/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_009/execution/P1.c: In function 'func_2':\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_009/execution/P1.c:245:32: error: assignment of read-only variable 'ag_74e2fb3496_33337_0_0_object'\n  245 | ag_74e2fb3496_33337_0_0_object = ag_74e2fb3496_33337_0_0_left;\n      |                                ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.037616005865857005
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_009/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_009/execution/P1.c:245:32: error: cannot assign to variable 'ag_74e2fb3496_33337_0_0_object' with const-qualified data member 'ag_74e2fb3496_33337_0_0_value'\n  245 | ag_74e2fb3496_33337_0_0_object = ag_74e2fb3496_33337_0_0_left;\n      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^\n/home/pyx/edgm-experiment/second_point/evidence/stage4/random_baseline/round_009/execution/P1.c:242:51: note: data member 'ag_74e2fb3496_33337_0_0_value' declared const here\n  242 | struct ag_74e2fb3496_33337_0_0_record { const int ag_74e2fb3496_33337_0_0_value; };\n      |                                         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.05552558717317879
+  }
+}

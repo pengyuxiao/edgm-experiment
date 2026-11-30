@@ -1,0 +1,1202 @@
+diff --git a/second_point/src/edgm_second/context_features.py b/second_point/src/edgm_second/context_features.py
+new file mode 100644
+index 0000000..c20d4f3
+--- /dev/null
++++ b/second_point/src/edgm_second/context_features.py
+@@ -0,0 +1,195 @@
++"""Decision-time S/P0 AST facts. No P1, diagnostic, feedback or outcome reads."""
++import json
++import math
++from pathlib import Path
++from .seed_enrichment import Context,K
++from .semantic_profile import usr
++from .active_enrichment import verify_enrichment
++from .unified_contract import MRRegistry,BITFIELD,TYPEDEF,CONST
++from .source_edit import digest
++
++VERSION='ast-context-v1'
++CATEGORIES={
++ 'mr_id':[BITFIELD,TYPEDEF,CONST,'UNKNOWN'],
++ 'family':['split_pointer','nested_two_addresses','typedef_callback','aggregate_direct','aggregate_nested','UNKNOWN'],
++ 'input_type':['INT','UINT','UNKNOWN'],
++ 'operator_group':['arithmetic','bitwise','comparison','logical','return_value','function_argument','OTHER','UNKNOWN'],
++ 'function_role':['main','ordinary','UNKNOWN']}
++NUMERIC={'original_ast_depth':32,'original_scope_depth':8,'parameter_references':64,
++         'related_member_references':16,'related_type_references':32,'type_path_depth':8,'target_count':4}
++BOOLEANS=['declaration_target_cross_scope','in_if_condition','in_call_argument']
++SOURCES={
++ 'mr_id':'frozen CandidateAction plus provenance binding','family':'frozen enrichment plus P0 proof binding',
++ 'input_type':'original S parameter canonical AST type','operator_group':'original S operation AST/operator tokens',
++ 'function_role':'original S enclosing FunctionDecl (main versus ordinary)',
++ 'original_ast_depth':'S parent chain; TU depth 0','original_scope_depth':'S containing CompoundStmt count minus function body',
++ 'parameter_references':'S DeclRefExpr references to the exact original parameter identity',
++ 'related_member_references':'P0 references to target/contained/identity-helper member declarations',
++ 'related_type_references':'P0 TypeRef references to the selected record/typedef propagation identities',
++ 'type_path_depth':'P0 record containment edges plus scalar member, or typedef dependency edges to record',
++ 'target_count':'P0 address/call/whole-record-assignment nodes, checked against P0 proof',
++ 'declaration_target_cross_scope':'P0 declaration and target nearest lexical CompoundStmt/TU identities differ',
++ 'cross_function_value':'known callback initializer -> pure member-return helper -> original call; false for local-only routes',
++ 'in_if_condition':'original read contained in the first (condition) child of an S IfStmt',
++ 'in_return':'original S read has a ReturnStmt ancestor','in_call_argument':'original S read is within an actual CallExpr argument extent'}
++
++
++class FeatureEncoder:
++    def __init__(self):
++        self.dimensions=[]
++        for field,vocab in CATEGORIES.items():
++            self.dimensions.extend(dict(name=f'{field}={v}',field=field,kind='one_hot',category=v,range=[0,1],source=SOURCES[field]) for v in vocab)
++        for field,cap in NUMERIC.items():
++            self.dimensions.extend([dict(name=field,field=field,kind='clipped_numeric',cap=cap,range=[0,1],source=SOURCES[field]),
++                dict(name=field+':missing',field=field,kind='missing',range=[0,1],source=SOURCES[field])])
++        for field in BOOLEANS:
++            self.dimensions.extend([dict(name=field,field=field,kind='boolean',range=[0,1],source=SOURCES[field]),
++                dict(name=field+':missing',field=field,kind='missing',range=[0,1],source=SOURCES[field])])
++
++    def schema(self):
++        return dict(schema_version=VERSION,dimension=len(self.dimensions),dimensions=self.dimensions,categories=CATEGORIES,numeric_caps=NUMERIC,
++            missing_rule='None -> zero payload and missing=1; unknown category -> reserved UNKNOWN; no silent unknown-as-zero',
++            normalization='fixed positive caps, clip(raw/cap,0,1); no fitted outcome statistics',
++            excluded=['IDs/hashes/coordinates as model inputs','P1 diagnostics/return codes/times','runtime semantic path length without proof',
++                'cross_statement (constant in frozen subset; retained as raw fact)','cross_function_type (raw fact only)','cross_function_value (duplicates typedef family in frozen pool; raw evidence retained)','in_return (duplicates return_value operation category in frozen pool; raw evidence retained)'],
++            llm_extension='future separately versioned fixed-size block via append_block(); no unused LLM dimensions now')
++
++    def encode(self,facts):
++        vector=[]
++        for d in self.dimensions:
++            v=facts.get(d['field']);kind=d['kind']
++            if kind=='one_hot':value=int((v if v in CATEGORIES[d['field']] else 'UNKNOWN')==d['category'])
++            elif kind=='missing':value=int(v is None)
++            elif kind=='boolean':
++                if v is not None and not isinstance(v,bool):raise ValueError('BOOLEAN_FEATURE_TYPE')
++                value=int(v is True)
++            else:
++                if v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<0):raise ValueError('NUMERIC_FEATURE_TYPE')
++                value=0.0 if v is None else min(v/d['cap'],1.0)
++            vector.append(value)
++        assert all(math.isfinite(v) and 0<=v<=1 for v in vector)
++        return vector
++
++    def append_block(self,vector,block,*,declared_dimension,block_schema):
++        if len(vector)!=len(self.dimensions) or len(block)!=declared_dimension or not block_schema:raise ValueError('EXTENSION_SCHEMA_REQUIRED')
++        if any(not isinstance(v,(float,int)) or not math.isfinite(v) for v in block):raise ValueError('NONFINITE_EXTENSION')
++        return dict(base_schema=VERSION,extension_schema=block_schema,vector=list(vector)+list(block))
++
++
++def ancestors(ctx,i):
++    while i>=0:
++        yield i;i=ctx.parents[i]
++
++
++def owner(ctx,i):return next((usr(ctx.nodes[j]) for j in ancestors(ctx,i) if ctx.nodes[j].kind==K.FUNCTION_DECL),None)
++def scope(ctx,i):return next((j for j in ancestors(ctx,i) if ctx.nodes[j].kind in (K.COMPOUND_STMT,K.TRANSLATION_UNIT)),-1)
++
++
++def locate(ctx,a):
++    hits=[i for i,n in enumerate(ctx.nodes) if n.kind.name==a['kind'] and n.extent.start.offset==a['start_offset'] and n.extent.end.offset==a['end_offset']]
++    if len(hits)!=1:raise ValueError('ANCHOR_NOT_UNIQUE')
++    if ctx.text(hits[0]).decode()!=a['source_text']:raise ValueError('ANCHOR_BYTES_CHANGED')
++    return hits[0]
++
++
++def group_operator(value):
++    for group,ops in [('arithmetic',{'+','-','*','/','%'}),('bitwise',{'&','|','^','<<','>>'}),('comparison',{'==','!=','<','>','<=','>='}),('logical',{'&&','||'})]:
++        if value in ops:return group
++    return value if value in ('return_value','function_argument') else 'OTHER'
++
++
++def extract(action,runtime,source_context=None):
++    enrichment=json.loads(Path(action.provenance_reference).read_text());MRRegistry().bind_provenance(action,enrichment)
++    source=source_context or Context(enrichment['s_file'],runtime);ctx=Context(action.p0_file,runtime)
++    verify_enrichment(enrichment,source.data,ctx.data)
++    p=enrichment['position'];original=locate(source,p['operation']);read=locate(source,p['read']);parameter=locate(source,p['declaration'])
++    assert usr(source.nodes[read].referenced)==usr(source.nodes[parameter])
++    # Find the same original operation with only the proven local replacement.
++    oa,ob=p['operation']['start_offset'],p['operation']['end_offset'];a,b=p['read']['start_offset'],p['read']['end_offset']
++    expected=source.data[oa:a]+enrichment['replacement'].encode()+source.data[b:ob]
++    operations=[i for i,n in enumerate(ctx.nodes) if n.kind==source.nodes[original].kind and ctx.text(i)==expected]
++    if len(operations)!=1:raise ValueError('ORIGINAL_OPERATION_ROUTE_NOT_UNIQUE')
++    scan_path=Path(action.provenance_reference).parent/'formal_scan.json';proof=json.loads(scan_path.read_text())
++    candidate=proof['candidates'][0];fid=candidate['field_usr'];fields=[i for i,n in enumerate(ctx.nodes) if n.kind==K.FIELD_DECL and usr(n)==fid]
++    if len(fields)!=1:raise ValueError('P0_FIELD_IDENTITY')
++    field=fields[0];record=ctx.nodes[field].semantic_parent;related_ids={usr(record)};member_ids={fid};targets=[]
++    type_depth=None;cross_value=None;extra={}
++    if action.mr_id==BITFIELD:
++        for use in ctx.refs[fid]:
++            if ctx.nodes[use].kind==K.MEMBER_REF_EXPR:
++                _,j=ctx.operation_parent(use)
++                if j>=0 and ctx.nodes[j].kind==K.UNARY_OPERATOR and ctx.op(j)=='&':targets.append(j)
++        assert len(targets)==candidate['expected_addresses'];type_depth=1;cross_value=False
++    elif action.mr_id==CONST:
++        facts=candidate['proof'];assert facts['field']['usr']==fid
++        for edge in facts['containment']:
++            related_ids.update((edge['outer_usr'],edge['inner_usr']));member_ids.add(edge['member_usr'])
++        type_depth=1+len(facts['containment'])
++        targets=[locate(ctx,t['expression']) for t in facts['assignments']];cross_value=False
++        extra['redundant_same_value_copy_count']=max(0,len(targets)-1)
++    else:
++        route=proof['route'];obj=locate(ctx,route['object']);helper=locate(ctx,route['helper_anchor'])
++        current=[ctx.nodes[j].referenced for j in ctx.children[obj] if ctx.nodes[j].kind==K.TYPE_REF]
++        if len(current)!=1:raise ValueError('TYPEDEF_HEAD_NOT_UNIQUE')
++        node=current[0];chain=[];seen=set()
++        while node.kind==K.TYPEDEF_DECL:
++            if usr(node) in seen:raise ValueError('TYPEDEF_CYCLE')
++            seen.add(usr(node));chain.append(usr(node));related_ids.add(usr(node))
++            refs=[x.referenced for x in node.get_children() if x.kind==K.TYPE_REF]
++            if len(refs)!=1:raise ValueError('TYPEDEF_DEPENDENCY_NOT_UNIQUE')
++            node=refs[0]
++        related_ids.add(usr(node));type_depth=len(chain)
++        target=locate(ctx,route['route_expression']);targets=[target]
++        helper_parameters=[j for j in ctx.children[helper] if ctx.nodes[j].kind==K.PARM_DECL]
++        helper_members=[i for i,n in enumerate(ctx.nodes) if n.kind==K.MEMBER_REF_EXPR and owner(ctx,i)==usr(ctx.nodes[helper])]
++        if len(helper_parameters)!=1 or len(helper_members)!=1:raise ValueError('HELPER_VALUE_ROUTE_UNPROVEN')
++        member=helper_members[0];member_ids.add(usr(ctx.nodes[member].referenced))
++        assert usr(ctx.nodes[helper_parameters[0]].type.get_canonical().get_declaration())==usr(node)
++        helper_body=[n for n in ctx.nodes[helper].get_children() if n.kind==K.COMPOUND_STMT]
++        assert len(helper_body)==1 and len(list(helper_body[0].get_children()))==1 and list(helper_body[0].get_children())[0].kind==K.RETURN_STMT
++        helper_uses=ctx.refs[usr(ctx.nodes[helper])]
++        if len(helper_uses)!=1:raise ValueError('CALLBACK_TARGET_NOT_PRIVATE')
++        dispatch=next((j for j in ancestors(ctx,helper_uses[0]) if ctx.nodes[j].kind==K.VAR_DECL),None)
++        if dispatch is None or len(ctx.refs[usr(ctx.nodes[dispatch])])!=1:raise ValueError('DISPATCH_ESCAPE')
++        if not any(ctx.nodes[j].kind==K.DECL_REF_EXPR and usr(ctx.nodes[j].referenced)==usr(ctx.nodes[dispatch]) for j in descendants(ctx,target)):raise ValueError('CALLBACK_INITIALIZER_NOT_BOUND_TO_TARGET')
++        returns=list(helper_body[0].get_children())[0]
++        return_nodes=list(returns.walk_preorder())
++        if any(n.kind not in (K.RETURN_STMT,K.UNEXPOSED_EXPR,K.MEMBER_REF_EXPR,K.DECL_REF_EXPR) for n in return_nodes):raise ValueError('HELPER_RETURN_NOT_PURE_MEMBER')
++        param_uses=[n for n in return_nodes if n.kind==K.DECL_REF_EXPR]
++        if len(param_uses)!=1 or usr(param_uses[0].referenced)!=usr(ctx.nodes[helper_parameters[0]]):raise ValueError('HELPER_PARAMETER_VALUE_UNBOUND')
++        assert any(ctx.nodes[j].kind==K.DECL_REF_EXPR and usr(ctx.nodes[j].referenced)==usr(ctx.nodes[obj]) for j in descendants(ctx,target))
++        cross_value=True;extra['typedef_chain']=chain
++    type_refs=[i for identity in related_ids for i in ctx.refs[identity] if ctx.nodes[i].kind==K.TYPE_REF]
++    member_refs=[i for identity in member_ids for i in ctx.refs[identity] if ctx.nodes[i].kind==K.MEMBER_REF_EXPR]
++    target_owners={owner(ctx,i) for i in targets};type_owners={owner(ctx,i) for i in type_refs if owner(ctx,i)}
++    parent_nodes=list(ancestors(source,read));op_function=next(source.nodes[j] for j in parent_nodes if source.nodes[j].kind==K.FUNCTION_DECL)
++    in_if=False;in_arg=False
++    for j in parent_nodes:
++        n=source.nodes[j]
++        if n.kind==K.IF_STMT and source.children[j]:
++            predicate=source.nodes[source.children[j][0]]
++            in_if|=predicate.extent.start.offset<=source.nodes[read].extent.start.offset<predicate.extent.end.offset
++        if n.kind==K.CALL_EXPR:
++            in_arg|=any(arg.extent.start.offset<=source.nodes[read].extent.start.offset<arg.extent.end.offset for arg in n.get_arguments())
++    facts=dict(mr_id=action.mr_id,family=action.enrichment_family,input_type=source.nodes[parameter].type.get_canonical().kind.name,
++        operator_group=group_operator(p['operator']),function_role='main' if op_function.spelling=='main' else 'ordinary',
++        original_ast_depth=len(list(ancestors(source,original)))-1,
++        original_scope_depth=max(0,sum(source.nodes[j].kind==K.COMPOUND_STMT for j in parent_nodes)-1),
++        parameter_references=sum(source.nodes[j].kind==K.DECL_REF_EXPR for j in source.refs[usr(source.nodes[parameter])]),
++        related_member_references=len(set(member_refs)),related_type_references=len(set(type_refs)),type_path_depth=type_depth,target_count=len(targets),
++        declaration_target_cross_scope=any(scope(ctx,field)!=scope(ctx,i) for i in targets),cross_function_value=cross_value,
++        in_if_condition=bool(in_if),in_return=any(source.nodes[j].kind==K.RETURN_STMT for j in parent_nodes),in_call_argument=bool(in_arg))
++    raw=dict(cross_statement=all(ctx.parents[field]!=ctx.parents[i] for i in targets),cross_function_type=len(type_owners|{x for x in target_owners if x})>1,
++        runtime_semantic_path_length=None,runtime_semantic_path_length_reason='no common full value-flow graph proof; not replaced by AST depth or byte distance',**extra)
++    for redundant in ('cross_function_value','in_return'):raw[redundant]=facts.pop(redundant)
++    return dict(schema_version=VERSION,action_id=action.action_id,seed_id=action.seed_id,p0_id=action.p0_id,semantic_context_signature=action.semantic_context_signature,
++        facts=facts,raw_facts=raw,vector=FeatureEncoder().encode(facts),evidence=dict(p0_file=action.p0_file,p0_sha256=digest(ctx.data),s_file=enrichment['s_file'],s_sha256=digest(source.data),
++            provenance_reference=action.provenance_reference,proof_reference=str(scan_path),proof_sha256=digest(scan_path.read_bytes()),
++            original_operation=source.anchor(original),p0_operation=ctx.anchor(operations[0]),field=ctx.anchor(field),target_anchors=[ctx.anchor(i) for i in targets],
++            related_type_ids=sorted(related_ids),related_member_ids=sorted(member_ids),decision_time_only=True))
++
++
++def descendants(ctx,i):
++    stack=[i]
++    while stack:
++        j=stack.pop();yield j;stack.extend(ctx.children[j])
+diff --git a/second_point/src/edgm_second/context_run.py b/second_point/src/edgm_second/context_run.py
+new file mode 100644
+index 0000000..4bf71a6
+--- /dev/null
++++ b/second_point/src/edgm_second/context_run.py
+@@ -0,0 +1,92 @@
++"""Bounded worker extraction, reproducible fixed-schema quality analysis."""
++import json
++from pathlib import Path
++import sys
++from collections import Counter,defaultdict
++from concurrent.futures import ThreadPoolExecutor
++from .context_features import FeatureEncoder,extract
++from .seed_enrichment import Context
++from .unified_contract import CandidateAction
++from .environment import run_process
++from .source_edit import digest
++
++ROOT=Path(__file__).resolve().parents[2]
++POOL=ROOT/'evidence/stage2h/combined_candidate_pool.json'
++
++def write(path,value):
++    Path(path).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
++
++
++def worker(seed,root):
++    runtime=json.loads((ROOT/'evidence/stage3/environment.json').read_text())['runtime']['path']
++    rows=[a for a in json.loads(POOL.read_text())['valid_candidates'] if a['seed_id']==seed]
++    source=Context(rows[0]['s_file'],runtime);results=[]
++    for row in rows:
++        try:results.append(extract(CandidateAction.from_record(row),runtime,source))
++        except Exception as exc:results.append(dict(action_id=row['candidate_id'],error=f'{type(exc).__name__}: {exc}'))
++    write(Path(root)/'feature_workers'/f'{seed}.json',results)
++
++
++def analyze(rows):
++    encoder=FeatureEncoder();vectors=[r['vector'] for r in rows];groups=defaultdict(list)
++    for r in rows:groups[tuple(r['vector'])].append(r['action_id'])
++    keep=[i for i,d in enumerate(encoder.dimensions) if d['field'] not in ('mr_id','family')]
++    fields={}
++    for field in dict.fromkeys(d['field'] for d in encoder.dimensions):
++        values=[r['facts'].get(field) for r in rows]
++        fields[field]=dict(distribution=dict(Counter(json.dumps(v) for v in values)),missing_count=values.count(None),unknown_count=values.count('UNKNOWN'))
++    signatures_by_vector=defaultdict(set)
++    for row in rows:signatures_by_vector[tuple(row['vector'])].add(row['semantic_context_signature'])
++    grouped={}
++    for key in ('mr_id','family','semantic_context_signature'):
++        by=defaultdict(list)
++        for r in rows:by[r['facts'][key] if key in r['facts'] else r[key]].append(r['vector'])
++        grouped[key]={k:dict(actions=len(v),unique_vectors=len({tuple(x) for x in v}),unique_without_labels=len({tuple(x[i] for i in keep) for x in v})) for k,v in by.items()}
++    return dict(encoded_actions=len(rows),dimension=len(encoder.dimensions),fields=fields,
++        identical_vector_group_count=sum(len(ids)>1 for ids in groups.values()),duplicate_action_excess=len(rows)-len(groups),
++        multi_signature_identical_vector_groups=sum(len(s)>1 for s in signatures_by_vector.values()),
++        raw_redundant_distributions={k:dict(Counter(json.dumps(r['raw_facts'].get(k)) for r in rows)) for k in ('cross_function_value','in_return','cross_function_type','cross_statement')},
++        clipped_count_by_numeric_feature={k:sum(r['facts'][k]>cap for r in rows if r['facts'][k] is not None) for k,cap in encoder.schema()['numeric_caps'].items()},
++        constant_dimensions=[d['name'] for i,d in enumerate(encoder.dimensions) if len({v[i] for v in vectors})==1],
++        unique_vectors=len(groups),identical_vector_groups=[dict(action_ids=ids,count=len(ids)) for ids in groups.values() if len(ids)>1],
++        unique_vectors_without_mr_family=len({tuple(v[i] for i in keep) for v in vectors}),groups=grouped,
++        duplicate_nonconstant_columns=[[a['name'],b['name']] for i,a in enumerate(encoder.dimensions) for j,b in enumerate(encoder.dimensions) if i<j and len({v[i] for v in vectors})>1 and all(v[i]==v[j] for v in vectors)],
++        note='Reserved UNKNOWN and missing indicators remain even when constant; categorical complements and current-pool correlations do not establish semantic equivalence.')
++
++
++def batch(root):
++    root=Path(root);(root/'feature_workers').mkdir(exist_ok=True)
++    pool=json.loads(POOL.read_text())['valid_candidates'];seeds=list(dict.fromkeys(a['seed_id'] for a in pool))
++    def call(seed):
++        p=run_process([sys.executable,'-m','edgm_second.context_run','worker',seed,str(root)],900)
++        if p['returncode']!=0:raise ValueError((seed,p))
++    with ThreadPoolExecutor(max_workers=3) as executor:list(executor.map(call,seeds))
++    byid={r['action_id']:r for seed in seeds for r in json.loads((root/'feature_workers'/f'{seed}.json').read_text())}
++    rows=[byid[a['candidate_id']] for a in pool];errors=[r for r in rows if 'error' in r]
++    write(root/'feature_failures.json',errors)
++    if errors:raise ValueError(f'FEATURE_EXTRACTION_FAILED: {len(errors)}')
++    write(root/'feature_schema.json',FeatureEncoder().schema())
++    (root/'feature_vectors.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows))
++    write(root/'feature_analysis.json',analyze(rows))
++    write(root/'feature_predecision_boundary.json',dict(pool_sha256=digest(POOL.read_bytes()),vectors_sha256=digest((root/'feature_vectors.jsonl').read_bytes()),schema_sha256=digest((root/'feature_schema.json').read_bytes()),all_features_complete_before_online=True))
++    print(json.dumps(dict(encoded=len(rows),dimension=len(rows[0]['vector']))))
++
++def refine(root):
++    """Static-only redundancy reduction before any actual baseline decision."""
++    root=Path(root)
++    if (root/'random_baseline/manifest.json').exists():raise ValueError('SCHEMA_FROZEN_AFTER_RUN_START')
++    for name in ('feature_schema','feature_analysis'):
++        p=root/(name+'.json');(root/('initial_'+name+'.json')).write_bytes(p.read_bytes())
++    rows=[json.loads(line) for line in (root/'feature_vectors.jsonl').read_text().splitlines()]
++    for row in rows:
++        for key in ('cross_function_value','in_return'):
++            if key in row['facts']:row['raw_facts'][key]=row['facts'].pop(key)
++        row['vector']=FeatureEncoder().encode(row['facts'])
++    write(root/'feature_schema.json',FeatureEncoder().schema());write(root/'feature_analysis.json',analyze(rows))
++    (root/'feature_vectors.jsonl').write_text(''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in rows))
++    print(json.dumps(dict(encoded=len(rows),dimension=len(rows[0]['vector']),refinement='two duplicate booleans and their masks removed before decisions')))
++
++if __name__=='__main__':
++    if sys.argv[1]=='worker':worker(sys.argv[2],sys.argv[3])
++    elif sys.argv[1]=='refine':refine(sys.argv[2])
++    else:batch(sys.argv[2])
+diff --git a/second_point/src/edgm_second/joint_reward.py b/second_point/src/edgm_second/joint_reward.py
+new file mode 100644
+index 0000000..889d11a
+--- /dev/null
++++ b/second_point/src/edgm_second/joint_reward.py
+@@ -0,0 +1,78 @@
++"""Conservative defect qualification and pure, bounded reward arithmetic.
++
++Logic fixtures exercise math only; they cannot be submitted to RewardHistory.
++A stable Stage 3 candidate alone does not establish substantive diagnostic harm.
++"""
++import math
++from pathlib import Path
++from .source_edit import digest
++
++VERSION='joint-reward-v1'
++
++
++def policy(weight=.8):
++    if isinstance(weight,bool) or not isinstance(weight,(int,float)) or not math.isfinite(weight) or not 0<=weight<=1:raise ValueError('INVALID_LAMBDA')
++    return dict(version=VERSION,**{'lambda':weight},defect='I * (0.2 + 0.8 * N)',exploration='1/sqrt(1+prior_valid_signature_visits)',
++        qualification='ONLINE_REAL, matched identity, valid Oracle/execution, stable three observations, independent reviewed substantive evidence; Stage3 reward_eligible alone insufficient',
++        excluded=['unreviewed anomaly','contract-only location/partial coverage differences','unknown/unparsed diagnostic','tool/Oracle failure','crash/timeout','historical replay','synthetic fixture'],
++        novelty='current run trusted signatures BEFORE consume',invalid='D/E/R null; attempts retained; no visits/patterns update',confirmed_defects='not inferred from reward',
++        evidence_boundary='External semantic review is required for positive production D. This module is not a C11 diagnostic completeness prover.')
++
++
++def components(prior_count,eligible_signatures,seen,weight=.8):
++    policy(weight)
++    if isinstance(prior_count,bool) or not isinstance(prior_count,int) or prior_count<0:raise ValueError('INVALID_VISIT_COUNT')
++    signatures=set(eligible_signatures);new=signatures-set(seen);repeated=signatures&set(seen)
++    d=0.0 if not signatures else (1.0 if new else .2);e=1/math.sqrt(1+prior_count)
++    return dict(defect_reward=d,exploration_reward=e,joint_reward=weight*d+(1-weight)*e,
++        eligible_anomaly_signatures=sorted(signatures),new_anomaly_signatures=sorted(new),repeated_anomaly_signatures=sorted(repeated))
++
++
++def qualify(feedback,action,run_id,review=None):
++    if feedback.get('evidence_kind')!='ONLINE_REAL':raise ValueError('PRODUCTION_REQUIRES_ONLINE_REAL')
++    for key,value in dict(run_id=run_id,action_id=action.action_id,seed_id=action.seed_id,p0_id=action.p0_id,mr_id=action.mr_id,semantic_context_signature=action.semantic_context_signature).items():
++        if feedback.get(key)!=value:raise ValueError('FEEDBACK_IDENTITY_'+key)
++    valid=all(feedback.get(k) is True for k in ('oracle_valid','execution_valid','reward_eligible')) and feedback.get('generation_status')=='GENERATED'
++    if not valid:
++        reason=feedback.get('reward_ineligible_reason') or ['INVALID_FEEDBACK']
++        return False,[],reason if isinstance(reason,list) else [reason]
++    if set(feedback.get('compiler_observations',{}))!={'gcc','clang'}:return False,[],['DUAL_COMPILER_OBSERVATIONS_REQUIRED']
++    for observation in feedback['compiler_observations'].values():
++        comparison=observation.get('comparison',{})
++        if comparison.get('unknown_categories') or comparison.get('execution_valid') is not True or set(comparison.get('anomaly_types',[])) & {'COMPILER_TIMEOUT','COMPILER_CRASH','EXECUTION_FAILED','ORACLE_INVALID','UNPARSED_DIAGNOSTIC','AMBIGUOUS_TARGET_ASSIGNMENT'}:
++            return False,[],['TOOL_PARSE_OR_EXECUTION_INVALID']
++    eligible=[];reasons=[];review=review or {}
++    for anomaly in feedback.get('anomaly_records',[]):
++        signature=anomaly['signature']['signature']
++        reason=assess_anomaly(anomaly,review.get(signature,{}))
++        if reason:reasons.append(reason+':'+signature)
++        else:eligible.append(signature)
++    return True,sorted(set(eligible)),reasons
++
++
++def assess_anomaly(anomaly,basis,*,expected_kind='ONLINE_REAL'):
++    """Evidence gate shared with explicitly labelled, isolated policy fixtures."""
++    if expected_kind not in ('ONLINE_REAL','REWARD_LOGIC_FIXTURE'):raise ValueError('INVALID_POLICY_EVIDENCE_KIND')
++    if anomaly.get('evidence_status')!=expected_kind or anomaly.get('reproduction_status')!='STABLE_THREE_OBSERVATIONS':return 'UNSTABLE_OR_NONREAL'
++    if anomaly.get('review_status') not in ('REPRODUCIBLE_CANDIDATE','CONFIRMED_DEFECT'):return 'UNTRUSTED_REVIEW_STATUS'
++    required=basis.get('reviewed') is True and basis.get('substantive_semantic_anomaly') is True and basis.get('strict_contract_only') is False
++    signature=anomaly['signature']['signature']
++    if not required or not all(basis.get(k) for k in ('analyst','analysis','evidence_reference','evidence_sha256')) or basis.get('anomaly_signature')!=signature:return 'INDEPENDENT_SUBSTANTIVE_REVIEW_REQUIRED'
++    path=Path(basis['evidence_reference'])
++    if not path.is_file() or digest(path.read_bytes())!=basis['evidence_sha256']:return 'SUBSTANTIVE_EVIDENCE_HASH_INVALID'
++    allowed={'MISSING_TARGET_DIAGNOSTIC','UNEXPECTED_ERROR','TARGET_LOCATION_MISMATCH','TARGET_COVERAGE_INCOMPLETE','TARGET_CATEGORY_MISMATCH'}
++    kinds=set(anomaly.get('anomaly_types',[]))
++    if not kinds or not kinds<=allowed:return 'UNSUPPORTED_ANOMALY_CLASS'
++    return None
++
++
++
++class RewardLogicHarness:
++    """Explicitly non-production oracle for artificial reward branch tests."""
++    evidence_kind='REWARD_LOGIC_FIXTURE'
++    def __init__(self,weight=.8):self.weight=policy(weight)['lambda'];self.seen=set();self.visits={}
++    def consume(self,signature,anomalies=(),valid=True):
++        if not valid:return dict(defect_reward=None,exploration_reward=None,joint_reward=None,evidence_kind=self.evidence_kind)
++        r=components(self.visits.get(signature,0),anomalies,self.seen,self.weight)
++        self.seen.update(anomalies);self.visits[signature]=self.visits.get(signature,0)+1
++        return dict(r,evidence_kind=self.evidence_kind)
+diff --git a/second_point/src/edgm_second/reward_history.py b/second_point/src/edgm_second/reward_history.py
+new file mode 100644
+index 0000000..2f316f7
+--- /dev/null
++++ b/second_point/src/edgm_second/reward_history.py
+@@ -0,0 +1,111 @@
++"""Single-writer, atomically persisted, hash-chained decision/completion journal.
++
++Replay verifies referenced bytes and recomputes rewards; it never recompiles P1.
++A process lock belongs to the online driver; concurrent writers are unsupported.
++"""
++import json
++import os
++from pathlib import Path
++from .source_edit import digest
++from .unified_contract import CandidateAction
++from .joint_reward import policy,qualify,components
++from .unified_execution import checked_oracle
++
++
++def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
++
++
++def atomic(path,data):
++    path=Path(path);temp=path.with_name(path.name+'.tmp')
++    with temp.open('wb') as stream:stream.write(data);stream.flush();os.fsync(stream.fileno())
++    os.replace(temp,path)
++    fd=os.open(str(path.parent),os.O_RDONLY)
++    try:os.fsync(fd)
++    finally:os.close(fd)
++
++
++class RewardHistory:
++    def __init__(self,path,run_id,weight=.8):
++        self.path=Path(path);self.run_id=run_id;self.policy=policy(weight);self.events=[]
++        self.attempted={};self.succeeded=set();self.consumed=set();self.visits={};self.seen=set();self.failures={};self.records=[]
++        self.path.parent.mkdir(parents=True,exist_ok=True)
++        if self.path.exists():
++            for line in self.path.read_text().splitlines():
++                event=json.loads(line);self._validate_event(event);self._apply(event);self.events.append(event)
++
++    def _validate_event(self,event):
++        payload={k:v for k,v in event.items() if k!='event_hash'}
++        if event['seq']!=len(self.events) or event['prior_hash']!=(self.events[-1]['event_hash'] if self.events else None) or digest(canonical(payload))!=event['event_hash']:raise ValueError('JOURNAL_INTEGRITY')
++        if event['run_id']!=self.run_id or event['policy']!=self.policy:raise ValueError('RUN_OR_POLICY_MISMATCH')
++
++    def _append(self,kind,payload):
++        event=dict(seq=len(self.events),prior_hash=self.events[-1]['event_hash'] if self.events else None,run_id=self.run_id,policy=self.policy,kind=kind,payload=payload)
++        event['event_hash']=digest(canonical(event));self._validate_event(event)
++        # Validate on independent replay before committing durable state.
++        probe=RewardHistory(self.path,self.run_id,self.policy['lambda']);probe._apply(event)
++        atomic(self.path,b''.join(canonical(e)+b'\n' for e in self.events+[event]))
++        self._apply(event);self.events.append(event)
++
++    def preview(self,action):
++        return components(self.visits.get(action.semantic_context_signature,0),[],self.seen,self.policy['lambda'])['exploration_reward']
++
++    def begin(self,action,decision):
++        if action.action_id in self.attempted:raise ValueError('ACTION_ALREADY_ATTEMPTED')
++        self._append('BEGIN',dict(action=action.to_dict(),decision=decision,prior_context_visit_count=self.visits.get(action.semantic_context_signature,0),exploration_preview=self.preview(action)))
++
++    def _record(self,action,round_id,feedback,reference,review):
++        valid,sigs,reasons=qualify(feedback,action,self.run_id,review)
++        r=dict(schema_version='reward-record-v1',reward_policy_version=self.policy['version'],run_id=self.run_id,round_id=round_id,
++            action_id=action.action_id,seed_id=action.seed_id,mr_id=action.mr_id,semantic_context_signature=action.semantic_context_signature,
++            feedback_reference=reference,reward_eligible=valid,reward_ineligible_reason=None if valid else reasons,
++            prior_context_visit_count=self.visits.get(action.semantic_context_signature,0),evidence_kind='ONLINE_REAL',qualification_notes=reasons,**{'lambda':self.policy['lambda']})
++        if valid:r.update(components(r['prior_context_visit_count'],sigs,self.seen,self.policy['lambda']))
++        else:r.update(defect_reward=None,exploration_reward=None,joint_reward=None,eligible_anomaly_signatures=[],new_anomaly_signatures=[],repeated_anomaly_signatures=[])
++        r['updated_context_visit_count']=r['prior_context_visit_count']+int(valid)
++        return r
++
++    def consume(self,action,path,review=None):
++        if action.action_id not in self.attempted:raise ValueError('ACTION_NOT_ATTEMPTED')
++        if action.action_id in self.consumed:raise ValueError('FEEDBACK_ALREADY_CONSUMED')
++        path=Path(path).resolve();feedback=json.loads(path.read_text());review=review or {}
++        round_id=self.attempted[action.action_id]['decision']['round_id']
++        record=self._record(action,round_id,feedback,str(path),review)
++        evidence={}
++        if record['reward_eligible']:
++            refs=feedback['evidence_references'];oracle=Path(refs['oracle']);w=json.loads(oracle.read_text())
++            if digest(oracle.read_bytes())!=refs['oracle_sha256'] or digest(Path(refs['p1']).read_bytes())!=refs['p1_sha256'] or not checked_oracle(action,w):raise ValueError('REWARD_ORACLE_CHECK_FAILED')
++            for artifact in [oracle,Path(refs['p1']),path.parent/'oracle_before_compilation.json',path.parent/'compilation.json',*[Path(p) for p in refs['raw_outputs'].values()]]:
++                evidence[str(artifact.resolve())]=digest(artifact.read_bytes())
++        self._append('COMPLETE',dict(action_id=action.action_id,feedback_reference=str(path),feedback_sha256=digest(path.read_bytes()),review=review,reward=record,evidence_hashes=evidence))
++        return record
++
++    def _apply(self,event):
++        p=event['payload']
++        if event['kind']=='BEGIN':
++            action=CandidateAction(**p['action'])
++            if action.action_id in self.attempted or p['prior_context_visit_count']!=self.visits.get(action.semantic_context_signature,0) or p['exploration_preview']!=self.preview(action):raise ValueError('INVALID_BEGIN')
++            self.attempted[action.action_id]=p
++        elif event['kind']=='COMPLETE':
++            aid=p['action_id']
++            if aid not in self.attempted or aid in self.consumed:raise ValueError('DUPLICATE_OR_UNATTEMPTED_COMPLETION')
++            path=Path(p['feedback_reference'])
++            if digest(path.read_bytes())!=p['feedback_sha256']:raise ValueError('FEEDBACK_BYTES_CHANGED')
++            for ref,sha in p['evidence_hashes'].items():
++                if digest(Path(ref).read_bytes())!=sha:raise ValueError('EXECUTION_EVIDENCE_CHANGED')
++            f=json.loads(path.read_text());action=CandidateAction(**self.attempted[aid]['action'])
++            actual=self._record(action,self.attempted[aid]['decision']['round_id'],f,str(path),p['review'])
++            if actual!=p['reward']:raise ValueError('NONDETERMINISTIC_REWARD_REPLAY')
++            self.consumed.add(aid);self.records.append(actual)
++            if f['generation_status']=='GENERATED' and f['execution_valid']:self.succeeded.add(aid)
++            if actual['reward_eligible']:
++                self.visits[action.semantic_context_signature]=actual['updated_context_visit_count'];self.seen.update(actual['eligible_anomaly_signatures'])
++            else:self.failures[aid]=actual['reward_ineligible_reason']
++        else:raise ValueError('UNKNOWN_JOURNAL_EVENT')
++
++    def snapshot(self):
++        return dict(run_id=self.run_id,policy=self.policy,attempted_actions=sorted(self.attempted),succeeded_actions=sorted(self.succeeded),consumed_actions=sorted(self.consumed),
++            valid_context_visits=dict(sorted(self.visits.items())),trusted_anomaly_patterns=sorted(self.seen),failures=self.failures,
++            pending_actions=sorted(set(self.attempted)-self.consumed),last_event_hash=self.events[-1]['event_hash'] if self.events else None)
++
++
++def preview_exploration_reward(action,history):return history.preview(action)
+diff --git a/second_point/src/edgm_second/random_baseline.py b/second_point/src/edgm_second/random_baseline.py
+new file mode 100644
+index 0000000..2dd6a36
+--- /dev/null
++++ b/second_point/src/edgm_second/random_baseline.py
+@@ -0,0 +1,157 @@
++"""Uniform-without-replacement sequential online driver; no learned policy.
++
++Decision is durable before online(); completed feedback is consumed once.
++Resume replays RNG decisions, validates manifests and resumes pending evidence.
++"""
++import fcntl
++import json
++import random
++from pathlib import Path
++import time
++import uuid
++from collections import Counter
++from typing import Protocol
++from .context_run import ROOT,POOL,write
++from .source_edit import digest
++from .unified_contract import CandidateAction
++from .unified_execution import online
++from .reward_history import RewardHistory,atomic,canonical
++from .joint_reward import policy
++from .environment import inspect_environment,load_config
++
++
++class SelectionStrategy(Protocol):
++    name: str
++    def choose(self,available): ...
++    def snapshot(self): ...
++    def observe(self,reward): ...
++
++
++class UniformRandom:
++    name='uniform-without-replacement-v1'
++    def __init__(self,seed):self.rng=random.Random(seed)
++    def choose(self,available):
++        if not available:raise ValueError('NO_AVAILABLE_ACTION')
++        return available[self.rng.randrange(len(available))]
++    def snapshot(self):return self.rng.getstate()
++    def observe(self,reward):pass  # No model or reward-based ordering in Random.
++
++
++def state_hash(strategy):return digest(canonical(strategy.snapshot()))
++
++
++def stats(values):
++    return dict(count=len(values),min=min(values) if values else None,max=max(values) if values else None,
++        mean=sum(values)/len(values) if values else None,sum=sum(values),distribution=dict(Counter(str(x) for x in values)))
++
++
++def export(root,history,actions):
++    records=history.records;decisions=[e['payload']['decision'] for e in history.events if e['kind']=='BEGIN']
++    feedback=[json.loads(Path(r['feedback_reference']).read_text()) for r in records]
++    for name,rows in [('decisions',decisions),('test_feedback',feedback),('rewards',records)]:
++        atomic(root/(name+'.jsonl'),b''.join(canonical(x)+b'\n' for x in rows))
++    write(root/'final_history.json',history.snapshot());valid=[r for r in records if r['reward_eligible']]
++    lookup={a.action_id:a for a in actions};chosen=[lookup[r['action_id']] for r in records];totals=dict(defect_reward=0.,exploration_reward=0.,joint_reward=0.);curve=[]
++    for r in records:
++        if r['reward_eligible']:
++            for k in totals:totals[k]+=r[k]
++        curve.append(dict(round_id=r['round_id'],action_id=r['action_id'],reward_eligible=r['reward_eligible'],**{k:r[k] for k in totals},cumulative=dict(totals)))
++    atomic(root/'curves.jsonl',b''.join(canonical(r)+b'\n' for r in curve))
++    result=dict(run_id=history.run_id,purpose='ONLINE_REAL engineering repeats of previously tested inputs; not new-input defect-discovery experiment',
++        attempted_actions=len(history.attempted),completed_actions=len(records),distinct_completed_actions=len({r['action_id'] for r in records}),
++        reward_eligible_actions=len(valid),ineligible_actions=history.failures,original_seeds=len({a.seed_id for a in chosen}),
++        mr_distribution=dict(Counter(a.mr_id for a in chosen)),family_distribution=dict(Counter(a.enrichment_family for a in chosen)),
++        distinct_semantic_contexts=len(history.visits),trusted_anomaly_patterns=len(history.seen),confirmed_defects=0,
++        defect_reward=stats([r['defect_reward'] for r in valid]),exploration_reward=stats([r['exploration_reward'] for r in valid]),joint_reward=stats([r['joint_reward'] for r in valid]),
++        cumulative=totals,anomaly_records=sum(len(f['anomaly_records']) for f in feedback),
++        exploration_only=all(r['defect_reward']==0 for r in valid),internal_reproduction_rounds_count_as_learning_rounds=False)
++    write(root/'summary.json',result);return result
++
++
++def failed_feedback(action,run_id,reason):
++    return dict(schema_version='test-feedback-v1',run_id=run_id,evidence_kind='ONLINE_REAL',action_id=action.action_id,
++        seed_id=action.seed_id,p0_id=action.p0_id,mr_id=action.mr_id,semantic_context_signature=action.semantic_context_signature,
++        generation_status=reason,oracle_valid=False,execution_valid=False,reward_eligible=False,reward_ineligible_reason=[reason],
++        compiler_observations={},anomaly_records=[],anomaly_signatures=[])
++
++
++def run(root,budget=100,seed=20261130,weight=.8,strategy_factory=UniformRandom,pool_path=None):
++    root=Path(root).resolve();root.mkdir(parents=True,exist_ok=True)
++    with (root/'.writer.lock').open('a') as lock:
++        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        return _run(root,budget,seed,weight,strategy_factory,Path(pool_path or POOL))
++
++
++def _run(root,budget,seed,weight,strategy_factory,pool_path):
++    policy(weight)
++    raw=json.loads(pool_path.read_text())['valid_candidates'];actions=[CandidateAction.from_record(a) for a in raw]
++    if len({a.action_id for a in actions})!=len(actions):raise ValueError('DUPLICATE_POOL_IDENTITY')
++    if not isinstance(budget,int) or isinstance(budget,bool) or not 0<budget<=len(actions):raise ValueError('INVALID_BUDGET')
++    feature_root=root.parent;feature_path=feature_root/'feature_vectors.jsonl';schema=feature_root/'feature_schema.json'
++    features={r['action_id']:r for r in map(json.loads,feature_path.read_text().splitlines())}
++    if set(features)!={a.action_id for a in actions}:raise ValueError('COMPLETE_PREDECISION_FEATURES_REQUIRED')
++    boundary=json.loads((feature_root/'feature_predecision_boundary.json').read_text())
++    if boundary['vectors_sha256']!=digest(feature_path.read_bytes()) or boundary['schema_sha256']!=digest(schema.read_bytes()) or boundary['pool_sha256']!=digest(pool_path.read_bytes()):raise ValueError('FEATURE_BOUNDARY_HASH_CHANGED')
++    for a in actions:
++        f=features[a.action_id]
++        if (f['p0_id'],f['seed_id'],f['semantic_context_signature'])!=(a.p0_id,a.seed_id,a.semantic_context_signature):raise ValueError('FEATURE_ACTION_BINDING')
++    settings=dict(seed=seed,budget=budget,**{'lambda':weight},strategy=strategy_factory.name,pool_sha256=digest(pool_path.read_bytes()),
++        pool_size=len(actions),feature_vectors_sha256=digest(feature_path.read_bytes()),feature_schema_sha256=digest(schema.read_bytes()))
++    manifest_path=root/'manifest.json'
++    if manifest_path.exists():
++        manifest=json.loads(manifest_path.read_text())
++        if manifest['settings']!=settings:raise ValueError('RESUME_CONFIG_CHANGED')
++        env=json.loads((root/'environment.json').read_text())
++        if boundary['completed_ns']>=manifest['created_ns']:raise ValueError('FEATURES_AFTER_RUN_CREATION')
++    else:
++        manifest=dict(run_id='stage4-random-'+uuid.uuid4().hex,created_ns=time.time_ns(),settings=settings,purpose='engineering repetition only',initial_history='empty',feature_boundary_sha256=digest((feature_root/'feature_predecision_boundary.json').read_bytes()))
++        if boundary['completed_ns']>=manifest['created_ns']:raise ValueError('FEATURES_AFTER_RUN_CREATION')
++        env=inspect_environment(load_config())
++        if not env['ready']:raise ValueError('PINNED_ENVIRONMENT_NOT_READY')
++        write(root/'environment.json',env);write(manifest_path,manifest)
++    profile=json.loads((ROOT/'evidence/stage2g/integer_profile.json').read_text())
++    history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight);strategy=strategy_factory(seed);remaining=list(actions)
++    # Reconstruct the exact RNG sequence. Only the known pool order and seed are used.
++    for event in history.events:
++        if event['kind']=='COMPLETE':
++            strategy.observe(event['payload']['reward']);continue
++        decision=event['payload']['decision'];before=state_hash(strategy);selected=strategy.choose(remaining)
++        if decision['action_id']!=selected.action_id or decision['rng_state_before_sha256']!=before or decision['available_count']!=len(remaining) or decision['selection_probability']!=1/len(remaining):raise ValueError('RNG_REPLAY_MISMATCH')
++        remaining.remove(selected)
++    for round_id in range(1,budget+1):
++        aid=next((aid for aid,p in history.attempted.items() if p['decision']['round_id']==round_id),None)
++        if aid:
++            action=next(a for a in actions if a.action_id==aid)
++            if aid in history.consumed:continue
++            decision=history.attempted[aid]['decision']
++        else:
++            before=state_hash(strategy);action=strategy.choose(remaining)
++            decision=dict(round_id=round_id,action_id=action.action_id,pool_sha256=settings['pool_sha256'],available_count=len(remaining),selection_probability=1/len(remaining),
++                rng_state_before_sha256=before,rng_state_after_sha256=state_hash(strategy),feature_reference=str(feature_path),feature_vector_sha256=digest(canonical(features[action.action_id]['vector'])),
++                prior_valid_context_visits=history.visits.get(action.semantic_context_signature,0),exploration_preview=history.preview(action),trusted_patterns_before=sorted(history.seen))
++            history.begin(action,decision);remaining.remove(action)
++        folder=root/f'round_{round_id:03}';folder.mkdir(exist_ok=True)
++        decision_path=folder/'decision.json'
++        if decision_path.exists():
++            if json.loads(decision_path.read_text())!=decision:raise ValueError('DECISION_ARTIFACT_CHANGED')
++        else:write(decision_path,decision)
++        execution=folder/'execution';feedback_path=execution/'TestFeedback.json'
++        if not execution.exists():
++            try:online(action,execution,env,profile,manifest['run_id'],history=None)
++            except Exception as exc:
++                execution.mkdir(exist_ok=True)
++                (execution/'execution_exception.txt').write_text(f'{type(exc).__name__}: {exc}\n')
++                if not feedback_path.exists():write(feedback_path,failed_feedback(action,manifest['run_id'],'EXECUTION_EXCEPTION'))
++        elif not feedback_path.exists():
++            # Preserve partial evidence. Never silently retry an interrupted learning action.
++            write(feedback_path,failed_feedback(action,manifest['run_id'],'INTERRUPTED_EXECUTION'))
++        reward=history.consume(action,feedback_path)
++        strategy.observe(reward)
++        export(root,history,actions)
++        print(json.dumps(dict(round_id=round_id,action_id=action.action_id,reward_eligible=reward['reward_eligible'],D=reward['defect_reward'],E=reward['exploration_reward'],R=reward['joint_reward'])),flush=True)
++    return export(root,history,actions)
++
++if __name__=='__main__':
++    import argparse
++    parser=argparse.ArgumentParser();parser.add_argument('--root',required=True);parser.add_argument('--pool',default=None,help='future CandidateAction record pool; default frozen Stage2H pool');parser.add_argument('--budget',type=int,default=100);parser.add_argument('--seed',type=int,default=20261130);parser.add_argument('--weight',type=float,default=.8)
++    args=parser.parse_args();run(args.root,args.budget,args.seed,args.weight,pool_path=args.pool)
+diff --git a/second_point/src/edgm_second/stage4_audit.py b/second_point/src/edgm_second/stage4_audit.py
+new file mode 100644
+index 0000000..f5b2c56
+--- /dev/null
++++ b/second_point/src/edgm_second/stage4_audit.py
+@@ -0,0 +1,71 @@
++"""Read-only artifact/identity audit and post-extraction decision boundary."""
++import json
++from pathlib import Path
++import time
++from concurrent.futures import ThreadPoolExecutor
++from .context_run import ROOT,POOL,write
++from .context_features import FeatureEncoder
++from .source_edit import digest
++from .unified_contract import CandidateAction
++from .unified_execution import checked_oracle,inspect_process
++from .reward_history import RewardHistory
++from .random_baseline import UniformRandom,state_hash
++
++
++def seal(root):
++    root=Path(root);rows=[json.loads(line) for line in (root/'feature_vectors.jsonl').read_text().splitlines()]
++    pool=json.loads(POOL.read_text())['valid_candidates']
++    if [r['action_id'] for r in rows]!=[a['candidate_id'] for a in pool]:raise ValueError('FEATURE_POOL_ORDER')
++    for row in rows:
++        if FeatureEncoder().encode(row['facts'])!=row['vector']:raise ValueError('VECTOR_REENCODING')
++    write(root/'feature_predecision_boundary.json',dict(completed_ns=time.time_ns(),pool_sha256=digest(POOL.read_bytes()),vectors_sha256=digest((root/'feature_vectors.jsonl').read_bytes()),schema_sha256=digest((root/'feature_schema.json').read_bytes()),all_features_complete_before_online=True))
++
++
++def audit(root):
++    root=Path(root);repo=ROOT.parent;before=json.loads((root/'before_hashes.json').read_text())
++    expected={str(repo/k):v for k,v in before['files'].items()};expected.update(before['seeds']);expected.update(json.loads((root/'protected_environment.json').read_text()))
++    archives=json.loads((ROOT/'evidence/archive_manifest.json').read_text())['files']
++    for item in archives:expected[str((ROOT/item['original']).resolve())]=item['original_sha256']
++    historical=json.loads((ROOT/'evidence/stage3/historical_defect_index.json').read_text())['protected_file_hashes']
++    expected.update(historical)
++    def check(item):
++        name,sha=item;p=Path(name);now=digest(p.read_bytes()) if p.is_file() else None
++        return None if now==sha else dict(path=name,before=sha,after=now)
++    with ThreadPoolExecutor(max_workers=8) as ex:changes=[c for c in ex.map(check,expected.items()) if c]
++    write(root/'readonly_check.json',dict(protected_files=len(expected),original_seeds=len(before['seeds']),archived_originals=len(archives),indexed_untracked_historical_files=len(historical),changes=changes,passed=not changes,scope='all initially tracked files including preexisting deletions, original 50 sources, compiler executables/Python/binding/libclang/runtime files; existing archived JSON verified against immutable archive manifest, indexed historical files against Stage3 stored hashes; new Stage4 files excluded'))
++    manifest=json.loads((root/'random_baseline/manifest.json').read_text());h=RewardHistory(root/'random_baseline/journal.jsonl',manifest['run_id'],manifest['settings']['lambda'])
++    pool=[CandidateAction.from_record(r) for r in json.loads(POOL.read_text())['valid_candidates']];byid={a.action_id:a for a in pool};remaining=list(pool);strategy=UniformRandom(manifest['settings']['seed']);rounds=[]
++    boundary=json.loads((root/'feature_predecision_boundary.json').read_text())
++    if boundary['completed_ns']>=manifest['created_ns']:raise ValueError('FEATURES_NOT_COMPLETE_BEFORE_RUN')
++    for event in h.events:
++        if event['kind']!='BEGIN':continue
++        d=event['payload']['decision'];before_hash=state_hash(strategy);a=strategy.choose(remaining)
++        if a.action_id!=d['action_id'] or d['selection_probability']!=1/len(remaining) or before_hash!=d['rng_state_before_sha256']:raise ValueError('NONUNIFORM_SELECTION_REPLAY')
++        remaining.remove(a)
++    for record in h.records:
++        f=json.loads(Path(record['feedback_reference']).read_text());refs=f.get('evidence_references',{});p=Path(record['feedback_reference']).parent
++        if record['reward_eligible']:
++            w=json.loads(Path(refs['oracle']).read_text());assert checked_oracle(byid[record['action_id']],w)
++            barrier=json.loads((p/'oracle_before_compilation.json').read_text());assert barrier['persisted_before_P1_compilation'] and barrier['oracle_sha256']==digest(Path(refs['oracle']).read_bytes())
++            comp=json.loads((p/'compilation.json').read_text());admission=json.loads((p/'P0_validation.json').read_text())
++            env=json.loads((root/'random_baseline/environment.json').read_text())
++            _,observations,comparisons=inspect_process(byid[record['action_id']],w,comp,env,refs['raw_outputs'])
++            for name in comp:
++                assert observations[name]==f['compiler_observations'][name]['parsed'] and comparisons[name]==f['compiler_observations'][name]['comparison']
++            for name,process in comp.items():
++                assert process['command'][1:5]==['-std=c11','-fsyntax-only','-w','-I']
++                assert process['stderr']==(p/f'{name}.stderr.txt').read_text()
++                assert admission['checks'][name]['returncode']==0
++            assert record['exploration_reward']==event_preview(h,record['action_id'])
++            rounds.append(dict(action_id=record['action_id'],oracle_valid=True,oracle_barrier_hash_valid=True,p0_dual_returncode_zero=True,raw_stderr_matches=True,structured_diagnostics_reparsed=True,feedback_sha256=digest(Path(record['feedback_reference']).read_bytes()),observations={c:dict(status=o['comparison']['status'],target_errors=len(o['comparison']['matches'])) for c,o in f['compiler_observations'].items()}))
++        else:rounds.append(dict(action_id=record['action_id'],reward_eligible=False,reason=record['reward_ineligible_reason']))
++    write(root/'online_artifact_audit.json',dict(run_id=h.run_id,rounds=rounds,uniform_sequence_replayed=True,history_replayed=True,features_before_run=True))
++    if changes:raise ValueError('READONLY_PROTECTION_FAILED')
++    print(json.dumps(dict(readonly=True,protected_files=len(expected),online_rounds=len(rounds))))
++
++
++def event_preview(history,aid):return next(e['payload']['exploration_preview'] for e in history.events if e['kind']=='BEGIN' and e['payload']['action']['action_id']==aid)
++
++if __name__=='__main__':
++    import sys
++    (seal if sys.argv[1]=='seal' else audit)(sys.argv[2])
+diff --git a/second_point/tests/test_stage4_context_reward.py b/second_point/tests/test_stage4_context_reward.py
+new file mode 100644
+index 0000000..491123c
+--- /dev/null
++++ b/second_point/tests/test_stage4_context_reward.py
+@@ -0,0 +1,230 @@
++import copy
++import json
++import math
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++from dataclasses import replace
++from edgm_second.environment import PROJECT
++from edgm_second.context_features import FeatureEncoder,extract,group_operator
++from edgm_second.context_run import analyze
++from edgm_second.joint_reward import RewardLogicHarness,components,policy,qualify
++from edgm_second.reward_history import RewardHistory,preview_exploration_reward
++from edgm_second.random_baseline import UniformRandom,state_hash
++from edgm_second.unified_contract import CandidateAction
++from edgm_second.unified_execution import online
++from edgm_second.active_enrichment import enumerate_positions
++from edgm_second.aggregate_enrichment import plan
++from edgm_second.mr_member_const_aggregate_write import scan
++from edgm_second.source_edit import digest
++
++
++class ContextRewardTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.tmp=tempfile.TemporaryDirectory(dir=PROJECT);cls.root=Path(cls.tmp.name)
++        cls.env=json.loads((PROJECT/'evidence/stage3/environment.json').read_text());cls.actions=[];cls.feedback=[]
++        for name in ('A','B','Invalid'):
++            folder=cls.root/name;folder.mkdir();s=folder/(name+'.c');s.write_text('int f(int x){if(x>0)return x+1;return 0;}')
++            ctx,positions,_=enumerate_positions(s,cls.env['runtime']['path']);r,data=plan(ctx,positions[0],'aggregate_direct')
++            p0=folder/'P0.c';p0.write_bytes(data);(folder/'enrichment.json').write_text(json.dumps(r))
++            (folder/'formal_scan.json').write_text(json.dumps(scan(p0,cls.env['runtime']['path'])))
++            action=CandidateAction.from_record(dict(seed_id=name,candidate_id=name,P0_id=digest(data),mr_id=r['mr_id'],position_id=r['position']['position_id'],enrichment_family='aggregate_direct',semantic_context_signature=r['semantic_context_signature'],directory=str(folder),p0_file=str(p0)))
++            cls.actions.append(action)
++            if name=='Invalid':p0.unlink()
++            f=online(action,folder/'execution',cls.env,{},'stage4-unit-real')
++            cls.feedback.append(folder/'execution'/'TestFeedback.json')
++        cls.a,cls.b,cls.invalid=cls.actions
++
++    @classmethod
++    def tearDownClass(cls):cls.tmp.cleanup()
++
++    def history(self,name='history',run='stage4-unit-real',weight=.8):return RewardHistory(self.root/(self.id().split('.')[-1]+name+'.jsonl'),run,weight)
++
++    def test_encoder_fixed_finite_unknown_missing(self):
++        e=FeatureEncoder();v=e.encode({'mr_id':'FUTURE'})
++        self.assertEqual(len(v),44);self.assertEqual(v,e.encode({'mr_id':'FUTURE'}))
++        for i,d in enumerate(e.dimensions):
++            if d['name']=='mr_id=UNKNOWN':self.assertEqual(v[i],1)
++            if d['name']=='original_ast_depth:missing':self.assertEqual(v[i],1)
++        self.assertTrue(all(math.isfinite(x) for x in v));json.dumps(e.schema())
++
++    def test_numeric_caps_and_bad_inputs(self):
++        e=FeatureEncoder();v=e.encode({'original_ast_depth':1000});i=next(i for i,d in enumerate(e.dimensions) if d['name']=='original_ast_depth');self.assertEqual(v[i],1)
++        for value in (float('nan'),float('inf'),-1,True,'1'):
++            with self.assertRaises(ValueError):e.encode({'original_ast_depth':value})
++        with self.assertRaises(ValueError):e.encode({'in_if_condition':1})
++
++    def test_extension_explicit_schema_no_unused_dimensions(self):
++        e=FeatureEncoder();v=e.encode({});self.assertEqual(len(e.append_block(v,[.3],declared_dimension=1,block_schema='llm-future-v1')['vector']),45)
++        with self.assertRaises(ValueError):e.append_block(v,[],declared_dimension=1,block_schema='x')
++        with self.assertRaises(ValueError):e.append_block(v,[float('nan')],declared_dimension=1,block_schema='x')
++
++    def test_real_ast_predecision_no_compiler_p1_or_feedback_reads(self):
++        original=Path.read_bytes;original_text=Path.read_text;reads=[]
++        def guard_bytes(path,*args,**kwargs):
++            self.assertNotIn(path.name,('P1.c','Oracle.json','TestFeedback.json','compilation.json'));reads.append(str(path));return original(path,*args,**kwargs)
++        def guard_text(path,*args,**kwargs):
++            self.assertNotIn(path.name,('P1.c','Oracle.json','TestFeedback.json','compilation.json'));return original_text(path,*args,**kwargs)
++        with patch('subprocess.run',side_effect=AssertionError('compiler forbidden')),patch.object(Path,'read_bytes',guard_bytes),patch.object(Path,'read_text',guard_text):
++            a=extract(self.a,self.env['runtime']['path']);b=extract(self.a,self.env['runtime']['path'])
++        self.assertEqual(a,b);self.assertEqual(a['facts']['target_count'],1);self.assertEqual(a['raw_facts']['runtime_semantic_path_length'],None)
++        self.assertNotIn(self.a.action_id,FeatureEncoder().schema()['excluded'])
++        self.assertTrue(reads)
++
++    def test_ast_id_not_encoded_and_mapping_tamper_rejected(self):
++        a=extract(self.a,self.env['runtime']['path']);b=extract(self.b,self.env['runtime']['path']);self.assertEqual(a['vector'],b['vector'])
++        with self.assertRaises(ValueError):extract(replace(self.a,semantic_context_signature='wrong'),self.env['runtime']['path'])
++        result=analyze([a,b]);self.assertEqual(result['unique_vectors_without_mr_family'],1)
++
++    def test_frozen_pool_five_family_real_ast_smoke(self):
++        rows=json.loads((PROJECT/'evidence/stage2h/combined_candidate_pool.json').read_text())['valid_candidates']
++        self.assertEqual(len(rows),398);families=list(dict.fromkeys(r['enrichment_family'] for r in rows));self.assertEqual(len(families),5)
++        saved=PROJECT/'evidence/stage4/feature_vectors.jsonl'
++        cached={r['action_id']:r for r in map(json.loads,saved.read_text().splitlines())} if saved.exists() else {}
++        for family in families:
++            action=CandidateAction.from_record(next(r for r in rows if r['enrichment_family']==family))
++            with patch('subprocess.run',side_effect=AssertionError('feature compiler forbidden')):r=extract(action,self.env['runtime']['path'])
++            self.assertEqual(len(r['vector']),44);self.assertTrue(r['evidence']['decision_time_only'])
++            if action.action_id in cached:self.assertEqual(r,cached[action.action_id])
++        if cached:
++            self.assertEqual(len(cached),398)
++            for r in cached.values():self.assertEqual(r['vector'],FeatureEncoder().encode(r['facts']))
++
++    def test_operator_groups(self):
++        self.assertEqual(group_operator('<<'),'bitwise');self.assertEqual(group_operator('=='),'comparison');self.assertEqual(group_operator('future'),'OTHER')
++
++    def test_logic_normal_new_repeated_multi_cap(self):
++        h=RewardLogicHarness();self.assertEqual(h.consume('z')['defect_reward'],0)
++        self.assertEqual(h.consume('z',['a'])['defect_reward'],1)
++        self.assertEqual(h.consume('z',['a'])['defect_reward'],.2)
++        self.assertEqual(h.consume('z',['a','b','c'])['defect_reward'],1)
++        self.assertEqual(h.evidence_kind,'REWARD_LOGIC_FIXTURE')
++
++    def test_exploration_numeric_examples_and_monotonic(self):
++        expected={0:1,1:1/math.sqrt(2),3:.5,15:.25,99:.1}
++        for count,value in expected.items():self.assertAlmostEqual(components(count,[],set())['exploration_reward'],value)
++        es=[components(i,[],set())['exploration_reward'] for i in range(100)]
++        self.assertTrue(all(a>b for a,b in zip(es,es[1:])))
++
++    def test_invalid_logic_no_counts_or_rewards(self):
++        h=RewardLogicHarness();r=h.consume('z',['new'],valid=False)
++        self.assertIsNone(r['joint_reward']);self.assertEqual(h.visits,{});self.assertEqual(h.seen,set())
++
++    def test_lambda_endpoints_and_invalid_parameters(self):
++        self.assertEqual(components(3,['new'],set(),0)['joint_reward'],.5)
++        self.assertEqual(components(3,['new'],set(),1)['joint_reward'],1)
++        for w in (-1,1.1,True,None,'0.8',float('nan'),float('inf')):
++            with self.assertRaises(ValueError):policy(w)
++        for n in (-1,True,1.5):
++            with self.assertRaises(ValueError):components(n,[],set())
++
++    def test_new_before_history_append_run_isolation(self):
++        h=RewardLogicHarness();h2=RewardLogicHarness()
++        self.assertEqual(h.consume('z',['a'])['new_anomaly_signatures'],['a'])
++        self.assertEqual(h.consume('z',['a'])['repeated_anomaly_signatures'],['a'])
++        self.assertEqual(h2.consume('z',['a'])['defect_reward'],1)
++
++    def test_real_normal_preview_shared_signature_and_once_only(self):
++        h=self.history();self.assertEqual(self.a.semantic_context_signature,self.b.semantic_context_signature)
++        for index,action in enumerate((self.a,self.b)):
++            preview=preview_exploration_reward(action,h);h.begin(action,dict(round_id=index+1));r=h.consume(action,self.feedback[index]);self.assertTrue(r['reward_eligible']);self.assertEqual(r['exploration_reward'],preview);self.assertEqual(r['defect_reward'],0);self.assertEqual(r['prior_context_visit_count'],index)
++        self.assertEqual(len(h.seen),0);self.assertEqual(h.visits[self.a.semantic_context_signature],2)
++        with self.assertRaises(ValueError):h.consume(self.b,self.feedback[1])
++        with self.assertRaises(ValueError):h.begin(self.a,dict(round_id=3))
++
++    def test_actual_generation_failure_attempt_retained_null_reward(self):
++        h=self.history();h.begin(self.invalid,dict(round_id=1));r=h.consume(self.invalid,self.feedback[2])
++        self.assertFalse(r['reward_eligible']);self.assertIsNone(r['defect_reward']);self.assertIsNone(r['exploration_reward']);self.assertIsNone(r['joint_reward']);self.assertFalse(h.visits);self.assertIn(self.invalid.action_id,h.failures)
++        self.assertIn(self.invalid.action_id,h.consumed);self.assertNotIn(self.invalid.action_id,h.succeeded)
++
++    def test_historical_and_stage3_synthetic_never_contaminate_history(self):
++        rows=[json.loads(line) for line in (PROJECT/'evidence/stage3/test_feedback.jsonl').read_text().splitlines()]
++        for kind in ('HISTORICAL_REPLAY','SYNTHETIC_FIXTURE'):
++            row=next(r for r in rows if r['evidence_kind']==kind)
++            with self.assertRaisesRegex(ValueError,'ONLINE_REAL'):qualify(row,self.a,'stage4-unit-real')
++        h=self.history();h.begin(self.a,dict(round_id=1));original=h.snapshot();f=self.root/'historical-rejection.json';f.write_text(json.dumps(next(r for r in rows if r['evidence_kind']=='HISTORICAL_REPLAY')))
++        with self.assertRaises(ValueError):h.consume(self.a,f)
++        self.assertEqual(h.snapshot(),original)
++
++    def test_run_identity_and_weight_resume_rejected(self):
++        h=self.history();h.begin(self.a,dict(round_id=1))
++        with self.assertRaises(ValueError):RewardHistory(h.path,'another-run')
++        with self.assertRaises(ValueError):RewardHistory(h.path,h.run_id,.5)
++        other=self.history('other',run='other');other.begin(self.a,dict(round_id=1))
++        with self.assertRaises(ValueError):other.consume(self.a,self.feedback[0])
++
++    def test_pending_and_completed_recovery_no_duplicate_rewards(self):
++        h=self.history();h.begin(self.a,dict(round_id=1));restored=RewardHistory(h.path,h.run_id)
++        self.assertEqual(restored.snapshot(),h.snapshot());self.assertIn(self.a.action_id,restored.snapshot()['pending_actions'])
++        r=restored.consume(self.a,self.feedback[0]);again=RewardHistory(h.path,h.run_id)
++        self.assertEqual(restored.snapshot(),again.snapshot());self.assertEqual(again.records,[r])
++        with self.assertRaises(ValueError):again.consume(self.a,self.feedback[0])
++
++    def test_journal_tamper_and_feedback_change_detected(self):
++        h=self.history();h.begin(self.a,dict(round_id=1));h.consume(self.a,self.feedback[0]);original=h.path.read_bytes()
++        data=h.path.read_text().replace('"round_id":1','"round_id":9');h.path.write_text(data)
++        with self.assertRaises(ValueError):RewardHistory(h.path,h.run_id)
++        h.path.write_bytes(original);feedback=self.feedback[0];saved=feedback.read_bytes()
++        try:
++            feedback.write_bytes(saved+b' ')
++            with self.assertRaises(ValueError):RewardHistory(h.path,h.run_id)
++        finally:feedback.write_bytes(saved)
++
++    def test_unreviewed_real_or_contract_only_never_gets_D(self):
++        # Test only the conservative gate using separately typed logic fixtures;
++        # existing synthetic TestFeedback remains synthetic and is rejected above.
++        from edgm_second.joint_reward import VERSION
++        self.assertEqual(VERSION,'joint-reward-v1')
++        f=json.loads(self.feedback[0].read_text());self.assertTrue(qualify(f,self.a,'stage4-unit-real')[0]);self.assertFalse(qualify(f,self.a,'stage4-unit-real')[1])
++        p=policy();self.assertIn('contract-only location/partial coverage differences',p['excluded'])
++
++    def test_explicit_policy_fixture_gate_requires_substantive_review(self):
++        from edgm_second.joint_reward import assess_anomaly
++        anomaly=dict(evidence_status='REWARD_LOGIC_FIXTURE',reproduction_status='STABLE_THREE_OBSERVATIONS',review_status='REPRODUCIBLE_CANDIDATE',signature=dict(signature='fixture-pattern'),anomaly_types=['TARGET_LOCATION_MISMATCH'])
++        basis_path=self.root/'fixture-semantic-review.txt';basis_path.write_text('Artificial qualification-policy branch; NOT real compiler evidence.')
++        basis=dict(reviewed=True,substantive_semantic_anomaly=True,strict_contract_only=False,analyst='fixture',analysis='fictional policy input only',evidence_reference=str(basis_path),evidence_sha256=digest(basis_path.read_bytes()),anomaly_signature='fixture-pattern')
++        self.assertIsNotNone(assess_anomaly(anomaly,basis))
++        self.assertIsNone(assess_anomaly(anomaly,basis,expected_kind='REWARD_LOGIC_FIXTURE'))
++        for changed in ({},{**basis,'strict_contract_only':True},{**basis,'substantive_semantic_anomaly':False},{**basis,'evidence_sha256':'bad'},{**basis,'anomaly_signature':'other'}):
++            self.assertIsNotNone(assess_anomaly(anomaly,changed,expected_kind='REWARD_LOGIC_FIXTURE'))
++        for changed in ({**anomaly,'reproduction_status':'UNSTABLE'},{**anomaly,'review_status':'TOOL_OR_ORACLE_ISSUE'},{**anomaly,'anomaly_types':['COMPILER_CRASH']}):
++            self.assertIsNotNone(assess_anomaly(changed,basis,expected_kind='REWARD_LOGIC_FIXTURE'))
++
++    def test_random_uniform_without_replacement_repeatable(self):
++        pool=list(range(398));a=UniformRandom(20261130);b=UniformRandom(20261130);selected=[]
++        for _ in range(100):
++            self.assertEqual(state_hash(a),state_hash(b));x=a.choose(pool);self.assertEqual(x,b.choose(pool));selected.append(x);pool.remove(x)
++        self.assertEqual(len(set(selected)),100)
++        with self.assertRaises(ValueError):a.choose([])
++
++    def test_actual_driver_resume_completed_and_pending_without_recompile(self):
++        from edgm_second import random_baseline as driver
++        root=self.root/(self.id().split('.')[-1]);root.mkdir();pool_path=root/'pool.json';rows=[]
++        for a in (self.a,self.b):rows.append(dict(a.candidate_identity,directory=str(Path(a.provenance_reference).parent),p0_file=a.p0_file))
++        pool_path.write_text(json.dumps(dict(valid_candidates=rows)))
++        features=[extract(a,self.env['runtime']['path']) for a in (self.a,self.b)]
++        (root/'feature_vectors.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in features));(root/'feature_schema.json').write_text(json.dumps(FeatureEncoder().schema()))
++        import time
++        (root/'feature_predecision_boundary.json').write_text(json.dumps(dict(completed_ns=time.time_ns(),pool_sha256=digest(pool_path.read_bytes()),vectors_sha256=digest((root/'feature_vectors.jsonl').read_bytes()),schema_sha256=digest((root/'feature_schema.json').read_bytes()))))
++        out=root/'random_baseline'
++        with patch.object(driver,'POOL',pool_path):
++            initial=driver.run(out,budget=1,pool_path=pool_path)
++            with patch.object(driver,'online',side_effect=AssertionError('completed must not compile twice')):self.assertEqual(driver.run(out,budget=1),initial)
++            journal=out/'journal.jsonl';lines=journal.read_text().splitlines(True);journal.write_text(lines[0])
++            with patch.object(driver,'online',side_effect=AssertionError('persisted feedback must be consumed without compile')):recovered=driver.run(out,budget=1)
++            self.assertEqual(recovered,initial)
++            self.assertEqual(len((out/'rewards.jsonl').read_text().splitlines()),1)
++            with self.assertRaises(ValueError):driver.run(out,budget=2)
++            # Simulate interruption after compilation but before TestFeedback commit.
++            journal.write_text(lines[0]);feedback=out/'round_001/execution/TestFeedback.json';feedback.unlink()
++            with patch.object(driver,'online',side_effect=AssertionError('partial execution must not be retried')):interrupted=driver.run(out,budget=1)
++            self.assertEqual(interrupted['reward_eligible_actions'],0);self.assertEqual(interrupted['attempted_actions'],1)
++            reward=json.loads((out/'rewards.jsonl').read_text());self.assertIsNone(reward['joint_reward']);self.assertFalse(json.loads((out/'final_history.json').read_text())['valid_context_visits'])
++
++    def test_real_online_no_stability_rewards_as_extra_rounds(self):
++        f=json.loads(self.feedback[0].read_text());self.assertEqual(f['reproduction_status'],'NOT_REQUIRED')
++        h=self.history();h.begin(self.a,dict(round_id=1));h.consume(self.a,self.feedback[0]);self.assertEqual(len(h.records),1);self.assertEqual(sum(h.visits.values()),1)
++
++if __name__=='__main__':unittest.main()
+diff --git a/second_point/docs/STAGE4_CONTEXT_REWARD_RANDOM_BASELINE.md b/second_point/docs/STAGE4_CONTEXT_REWARD_RANDOM_BASELINE.md
+new file mode 100644
+index 0000000..49caeb7
+--- /dev/null
++++ b/second_point/docs/STAGE4_CONTEXT_REWARD_RANDOM_BASELINE.md
+@@ -0,0 +1,220 @@
++# 阶段 4：AST 上下文、联合奖励与真实随机基线
++
++基准提交为 `1d16cd281e5965ba2518648b55bcf84469c6960b`；开始时本地与远端 main 一致。
++本阶段只新增模块、测试和本报告，冻结的三条 MR、阶段 3 检测器、既有文档和历史证据不改写。
++旧 README/设计文档中的“尚无奖励”属于阶段 3 快照，当前状态以本报告为准。
++
++## 实测结果
++
++- 全池 AST 特征 **398/398**，最终 **44 维**；0 提取失败，移除 MR/结构族后仍有 218 种向量。
++- 真实随机在线 **100 个不同动作 / 100 个有效反馈**；无效 0，覆盖 **46 个原始种子、54 个语义场景**。
++- GCC/Clang 各 100 次 P1 观测全部 NORMAL，各识别 127 / 127 个精确目标 error；100 个 P0 双编译返回码均为 0。
++- 本 100 轮共 200 次 P0 和 200 次 P1 编译，无额外稳定性复核；崩溃、超时、生成/Oracle/解析失败、额外 error 和诊断异常均为 0。
++- **D 全部为 0，可信异常模式 0，确认新缺陷 0**。累计 R 完全来自 0.2×E；不能由此声称已证明缺陷发现能力。
++- 原有 169 项 + 新增 23 项，**192/192 通过**；10699 个保护文件/路径核对无变化。
++
++| 原始奖励分量 | 最小 | 最大 | 均值 | 累积 |
++|---|---:|---:|---:|---:|
++| defect_reward | 0.000000000 | 0.000000000 | 0.000000000 | 0.000000000 |
++| exploration_reward | 0.267261242 | 1.000000000 | 0.773307549 | 77.330754945 |
++| joint_reward | 0.053452248 | 0.200000000 | 0.154661510 | 15.466150989 |
++
++MR 分布：`{"MR_MEMBER_CONST_AGGREGATE_WRITE": 36, "MR_MEMBER_BITFIELD_ADDRESSABILITY": 44, "MR_TYPEDEF_INDIRECT_STRUCT_ARG": 20}`。
++
++结构族分布：`{"aggregate_nested": 18, "split_pointer": 27, "aggregate_direct": 18, "nested_two_addresses": 17, "typedef_callback": 20}`。
++
++E 分布（原值→次数）：`{"1.0": 54, "0.7071067811865475": 13, "0.5773502691896258": 6, "0.5": 5, "0.4472135954999579": 5, "0.4082482904638631": 5, "0.3779644730092272": 2, "0.35355339059327373": 2, "0.3333333333333333": 2, "0.31622776601683794": 2, "0.30151134457776363": 1, "0.2886751345948129": 1, "0.2773500981126146": 1, "0.2672612419124244": 1}`。
++
++运行身份：`stage4-random-220cde16dc5c4cc186e7093ba37d4b3d`；随机种子 20261130，λ=0.8。候选池与 schema/vector SHA 见 manifest，
++全部逐轮动作、原始反馈、奖励、曲线数据和独立历史均保存。
++
++
++## 1. 决策前 AST 特征及证明范围
++
++`context_features.extract(CandidateAction, runtime, source_context=None)` 读取原始 S、实际合法 P0、
++S→P0 映射和编译前 `formal_scan.json`。先核对来源哈希与动作绑定，再以种类/字节范围/原文定位原操作、
++原读取及参数声明，核对参数引用身份，并在 P0 找到仅替换该读取后的原计算。
++字段按声明 USR 定位，地址、整体赋值或回调调用目标从实际 P0 AST 与原扫描证明交叉核对，
++不按生成字段名字选址，不读取旧 P1、旧 Oracle、实际诊断、返回码、耗时或奖励。
++
++回调的值路径核验包括实参 typedef 链、形参记录身份、私有回调对象初始化所引用的函数声明、
++该对象的唯一使用、当前成员调用、单一纯成员返回及其参数引用。共享记录类型和实际跨函数值传递分别保留为原始事实。
++结构体包含边的深度与原操作所在 CompoundStmt 深度分开。完整运行时语义路径长度没有统一证明，
++明确保存为 null 并排除出向量，不能用 AST 深度、字节距离或目标数量冒充。
++双地址仍指向同一对象；两次相同整体复制可能存在冗余写，原始事实保存 `redundant_same_value_copy_count`，
++不宣传为两条不可消去的值路径。原 Csmith 外壳、不同种子与复杂语义机制数量也不等价。
++
++独立性边界是既有合法增强和三条 MR 已证明的受控子集，仍不是完整 C11、全程序无 UB、
++任意函数指针/别名或全程序等价验证器。P0 的既有双编译准入、来源映射和 libclang 无 error 检查用于工程绑定；
++本阶段选中的 100 个 P0 还会通过阶段 3 入口重新双编译。
++特征单元测试禁止 subprocess，并拒绝读取 P1/Oracle/TestFeedback/compilation 文件；五类真实 P0 的 AST 冒烟重提取与已保存向量一致。
++
++## 2. 固定 44 维 schema
++
++版本 `ast-context-v1`，列顺序、每维名称/类型/来源/范围见 [feature_schema.json](../evidence/stage4/feature_schema.json)。
++索引从 0 开始：
++
++| 维度 | 内容 | 编码/上限 |
++|---|---|---|
++| 0–3 | 三种 MR + UNKNOWN | One-hot |
++| 4–9 | 五个结构族 + UNKNOWN | One-hot |
++| 10–12 | 原参数规范类型 INT、UINT、UNKNOWN | One-hot |
++| 13–20 | arithmetic、bitwise、comparison、logical、return_value、function_argument、OTHER、UNKNOWN | One-hot |
++| 21–23 | main、ordinary、UNKNOWN | One-hot |
++| 24/25 | 原 S 操作 AST 深度/缺失位 | 32 |
++| 26/27 | 原 S 内部词法块深度/缺失位 | 8；函数体不算额外块 |
++| 28/29 | 原 S 参数声明的实际读取引用数量/缺失位 | 64 |
++| 30/31 | 所选 P0 依赖中相关成员引用数/缺失位 | 16 |
++| 32/33 | 所选记录/typedef 身份的相关 TypeRef 数/缺失位 | 32 |
++| 34/35 | 标量成员/包含路径或 typedef 依赖边深度/缺失位 | 8；并非通用值流路径长度 |
++| 36/37 | P0 中独立约束目标表达式数量/缺失位 | 4 |
++| 38/39 | 声明与目标是否跨词法块/缺失位 | 布尔 |
++| 40/41 | 原读取是否位于 if 条件/缺失位 | 布尔；不将 if 整个子树当条件 |
++| 42/43 | 原读取是否位于实际调用实参范围/缺失位 | 布尔 |
++
++数值统一 `min(raw/cap,1)`；缺失时载荷 0、缺失位 1，不能把缺失静默当真实零。
++未知类别进入固定 UNKNOWN，不动态扩维。所有值有限且在 [0,1]，固定上限不利用诊断拟合。
++原始 ID、哈希、源码坐标仅用于追踪。动态访问历史与静态向量分开。
++`append_block` 要求显式维数和版本化扩展 schema；当前没有附加 LLM 维度、虚构分数或 API 调用。
++
++静态质量分析先得到 48 维草案，再在首次真实基线决策前移除两个完全冗余布尔项及其缺失位：
++`cross_function_value` 在本池与 typedef_callback 标签重合，`in_return` 与 return_value 操作类别重合；
++两项实际 AST 事实仍保留在 raw_facts。cross_statement 为常量、cross_function_type 与值标志重合，也只存原始事实。
++草案证据以 `initial_feature_*` 保存，最终向量/schema 与决策前完成时间/哈希由
++[feature_predecision_boundary.json](../evidence/stage4/feature_predecision_boundary.json) 冻结，运行 manifest 再绑定这些哈希。
++
++## 3. 全池质量结果
++
++全部 398/398 成功、0 提取失败、0 原始缺失、0 UNKNOWN，最终 44 维，15 个语义字段。
++其中 17 个常量维度全部是保留的 UNKNOWN/未出现的固定操作类别或缺失指示位，保留是为明确未知与缺失合同；
++不把它们当作额外的区分能力。剩余 MR=typedef 与 family=typedef_callback 的重复列属于两个完整固定 One-hot 词表，
++不删除词表中的单个类别位；没有再加入由标签直接复制出的派生布尔量。
++83 个原 AST 深度超过固定上限 32，其原值完整保存；其他数值字段无截断。将来如需提高上限，应另建 schema，不能改本次运行特征。
++
++| 分组 | 动作数 | 不同向量数（移除 MR/族标签后不变） |
++|---|---:|---:|
++| 位域 MR | 162 | 92 |
++| typedef MR | 74 | 30 |
++| const 聚合 MR | 162 | 96 |
++| split_pointer | 81 | 46 |
++| nested_two_addresses | 81 | 46 |
++| typedef_callback | 74 | 30 |
++| aggregate_direct | 81 | 48 |
++| aggregate_nested | 81 | 48 |
++
++全池有 218 种向量；14 组向量有重复，重复动作超额数 180。移除全部 MR/结构族标签后仍为 218 种，
++不是只靠 MR/族区分。144 个原有语义签名中，有 103 个对应一种向量、21 个两种、13 个三种、2 个四种、
++4 个五种、1 个六种；差异来自原 AST 深度和声明引用等真实上下文。
++本池没有同一向量横跨不同签名的情况，但这只是当前池的观察，不是未来签名无损编码保证。
++原操作：比较 229、调用实参 68、按位 46、逻辑 27、返回 28；main 控制上下文 174、普通函数 224；INT 326、UINT 72。
++字段全部来源、分布、截断、组内差异与相同向量动作清单见 [feature_analysis.json](../evidence/stage4/feature_analysis.json)。
++
++## 4. D/E/R 与生产资格
++
++规则版本 `joint-reward-v1`；本次 λ=0.8，是工程初值，未调优。
++
++- D = I×(0.2+0.8N)：无可信异常 0；只有已见可信模式 0.2；至少一个新模式 1；一轮多个 error/新模式仍最多 1。
++- E = 1/√(1+n)：n 是当前运行、该原有规范化语义签名在本轮前的有效完成次数；同签名不同动作共享次数。
++- R = λD+(1−λ)E：保存原始三个分量及 λ，不加入时间、成本、吞吐或主观复杂度分数。
++
++`preview_exploration_reward` 在编译前即可查询。先读取旧访问次数及可信模式集合，消费真实反馈后判资格与新旧，
++计算奖励，再更新有效次数/可信模式；内部复现编译只属于该动作证据，不产生新学习轮。
++无效反馈的 D/E/R 为 null，不是普通零奖励；保留尝试/失败原因并从本运行可选池移除。
++λ=0/1 有测试，越界、NaN、Infinity、布尔等非法参数被拒绝。
++
++生产资格要求 ONLINE_REAL、run/action/seed/P0/MR/语义签名完全绑定、成功生成、Oracle/执行有效及阶段 3 数据资格，
++双方观测完整，unknown/未解析、歧义、Oracle/工具问题、崩溃/超时不能变成缺陷奖励。
++正常数据仍为有效学习数据，但 I=0。可信正 D 还要求同一异常稳定三次、可接受复核状态，
++并提供单独的实质语义复核依据：分析人、分析、精确模式绑定、独立证据文件及 SHA，
++明确不是仅严格合同差异。当前反馈本身不足以作该复核时，保守记 `INDEPENDENT_SUBSTANTIVE_REVIEW_REQUIRED`，D=0。
++不编辑 TestFeedback 的真实身份/资格字段。自动稳定不等于确认缺陷；模式签名也不等于共同根因。
++特别是 caret 不同、部分逐点 error 覆盖不足，不能单凭严格合同差异获得 D，C11 并不规定本工具的唯一定位和每点一条 error。
++
++生产消费前再调用原 `checked_oracle` 纯重放，核对 Oracle/P1 SHA；日志绑定原始 stderr、编译记录与编译前 Oracle 屏障字节。
++这是可审查、保守的奖励资格规则，不声称自动判定所有 C11 错误诊断缺陷；正 D 需要独立语义审查入口，
++当前真实数据没有这样的正例。
++
++## 5. 历史隔离与恢复
++
++`RewardHistory` 单独管理本 run 的 attempted/succeeded/consumed、有效语义访问、可信模式、失败与 pending。
++不预加载阶段 2H/3 异常，调用 `online(..., history=None)`，避免阶段 3 先写模式再判新颖性。
++HISTORICAL_REPLAY、SYNTHETIC_FIXTURE 等在生产消费入口直接拒绝；另一个 run 的真实反馈也拒绝。
++人工正奖励仅经显式 `REWARD_LOGIC_FIXTURE` harness 测试，永不写入本次 production history/曲线。
++
++BEGIN 在编译前持久化动作/决策/旧计数/预览；COMPLETE 先算奖励再形成事件、之后更新状态。
++日志带序号、前哈希、事件哈希，临时写入、fsync、原子替换，驱动用文件锁限制单写者。
++恢复会核对 run/规则、全部已引用反馈及证据字节，并重新计算奖励/统计。
++重复消费/重复动作被拒绝；已完成动作不重编译；有落盘反馈但未消费时只消费一次；
++执行目录已存在却没有反馈时记录 INTERRUPTED_EXECUTION、null 奖励，不默默重跑。
++损坏日志/证据失败关闭，不截去损坏尾部冒充成功恢复。派生 JSONL/summary 可由完整日志重建。
++测试覆盖以上中断点及配置/运行身份变化、前历史判新颖性与重复复现不加次数。
++实际 100 动作日志也进行了恢复验证：未调用 online 编译入口，journal、决策、反馈、奖励、历史及曲线 SHA 全部不变，
++见 [production_resume_validation.json](../evidence/stage4/production_resume_validation.json)。
++
++## 6. 无学习的真实 Random 闭环
++
++固定种子 20261130；从原序完整 398 动作集合均匀无放回选择。
++每轮从未尝试清单 `rng.randrange(len(available))`，概率依次为 1/398、1/397……；
++不按 AST、E、历史诊断或模型收益排序，不降格为仅选 MR 的固定臂。
++`SelectionStrategy` 暴露 choose/snapshot/observe；Random.observe 是空操作。
++驱动支持 `--pool` 接收后续相同 CandidateAction 合同的新池，不把 398 写死为算法臂数。
++本次仍使用冻结池，没有生成新的候选空间。
++
++每轮先存决策及历史状态，再调用未改写的阶段 3 online，重新验证 P0、生成正式 P1/独立 Oracle、
++持久化及纯重放 Oracle、运行实际 GCC/Clang、获取 TestFeedback，随后计算奖励并更新历史。
++所有阶段保持 GCC 15.1.0、Clang 22.1.0、libclang 18.1.3，`-std=c11 -fsyntax-only -w -I <原 runtime>`，
++只比较 error/fatal，精确物理字节锚点，不加 Werror、±1 容忍、unknown 通配或诊断反推 Oracle。
++
++本次是既有输入的 100 次真实在线工程重复，不是 100 个新输入，也不是正式未知缺陷搜索或策略优劣对比。
++原始种子覆盖、分布、真实奖励统计见首节和
++[random_baseline/summary.json](../evidence/stage4/random_baseline/summary.json)。
++每轮 P1、Oracle、diff、P0 准入、完整命令、原始输出和结构化反馈在 round_NNN/execution；不复制已有 P0，按原路径与 SHA 引用。
++[decisions.jsonl](../evidence/stage4/random_baseline/decisions.jsonl)、[test_feedback.jsonl](../evidence/stage4/random_baseline/test_feedback.jsonl)、
++[rewards.jsonl](../evidence/stage4/random_baseline/rewards.jsonl)、[final_history.json](../evidence/stage4/random_baseline/final_history.json)
++与 journal 可逐轮关联。[curves.jsonl](../evidence/stage4/random_baseline/curves.jsonl) 保存原始及累积 D/E/R 曲线数据，
++累积 R 不是论文最终核心指标。浮点值保留计算原值，未用人工正例填充真实曲线。
++
++## 7. 测试、保护与复现
++
++基准 169 项通过；最终 192 项通过（新增 23 项），完整日志为
++[baseline_all_tests.txt](../evidence/stage4/baseline_all_tests.txt)、[final_all_tests.txt](../evidence/stage4/final_all_tests.txt)。
++中间一次测试仍检查已删除的 in_return 编码项，更新为保留布尔字段后通过；中间日志保留，不隐藏失败。
++正 D 的正常/新/重复/多模式/无效分支由明确奖励逻辑夹具验证；实际小型在线 C 单元控制与人工正 D、正式 100 动作分开，
++未将 Stage 3 人工反馈更改身份后送入生产历史。[reward_validation.json](../evidence/stage4/reward_validation.json) 记录其身份和计算值。
++五族真实 P0 的 AST 冒烟、禁止诊断读取和完整驱动中断恢复也包含在测试中。
++
++[readonly_check.json](../evidence/stage4/readonly_check.json) 核对全部初始受控路径（含原先删除项）、50 个 S、
++编译器/Python/绑定/libclang/runtime、归档 JSON 的原始 SHA 和既有索引的历史文件：变化为 0。
++没有安装/升级环境，第一研究点、冻结 MR、历史 Oracle/反馈保持只读。
++保留用户既有 res/测试二进制删除及 backups/，不提交无关文件、锁、缓存和 worker 重复中间文件。
++
++从仓库根运行，先按旧 README 恢复历史归档，保留固定输入/runtime/工具链路径。以下 ROOT 必须为新的空输出根；
++已有本阶段根只允许相同设置的 deterministic resume，不能修改已冻结向量/schema/规则：
++
++```bash
++export PYTHONDONTWRITEBYTECODE=1
++export PYTHONPATH=second_point/src
++mkdir second_point/evidence/stage4_reproduction
++python3 -m edgm_second.context_run batch second_point/evidence/stage4_reproduction
++python3 -m edgm_second.stage4_audit seal second_point/evidence/stage4_reproduction
++python3 -m edgm_second.random_baseline --root second_point/evidence/stage4_reproduction/random_baseline --budget 100 --seed 20261130 --weight 0.8
++python3 -m unittest discover -s second_point/tests -v
++```
++
++当前代码直接生成最终 44 维；refine 是本次从编译前 48 维草案收敛的迁移入口，运行开始后拒绝迁移，不必在新复现中调用。
++实际命令/退出码见 run_commands.json。stage4_audit audit 用本次保护快照作最终只读及全 online 证据重放，
++不是会自动创建他处快照的通用初始化工具。新实验应单独保存其保护快照；不得拿本次快照冒充新实验的起点。
++实现文件及补丁见 implementation_manifest.json/implementation.diff。
++
++## 8. 验收结论与停止点
++
++全部 398 个动作获得独立于 P1 诊断的 44 维固定向量，同一 MR/族内部存在真实上下文差异；
++D 的新/重复/正常及资格保守规则、编译前 E 预览、原始 D/E/R/λ 保存、先计算后更新、运行隔离与恢复均已实现。
++100 个不同动作通过真实统一入口完成，统计边界及零缺陷结果如首节所列；原 169 项保持通过，保护审计通过。
++
++建议在工程接口层面进入阶段 5，但需要另行授权；当前没有真实缺陷正例，不能声称学会缺陷发现、
++已证明联合奖励优越或 Random 与 Bandit/LLM 有统计显著差异。
++后续应继续隔离工程重复池与正式新候选池，并为真实可信异常建立独立语义审查证据。
++E 可直接从历史精确计算，不需要训练其预测模型；本次全部 D=0 时，联合奖励只体现探索，不能替代缺陷目标。
++
++本阶段完成后停止：没有 LinUCB、Thompson、MAB/DQN、LLM、动态 λ 搜索、新 MR 或正式大规模对比实验。
