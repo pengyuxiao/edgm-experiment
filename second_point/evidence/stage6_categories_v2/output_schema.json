@@ -1,0 +1,244 @@
+{
+  "type": "object",
+  "properties": {
+    "target_constraint": {
+      "type": "string",
+      "enum": [
+        "address_of_bitfield",
+        "aggregate_assignment_requires_modifiable_lvalue",
+        "incompatible_canonical_record_argument",
+        "unknown"
+      ]
+    },
+    "causal_structure": {
+      "type": "string",
+      "enum": [
+        "single_declaration_use_edge",
+        "single_multilevel_type_chain",
+        "multiple_independent_causes",
+        "competing_causes",
+        "unknown"
+      ]
+    },
+    "use_site_relation": {
+      "type": "string",
+      "enum": [
+        "single_target",
+        "multiple_targets_same_root",
+        "independent_targets",
+        "unknown"
+      ]
+    },
+    "additional_constraint_interaction": {
+      "type": "string",
+      "enum": [
+        "none_supported_in_projection",
+        "independent_rule_supported",
+        "competing_rules_supported",
+        "unknown"
+      ]
+    },
+    "original_context_interaction": {
+      "type": "string",
+      "enum": [
+        "single_operation_value_route",
+        "additional_value_control_coupling_supported",
+        "unknown"
+      ]
+    },
+    "recovery_hypothesis": {
+      "type": "string",
+      "enum": [
+        "unsupported_precompile",
+        "downstream_check_hypothesis_supported",
+        "unknown"
+      ]
+    },
+    "prior_priority": {
+      "type": "string",
+      "enum": [
+        "basic_control",
+        "evidence_backed_interaction",
+        "unusually_supported_interaction",
+        "unknown"
+      ]
+    },
+    "semantic_checks": {
+      "type": "object",
+      "properties": {
+        "whole_assignment_itself_is_target": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "const_initialization_can_remain_legal": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "outer_type_itself_must_be_const": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "later_member_write_required": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "pointer_equality_is_extra_violation": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "typedef_alias_itself_is_new_type": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "layout_or_qualifier_conflict_evidenced": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "S_to_P0_control_semantics_change_proven": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "multiple_sites_imply_independent_roots": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "S_and_P0_are_competing_P1_causes": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "full_width_declaration_legality_checked": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "whole_assignment_itself_is_target",
+        "const_initialization_can_remain_legal",
+        "outer_type_itself_must_be_const",
+        "later_member_write_required",
+        "pointer_equality_is_extra_violation",
+        "typedef_alias_itself_is_new_type",
+        "layout_or_qualifier_conflict_evidenced",
+        "S_to_P0_control_semantics_change_proven",
+        "multiple_sites_imply_independent_roots",
+        "S_and_P0_are_competing_P1_causes",
+        "full_width_declaration_legality_checked"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_node_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidence_relation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "verified_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "fact_id",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "reasoning_summary": {
+      "type": "string",
+      "maxLength": 700,
+      "minLength": 12
+    }
+  },
+  "required": [
+    "target_constraint",
+    "causal_structure",
+    "use_site_relation",
+    "additional_constraint_interaction",
+    "original_context_interaction",
+    "recovery_hypothesis",
+    "prior_priority",
+    "semantic_checks",
+    "evidence_node_ids",
+    "evidence_relation_ids",
+    "verified_claims",
+    "reasoning_summary"
+  ],
+  "additionalProperties": false
+}

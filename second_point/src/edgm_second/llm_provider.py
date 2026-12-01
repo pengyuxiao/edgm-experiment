@@ -53,6 +53,22 @@ def config_from_env(env=None):
     return config
 
 
+def config_from_local_file(path):
+    """Read literal dotenv values without shell evaluation or secret logging."""
+    import shlex
+    from pathlib import Path
+    env={}
+    for line in Path(path).read_text().splitlines():
+        line=line.strip().removeprefix('export ')
+        if not line or line.startswith('#') or '=' not in line:continue
+        name,value=line.split('=',1)
+        if name.strip().startswith('LLM_'):
+            parts=shlex.split(value,comments=True)
+            if len(parts)!=1:raise ValueError('INVALID_LOCAL_CONFIG_VALUE')
+            env[name.strip()]=parts[0]
+    return config_from_env(env),env.get('LLM_API_KEY','')
+
+
 def http_transport(url,body,key,timeout):
     request=urllib.request.Request(url,data=body,headers={'Content-Type':'application/json','Authorization':'Bearer '+key},method='POST')
     # Do not forward credentials across redirects or save headers/request objects.
@@ -66,25 +82,30 @@ class ProviderError(Exception):
 
 
 class ChatProvider:
-    def __init__(self,config,key,*,transport=http_transport,evidence_kind=REAL):
+    def __init__(self,config,key,*,transport=http_transport,evidence_kind=REAL,contract=None):
         if evidence_kind not in (REAL,DOUBLE) or (transport is not http_transport and evidence_kind!=DOUBLE):raise ValueError('INJECTED_TRANSPORT_REQUIRES_TEST_DOUBLE')
         if not config['ready'] or not key:raise ValueError('REAL_LLM_CONFIGURATION_MISSING')
-        self.config=dict(config);self._key=key;self.transport=transport;self.kind=evidence_kind
-    def identity(self):return dict(self.config,evidence_kind=self.kind,adapter='chat-completions-wire-v1')
+        self.config=dict(config);self._key=key;self.transport=transport;self.kind=evidence_kind;self.contract=contract
+    def identity(self):
+        identity=dict(self.config,evidence_kind=self.kind,adapter='chat-completions-wire-v1')
+        if self.contract is not None:identity['semantic_contract']=self.contract.identity()
+        return identity
     def sanitize(self,text):
         text=str(text).replace(self._key,'<REDACTED>')
         return re.sub(r'Bearer\s+[^\s"\\]+','<REDACTED_AUTH>',text,flags=re.I)
     def generate(self,payload):
-        body=dict(model=self.config['model'],messages=[dict(role='system',content=PROMPT),dict(role='user',content=canonical(payload).decode())],temperature=self.config['temperature'],max_tokens=self.config['max_tokens'],stream=False)
+        prompt=self.contract.prompt if self.contract is not None else PROMPT
+        schema=self.contract.output_schema() if self.contract is not None else output_schema()
+        body=dict(model=self.config['model'],messages=[dict(role='system',content=prompt),dict(role='user',content=canonical(payload).decode())],temperature=self.config['temperature'],max_tokens=self.config['max_tokens'],stream=False)
         if self.config.get('explicit_output_contract'):
-            body['messages'][0]['content']+='\nRequired JSON output schema:\n'+canonical(output_schema()).decode()
+            body['messages'][0]['content']+='\nRequired JSON output schema:\n'+canonical(schema).decode()
         if 'enable_thinking' in self.config:
             body['enable_thinking']=self.config['enable_thinking']
         body.pop('max_tokens');body[self.config['token_parameter']]=self.config['max_tokens']
         if self.config['temperature'] is None:body.pop('temperature')
         mode=self.config['output_mode']
         if mode=='json_object':body['response_format']=dict(type='json_object')
-        elif mode=='json_schema':body['response_format']=dict(type='json_schema',json_schema=dict(name='c11_semantic_grades',strict=True,schema=output_schema()))
+        elif mode=='json_schema':body['response_format']=dict(type='json_schema',json_schema=dict(name='c11_semantic_grades',strict=True,schema=schema))
         try:
             raw=self.transport(self.config['base_url'].rstrip('/')+self.config['chat_path'],canonical(body),self._key,self.config['timeout_seconds'])
         except urllib.error.HTTPError as exc:raise ProviderError('HTTP_'+str(exc.code),exc.code==429 or 500<=exc.code<=599) from None
@@ -115,8 +136,14 @@ class FixedTestProvider:
 class FeatureCache:
     def __init__(self,root,provider,*,sleeper=time.sleep):
         self.root=__import__('pathlib').Path(root);self.provider=provider;self.root.mkdir(parents=True,exist_ok=True);self.requests=0;self.hits=0;self.sleeper=sleeper
+        self.contract=getattr(provider,'contract',None)
+    def contract_metadata(self):
+        if self.contract is not None:return self.contract.identity()
+        return dict(prompt_version=PROMPT_VERSION,prompt_sha256=digest(PROMPT.encode()),output_schema_version=VERSION,output_schema_sha256=digest(canonical(output_schema())))
+    def validate(self,text,payload):
+        return self.contract.validate(text,payload) if self.contract is not None else validate_output(text,payload)
     def key(self,payload):
-        return digest(canonical(dict(input_sha256=digest(canonical(payload)),provider=self.provider.identity(),prompt_version=PROMPT_VERSION,prompt_sha256=digest(PROMPT.encode()),output_schema_version=VERSION,output_schema_sha256=digest(canonical(output_schema())))))
+        return digest(canonical(dict(input_sha256=digest(canonical(payload)),provider=self.provider.identity(),**self.contract_metadata())))
     def obtain(self,payload,*,repeat_id=None):
         key=self.key(payload);name=key if repeat_id is None else key+'.repeat_'+str(repeat_id)
         path=self.root/(name+'.json')
@@ -124,7 +151,7 @@ class FeatureCache:
             self.hits+=1
             receipt=json.loads(path.read_text());body={k:v for k,v in receipt.items() if k!='receipt_sha256'}
             if receipt.get('receipt_sha256')!=digest(canonical(body)) or receipt['cache_key']!=key or receipt['input_sha256']!=digest(canonical(payload)) or receipt['provider']!=self.provider.identity():raise ValueError('LLM_CACHE_CORRUPT')
-            if receipt['status']=='VALID':validate_output(json.dumps(receipt['output']),payload)
+            if receipt['status']=='VALID':self.validate(json.dumps(receipt['output']),payload)
             return receipt
         attempts=[];output=None;status='FAILED'
         for number in range(1,self.provider.identity().get('max_attempts',3)+1):
@@ -134,15 +161,16 @@ class FeatureCache:
                 retry=result.get('retryable',False)
                 if result['status']=='RECEIVED':
                     try:
-                        checked=validate_output(result['content'],payload);status=checked['status'];attempt['validation']=checked;output=checked['value'];retry=status!='VALID'
+                        checked=self.validate(result['content'],payload);status=checked['status'];attempt['validation']=checked;output=checked['value'];retry=status!='VALID'
                     except (ValueError,TypeError,KeyError) as exc:attempt['validation_error']=str(exc);retry=True;status='INVALID_OUTPUT'
                 else:status=result['status']
             except ProviderError as exc:attempt=dict(number=number,status=exc.code);status=exc.code;retry=exc.retryable
             attempts.append(attempt)
             if status=='VALID' or not retry:break
             if number<self.provider.identity().get('max_attempts',3):self.sleeper([1,2][min(number-1,1)])
-        body=dict(schema_version='llm-cache-v1',cache_key=key,input_sha256=digest(canonical(payload)),provider=self.provider.identity(),prompt_version=PROMPT_VERSION,
-            output_schema_version=VERSION,status=status,output=output if status=='VALID' else None,attempts=attempts,selected_attempt=attempts[-1]['number'] if status=='VALID' else None,
+        metadata=self.contract_metadata()
+        body=dict(schema_version='llm-cache-v1',cache_key=key,input_sha256=digest(canonical(payload)),provider=self.provider.identity(),prompt_version=metadata['prompt_version'],
+            output_schema_version=metadata['output_schema_version'],status=status,output=output if status=='VALID' else None,attempts=attempts,selected_attempt=attempts[-1]['number'] if status=='VALID' else None,
             repeat_id=repeat_id,semantic_review_status='REQUIRES_HUMAN_REVIEW' if status=='VALID' else 'UNAVAILABLE')
         safe=canonical(body).decode()
         if hasattr(self.provider,'sanitize'):safe=self.provider.sanitize(safe)

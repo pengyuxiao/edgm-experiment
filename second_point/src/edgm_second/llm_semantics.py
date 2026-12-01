@@ -71,12 +71,8 @@ def loads_strict(text):
     return json.loads(text,object_pairs_hook=pairs,parse_constant=lambda _:(_ for _ in ()).throw(ValueError('NONFINITE_JSON')))
 
 
-def validate_output(text,payload):
-    value=loads_strict(text)
-    if not isinstance(value,dict) or set(value)!=set(output_schema()['required']):raise ValueError('OUTPUT_FIELDS')
-    for k in SCORES:
-        x=value[k]
-        if x is not None and (type(x) is not int or not 0<=x<=4):raise ValueError('SCORE_RANGE_OR_TYPE:'+k)
+def validate_grounding(value,payload):
+    """Shared ID membership and exact structured-fact checks, not prose proof."""
     nodes={n['node_id'] for n in payload['nodes']};edges={e['relation_id'] for e in payload['relations']};facts={f['fact_id']:f['value'] for f in payload['facts']}
     for key,ids in [('evidence_node_ids',nodes),('evidence_relation_ids',edges)]:
         refs=value[key]
@@ -85,6 +81,15 @@ def validate_output(text,payload):
     if not isinstance(claims,list) or not claims:raise ValueError('CLAIMS_REQUIRED')
     for claim in claims:
         if not isinstance(claim,dict) or set(claim)!={'fact_id','value'} or not isinstance(claim['fact_id'],str) or claim['fact_id'] not in facts or canonical(claim['value'])!=canonical(facts[claim['fact_id']]):raise ValueError('FACT_CONTRADICTION')
+
+
+def validate_output(text,payload):
+    value=loads_strict(text)
+    if not isinstance(value,dict) or set(value)!=set(output_schema()['required']):raise ValueError('OUTPUT_FIELDS')
+    for k in SCORES:
+        x=value[k]
+        if x is not None and (type(x) is not int or not 0<=x<=4):raise ValueError('SCORE_RANGE_OR_TYPE:'+k)
+    validate_grounding(value,payload)
     summary=value['reasoning_summary']
     if not isinstance(summary,str) or not summary.startswith('HEURISTIC: ') or len(summary)>1600:raise ValueError('UNMARKED_INTERPRETATION')
     if re.search(r'confirmed\s+(bug|defect)|definitely\s+(fails|violates)|已确认.{0,6}(缺陷|漏洞)|保证无.{0,3}UB|必然.{0,5}(缺陷|漏报)',summary,re.I):raise ValueError('UNSUPPORTED_CONFIRMED_ASSERTION')

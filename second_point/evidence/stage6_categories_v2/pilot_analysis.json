@@ -1,0 +1,185 @@
+{
+  "status": "PILOT_ONLY_UNFROZEN",
+  "logical_requests": 45,
+  "actual_http_attempts": 85,
+  "retry_attempts": 40,
+  "primary_status_counts": {
+    "VALID": 10,
+    "INVALID_OUTPUT": 5
+  },
+  "repeat_status_counts": {
+    "VALID": 20,
+    "INVALID_OUTPUT": 10
+  },
+  "valid_primary": 10,
+  "valid_repeats": 20,
+  "format_pass_attempts": 69,
+  "format_rate_denominator": 85,
+  "primary_final_format_pass": 13,
+  "repeat_final_format_pass": 28,
+  "first_attempt_format_pass": 38,
+  "first_attempt_contract_valid": 21,
+  "final_contract_valid_receipts": 30,
+  "failure_codes": {
+    "V2_INCOMPLETE_TARGET_EVIDENCE": 14,
+    "V2_OUTPUT_FIELDS": 8,
+    "DUPLICATE_JSON_KEY": 8,
+    "V2_UNSUPPORTED_CAUSAL_STRUCTURE": 21,
+    "V2_SEMANTIC_CONTRADICTION:S_and_P0_are_competing_P1_causes": 2,
+    "V2_SEMANTIC_CONTRADICTION:S_to_P0_control_semantics_change_proven": 1,
+    "V2_UNCITED_EDGE_ENDPOINT": 1
+  },
+  "category_distributions": {
+    "target_constraint": {
+      "aggregate_assignment_requires_modifiable_lvalue": 4,
+      "address_of_bitfield": 4,
+      "incompatible_canonical_record_argument": 2
+    },
+    "causal_structure": {
+      "single_multilevel_type_chain": 6,
+      "single_declaration_use_edge": 4
+    },
+    "use_site_relation": {
+      "single_target": 9,
+      "multiple_targets_same_root": 1
+    },
+    "additional_constraint_interaction": {
+      "none_supported_in_projection": 10
+    },
+    "original_context_interaction": {
+      "single_operation_value_route": 10
+    },
+    "recovery_hypothesis": {
+      "unsupported_precompile": 10
+    },
+    "prior_priority": {
+      "basic_control": 10
+    }
+  },
+  "repeat_category_distributions": {
+    "target_constraint": {
+      "aggregate_assignment_requires_modifiable_lvalue": 8,
+      "address_of_bitfield": 7,
+      "incompatible_canonical_record_argument": 5
+    },
+    "causal_structure": {
+      "single_multilevel_type_chain": 13,
+      "single_declaration_use_edge": 7
+    },
+    "use_site_relation": {
+      "single_target": 17,
+      "multiple_targets_same_root": 3
+    },
+    "additional_constraint_interaction": {
+      "none_supported_in_projection": 20
+    },
+    "original_context_interaction": {
+      "single_operation_value_route": 20
+    },
+    "recovery_hypothesis": {
+      "unsupported_precompile": 20
+    },
+    "prior_priority": {
+      "basic_control": 20
+    }
+  },
+  "per_category_agreement": {
+    "target_constraint": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    },
+    "causal_structure": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    },
+    "use_site_relation": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    },
+    "additional_constraint_interaction": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    },
+    "original_context_interaction": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    },
+    "recovery_hypothesis": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    },
+    "prior_priority": {
+      "matches": 16,
+      "valid_pairs": 16,
+      "total_pairs": 30
+    }
+  },
+  "all_categories_agree": 16,
+  "semantic_checks_agree": 16,
+  "valid_repeat_pairs": 16,
+  "total_repeat_pairs": 30,
+  "constant_categories": [
+    "additional_constraint_interaction",
+    "original_context_interaction",
+    "recovery_hypothesis",
+    "prior_priority"
+  ],
+  "same_AST_groups_with_category_variation": 0,
+  "AST44_plus_constant_scope_reconstruction": {
+    "target_constraint": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    },
+    "causal_structure": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    },
+    "use_site_relation": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    },
+    "additional_constraint_interaction": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    },
+    "original_context_interaction": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    },
+    "recovery_hypothesis": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    },
+    "prior_priority": {
+      "known_matches": 10,
+      "known_total": 10,
+      "unknown": 0
+    }
+  },
+  "independent_semantic_fields_approved": [],
+  "formal_fused_dimension": null,
+  "prior_fitted": false,
+  "bandit_actions": 0,
+  "redundancy_analysis": {
+    "target_constraint": "deterministic from frozen MR; audit only",
+    "causal_structure": "deterministic from checked type dependency relations; audit only",
+    "use_site_relation": "deterministic from same-field target edges and target count; audit only",
+    "additional_constraint_interaction": "No independent extra witness is supplied. Known category is deterministic; unknown is uncertainty, not semantic novelty.",
+    "original_context_interaction": "All inputs certify one closed route into one original operation; no independent extra coupling witness. Context flags already in AST.",
+    "recovery_hypothesis": "No downstream-check witness; excluded from numerical features.",
+    "numeric_encoding": "44 unchanged AST coordinates; optional candidate one-hot blocks specified but no approved extension or formal freeze.",
+    "inference_boundary": "Higher agreement may reflect explicit rule premises and constant labels; not evidence of defect-finding improvement or independent semantic discovery."
+  }
+}

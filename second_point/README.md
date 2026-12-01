@@ -311,3 +311,8 @@ python3 -m edgm_second.llm_bandit --root second_point/evidence/stage6_reproducti
 真实调用、稳定性限制和审查入口见 [百炼真实补充验收](docs/STAGE6_QWEN_REAL_CONTINUATION.md)。
 新克隆需先执行 `python3 second_point/tools/restore_evidence.py --manifest second_point/evidence/stage6_qwen_real/archive_manifest.json`，
 以字节精确恢复无损压缩的响应索引，再进行缓存复用或人审冻结。
+
+原固定15项的分类合同v2修正及新旧对照见 [阶段6分类合同v2验证](docs/STAGE6_CATEGORY_CONTRACT_V2.md)。
+独立目录为 `evidence/stage6_categories_v2/`；入口 `PYTHONPATH=second_point/src python3 second_point/scripts/run_stage6_categories_v2.py`，
+仅固定15项及各两份重复，已完成后重运行会复用回执。用 `python3 -m edgm_second.llm_category_review --root second_point/evidence/stage6_categories_v2`
+生成审查材料时也需设置 `PYTHONPATH=second_point/src`。本轮未通过语义可用性验收，不冻结特征、不拟合先验或启动Bandit。
