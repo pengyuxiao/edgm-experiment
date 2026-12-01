@@ -1,0 +1,61 @@
+{
+  "cwd": "/home/pyx/edgm-experiment",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "second_point/src"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s second_point/tests -v",
+      "exit_code": 0,
+      "log": "baseline_all_tests.txt",
+      "scope": "217 old tests"
+    },
+    {
+      "command": "python3 -m edgm_second.llm_preparation --phase prepare --root second_point/evidence/stage6",
+      "exit_code": 0,
+      "log": "input_preparation.txt",
+      "scope": "398 real precompile inputs"
+    },
+    {
+      "command": "python3 -m edgm_second.llm_preparation --phase collect --root second_point/evidence/stage6",
+      "exit_code": 0,
+      "scope": "NO REAL REQUESTS, configuration unavailable; status artifacts only"
+    },
+    {
+      "command": "python3 -m edgm_second.llm_preparation --phase test-double --root second_point/evidence/stage6",
+      "exit_code": 0,
+      "log": "test_double_pipeline.txt",
+      "scope": "isolated15 inputs, no actual model service"
+    },
+    {
+      "command": "llm_validation.controlled(root)",
+      "exit_code": 0,
+      "scope": "synthetic prior directions and residuals only"
+    },
+    {
+      "command": "python3 -m unittest discover -s second_point/tests -v",
+      "exit_code": 0,
+      "log": "final_all_tests.txt",
+      "scope": "238 final tests"
+    },
+    {
+      "command": "bandit_run.run(old_stage5_root), online/ChatProvider.generate patched to reject calls",
+      "exit_code": 0,
+      "scope": "legacy actual history compatibility, no new compiler calls; resume_validation.json"
+    },
+    {
+      "command": "python3 -m edgm_second.stage6_audit second_point/evidence/stage6",
+      "exit_code": 0,
+      "log": "final_audit.txt",
+      "scope": "readonly audit and incomplete group statuses"
+    }
+  ],
+  "actual_llm_requests": 0,
+  "stage6_real_actions": 0,
+  "completion": "PARTIAL_NO_REAL_LLM_CONFIGURATION",
+  "development_audit_failure": {
+    "log": "before_ignore_restore_audit.txt",
+    "reason": "existing ignore rules were temporarily replaced; original rules restored, only local-secret exclusions appended; final audit passed"
+  }
+}

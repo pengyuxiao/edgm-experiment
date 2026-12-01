@@ -73,9 +73,9 @@ def update_record(root,strategy,reward,completed,tip,before_reference,before_sha
         model_update_count=strategy.model.update_count,b_all_zero=all(v==0 for v in strategy.model.b),theta_all_zero=all(v==0 for v in strategy.model.coefficients()))
 
 
-def replay(root,history,actions,schema,features,settings,hashes,feature_root):
+def replay(root,history,actions,schema,features,settings,hashes,feature_root,strategy_factory=LinUCB):
     root=Path(root);(root/'models').mkdir(exist_ok=True)
-    strategy=LinUCB(settings['seed'],features,schema,history.run_id,settings['lambda'],settings['kappa'],schema_sha256=hashes['feature_schema_sha256'],vectors_sha256=hashes['feature_vectors_sha256'])
+    strategy=strategy_factory(settings['seed'],features,schema,history.run_id,settings['lambda'],settings['kappa'],schema_sha256=hashes['feature_schema_sha256'],vectors_sha256=hashes['feature_vectors_sha256'])
     remaining=list(actions);completed=0;tip=None;updates=[]
     model_state(root,strategy,0,None)
     for event in history.events:
@@ -112,17 +112,21 @@ def checkpoint_exports(root,history,strategy,actions,updates):
     return summary
 
 
-def run(root,budget=100,seed=20261130,weight=.8,kappa=1.,pool_path=POOL,feature_root=FEATURE_ROOT):
+def run(root,budget=100,seed=20261130,weight=.8,kappa=1.,pool_path=POOL,feature_root=FEATURE_ROOT,*,strategy_factory=LinUCB,initialization=None,review_handler=None):
     root=Path(root).resolve();root.mkdir(parents=True,exist_ok=True)
     with (root/'.writer.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        return _run(root,budget,seed,weight,kappa,pool_path,feature_root)
+        return _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,initialization,review_handler)
 
 
-def _run(root,budget,seed,weight,kappa,pool_path,feature_root):
+def _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,initialization,review_handler):
     config=parameters(weight,kappa);actions,schema,features,hashes=inputs(pool_path,feature_root)
     if not isinstance(budget,int) or isinstance(budget,bool) or not 0<budget<=len(actions):raise ValueError('INVALID_BUDGET')
     settings=dict(config,seed=seed,budget=budget,feature_dimension=schema['dimension'],feature_schema_version=schema['schema_version'],**hashes)
+    if initialization is not None:
+        settings['strategy_initialization']=initialization
+        settings['initialization']='external frozen initialization; see strategy_initialization'
+        settings['strategy_version']=getattr(strategy_factory,'name',settings['strategy_version'])
     manifest_path=root/'manifest.json'
     if manifest_path.exists():
         manifest=json.loads(manifest_path.read_text())
@@ -133,11 +137,11 @@ def _run(root,budget,seed,weight,kappa,pool_path,feature_root):
         env=inspect_environment(load_config())
         if not env['ready']:raise ValueError('PINNED_ENVIRONMENT_NOT_READY')
         write(root/'environment.json',env)
-        manifest=dict(run_id='stage5-bandit-'+uuid.uuid4().hex,evidence_kind='ONLINE_REAL',created_ns=time.time_ns(),settings=settings,
-            environment_sha256=digest((root/'environment.json').read_bytes()),initial_history='empty',initial_model='identity A, zero b; no historical warm start',purpose='100 real online repetitions of known engineering inputs')
+        manifest=dict(run_id=('stage6-llm-' if initialization is not None else 'stage5-bandit-')+uuid.uuid4().hex,evidence_kind='ONLINE_REAL',created_ns=time.time_ns(),settings=settings,
+            environment_sha256=digest((root/'environment.json').read_bytes()),initial_history='empty',initial_model=initialization if initialization is not None else 'identity A, zero b; no historical warm start',purpose='100 real online repetitions of known engineering inputs')
         write(manifest_path,manifest)
     history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight)
-    strategy,remaining,updates,completed,tip=replay(root,history,actions,schema,features,settings,hashes,feature_root)
+    strategy,remaining,updates,completed,tip=replay(root,history,actions,schema,features,settings,hashes,feature_root,strategy_factory)
     profile=json.loads((ROOT/'evidence/stage2g/integer_profile.json').read_text())
     for round_id in range(completed+1,budget+1):
         pending=next((aid for aid,p in history.attempted.items() if p['decision']['round_id']==round_id),None)
@@ -154,7 +158,8 @@ def _run(root,budget,seed,weight,kappa,pool_path,feature_root):
                 execution.mkdir(exist_ok=True);(execution/'execution_exception.txt').write_text(f'{type(exc).__name__}: {exc}\n')
                 if not feedback_path.exists():write(feedback_path,failed_feedback(action,manifest['run_id'],'EXECUTION_EXCEPTION'))
         elif not feedback_path.exists():write(feedback_path,failed_feedback(action,manifest['run_id'],'INTERRUPTED_EXECUTION'))
-        reward=history.consume(action,feedback_path);completed+=1;tip=history.events[-1]['event_hash']
+        review=review_handler(action,feedback_path,history.run_id) if review_handler is not None else None
+        reward=history.consume(action,feedback_path,review=review);completed+=1;tip=history.events[-1]['event_hash']
         updates.append(update_record(root,strategy,reward,completed,tip,d['model_before_reference'],d['model_before_sha256']))
         checkpoint_exports(root,history,strategy,actions,updates)
         print(json.dumps(dict(round_id=round_id,action_id=action.action_id,D=reward['defect_reward'],E=reward['exploration_reward'],R=reward['joint_reward'],model_updates=strategy.model.update_count)),flush=True)

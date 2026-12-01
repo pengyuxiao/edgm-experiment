@@ -1,0 +1,37 @@
+{
+  "constraint_interaction": [
+    "0: one isolated target rule; no additional interaction supported, e.g. plain member address with otherwise closed uses",
+    "1: one relevant compatibility/qualifier rule must be separated from the target rule, e.g. legal initialization vs assignment",
+    "2: two distinct rules interact through a checked declaration/type dependency; identify the actual edges",
+    "3: several distinct constraints interact through a nontrivial shared dependency, with a concrete attribution ambiguity",
+    "4: a demonstrated multi-rule feedback/cascade interaction defeats a simple local explanation; must name the exact graph evidence"
+  ],
+  "diagnostic_attribution_complexity": [
+    "0: cause and use are directly attributable to one declaration-use edge",
+    "1: one explicit indirection separates changed property from use",
+    "2: attribution requires distinguishing incompatible declaration identities or recursive qualification along a type path",
+    "3: multiple plausible causal paths must be disambiguated using actual identities",
+    "4: genuinely competing causal chains cannot be attributed without substantial semantic case analysis; distance alone is insufficient"
+  ],
+  "semantic_context_interaction": [
+    "0: auxiliary structure has no demonstrated connection to original computation; do not assume usefulness",
+    "1: a closed value-preserving route replaces one original scalar read",
+    "2: the value route interacts with original condition/return/argument semantics beyond merely nesting an expression",
+    "3: distinct original computations have demonstrated coupled value/control dependencies",
+    "4: several inseparable original dependencies interact; large Csmith wrappers, aliases or repeated copies do not establish this"
+  ],
+  "diagnostic_recovery_complexity": [
+    "0: no grounded reason to expect secondary checks after the target violation",
+    "1: one local subsequent check could be affected, explicitly a hypothesis",
+    "2: multiple dependent subsequent checks could be affected by the same invalid type/value, identify their nodes",
+    "3: competing recovery alternatives could change dependent attribution/checking, identify alternatives",
+    "4: a supported multi-stage recovery dependency is hypothesized; never assert actual compiler behavior without observations"
+  ],
+  "prior_priority": [
+    "0: weak heuristic interest; no supported beyond-local interaction",
+    "1: basic closed control with a simple target cause",
+    "2: one concrete semantic interaction worth testing",
+    "3: several evidence-backed interactions suggest a worthwhile heuristic target",
+    "4: unusually strong, explicitly grounded interaction hypothesis; not a defect probability or verified reward"
+  ]
+}

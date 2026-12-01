@@ -1,3 +1,9 @@
+# 阶段 6 当前状态：工程部分，真实 LLM 实验未完成
+
+已增加 LLMProvider、真实源码语义投影、评分校验/缓存、融合与一次岭先验、恢复绑定和人工复核门。
+当前没有真实 API 配置，真实请求/融合向量/两组100轮均未执行，不把测试替身当真实 LLM。
+详见 [阶段 6 报告](docs/STAGE6_LLM_CONTEXT_AND_PRIOR.md)。以下原阶段说明保留。
+
 # 阶段 5 当前状态
 
 已新增共享线性模型的 LinUCB 式决策，复用冻结的 44 维 AST 特征与阶段 3/4 在线执行、奖励和 journal。
@@ -263,3 +269,34 @@ python3 -m unittest discover -s second_point/tests -v
 真实运行是旧工程输入的重新编译，阶段 4 Random 仅只读比较，不重新执行。
 即使语义覆盖或 E/R 更高，也不能声称已证明真实缺陷发现能力、统计显著性或 LLM 的价值。
 阶段 5 完成后停止，不自动开展阶段 6。
+
+## 阶段 6 服务配置和复现
+
+复制 `.env.example` 为忽略的 `second_point/.env`，在本地填写 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL。
+不要在聊天、日志或 Git 中提供密钥。先核对服务和模型官方协议；默认 prompt_json 不发送 response_format，
+只有已确认支持时才显式选择 json_object/json_schema。token 参数和是否发送温度也可配置，不能假定兼容标签代表全部能力。
+本实现遵循 [OpenAI Chat Completions 结构化输出格式](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)，
+当前未验证任何实际服务/model。最多3次固定重试、等待1/2秒，首份有效主响应固定，重复请求只评估稳定性。
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=second_point/src
+# Optional, after filling the ignored local file:
+# set -a; source second_point/.env; set +a
+python3 -m edgm_second.bandit_evaluation --phase setup --root second_point/evidence/stage6_reproduction
+python3 -m edgm_second.llm_preparation --phase prepare --root second_point/evidence/stage6_reproduction
+python3 -m edgm_second.llm_preparation --phase collect --root second_point/evidence/stage6_reproduction
+```
+
+没有配置时 collect 只记录未执行。人工管道可另跑 `--phase test-double`，结果始终放 test_double/，不得用于生产。
+真实评分和固定人审完成后调用 `llm_frozen.freeze(root, review_json_path)`，生成绑定响应/Prompt/schema/共同池/融合向量/先验的 bundle。
+再运行以下两个独立组；相同设置恢复不会重新请求 LLM 或每轮拟合先验：
+
+```bash
+python3 -m edgm_second.llm_bandit --root second_point/evidence/stage6_reproduction --group feature_only --budget 100
+python3 -m edgm_second.llm_bandit --root second_point/evidence/stage6_reproduction --group feature_and_prior --budget 100
+```
+
+四项语义特征按 score/4 追加到原44维；优先级仅作一次 mean-loss ridge 先验拟合，Score 无第四个 LLM 项。
+零先验对照与先验组共享同一完整可用池。真实异常可在 COMPLETE 前等独立复核；不能让 LLM 定义 Oracle 或真实奖励。
+详细评分规则、冻结人审格式、缺失策略、先验衰减与尚未完成的真实验收项见阶段6报告。
