@@ -276,7 +276,11 @@ python3 -m unittest discover -s second_point/tests -v
 不要在聊天、日志或 Git 中提供密钥。先核对服务和模型官方协议；默认 prompt_json 不发送 response_format，
 只有已确认支持时才显式选择 json_object/json_schema。token 参数和是否发送温度也可配置，不能假定兼容标签代表全部能力。
 本实现遵循 [OpenAI Chat Completions 结构化输出格式](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)，
-当前未验证任何实际服务/model。最多3次固定重试、等待1/2秒，首份有效主响应固定，重复请求只评估稳定性。
+初始验收未验证实际服务/model。百炼 Qwen 的真实补充实验位于独立目录 `evidence/stage6_qwen_real/`，
+入口为 `PYTHONPATH=second_point/src python3 second_point/scripts/run_stage6_qwen_real.py`。
+该入口安全读取忽略的 `.env`，显式采用 JSON Object、非思考模式及完整输出字段契约；
+依据[百炼官方结构化输出协议](https://www.alibabacloud.com/help/en/model-studio/qwen-structured-output)逐项做本地校验。
+最多3次固定重试、等待1/2秒，首份有效主响应固定，重复请求只评估稳定性。
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
@@ -300,3 +304,10 @@ python3 -m edgm_second.llm_bandit --root second_point/evidence/stage6_reproducti
 四项语义特征按 score/4 追加到原44维；优先级仅作一次 mean-loss ridge 先验拟合，Score 无第四个 LLM 项。
 零先验对照与先验组共享同一完整可用池。真实异常可在 COMPLETE 前等独立复核；不能让 LLM 定义 Oracle 或真实奖励。
 详细评分规则、冻结人审格式、缺失策略、先验衰减与尚未完成的真实验收项见阶段6报告。
+
+真实收集后运行 `PYTHONPATH=second_point/src python3 second_point/scripts/prepare_stage6_real_review.py`，
+查阅补充目录 `human_review/README.md` 的15项固定材料。模板没有人审结论；独立实质审查完成之前，
+不拟合真实先验、不冻结最终融合维度、不执行两组在线实验。原 `evidence/stage6/` 保持只读。
+真实调用、稳定性限制和审查入口见 [百炼真实补充验收](docs/STAGE6_QWEN_REAL_CONTINUATION.md)。
+新克隆需先执行 `python3 second_point/tools/restore_evidence.py --manifest second_point/evidence/stage6_qwen_real/archive_manifest.json`，
+以字节精确恢复无损压缩的响应索引，再进行缓存复用或人审冻结。

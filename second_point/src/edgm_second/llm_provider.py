@@ -76,6 +76,10 @@ class ChatProvider:
         return re.sub(r'Bearer\s+[^\s"\\]+','<REDACTED_AUTH>',text,flags=re.I)
     def generate(self,payload):
         body=dict(model=self.config['model'],messages=[dict(role='system',content=PROMPT),dict(role='user',content=canonical(payload).decode())],temperature=self.config['temperature'],max_tokens=self.config['max_tokens'],stream=False)
+        if self.config.get('explicit_output_contract'):
+            body['messages'][0]['content']+='\nRequired JSON output schema:\n'+canonical(output_schema()).decode()
+        if 'enable_thinking' in self.config:
+            body['enable_thinking']=self.config['enable_thinking']
         body.pop('max_tokens');body[self.config['token_parameter']]=self.config['max_tokens']
         if self.config['temperature'] is None:body.pop('temperature')
         mode=self.config['output_mode']

@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "properties": {
+    "constraint_interaction": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "diagnostic_attribution_complexity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "semantic_context_interaction": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "diagnostic_recovery_complexity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "prior_priority": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "evidence_node_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidence_relation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "verified_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "fact_id",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "reasoning_summary": {
+      "type": "string",
+      "minLength": 11,
+      "maxLength": 1600
+    }
+  },
+  "required": [
+    "constraint_interaction",
+    "diagnostic_attribution_complexity",
+    "semantic_context_interaction",
+    "diagnostic_recovery_complexity",
+    "prior_priority",
+    "evidence_node_ids",
+    "evidence_relation_ids",
+    "verified_claims",
+    "reasoning_summary"
+  ],
+  "additionalProperties": false
+}

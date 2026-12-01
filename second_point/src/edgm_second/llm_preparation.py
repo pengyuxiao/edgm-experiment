@@ -67,19 +67,28 @@ def quality(rows,receipts,ast_rows):
         interpretation='format/grounding checks only; additional vector discrimination is not defect-trigger evidence')
 
 
-def collect(root,*,test_double=False):
+def collect(root,*,test_double=False,provider=None,defer_prior=False,workers=1):
     root=Path(root);manifest=json.loads((root/'llm_input_manifest.json').read_text())['actions']
     config=config_from_env()
-    if not test_double and not config['ready']:
+    if provider is not None and not test_double and provider.kind!=REAL:
+        raise ValueError('REAL_COLLECTION_REQUIRES_REAL_PROVIDER')
+    if provider is None and not test_double and not config['ready']:
         blocked(root,manifest);return
     folder=root/'test_double' if test_double else root/'real_llm';folder.mkdir(exist_ok=True)
+    items=manifest
     if test_double:provider=FixedTestProvider();items=selected(manifest)
-    else:
+    elif provider is None:
         import os
         provider=ChatProvider(config,os.environ['LLM_API_KEY']);items=manifest
     cache=FeatureCache(folder/'cache',provider);receipts=[]
-    for a in items:
-        payload=json.loads(Path(a['input_reference']).read_text());r=cache.obtain(payload);receipts.append(dict(action_id=a['action_id'],receipt=r,cache_reference=str((cache.root/(r['cache_key']+'.json')).resolve())))
+    def obtain(a):
+        local=FeatureCache(folder/'cache',provider)
+        payload=json.loads(Path(a['input_reference']).read_text());r=local.obtain(payload)
+        return dict(action_id=a['action_id'],receipt=r,cache_reference=str((local.root/(r['cache_key']+'.json')).resolve())),local.requests,local.hits
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        for row,requests,hits in executor.map(obtain,items):
+            receipts.append(row);cache.requests+=requests;cache.hits+=hits
     ast_rows={r['action_id']:r for r in map(json.loads,(ROOT/'evidence/stage4/feature_vectors.jsonl').read_text().splitlines())};analysis=quality(items,receipts,ast_rows);analysis.update(primary_requests_this_invocation=cache.requests,cache_hits_this_invocation=cache.hits,actual_http_requests=cache.requests if provider.kind==REAL else 0)
     write(folder/'feature_analysis.json',dict(evidence_kind=provider.kind,**analysis))
     primary_calls=cache.requests;repeats=[]
@@ -95,7 +104,7 @@ def collect(root,*,test_double=False):
             evidence_kind=provider.kind,facts=a['facts'],vector=fuse(a['vector'],r['receipt']['output']),prior_priority=r['receipt']['output']['prior_priority'],input_sha256=r['receipt']['input_sha256'],
             cache_reference=r['cache_reference'],cache_receipt_sha256=r['receipt']['receipt_sha256']))
     (folder/'fused_vectors.jsonl').write_bytes(b''.join(canonical(r)+b'\n' for r in fused));write(folder/'response_index.json',dict(evidence_kind=provider.kind,actions=receipts))
-    if fused:write(folder/'prior_model.json',fit_prior(fused,fused_schema()['dimension'],evidence_kind=provider.kind))
+    if fused and not defer_prior:write(folder/'prior_model.json',fit_prior(fused,fused_schema()['dimension'],evidence_kind=provider.kind))
     if not test_double:
         write(root/'llm_feature_analysis.json',dict(evidence_kind=REAL,**analysis));write(root/'llm_stability_analysis.json',json.loads((folder/'stability_analysis.json').read_text()))
         write(root/'semantic_review_plan.json',dict(status='PENDING_HUMAN_REVIEW',candidate_ids=[a['action_id'] for a in selected(items)],instructions='Review rubric judgments and free-text against actual input; valid JSON/IDs is not full semantic correctness. Freeze requires signed review attestations for this fixed sample.'))

@@ -133,6 +133,54 @@ class LLMTests(unittest.TestCase):
             p=ChatProvider(self.configuration(),'TEST_ONLY_SECRET_TOKEN',transport=transport,evidence_kind=DOUBLE)
             self.assertEqual(p.generate(self.payload)['status'],status)
 
+    def test_explicit_contract_and_qwen_thinking_are_cache_bound(self):
+        sent=[]
+        def transport(url,body,key,timeout):
+            sent.append(json.loads(body))
+            return json.dumps(dict(choices=[dict(finish_reason='stop',message=dict(content=json.dumps(self.value)))]))
+        original=self.configuration('json_object')
+        config=dict(original,explicit_output_contract=True,enable_thinking=False,
+                    request_contract_version='qwen-json-object-schema-prompt-v1')
+        provider=ChatProvider(config,'TEST_ONLY_SECRET_TOKEN',transport=transport,evidence_kind=DOUBLE)
+        with tempfile.TemporaryDirectory() as tmp:
+            cache=FeatureCache(tmp,provider)
+            before=FeatureCache(tmp,ChatProvider(original,'TEST_ONLY_SECRET_TOKEN',transport=transport,evidence_kind=DOUBLE))
+            self.assertNotEqual(cache.key(self.payload),before.key(self.payload))
+            self.assertEqual(cache.obtain(self.payload)['status'],'VALID')
+            cache.obtain(self.payload)
+            self.assertEqual(cache.requests,1)
+        self.assertEqual(sent[0]['enable_thinking'],False)
+        schema_text=sent[0]['messages'][0]['content'].split('Required JSON output schema:\n')[1]
+        self.assertEqual(json.loads(schema_text),output_schema())
+        self.assertEqual(sent[0]['response_format'],{'type':'json_object'})
+
+    def test_collection_defers_prior_and_preserves_existing_contract(self):
+        from edgm_second.llm_preparation import collect
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);p=root/'input.json';p.write_bytes(canonical(self.payload))
+            row=dict(action_id=self.action.action_id,family='isolated_fixture',input_reference=str(p))
+            (root/'llm_input_manifest.json').write_text(json.dumps(dict(actions=[row])))
+            with patch('edgm_second.llm_preparation.fit_prior',side_effect=AssertionError('prior must await review')):
+                collect(root,test_double=True,defer_prior=True,workers=2)
+            self.assertFalse((root/'test_double/prior_model.json').exists())
+            self.assertEqual(len(json.loads((root/'test_double/response_index.json').read_text())['actions']),1)
+            with self.assertRaisesRegex(ValueError,'REQUIRES_REAL_PROVIDER'):
+                collect(root,provider=FixedTestProvider(),defer_prior=True)
+
+    def test_continuation_scripts_refuse_to_rewrite_frozen_evidence(self):
+        import importlib.util
+        for name in ('run_stage6_qwen_real','prepare_stage6_real_review'):
+            spec=importlib.util.spec_from_file_location(name,ROOT/'scripts'/f'{name}.py')
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            with tempfile.TemporaryDirectory() as tmp:
+                base=Path(tmp);(base/'.env').write_text('')
+                frozen=base/'evidence/stage6_qwen_real/frozen';frozen.mkdir(parents=True)
+                bundle=frozen/'bundle.json';bundle.write_text('{}')
+                with patch.object(module,'ROOT',base),patch('urllib.request.OpenerDirector.open',side_effect=AssertionError('network forbidden')):
+                    with self.assertRaisesRegex(ValueError,'FROZEN'):
+                        module.main()
+                self.assertEqual(bundle.read_text(),'{}')
+
     def test_configuration_missing_and_invalid_URL_inference(self):
         self.assertFalse(config_from_env({})['ready'])
         for env in (dict(LLM_BASE_URL='https://user:secret@x/v1'),dict(LLM_BASE_URL='https://x?key=s'),dict(LLM_OUTPUT_MODE='auto-assume'),dict(LLM_TEMPERATURE='NaN')):
