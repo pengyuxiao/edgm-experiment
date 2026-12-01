@@ -1,0 +1,998 @@
+diff --git a/second_point/src/edgm_second/linucb.py b/second_point/src/edgm_second/linucb.py
+new file mode 100644
+index 0000000..e5b3545
+--- /dev/null
++++ b/second_point/src/edgm_second/linucb.py
+@@ -0,0 +1,149 @@
++"""One shared ridge model, Cholesky solves, prefix-only LinUCB decisions.
++
++No compiler, diagnostic, historical-feedback or filesystem reads in this module.
++Synthetic and real strategies have distinct evidence kinds and run identities.
++"""
++import math
++import random
++from .joint_reward import policy
++from .reward_history import RewardHistory,canonical,preview_exploration_reward
++from .source_edit import digest
++
++VERSION='shared-linucb-v1'
++SYNTHETIC='SYNTHETIC_BANDIT_ENVIRONMENT'
++
++
++def finite(value):return not isinstance(value,bool) and isinstance(value,(int,float)) and math.isfinite(value)
++
++
++def vector(values,dimension):
++    if not isinstance(values,(list,tuple)) or len(values)!=dimension or not all(finite(v) for v in values):raise ValueError('INVALID_FEATURE_VECTOR')
++    return list(values)
++
++
++def parameters(weight=.8,kappa=1.):
++    policy(weight)
++    if not finite(kappa) or kappa<0:raise ValueError('INVALID_KAPPA')
++    return dict(strategy_version=VERSION,**{'lambda':weight},kappa=kappa,regularization=1,solver='stdlib Cholesky, triangular solves; no explicit inverse',tie_rule='exact maximum equality, pool order, seeded uniform draw only when >1 ties',model_target='D only; E computed from current prefix history',initialization='identity A, zero b; optional numeric prior interface is not enabled in production CLI')
++
++
++def cholesky(matrix):
++    d=len(matrix)
++    if not d or any(not isinstance(row,(list,tuple)) or len(row)!=d or not all(finite(v) for v in row) for row in matrix):raise ValueError('INVALID_MATRIX')
++    for i in range(d):
++        for j in range(i):
++            if not math.isclose(matrix[i][j],matrix[j][i],rel_tol=1e-12,abs_tol=1e-12):raise ValueError('NONSYMMETRIC_MATRIX')
++    lower=[[0.]*d for _ in range(d)]
++    for i in range(d):
++        for j in range(i+1):
++            v=matrix[i][j]-math.fsum(lower[i][k]*lower[j][k] for k in range(j))
++            if i==j:
++                if not math.isfinite(v) or v<=0:raise ValueError('MATRIX_NOT_POSITIVE_DEFINITE')
++                lower[i][j]=math.sqrt(v)
++            else:lower[i][j]=v/lower[j][j]
++    return lower
++
++
++def forward(lower,rhs):
++    result=[]
++    for i,value in enumerate(rhs):result.append((value-math.fsum(lower[i][j]*result[j] for j in range(i)))/lower[i][i])
++    if not all(math.isfinite(v) for v in result):raise ValueError('NONFINITE_SOLVE')
++    return result
++
++
++def solve(lower,rhs):
++    y=forward(lower,rhs);d=len(y);x=[0.]*d
++    for i in range(d-1,-1,-1):x[i]=(y[i]-math.fsum(lower[j][i]*x[j] for j in range(i+1,d)))/lower[i][i]
++    if not all(math.isfinite(v) for v in x):raise ValueError('NONFINITE_SOLVE')
++    return x
++
++
++class SharedLinearModel:
++    def __init__(self,dimension,theta_prior=None):
++        if isinstance(dimension,bool) or not isinstance(dimension,int) or dimension<1:raise ValueError('INVALID_DIMENSION')
++        self.dimension=dimension;self.A=[[float(i==j) for j in range(dimension)] for i in range(dimension)]
++        self.b=[0.]*dimension if theta_prior is None else vector(theta_prior,dimension);self.update_count=0
++
++    def coefficients(self):return solve(cholesky(self.A),vector(self.b,self.dimension))
++
++    def score_context(self,x,lower=None,theta=None):
++        x=vector(x,self.dimension);lower=cholesky(self.A) if lower is None else lower
++        theta=solve(lower,vector(self.b,self.dimension)) if theta is None else theta
++        mean=math.fsum(a*b for a,b in zip(x,theta));y=forward(lower,x)
++        variance=math.fsum(v*v for v in y)  # norm squared avoids negative cancellation.
++        if not math.isfinite(mean) or not math.isfinite(variance) or variance<0:raise ValueError('INVALID_MODEL_SCORE')
++        return mean,math.sqrt(variance)
++
++    def update(self,x,defect_reward):
++        cholesky(self.A);vector(self.b,self.dimension)
++        x=vector(x,self.dimension)
++        if not finite(defect_reward) or not 0<=defect_reward<=1:raise ValueError('INVALID_DEFECT_REWARD')
++        # Compute and validate a new state before mutating the current model.
++        a=[[self.A[i][j]+x[i]*x[j] for j in range(self.dimension)] for i in range(self.dimension)]
++        b=[self.b[i]+defect_reward*x[i] for i in range(self.dimension)]
++        cholesky(a);vector(b,self.dimension);self.A=a;self.b=b;self.update_count+=1
++
++    def snapshot(self):return dict(A=[r[:] for r in self.A],b=self.b[:],theta=self.coefficients(),model_update_count=self.update_count)
++
++
++class PrefixExploration:
++    """Same Stage4 preview implementation, with only consumed-prefix counters."""
++    preview=RewardHistory.preview
++    def __init__(self,weight):self.visits={};self.seen=set();self.policy=policy(weight)
++
++
++class LinUCB:
++    name=VERSION
++    def __init__(self,seed,features,schema,run_id,weight=.8,kappa=1.,*,evidence_kind='ONLINE_REAL',theta_prior=None,schema_sha256=None,vectors_sha256=None):
++        if evidence_kind not in ('ONLINE_REAL',SYNTHETIC):raise ValueError('INVALID_STRATEGY_EVIDENCE_KIND')
++        self.config=parameters(weight,kappa);self.dimension=schema['dimension'];self.schema_version=schema['schema_version']
++        self.schema_hash=schema_sha256 or digest(canonical(schema));self.run_id=run_id;self.kind=evidence_kind
++        self.features={aid:vector(x,self.dimension) for aid,x in features.items()}
++        if not self.features:raise ValueError('EMPTY_FEATURES')
++        self.features_hash=digest(canonical(self.features));self.vectors_file_hash=vectors_sha256;self.model=SharedLinearModel(self.dimension,theta_prior)
++        self.history=PrefixExploration(weight);self.rng=random.Random(seed);self.attempted=set();self.consumed=set();self.pending=None;self.last_decision=None
++
++    def choose(self,available):
++        if self.pending is not None:raise ValueError('UNCONSUMED_DECISION')
++        available=[a for a in available if a.action_id not in self.attempted]
++        if not available or len({a.action_id for a in available})!=len(available):raise ValueError('EMPTY_OR_DUPLICATE_AVAILABLE_ACTIONS')
++        lower=cholesky(self.model.A);theta=solve(lower,vector(self.model.b,self.dimension));rows=[]
++        for a in available:
++            if a.action_id not in self.features:raise ValueError('MISSING_CANDIDATE_FEATURES')
++            mean,u=self.model.score_context(self.features[a.action_id],lower,theta);e=preview_exploration_reward(a,self.history)
++            score=self.config['lambda']*(mean+self.config['kappa']*u)+(1-self.config['lambda'])*e
++            if not math.isfinite(score):raise ValueError('NONFINITE_FINAL_SCORE')
++            rows.append(dict(action_id=a.action_id,D_hat=mean,uncertainty=u,exploration_reward_preview=e,prior_context_visit_count=self.history.visits.get(a.semantic_context_signature,0),final_score=score))
++        top=max(r['final_score'] for r in rows);ties=[r['action_id'] for r in rows if r['final_score']==top]
++        before=digest(canonical(self.rng.getstate()));selected=ties[self.rng.randrange(len(ties))] if len(ties)>1 else ties[0]
++        action=next(a for a in available if a.action_id==selected)
++        self.last_decision=dict(selected=next(r for r in rows if r['action_id']==selected),available_action_count=len(available),candidate_scores_sha256=digest(canonical(rows)),
++            candidate_order_sha256=digest(canonical([a.action_id for a in available])),tie_action_ids=ties,tie_rule=self.config['tie_rule'],
++            rng_state_before_sha256=before,rng_state_after_sha256=digest(canonical(self.rng.getstate())),model_update_count=self.model.update_count)
++        self.attempted.add(selected);self.pending=dict(action_id=selected,semantic_context_signature=action.semantic_context_signature)
++        return action
++
++    def observe(self,reward):
++        if reward.get('evidence_kind')!=self.kind or reward.get('run_id')!=self.run_id:raise ValueError('MODEL_FEEDBACK_ISOLATION')
++        aid=reward['action_id']
++        if aid in self.consumed:raise ValueError('DUPLICATE_MODEL_FEEDBACK')
++        if not self.pending or self.pending['action_id']!=aid or self.pending['semantic_context_signature']!=reward['semantic_context_signature']:raise ValueError('MODEL_DECISION_FEEDBACK_MISMATCH')
++        z=reward['semantic_context_signature'];n=self.history.visits.get(z,0)
++        if reward['prior_context_visit_count']!=n:raise ValueError('MODEL_HISTORY_PREFIX_MISMATCH')
++        if not isinstance(reward['reward_eligible'],bool):raise ValueError('INVALID_REWARD_ELIGIBILITY')
++        if reward['reward_eligible'] is True:
++            if not all(finite(reward[k]) and 0<=reward[k]<=1 for k in ('defect_reward','exploration_reward','joint_reward')):raise ValueError('NONFINITE_OR_INVALID_REWARD')
++            if not isinstance(reward['eligible_anomaly_signatures'],list) or not all(isinstance(s,str) for s in reward['eligible_anomaly_signatures']):raise ValueError('INVALID_ANOMALY_SIGNATURES')
++            e=preview_exploration_reward(type('Context',(),{'semantic_context_signature':z})(),self.history)
++            if reward['exploration_reward']!=e:raise ValueError('EXPLORATION_PREVIEW_MISMATCH')
++            self.model.update(self.features[aid],reward['defect_reward'])
++            self.history.visits[z]=n+1;self.history.seen.update(reward['eligible_anomaly_signatures'])
++        else:
++            if any(reward.get(k) is not None for k in ('defect_reward','exploration_reward','joint_reward')):raise ValueError('INVALID_FEEDBACK_HAS_REWARD')
++        self.consumed.add(aid);self.pending=None
++
++    def snapshot(self):
++        return dict(schema_version='linucb-state-v1',run_id=self.run_id,evidence_kind=self.kind,feature_schema_version=self.schema_version,
++            feature_schema_sha256=self.schema_hash,feature_map_sha256=self.features_hash,feature_vectors_sha256=self.vectors_file_hash,feature_dimension=self.dimension,**self.config,**self.model.snapshot(),
++            consumed_feedback_identities=sorted(self.consumed),attempted_actions=sorted(self.attempted),pending=self.pending,
++            valid_context_visits=dict(sorted(self.history.visits.items())),trusted_anomaly_patterns=sorted(self.history.seen),rng_state=self.rng.getstate())
+diff --git a/second_point/src/edgm_second/bandit_run.py b/second_point/src/edgm_second/bandit_run.py
+new file mode 100644
+index 0000000..da126f6
+--- /dev/null
++++ b/second_point/src/edgm_second/bandit_run.py
+@@ -0,0 +1,166 @@
++"""Real sequential Bandit execution, reusing frozen Stage3/4 contracts.
++
++RewardHistory COMPLETE is the authoritative commit point. All models and update
++exports are checked, replayable caches of its immutable event prefixes.
++"""
++import fcntl
++import json
++from pathlib import Path
++import time
++import uuid
++from .context_run import ROOT,POOL,write
++from .context_features import FeatureEncoder
++from .environment import inspect_environment,load_config
++from .source_edit import digest
++from .unified_contract import CandidateAction
++from .unified_execution import online
++from .reward_history import RewardHistory,atomic,canonical
++from .random_baseline import export,failed_feedback
++from .linucb import LinUCB,parameters
++
++FEATURE_ROOT=ROOT/'evidence/stage4'
++
++
++def save_checked(path,value):
++    """Absent caches can be reconstructed; inconsistent existing caches fail."""
++    path=Path(path);data=canonical(value)+b'\n'
++    if path.exists():
++        if path.read_bytes()!=data:raise ValueError('MODEL_OR_DECISION_CACHE_CORRUPT:'+str(path))
++    else:atomic(path,data)
++    return digest(data)
++
++
++def inputs(pool_path=POOL,feature_root=FEATURE_ROOT):
++    pool_path=Path(pool_path);feature_root=Path(feature_root)
++    actions=[CandidateAction.from_record(a) for a in json.loads(pool_path.read_text())['valid_candidates']]
++    schema_path=feature_root/'feature_schema.json';vectors_path=feature_root/'feature_vectors.jsonl'
++    schema=json.loads(schema_path.read_text());rows=[json.loads(line) for line in vectors_path.read_text().splitlines()]
++    byid={r['action_id']:r for r in rows}
++    if len(byid)!=len(rows) or len({a.action_id for a in actions})!=len(actions) or set(byid)!={a.action_id for a in actions}:raise ValueError('FEATURE_POOL_IDENTITY')
++    for a in actions:
++        r=byid[a.action_id]
++        if (r['seed_id'],r['p0_id'],r['semantic_context_signature'])!=(a.seed_id,a.p0_id,a.semantic_context_signature):raise ValueError('FEATURE_ACTION_BINDING')
++        if r['schema_version']!=schema['schema_version'] or len(r['vector'])!=schema['dimension']:raise ValueError('FEATURE_SCHEMA_BINDING')
++        if schema['schema_version']=='ast-context-v1' and FeatureEncoder().encode(r['facts'])!=r['vector']:raise ValueError('FROZEN_ENCODER_MISMATCH')
++    boundary=json.loads((feature_root/'feature_predecision_boundary.json').read_text())
++    hashes=dict(pool_sha256=digest(pool_path.read_bytes()),feature_schema_sha256=digest(schema_path.read_bytes()),feature_vectors_sha256=digest(vectors_path.read_bytes()))
++    if (boundary['pool_sha256'],boundary['schema_sha256'],boundary['vectors_sha256'])!=(hashes['pool_sha256'],hashes['feature_schema_sha256'],hashes['feature_vectors_sha256']):raise ValueError('FEATURE_BOUNDARY_MISMATCH')
++    return actions,schema,{a:r['vector'] for a,r in byid.items()},hashes
++
++
++def model_state(root,strategy,completed,tip):
++    ref=root/'models'/f'state_{completed:03}.json'
++    state=dict(strategy.snapshot(),completed_action_count=completed,journal_completion_tip=tip)
++    return ref,save_checked(ref,state)
++
++
++def decision(root,strategy,remaining,round_id,completed,tip,hashes,feature_root):
++    model_ref,model_sha=model_state(root,strategy,completed,tip)
++    action=strategy.choose(remaining)
++    value=dict(round_id=round_id,action_id=action.action_id,**strategy.last_decision,
++        **{'lambda':strategy.config['lambda']},kappa=strategy.config['kappa'],feature_vector_reference=str(Path(feature_root)/'feature_vectors.jsonl'),
++        feature_vector_sha256=digest(canonical(strategy.features[action.action_id])),pool_sha256=hashes['pool_sha256'],
++        model_before_reference=str(model_ref),model_before_sha256=model_sha,feature_schema_sha256=hashes['feature_schema_sha256'])
++    return action,value
++
++
++def update_record(root,strategy,reward,completed,tip,before_reference,before_sha):
++    strategy.observe(reward);after_ref,after_sha=model_state(root,strategy,completed,tip)
++    return dict(round_id=reward['round_id'],action_id=reward['action_id'],feedback_reference=reward['feedback_reference'],evidence_kind=strategy.kind,
++        model_updated=reward['reward_eligible'],reason=None if reward['reward_eligible'] else reward['reward_ineligible_reason'],
++        defect_reward=reward['defect_reward'],exploration_reward=reward['exploration_reward'],joint_reward=reward['joint_reward'],target_used_for_b='defect_reward only',
++        model_before_reference=before_reference,model_before_sha256=before_sha,model_after_reference=str(after_ref),model_after_sha256=after_sha,
++        model_update_count=strategy.model.update_count,b_all_zero=all(v==0 for v in strategy.model.b),theta_all_zero=all(v==0 for v in strategy.model.coefficients()))
++
++
++def replay(root,history,actions,schema,features,settings,hashes,feature_root):
++    root=Path(root);(root/'models').mkdir(exist_ok=True)
++    strategy=LinUCB(settings['seed'],features,schema,history.run_id,settings['lambda'],settings['kappa'],schema_sha256=hashes['feature_schema_sha256'],vectors_sha256=hashes['feature_vectors_sha256'])
++    remaining=list(actions);completed=0;tip=None;updates=[]
++    model_state(root,strategy,0,None)
++    for event in history.events:
++        p=event['payload']
++        if event['kind']=='BEGIN':
++            expected_action,expected=decision(root,strategy,remaining,len(strategy.attempted)+1,completed,tip,hashes,feature_root)
++            if p['decision']!=expected or p['action']!=expected_action.to_dict():raise ValueError('BANDIT_DECISION_REPLAY_MISMATCH')
++            folder=root/f"round_{expected['round_id']:03}";folder.mkdir(exist_ok=True);save_checked(folder/'decision.json',expected)
++            remaining.remove(expected_action)
++        else:
++            completed+=1;tip=event['event_hash'];prior=history.attempted[p['action_id']]['decision']
++            updates.append(update_record(root,strategy,p['reward'],completed,tip,prior['model_before_reference'],prior['model_before_sha256']))
++    final=root/'final_model.json'
++    if final.exists():
++        expected=[]
++        for i in range(completed+1):
++            value=json.loads((root/'models'/f'state_{i:03}.json').read_text());value.pop('completed_action_count');value.pop('journal_completion_tip');expected.append(canonical(value)+b'\n')
++        if final.read_bytes() not in expected:raise ValueError('FINAL_MODEL_CACHE_CORRUPT')
++    update_path=root/'model_updates.jsonl'
++    if update_path.exists():
++        saved=update_path.read_bytes();lines=saved.splitlines()
++        if len(lines)>len(updates) or saved!=b''.join(canonical(r)+b'\n' for r in updates[:len(lines)]):raise ValueError('MODEL_UPDATE_CACHE_CORRUPT')
++    allowed={f'state_{i:03}.json' for i in range(completed+1)}
++    if any(p.name not in allowed for p in (root/'models').glob('state_*.json')):raise ValueError('MODEL_SNAPSHOT_AHEAD_OF_JOURNAL')
++    return strategy,remaining,updates,completed,tip
++
++
++def checkpoint_exports(root,history,strategy,actions,updates):
++    summary=export(root,history,actions)
++    summary.update(strategy=strategy.name,model_update_count=strategy.model.update_count,b_all_zero=all(v==0 for v in strategy.model.b),
++        theta_all_zero=all(v==0 for v in strategy.model.coefficients()),score_interpretation='defect estimate plus uncertainty plus exact semantic exploration; not defect probability')
++    atomic(root/'model_updates.jsonl',b''.join(canonical(r)+b'\n' for r in updates))
++    atomic(root/'final_model.json',canonical(strategy.snapshot())+b'\n');write(root/'summary.json',summary)
++    return summary
++
++
++def run(root,budget=100,seed=20261130,weight=.8,kappa=1.,pool_path=POOL,feature_root=FEATURE_ROOT):
++    root=Path(root).resolve();root.mkdir(parents=True,exist_ok=True)
++    with (root/'.writer.lock').open('a') as lock:
++        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        return _run(root,budget,seed,weight,kappa,pool_path,feature_root)
++
++
++def _run(root,budget,seed,weight,kappa,pool_path,feature_root):
++    config=parameters(weight,kappa);actions,schema,features,hashes=inputs(pool_path,feature_root)
++    if not isinstance(budget,int) or isinstance(budget,bool) or not 0<budget<=len(actions):raise ValueError('INVALID_BUDGET')
++    settings=dict(config,seed=seed,budget=budget,feature_dimension=schema['dimension'],feature_schema_version=schema['schema_version'],**hashes)
++    manifest_path=root/'manifest.json'
++    if manifest_path.exists():
++        manifest=json.loads(manifest_path.read_text())
++        if manifest['settings']!=settings:raise ValueError('RESUME_CONFIG_MISMATCH')
++        env=json.loads((root/'environment.json').read_text())
++        if digest((root/'environment.json').read_bytes())!=manifest['environment_sha256']:raise ValueError('ENVIRONMENT_CACHE_CORRUPT')
++    else:
++        env=inspect_environment(load_config())
++        if not env['ready']:raise ValueError('PINNED_ENVIRONMENT_NOT_READY')
++        write(root/'environment.json',env)
++        manifest=dict(run_id='stage5-bandit-'+uuid.uuid4().hex,evidence_kind='ONLINE_REAL',created_ns=time.time_ns(),settings=settings,
++            environment_sha256=digest((root/'environment.json').read_bytes()),initial_history='empty',initial_model='identity A, zero b; no historical warm start',purpose='100 real online repetitions of known engineering inputs')
++        write(manifest_path,manifest)
++    history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight)
++    strategy,remaining,updates,completed,tip=replay(root,history,actions,schema,features,settings,hashes,feature_root)
++    profile=json.loads((ROOT/'evidence/stage2g/integer_profile.json').read_text())
++    for round_id in range(completed+1,budget+1):
++        pending=next((aid for aid,p in history.attempted.items() if p['decision']['round_id']==round_id),None)
++        if pending:action=next(a for a in actions if a.action_id==pending);d=history.attempted[pending]['decision']
++        else:
++            action,d=decision(root,strategy,remaining,round_id,completed,tip,hashes,feature_root)
++            if d['selected']['exploration_reward_preview']!=history.preview(action):raise ValueError('BANDIT_HISTORY_DESYNC')
++            history.begin(action,d);remaining.remove(action)
++        folder=root/f'round_{round_id:03}';folder.mkdir(exist_ok=True);save_checked(folder/'decision.json',d)
++        execution=folder/'execution';feedback_path=execution/'TestFeedback.json'
++        if not execution.exists():
++            try:online(action,execution,env,profile,manifest['run_id'],history=None)
++            except Exception as exc:
++                execution.mkdir(exist_ok=True);(execution/'execution_exception.txt').write_text(f'{type(exc).__name__}: {exc}\n')
++                if not feedback_path.exists():write(feedback_path,failed_feedback(action,manifest['run_id'],'EXECUTION_EXCEPTION'))
++        elif not feedback_path.exists():write(feedback_path,failed_feedback(action,manifest['run_id'],'INTERRUPTED_EXECUTION'))
++        reward=history.consume(action,feedback_path);completed+=1;tip=history.events[-1]['event_hash']
++        updates.append(update_record(root,strategy,reward,completed,tip,d['model_before_reference'],d['model_before_sha256']))
++        checkpoint_exports(root,history,strategy,actions,updates)
++        print(json.dumps(dict(round_id=round_id,action_id=action.action_id,D=reward['defect_reward'],E=reward['exploration_reward'],R=reward['joint_reward'],model_updates=strategy.model.update_count)),flush=True)
++    return checkpoint_exports(root,history,strategy,actions,updates)
++
++if __name__=='__main__':
++    import argparse
++    p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--budget',type=int,default=100);p.add_argument('--seed',type=int,default=20261130);p.add_argument('--weight',type=float,default=.8);p.add_argument('--kappa',type=float,default=1.);p.add_argument('--pool',default=str(POOL));p.add_argument('--features',default=str(FEATURE_ROOT));a=p.parse_args()
++    run(a.root,a.budget,a.seed,a.weight,a.kappa,a.pool,a.features)
+diff --git a/second_point/src/edgm_second/synthetic_bandit.py b/second_point/src/edgm_second/synthetic_bandit.py
+new file mode 100644
+index 0000000..0a4077e
+--- /dev/null
++++ b/second_point/src/edgm_second/synthetic_bandit.py
+@@ -0,0 +1,62 @@
++"""Compiler-free controlled learning; never a production feedback producer."""
++import json
++from pathlib import Path
++from types import SimpleNamespace
++from .linucb import LinUCB,SYNTHETIC
++from .joint_reward import RewardLogicHarness
++from .reward_history import canonical
++from .context_run import write
++
++
++def learning_case(root,all_zero=False):
++    features={f'axis_{j}_item_{i}':[float(k==j) for k in range(3)] for i in range(8) for j in range(3)}
++    actions=[SimpleNamespace(action_id=aid,semantic_context_signature='axis_'+aid.split('_')[1]) for aid in features]
++    schema=dict(schema_version='synthetic-orthogonal-v1',dimension=3)
++    strategy=LinUCB(20261130,features,schema,'synthetic-controlled',evidence_kind=SYNTHETIC)
++    harness=RewardLogicHarness();rows=[];remaining=list(actions)
++    # Hidden rule is an outcome provider: not passed to the policy or initial b.
++    def hidden(action):return [] if all_zero or action.semantic_context_signature!='axis_0' else ['synthetic-high-pattern']
++    for round_id in range(1,19):
++        before=strategy.snapshot();action=strategy.choose(remaining);proof=strategy.last_decision
++        reward=harness.consume(action.semantic_context_signature,hidden(action))
++        adapted=dict(reward,evidence_kind=SYNTHETIC,run_id='synthetic-controlled',schema_version='synthetic-bandit-reward-v1',action_id=action.action_id,
++            semantic_context_signature=action.semantic_context_signature,prior_context_visit_count=strategy.history.visits.get(action.semantic_context_signature,0),reward_eligible=True)
++        strategy.observe(adapted);remaining.remove(action)
++        rows.append(dict(round_id=round_id,evidence_kind=SYNTHETIC,decision=proof,reward=adapted,theta_before=before['theta'],theta_after=strategy.model.coefficients(),
++            A_diagonal_after=[strategy.model.A[i][i] for i in range(3)]))
++    (root/'decisions_and_updates.jsonl').write_bytes(b''.join(canonical(r)+b'\n' for r in rows));write(root/'final_model.json',strategy.snapshot())
++    ds=[r['reward']['defect_reward'] for r in rows]
++    return dict(evidence_kind=SYNTHETIC,rounds=len(rows),all_zero_case=all_zero,covered_directions=len(strategy.history.visits),defect_rewards=ds,
++        positive_prediction_changed=any(r['theta_before']!=r['theta_after'] for r in rows),b_all_zero=all(v==0 for v in strategy.model.b),
++        all_three_unknown_directions_explored=len(strategy.history.visits)==3,new_pattern_reward_observed=1 in ds,repeated_pattern_reward_observed=.2 in ds,
++        hidden_rule='axis0 -> one named anomaly, first occurrence D1, repeats D0.2; other axes zero' if not all_zero else 'all outcomes D0',
++        real_compilers_called=False,production_initialization_used=False,meaning='controlled response only, no real compiler defect discovery claim')
++
++
++def counterfactual():
++    features={'observed':[1.,0.],'related':[1.,0.],'orthogonal':[0.,1.]};schema=dict(schema_version='synthetic-counterfactual-v1',dimension=2);choices={}
++    for d in (0.,1.):
++        s=LinUCB(1,features,schema,'counterfactual',kappa=0,evidence_kind=SYNTHETIC)
++        a=SimpleNamespace(action_id='observed',semantic_context_signature='shared');s.choose([a])
++        s.observe(dict(evidence_kind=SYNTHETIC,run_id='counterfactual',action_id='observed',semantic_context_signature='shared',prior_context_visit_count=0,
++            reward_eligible=True,defect_reward=d,exploration_reward=1.,joint_reward=.8*d+.2,eligible_anomaly_signatures=['controlled-pattern'] if d else []))
++        # Same x and history in both cases; only observed D differs. Related shares z.
++        choice=s.choose([SimpleNamespace(action_id='related',semantic_context_signature='shared'),SimpleNamespace(action_id='orthogonal',semantic_context_signature='fresh')])
++        choices[str(d)]=dict(action_id=choice.action_id,theta=s.model.coefficients(),selected=s.last_decision['selected'])
++    return dict(evidence_kind=SYNTHETIC,controlled_kappa=0,config_purpose='isolated causal branch, not a parameter search or production setting',outcomes=choices,choice_changed=choices['0.0']['action_id']!=choices['1.0']['action_id'])
++
++
++def run(root):
++    root=Path(root);root.mkdir(parents=True,exist_ok=True)
++    results={}
++    for key,zero in [('positive',False),('zero',True)]:
++        folder=root/key;folder.mkdir(exist_ok=True);results[key]=learning_case(folder,zero)
++    results['counterfactual']=counterfactual()
++    assert results['positive']['positive_prediction_changed'] and results['positive']['all_three_unknown_directions_explored']
++    assert results['positive']['new_pattern_reward_observed'] and results['positive']['repeated_pattern_reward_observed']
++    assert results['zero']['b_all_zero'] and results['zero']['all_three_unknown_directions_explored'] and results['counterfactual']['choice_changed']
++    write(root/'summary.json',dict(evidence_kind=SYNTHETIC,experiments=results,no_production_data_or_state_used=True));return results
++
++if __name__=='__main__':
++    import sys
++    run(sys.argv[1])
+diff --git a/second_point/src/edgm_second/bandit_evaluation.py b/second_point/src/edgm_second/bandit_evaluation.py
+new file mode 100644
+index 0000000..1bc08f7
+--- /dev/null
++++ b/second_point/src/edgm_second/bandit_evaluation.py
+@@ -0,0 +1,116 @@
++"""Offline model/decision/diagnostic audit and descriptive Random comparison."""
++import json
++import fcntl
++import math
++from pathlib import Path
++from concurrent.futures import ThreadPoolExecutor
++import subprocess
++from .context_run import ROOT,POOL,write
++from .bandit_run import inputs,replay,FEATURE_ROOT
++from .reward_history import RewardHistory,canonical
++from .linucb import SharedLinearModel,cholesky
++from .source_edit import digest
++from .unified_execution import checked_oracle,inspect_process
++
++
++def setup(root):
++    root=Path(root);root.mkdir(parents=True,exist_ok=True)
++    if (root/'before_hashes.json').exists():raise FileExistsError('existing protection snapshot')
++    paths=[p for p in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT.parent,text=True).split('\0') if p]
++    def item(p):
++        path=ROOT.parent/p;return p,digest(path.read_bytes()) if path.is_file() else None
++    with ThreadPoolExecutor(max_workers=8) as ex:files=dict(ex.map(item,paths))
++    seeds=json.loads((ROOT/'evidence/stage2g/selection.json').read_text())
++    write(root/'before_hashes.json',dict(baseline_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT.parent,text=True).strip(),files=files,seeds={s['source']:s['sha256'] for s in seeds},environment=json.loads((ROOT/'evidence/stage4/protected_environment.json').read_text())))
++
++
++def readonly(root):
++    root=Path(root);before=json.loads((root/'before_hashes.json').read_text());repo=ROOT.parent
++    expected={str(repo/k):v for k,v in before['files'].items()};expected.update(before['seeds']);expected.update(before['environment'])
++    archives=json.loads((ROOT/'evidence/archive_manifest.json').read_text())['files']
++    for a in archives:expected[str(ROOT/a['original'])]=a['original_sha256']
++    historical=json.loads((ROOT/'evidence/stage3/historical_defect_index.json').read_text())['protected_file_hashes'];expected.update(historical)
++    def check(item):
++        name,sha=item;p=Path(name);current=digest(p.read_bytes()) if p.is_file() else None
++        return None if sha==current else dict(path=name,before=sha,after=current)
++    with ThreadPoolExecutor(max_workers=8) as ex:changes=[r for r in ex.map(check,expected.items()) if r]
++    allowed={str(repo/'second_point/README.md')};unexpected=[c for c in changes if c['path'] not in allowed]
++    write(root/'readonly_check.json',dict(baseline_commit=before.get('baseline_commit','9f8c22724b309c9eabadceb7e39e721c9c15bacd'),protected_files=len(expected),tracked_paths=len(before['files']),original_seeds=len(before['seeds']),
++        intentional_readme_update=[c for c in changes if c['path'] in allowed],unexpected_changes=unexpected,passed=not unexpected,
++        scope='all initially tracked data/code including Stage4 rules/features/Random history; original50 S, pinned executables/runtime/library; archived originals and indexed historical files'))
++    if unexpected:raise ValueError('READONLY_CHECK_FAILED')
++
++
++def audit(root):
++    root=Path(root).resolve();out=root/'contextual_bandit'
++    with (out/'.writer.lock').open('a') as lock:
++        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        except BlockingIOError as exc:raise ValueError('AUDIT_REQUIRES_CLOSED_RUN') from exc
++        return _audit(root)
++
++
++def _audit(root):
++    root=Path(root).resolve();out=root/'contextual_bandit';manifest=json.loads((out/'manifest.json').read_text());settings=manifest['settings'];actions,schema,features,hashes=inputs()
++    if any(settings[k]!=v for k,v in hashes.items()):raise ValueError('FROZEN_INPUT_CHANGED')
++    history=RewardHistory(out/'journal.jsonl',manifest['run_id'],settings['lambda'])
++    strategy,_,updates,completed,_=replay(out,history,actions,schema,features,settings,hashes,FEATURE_ROOT)
++    final=json.loads((out/'final_model.json').read_text())
++    if canonical(final)!=canonical(strategy.snapshot()):raise ValueError('FINAL_MODEL_REPLAY_MISMATCH')
++    if len(updates)!=completed:raise ValueError('UPDATE_RECORD_COUNT')
++    lookup={a.action_id:a for a in actions};env=json.loads((out/'environment.json').read_text());artifacts=[];valid=[]
++    for record in history.records:
++        f=json.loads(Path(record['feedback_reference']).read_text());folder=Path(record['feedback_reference']).parent
++        if record['reward_eligible']:
++            refs=f['evidence_references'];w=json.loads(Path(refs['oracle']).read_text());assert checked_oracle(lookup[record['action_id']],w)
++            barrier=json.loads((folder/'oracle_before_compilation.json').read_text());assert barrier['persisted_before_P1_compilation'] and barrier['oracle_sha256']==digest(Path(refs['oracle']).read_bytes())
++            processes=json.loads((folder/'compilation.json').read_text());_,observations,comparisons=inspect_process(lookup[record['action_id']],w,processes,env,refs['raw_outputs'])
++            admission=json.loads((folder/'P0_validation.json').read_text())
++            for c,p in processes.items():
++                assert p['command'][1:5]==['-std=c11','-fsyntax-only','-w','-I'] and admission['checks'][c]['returncode']==0
++                assert p['stderr']==(folder/f'{c}.stderr.txt').read_text()
++                assert observations[c]==f['compiler_observations'][c]['parsed'] and comparisons[c]==f['compiler_observations'][c]['comparison']
++            artifacts.append(dict(action_id=record['action_id'],oracle_replayed=True,barrier_hash_valid=True,structured_diagnostics_reparsed=True,observations={c:dict(status=v['status'],matched_targets=len(v['matches'])) for c,v in comparisons.items()}));valid.append(record)
++        else:artifacts.append(dict(action_id=record['action_id'],reward_eligible=False,reason=record['reward_ineligible_reason']))
++    # Independent batch formula, separate from the online rank-one update loop.
++    d=schema['dimension'];a=[[float(i==j)+math.fsum(features[r['action_id']][i]*features[r['action_id']][j] for r in valid) for j in range(d)] for i in range(d)]
++    b=[math.fsum(r['defect_reward']*features[r['action_id']][i] for r in valid) for i in range(d)]
++    error=max(abs(a[i][j]-final['A'][i][j]) for i in range(d) for j in range(d))
++    assert all(math.isclose(a[i][j],final['A'][i][j],rel_tol=1e-11,abs_tol=1e-11) for i in range(d) for j in range(d))
++    assert all(math.isclose(b[i],final['b'][i],rel_tol=1e-11,abs_tol=1e-11) for i in range(d));cholesky(final['A'])
++    residual=max(abs(math.fsum(final['A'][i][j]*final['theta'][j] for j in range(d))-final['b'][i]) for i in range(d))
++    initial=SharedLinearModel(d);probes=[]
++    for r in history.records[:5]:
++        x=features[r['action_id']];probes.append(dict(action_id=r['action_id'],uncertainty_initial=initial.score_context(x)[1],uncertainty_final=strategy.model.score_context(x)[1]))
++    write(root/'model_replay.json',dict(run_id=history.run_id,completed_actions=completed,all_decisions_scores_and_tie_draws_replayed=True,all_model_snapshots_replayed=True,model_update_count=final['model_update_count'],
++        A_batch_formula_max_absolute_roundoff=error,numerical_matrix_check_tolerance=1e-11,diagnostic_coordinate_tolerance=0,linear_system_max_residual=residual,
++        A_trace=math.fsum(final['A'][i][i] for i in range(d)),A_frobenius_change_from_identity=math.sqrt(math.fsum((final['A'][i][j]-float(i==j))**2 for i in range(d) for j in range(d))),
++        A_diagonal=[final['A'][i][i] for i in range(d)],b_all_zero=not any(final['b']),theta_all_zero=not any(final['theta']),probe_uncertainties=probes))
++    write(root/'online_artifact_audit.json',dict(run_id=history.run_id,rounds=artifacts,exact_physical_byte_contract=True))
++    readonly(root);print(json.dumps(dict(online_rounds=completed,model_updates=final['model_update_count'],all_replayed=True,readonly=True)))
++
++
++def compare_random(root):
++    root=Path(root);out=root/'contextual_bandit';bandit=json.loads((out/'summary.json').read_text());random_root=FEATURE_ROOT/'random_baseline';random_result=json.loads((random_root/'summary.json').read_text())
++    keys=['attempted_actions','reward_eligible_actions','original_seeds','distinct_semantic_contexts','mr_distribution','family_distribution','cumulative','trusted_anomaly_patterns','confirmed_defects']
++    features={r['action_id']:r for r in map(json.loads,(FEATURE_ROOT/'feature_vectors.jsonl').read_text().splitlines())}
++    profiles={}
++    for label,folder in [('random',random_root),('bandit',out)]:
++        ids=[json.loads(line)['action_id'] for line in (folder/'rewards.jsonl').read_text().splitlines()]
++        profiles[label]={role:sum(features[aid]['facts']['function_role']==role for aid in ids) for role in ('main','ordinary')}
++    write(root/'random_comparison.json',dict(kind='single fixed engineering pool descriptive comparison; not a statistical test',bandit={k:bandit[k] for k in keys},random={k:random_result[k] for k in keys},
++        selected_original_function_roles=profiles,random_reference=str(random_root/'summary.json'),random_reference_sha256=digest((random_root/'summary.json').read_bytes()),random_reexecuted=False,
++        interpretation='Coverage and E/R differences concern exploration only. No demonstrated real defect discovery improvement, learned triggers, significance, or LLM necessity.'))
++    curves=[]
++    for label,folder in [('random',random_root),('bandit',out)]:
++        rows=[json.loads(line) for line in (folder/'rewards.jsonl').read_text().splitlines()];visits=set();seeds=set();totals=dict(D=0.,E=0.,R=0.)
++        for r in rows:
++            if r['reward_eligible']:
++                visits.add(r['semantic_context_signature']);seeds.add(r['seed_id'])
++                for key,name in [('D','defect_reward'),('E','exploration_reward'),('R','joint_reward')]:totals[key]+=r[name]
++            curves.append(dict(strategy=label,round_id=r['round_id'],action_id=r['action_id'],D=r['defect_reward'],E=r['exploration_reward'],R=r['joint_reward'],cumulative=dict(totals),semantic_coverage=len(visits),seed_coverage=len(seeds)))
++    (root/'comparison_curves.jsonl').write_bytes(b''.join(canonical(r)+b'\n' for r in curves))
++
++if __name__=='__main__':
++    import argparse
++    p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--phase',choices=('setup','audit','compare'),required=True);a=p.parse_args()
++    {'setup':setup,'audit':audit,'compare':compare_random}[a.phase](a.root)
+diff --git a/second_point/tests/test_stage5_linucb.py b/second_point/tests/test_stage5_linucb.py
+new file mode 100644
+index 0000000..4f37870
+--- /dev/null
++++ b/second_point/tests/test_stage5_linucb.py
+@@ -0,0 +1,137 @@
++import copy
++import json
++import math
++from pathlib import Path
++import random
++from types import SimpleNamespace
++import tempfile
++import unittest
++from unittest.mock import patch
++from edgm_second.linucb import SharedLinearModel,LinUCB,SYNTHETIC,cholesky,solve,parameters
++from edgm_second.joint_reward import RewardLogicHarness
++from edgm_second.reward_history import canonical
++from edgm_second.source_edit import digest
++from edgm_second.random_baseline import UniformRandom
++
++
++def action(aid,z=None):return SimpleNamespace(action_id=aid,semantic_context_signature=z or aid)
++
++
++def synthetic_strategy(features,seed=1,weight=.8,kappa=1.,**kw):return LinUCB(seed,features,dict(schema_version='synthetic-schema-v1',dimension=len(next(iter(features.values())))),'synthetic-run',weight,kappa,evidence_kind=SYNTHETIC,**kw)
++
++
++def outcome(s,a,d=0,*,valid=True,e=None,r=None):
++    n=s.history.visits.get(a.semantic_context_signature,0);exploration=1/math.sqrt(1+n)
++    return dict(schema_version='synthetic-bandit-reward-v1',evidence_kind=SYNTHETIC,run_id='synthetic-run',action_id=a.action_id,semantic_context_signature=a.semantic_context_signature,prior_context_visit_count=n,
++        reward_eligible=valid,defect_reward=d if valid else None,exploration_reward=(exploration if e is None else e) if valid else None,
++        joint_reward=(.8*d+.2*exploration if r is None else r) if valid else None,eligible_anomaly_signatures=['fixture'] if d else [])
++
++
++class LinUCBTests(unittest.TestCase):
++    def test_identity_zero_prior_and_arbitrary_dimensions(self):
++        for d in (1,2,7,44):
++            m=SharedLinearModel(d);self.assertEqual(m.b,[0.]*d);self.assertEqual(m.coefficients(),[0.]*d)
++            self.assertEqual(m.A,[[float(i==j) for j in range(d)] for i in range(d)])
++            self.assertEqual(m.score_context([1.]*d),(0.,math.sqrt(d)))
++
++    def test_manual_linear_solve_residual_and_score(self):
++        a=[[4.,1.],[1.,3.]];x=solve(cholesky(a),[1.,2.]);self.assertAlmostEqual(x[0],1/11);self.assertAlmostEqual(x[1],7/11)
++        m=SharedLinearModel(2);m.A=a;m.b=[1.,2.];mean,u=m.score_context([1.,0.]);self.assertAlmostEqual(mean,1/11);self.assertAlmostEqual(u,math.sqrt(3/11))
++        s=synthetic_strategy({'a':[3.,4.]},weight=.8,kappa=1);s.choose([action('a')]);v=s.last_decision['selected'];self.assertEqual(v['D_hat'],0);self.assertEqual(v['uncertainty'],5);self.assertAlmostEqual(v['final_score'],4.2)
++
++    def test_single_multiple_updates_and_positive_feedback(self):
++        m=SharedLinearModel(2);m.update([1.,2.],1);self.assertEqual(m.A,[[2.,2.],[2.,5.]]);self.assertEqual(m.b,[1.,2.]);m.update([2.,0.],.2)
++        self.assertEqual(m.A,[[6.,2.],[2.,5.]]);self.assertEqual(m.b,[1.4,2.]);self.assertEqual(m.update_count,2)
++
++    def test_zero_D_still_updates_A_only(self):
++        m=SharedLinearModel(2);before=m.snapshot();m.update([1.,0.],0);self.assertNotEqual(before['A'],m.A);self.assertEqual(m.b,[0.,0.]);self.assertEqual(m.coefficients(),[0.,0.])
++
++    def test_E_R_not_used_to_update_b(self):
++        a=synthetic_strategy({'a':[1.,0.]});b=synthetic_strategy({'a':[1.,0.]});aa=a.choose([action('a')]);bb=b.choose([action('a')])
++        # Different E arises from actual different prefix counts; R is never the target.
++        b.history.visits['a']=3
++        a.observe(outcome(a,aa,1,r=0.1));b.observe(outcome(b,bb,1,r=0.9))
++        self.assertEqual(a.model.snapshot(),b.model.snapshot())
++
++    def test_uncertainty_decreases_repeated_direction(self):
++        m=SharedLinearModel(2);values=[]
++        for _ in range(5):values.append(m.score_context([1.,0.])[1]);m.update([1.,0.],0)
++        self.assertTrue(all(a>b for a,b in zip(values,values[1:])));self.assertEqual(m.score_context([0.,1.])[1],1)
++
++    def test_positive_reward_shared_with_other_context(self):
++        m=SharedLinearModel(2);m.update([1.,0.],1);self.assertGreater(m.score_context([.9,.1])[0],0);self.assertEqual(m.score_context([0.,1.])[0],0)
++
++    def test_lambda_kappa_endpoints(self):
++        for weight,kappa,expected in [(0,7,1),(1,0,0),(.8,0,.2),(1,1,2)]:
++            s=synthetic_strategy({'a':[2.]},weight=weight,kappa=kappa);s.choose([action('a')]);self.assertAlmostEqual(s.last_decision['selected']['final_score'],expected)
++
++    def test_prior_interface_and_no_probability_clipping(self):
++        s=synthetic_strategy({'a':[2.]},theta_prior=[-3.]);s.choose([action('a')]);self.assertEqual(s.last_decision['selected']['D_hat'],-6)
++        m=SharedLinearModel(1,[3.]);self.assertEqual(m.score_context([2.])[0],6)
++
++    def test_parameters_dimension_missing_nonfinite(self):
++        for v in (True,-1,float('nan'),float('inf'),'1'):
++            with self.assertRaises(ValueError):parameters(kappa=v)
++        for v in (True,-1,1.1,float('nan'),float('inf'),'1'):
++            with self.assertRaises(ValueError):parameters(weight=v)
++        for d in (True,0,-1,1.5):
++            with self.assertRaises(ValueError):SharedLinearModel(d)
++        for x in (None,[1],[1,float('nan')],[True,0],[float('inf'),0],['a',0]):
++            with self.assertRaises(ValueError):SharedLinearModel(2).score_context(x)
++        s=synthetic_strategy({'a':[1.]})
++        with self.assertRaises(ValueError):s.choose([action('missing')])
++
++    def test_nonsymmetric_indefinite_and_overflow_fail_closed(self):
++        for matrix in ([[1,2],[0,1]],[[1,2],[2,1]],[[0]],[[float('nan')]],[[1,0]]):
++            with self.assertRaises(ValueError):cholesky(matrix)
++        m=SharedLinearModel(1);before=m.snapshot()
++        with self.assertRaises(ValueError):m.update([1e308],1)
++        self.assertEqual(before,m.snapshot())
++
++    def test_ties_reproducible_recorded_and_no_replacement(self):
++        features={str(i):[1.,0.] for i in range(12)};a=synthetic_strategy(features);b=synthetic_strategy(features);pool=[action(k,'shared') for k in features]
++        for _ in range(12):
++            x=a.choose(pool);y=b.choose(pool);self.assertEqual(x.action_id,y.action_id);self.assertEqual(a.last_decision,b.last_decision)
++            self.assertIn(x.action_id,a.last_decision['tie_action_ids']);a.observe(outcome(a,x));b.observe(outcome(b,y))
++        with self.assertRaises(ValueError):a.choose(pool)
++
++    def test_invalid_feedback_no_update_duplicate_and_isolation(self):
++        s=synthetic_strategy({'a':[1.]});a=s.choose([action('a')]);before=s.model.snapshot();s.observe(outcome(s,a,valid=False));self.assertEqual(before,s.model.snapshot());self.assertFalse(s.history.visits)
++        with self.assertRaises(ValueError):s.observe(outcome(s,a))
++        t=synthetic_strategy({'a':[1.]});a=t.choose([action('a')]);r=outcome(t,a);r['evidence_kind']='ONLINE_REAL'
++        with self.assertRaises(ValueError):t.observe(r)
++        r['evidence_kind']=SYNTHETIC;r['run_id']='other'
++        with self.assertRaises(ValueError):t.observe(r)
++
++    def test_no_future_feedback_reads_and_actual_feedback_changes_choice(self):
++        features={'a':[1.,0.],'related':[1.,0.],'other':[0.,1.]};s=synthetic_strategy(features,kappa=0)
++        with patch.object(Path,'read_text',side_effect=AssertionError('strategy cannot read future files')),patch('subprocess.run',side_effect=AssertionError('no compilers')):
++            a=s.choose([action('a')]);s.observe(outcome(s,a,1));chosen=s.choose([action('related'),action('other')]);self.assertEqual(chosen.action_id,'related')
++        z=synthetic_strategy(features,kappa=0);a=z.choose([action('a')]);z.observe(outcome(z,a,0));z.history.visits['related']=3
++        self.assertEqual(z.choose([action('related'),action('other')]).action_id,'other')
++
++    def test_snapshot_json_finite_and_config_binding(self):
++        s=synthetic_strategy({'a':[1.,0.]});a=s.choose([action('a')]);s.observe(outcome(s,a,1));value=json.loads(canonical(s.snapshot()));self.assertEqual(value['model_update_count'],1);self.assertEqual(value['feature_dimension'],2);self.assertEqual(value['evidence_kind'],SYNTHETIC)
++        self.assertEqual(value['theta'],s.model.coefficients())
++
++    def test_nonfinite_reward_rejected_before_mutation(self):
++        for key in ('defect_reward','exploration_reward','joint_reward'):
++            s=synthetic_strategy({'a':[1.]});a=s.choose([action('a')]);before=canonical(s.snapshot());r=outcome(s,a);r[key]=float('nan')
++            with self.assertRaises(ValueError):s.observe(r)
++            self.assertEqual(before,canonical(s.snapshot()))
++
++    def test_compiler_free_synthetic_experiments_deterministic(self):
++        from edgm_second.synthetic_bandit import run
++        with tempfile.TemporaryDirectory() as tmp:
++            one=Path(tmp)/'one';two=Path(tmp)/'two'
++            with patch('subprocess.run',side_effect=AssertionError('synthetic cannot compile')):
++                a=run(one);b=run(two)
++            self.assertEqual(a,b);self.assertTrue(a['counterfactual']['choice_changed']);self.assertTrue(a['positive']['all_three_unknown_directions_explored']);self.assertTrue(a['zero']['b_all_zero'])
++            self.assertEqual((one/'positive/decisions_and_updates.jsonl').read_bytes(),(two/'positive/decisions_and_updates.jsonl').read_bytes())
++
++    def test_random_old_sequence_unchanged(self):
++        a=UniformRandom(20261130);rng=random.Random(20261130);pool=list(range(398))
++        for _ in range(100):
++            x=a.choose(pool);self.assertEqual(x,pool[rng.randrange(len(pool))]);a.observe({'not':'learning'});pool.remove(x)
++
++if __name__=='__main__':unittest.main()
+diff --git a/second_point/tests/test_stage5_recovery.py b/second_point/tests/test_stage5_recovery.py
+new file mode 100644
+index 0000000..1085f2f
+--- /dev/null
++++ b/second_point/tests/test_stage5_recovery.py
+@@ -0,0 +1,97 @@
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++from edgm_second import bandit_run as driver
++from edgm_second.environment import PROJECT
++from edgm_second.context_run import write
++from edgm_second.context_features import extract,FeatureEncoder
++from edgm_second.active_enrichment import enumerate_positions
++from edgm_second.aggregate_enrichment import plan
++from edgm_second.mr_member_const_aggregate_write import scan
++from edgm_second.unified_contract import CandidateAction
++from edgm_second.source_edit import digest
++
++
++class RecoveryTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.temp=tempfile.TemporaryDirectory(dir=PROJECT);cls.root=Path(cls.temp.name)
++        cls.env=json.loads((PROJECT/'evidence/stage3/environment.json').read_text());cls.rows=[];features=[]
++        for name in ('First','Second'):
++            folder=cls.root/name;folder.mkdir();s=folder/(name+'.c');s.write_text('int f(int x){return x+1;}')
++            ctx,positions,_=enumerate_positions(s,cls.env['runtime']['path']);r,data=plan(ctx,positions[0],'aggregate_direct');p0=folder/'P0.c';p0.write_bytes(data)
++            write(folder/'enrichment.json',r);write(folder/'formal_scan.json',scan(p0,cls.env['runtime']['path']))
++            row=dict(seed_id=name,candidate_id=name,P0_id=digest(data),mr_id=r['mr_id'],position_id=r['position']['position_id'],enrichment_family='aggregate_direct',semantic_context_signature=r['semantic_context_signature'],directory=str(folder),p0_file=str(p0));cls.rows.append(row)
++            features.append(extract(CandidateAction.from_record(row),cls.env['runtime']['path']))
++        cls.pool=cls.root/'pool.json';write(cls.pool,dict(valid_candidates=cls.rows));cls.features=cls.root/'features';cls.features.mkdir()
++        write(cls.features/'feature_schema.json',FeatureEncoder().schema());(cls.features/'feature_vectors.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in features))
++        write(cls.features/'feature_predecision_boundary.json',dict(pool_sha256=digest(cls.pool.read_bytes()),schema_sha256=digest((cls.features/'feature_schema.json').read_bytes()),vectors_sha256=digest((cls.features/'feature_vectors.jsonl').read_bytes())))
++
++    @classmethod
++    def tearDownClass(cls):cls.temp.cleanup()
++    def out(self):return self.root/self.id().split('.')[-1]
++    def run_driver(self,out,budget=1):return driver.run(out,budget=budget,pool_path=self.pool,feature_root=self.features)
++
++    def test_real_completed_resume_matches_without_compilation(self):
++        out=self.out();s=self.run_driver(out,2);names=['journal.jsonl','final_model.json','model_updates.jsonl','final_history.json','rewards.jsonl','decisions.jsonl'];before={n:digest((out/n).read_bytes()) for n in names}
++        self.assertEqual(s['model_update_count'],2);self.assertTrue(s['b_all_zero']);self.assertTrue(s['theta_all_zero'])
++        with patch.object(driver,'online',side_effect=AssertionError('must not recompile')):self.assertEqual(self.run_driver(out,2),s)
++        self.assertEqual(before,{n:digest((out/n).read_bytes()) for n in names})
++
++    def test_reward_committed_before_model_update_recovered_once(self):
++        out=self.out()
++        with patch.object(driver,'update_record',side_effect=KeyboardInterrupt('after reward durable')):
++            with self.assertRaises(KeyboardInterrupt):self.run_driver(out)
++        self.assertFalse((out/'models/state_001.json').exists())
++        with patch.object(driver,'online',side_effect=AssertionError('do not compile completed feedback twice')):s=self.run_driver(out)
++        self.assertEqual(s['model_update_count'],1);self.assertEqual(len((out/'model_updates.jsonl').read_text().splitlines()),1)
++
++    def test_model_updated_before_snapshot_save_recovered_once(self):
++        out=self.out();original=driver.model_state
++        def interrupt(root,strategy,completed,tip):
++            if completed==1:raise KeyboardInterrupt('updated in memory, no cache yet')
++            return original(root,strategy,completed,tip)
++        with patch.object(driver,'model_state',side_effect=interrupt):
++            with self.assertRaises(KeyboardInterrupt):self.run_driver(out)
++        with patch.object(driver,'online',side_effect=AssertionError('no duplicate compiler')):s=self.run_driver(out)
++        self.assertEqual(s['model_update_count'],1)
++
++    def test_model_saved_before_export_recovery(self):
++        out=self.out()
++        with patch.object(driver,'checkpoint_exports',side_effect=KeyboardInterrupt('after saved model')):
++            with self.assertRaises(KeyboardInterrupt):self.run_driver(out)
++        expected=(out/'models/state_001.json').read_bytes()
++        with patch.object(driver,'online',side_effect=AssertionError('no duplicate compiler')):s=self.run_driver(out)
++        self.assertEqual(s['model_update_count'],1);self.assertEqual((out/'models/state_001.json').read_bytes(),expected)
++
++    def test_pending_decision_without_feedback_is_invalid_no_matrix_update(self):
++        out=self.out()
++        def interrupt(action,folder,*args,**kwargs):Path(folder).mkdir();raise KeyboardInterrupt('partial execution')
++        with patch.object(driver,'online',side_effect=interrupt):
++            with self.assertRaises(KeyboardInterrupt):self.run_driver(out)
++        with patch.object(driver,'online',side_effect=AssertionError('no silent retry')):s=self.run_driver(out)
++        self.assertEqual(s['model_update_count'],0);self.assertEqual(s['reward_eligible_actions'],0)
++        model=json.loads((out/'final_model.json').read_text());self.assertFalse(model['valid_context_visits'])
++        self.assertEqual(model['A'],[[float(i==j) for j in range(44)] for i in range(44)])
++
++    def test_offline_audit_rejects_active_writer(self):
++        import fcntl
++        from edgm_second.bandit_evaluation import audit
++        root=self.out();out=root/'contextual_bandit';out.mkdir(parents=True)
++        with (out/'.writer.lock').open('a') as lock:
++            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++            with self.assertRaisesRegex(ValueError,'AUDIT_REQUIRES_CLOSED_RUN'):audit(root)
++
++    def test_corrupt_snapshot_final_model_journal_and_namespace_fail_closed(self):
++        out=self.out();self.run_driver(out)
++        for filename in ('models/state_001.json','final_model.json','journal.jsonl','model_updates.jsonl'):
++            path=out/filename;before=path.read_bytes();path.write_bytes(before+b' ')
++            try:
++                with self.assertRaises((ValueError,json.JSONDecodeError)):self.run_driver(out)
++            finally:path.write_bytes(before)
++        with self.assertRaises(ValueError):driver.run(out,budget=1,kappa=0,pool_path=self.pool,feature_root=self.features)
++        before=json.loads((out/'final_model.json').read_text());self.assertEqual(before['evidence_kind'],'ONLINE_REAL');self.assertNotEqual(before['run_id'],'synthetic-run')
++
++if __name__=='__main__':unittest.main()
+diff --git a/second_point/docs/STAGE5_CONTEXTUAL_BANDIT.md b/second_point/docs/STAGE5_CONTEXTUAL_BANDIT.md
+new file mode 100644
+index 0000000..62c6a6a
+--- /dev/null
++++ b/second_point/docs/STAGE5_CONTEXTUAL_BANDIT.md
+@@ -0,0 +1,184 @@
++# 阶段 5：共享 LinUCB 式 Contextual Bandit
++
++基准为 `9f8c22724b309c9eabadceb7e39e721c9c15bacd`，开始时本地和 GitHub main 一致。
++本阶段复用冻结的三 MR、五结构族、398 动作、144 规范化签名及 ast-context-v1 的 44 维特征。
++仅新增策略、专用编排/审计及测试，按要求补充 README；没有改写阶段 3/4 执行器、诊断器、奖励规则或 Random 数据。
++
++## 实测验收结果
++
++- 全部 100 个不同动作真实在线完成，100 条有效反馈，100 次模型更新，无效 0。
++- GCC、Clang 各 100 次 P1 观测均 NORMAL，各精确识别 140 / 140 个目标 error；100 个 P0 双编译均返回 0。
++- D 全为 0，b、θ 在全部前缀中保持零；A 实际累计 100 个 xxᵀ。无额外 error、诊断异常、崩溃、超时或 Oracle/解析失败。
++- 模型/全部分数与并列决策重放、独立批量矩阵公式核对、实际零编译恢复通过；原 192 项加 25 项，共 **217/217 测试通过**。
++- 11949 个保护路径核对无意外变化（仅 README 是预期修改）。
++
++| 指标 | 阶段 4 Random | 阶段 5 Bandit |
++|---|---:|---:|
++| 尝试动作 | 100 | 100 |
++| 有效反馈 | 100 | 100 |
++| 原始种子 | 46 | 28 |
++| 语义场景 | 54 | 99 |
++| 可信异常模式 | 0 | 0 |
++| 确认新缺陷 | 0 | 0 |
++| 累计 D | 0.000000000 | 0.000000000 |
++| 累计 E | 77.330754945 | 99.707106781 |
++| 累计 R | 15.466150989 | 19.941421356 |
++
++本次 Bandit 的语义覆盖较高，但种子覆盖较低。原函数角色分布：`{"random": {"main": 47, "ordinary": 53}, "bandit": {"main": 7, "ordinary": 93}}`。
++这只是本次选择分布，不证明一般因果关系或缺陷触发规律。D 均为零，R 的差异完全来自 E，不能由此声称缺陷发现率改善。
++
++Bandit MR 分布：`{"MR_TYPEDEF_INDIRECT_STRUCT_ARG": 14, "MR_MEMBER_BITFIELD_ADDRESSABILITY": 39, "MR_MEMBER_CONST_AGGREGATE_WRITE": 47}`。
++
++Bandit 结构族分布：`{"typedef_callback": 14, "nested_two_addresses": 18, "aggregate_nested": 23, "split_pointer": 21, "aggregate_direct": 24}`。
++
++最终 A 的 trace=739.079101562500，距单位矩阵的 Frobenius 距离=364.994787053546；
++完整 44×44 矩阵及 b/θ 见 final_model.json。独立矩阵批量公式最大舍入差 0，线性方程残差 0。
++运行身份 `stage5-bandit-707eb4a1541145a7b0bc90bc31e0bb91`，λ=0.8、κ=1、正则化=1、种子=20261130。上述数值不是调优结果。
++
++
++## 1. 共享参数、数学计算与边界
++
++`linucb.SharedLinearModel` 每次运行只有一个 A、b，全部候选共享 θ，不是三 MR 的 MAB，
++也不是 398 个独立参数臂。维度从 schema 取得，单元测试覆盖 1、2、7、44 维，实际运行固定 44 维。
++初始 A=I、b=0；没有用历史全池诊断或阶段 4 正常结果预热。数字先验参数接口已预留，实际 CLI 不启用先验，未调用 LLM。
++
++计算为 θ=solve(A,b)、D_hat=xᵀθ、U=√(xᵀsolve(A,x))；Score=λ(D_hat+κU)+(1−λ)E。
++本次 λ=0.8、κ=1.0、正则化=1，固定种子 20261130，未搜索或调优。
++D_hat 不截断，不作概率转换；它是线性收益估计，不是校准后的缺陷概率，也没有理论缺陷率保证。
++分数可能大于 1，并不是最终奖励或概率。
++
++当前环境无 NumPy，项目也无已声明的数值依赖；用标准库 Cholesky 加前后代入求解，不显式求逆，
++没有安装或升级依赖。每个评分阶段检查 A 维度、有限值、对称性与正定性，更新的新 A/b 验证后才替换旧值。
++U 用 `||L⁻¹x||₂` 计算，避免相消造成负方差，不靠虚构零分数掩盖求解失败。
++模型错误明确抛出并停止，λ/κ 拒绝越界、NaN/Infinity、布尔或错误类型。
++矩阵重放的 1e−11 浮点核对仅用于批量求和与逐轮求和的舍入差，**诊断仍为零坐标容忍**。
++
++E 直接复用阶段 4 `preview_exploration_reward`：E=1/√(1+n)，不另训练模型。
++策略内 `PrefixExploration` 只镜像本运行已经完成的有效 RewardRecord；每次消费核对旧计数与 E，
++新决策还与实际 RewardHistory 的预览核对。离线重放也从空前缀开始，不能用完整最终计数为早期轮次评分。
++
++## 2. 选择与真实反馈更新
++
++`LinUCB` 实现既有 choose/snapshot/observe 协议。choose 对未尝试的全部可用候选计算实际分数，
++选精确最大值；并列使用候选池顺序中的并列清单和固定 RNG 均匀选择，只有真正并列时推进随机数。
++没有先随机选中再补记分数；每轮保存全候选评分的 canonical SHA、候选顺序 SHA、完整并列集合、
++随机状态前后摘要及选中动作的 D_hat/U/E/Score 分解。结合冻结向量与前模型可重放全部候选分数。
++
++有效反馈更新 A+=xxᵀ、b+=D*x。**E、R 不进入线性目标**，D=0 仍更新 A。
++无效反馈 D/E/R 必须为 null，不更新 A/b，也不增加有效语义次数；仍记为已尝试/已消费，防止反复失败。
++同一 TestFeedback 的身份由 run_id/action_id 及 journal 中的文件 SHA 绑定；重复消费、跨 run 或人工身份进入生产模型均拒绝。
++动作内部的稳定性复核只形成一个反馈，不增加学习轮数或更新次数。
++
++原阶段 4 的 Random 循环只有通用选择与奖励导出，不能直接持久化完整 Bandit 模型/分数前缀；
++因此新增 `bandit_run` 编排，复用 CandidateAction、原 online、RewardHistory、atomic/canonical、原导出与失败记录函数，
++保持旧 Random 源码和选择序列不变。特征只读取原冻结 schema/vector 文件，不重新提取、扩维或拟合。
++
++时间顺序是：评分与旧模型快照→BEGIN 决策落盘→实际 P0 双编译→原 MR 生成 P1/Oracle→
++Oracle 持久化与独立重放→真实 GCC/Clang→阶段 4 资格/D/E/R→COMPLETE 提交→模型更新与快照→下一轮。
++Oracle 定义不读取实际诊断；stage3.online 未改写，传 history=None，避免另一个异常历史先行影响新颖性。
++生产反馈继续保守审查：稳定并不自动可信或确认为 bug，位置/逐点覆盖合同差异没有额外实质语义证据时不获 D。
++崩溃、超时、unknown/解析失败、Oracle 或工具问题不伪造成普通零缺陷反馈。
++
++## 3. 模型状态、一致性和恢复
++
++[contextual_bandit/manifest.json](../evidence/stage5/contextual_bandit/manifest.json) 绑定独立 UUID run_id、输入 SHA、
++44 维 schema、λ/κ/正则化/种子和零初始模型。与 Random、人工环境完全分开。
++models/state_000.json 是真正的单位 A 和零 b、空访问/消费历史。每个完成前缀另存完整快照；
++包含 A/b/θ、更新次数、schema/向量身份、消费动作、访问次数、可信模式、RNG 状态和 journal 完成事件 tip。
++
++RewardHistory 的不可变 COMPLETE 是唯一提交点；模型和 model_updates 是该事件前缀的可验证派生缓存。
++恢复从单位模型按 BEGIN/COMPLETE 顺序重算评分、并列选择和更新；旧快照存在时逐字节核对，缺失时可重建。
++落盘反馈尚未消费时只消费一次；奖励已提交而模型未存时按日志更新一次；模型已存但导出未完成时也不会多更新。
++不把缓存直接当作可信初始模型。落后但与某个有效前缀一致的导出可以恢复，损坏/超前快照或损坏 journal 失败关闭。
++已有执行目录却无反馈时保留证据，按原中断协议记录 null 奖励，不默默重复执行。
++写入沿用 fsync/原子替换，驱动文件锁限制单写者。
++
++单元测试分别在上述提交点注入真实进程中断，用小型真实 C 控制程序检查恢复；
++实际 100 轮完成后还在禁止 online 入口的条件下重跑恢复，对模型、journal、奖励、计数和派生文件核对 SHA，
++见 [resume_validation.json](../evidence/stage5/resume_validation.json)。
++曾在生产仍运行时尝试离线审计，读到了不同时间点的 journal 与最终导出，不能据此认定模型损坏；
++该开发日志保留为 live_audit_attempt.txt，审计现用锁明确拒绝活动运行，最终验收在闭合运行上进行。
++
++## 4. 独立人工学习验证
++
++[synthetic_bandit/summary.json](../evidence/stage5/synthetic_bandit/summary.json) 的身份为 SYNTHETIC_BANDIT_ENVIRONMENT，
++不构造或伪造真实 Oracle/TestFeedback，不调用 GCC/Clang；其状态从未加载进生产模型。
++3 维正交上下文、每方向 8 个候选，固定 18 轮；隐藏规则只通过被选动作的反馈提供，
++一方向产生一个模式（首次 D=1，重复 D=0.2），其他方向为 0。模型接收正 D 后相关 θ/预测改变，
++仍覆盖三种未知方向；另一个全零环境中 b 保持零而 A/不确定性继续变化，三方向也均被探索。
++
++另用固定的双分支因果控制：相同 x、相同历史，仅上一轮 D 在 0 和 1 之间不同，
++后续选择从新方向变为相关方向。该控制固定 κ=0 用于隔离收益项，不是参数搜索或生产设置；主人工轨迹和生产均用 κ=1。
++测试也验证不同 E/R、相同 x/D 产生相同 A/b，正收益可向其他相似动作共享，重复同方向的不确定性下降。
++这些结果只证明算法响应受控反馈，不证明真实缺陷发现能力，也未要求或宣称人工 Bandit 胜过 Random。
++
++## 5. 真实 100 轮工程结果与 Random 对照
++
++[contextual_bandit/summary.json](../evidence/stage5/contextual_bandit/summary.json) 保存完整分布；
++[model_updates.jsonl](../evidence/stage5/contextual_bandit/model_updates.jsonl) 每轮记录是否更新、原因、前后模型引用/SHA、
++实际 D/E/R、更新次数和 b/θ 零状态。
++[decisions.jsonl](../evidence/stage5/contextual_bandit/decisions.jsonl) 保存编译前分数与模型引用，
++[test_feedback.jsonl](../evidence/stage5/contextual_bandit/test_feedback.jsonl)、
++[rewards.jsonl](../evidence/stage5/contextual_bandit/rewards.jsonl)、
++[final_history.json](../evidence/stage5/contextual_bandit/final_history.json) 可按动作/轮次关联。
++每轮 execution 下保留新 P1、独立 Oracle、编译前屏障、P0 准入、diff、真实命令/返回码和完整 stdout/stderr。
++没有复制旧 P0，使用可核验的历史路径/哈希引用。
++
++最终完整 A/b/θ 在 [final_model.json](../evidence/stage5/contextual_bandit/final_model.json)，并非只给更新次数。
++[model_replay.json](../evidence/stage5/model_replay.json) 还记录 A 对角线/trace/离单位矩阵距离、
++独立批量 A=I+Σxxᵀ、b=ΣDx 核对误差、线性方程残差及固定探针的不确定性前后值。
++全候选评分摘要、并列随机序列及所有模型前缀在此均重放通过。
++
++实际 D 全为零时，b 和 θ 始终零，Score=0.8U+0.2E；有效负反馈真实改变 A 与不确定性。
++当前模型未得到正缺陷反馈，不能说已经学到编译器缺陷触发规律。
++生产仍保持 GCC 15.1.0、Clang 22.1.0、libclang 18.1.3，`-std=c11 -fsyntax-only -w -I <原 runtime>`，
++只有 error/fatal、精确物理字节锚点，无 Werror、±1 容忍或 unknown 通配。
++
++[random_comparison.json](../evidence/stage5/random_comparison.json) 只读引用阶段 4 已有 100 轮，不重新运行同一 Random 工程实验；
++[comparison_curves.jsonl](../evidence/stage5/comparison_curves.jsonl) 同时给出逐轮 D/E/R、累计值、种子和语义覆盖。
++覆盖或 E/R 更高，只描述本次探索行为差异；不声称真实缺陷率提高、统计显著、Bandit 优于 Random 或 LLM/联合奖励必要。
++这是单次固定已知工程池对照，100 轮不是正式论文预算、统计充分性或新的未知缺陷发现实验。
++
++## 6. 测试、只读保护和复现
++
++基准原 192 项全部通过；最终原 192 + 新增 25 项，共 **217 项通过**。
++见 [baseline_all_tests.txt](../evidence/stage5/baseline_all_tests.txt)、[final_all_tests.txt](../evidence/stage5/final_all_tests.txt)。
++覆盖初始化/手算/多次更新/零反馈/共享收益/不确定性、参数与非有限输入、先验接口、并列和无放回、
++人工数据隔离、无未来文件读取、原 Random 序列、实际恢复与损坏状态、审计锁。
++人工数学结果及依赖核对另见 model_validation.json、dependency_check.json。
++回归测试的小程序控制与正式 100 轮和人工学习环境分开统计。
++
++[readonly_check.json](../evidence/stage5/readonly_check.json) 核对 11,949 个保护路径，
++仅 README 是明确预期修改，其他变化为 0。第一研究点、50 个 S、冻结 MR、阶段 3 检测器、
++阶段 4 特征/规则/Random 及全部受控历史证据和已索引历史文件、归档原文、工具链/runtime 均保持不变。
++用户原有 res/测试二进制删除与 backups/ 保留，锁、缓存、临时文件和无关二进制不提交。
++实现清单与补丁见 implementation_manifest.json、implementation.diff；实际命令/退出码见 run_commands.json。
++
++实际复现命令已补入 [README](../README.md#阶段-5共享-linucb受控学习与真实在线更新)。
++准备固定 S/runtime/工具链和历史归档后，从仓库根运行，使用新输出根：
++
++```bash
++export PYTHONDONTWRITEBYTECODE=1
++export PYTHONPATH=second_point/src
++python3 -m edgm_second.bandit_evaluation --phase setup --root second_point/evidence/stage5_reproduction
++python3 -m edgm_second.synthetic_bandit second_point/evidence/stage5_reproduction/synthetic_bandit
++python3 -m edgm_second.bandit_run --root second_point/evidence/stage5_reproduction/contextual_bandit --budget 100 --seed 20261130 --weight 0.8 --kappa 1.0
++python3 -m edgm_second.bandit_evaluation --phase audit --root second_point/evidence/stage5_reproduction
++python3 -m edgm_second.bandit_evaluation --phase compare --root second_point/evidence/stage5_reproduction
++python3 -m unittest discover -s second_point/tests -v
++```
++
++相同设置重跑执行入口可恢复；不能变更已冻结输入或规则后继续同一运行。
++人工控制不用于选择生产参数，比较模块在运行之后读取 Random，不参与策略决策。
++
++## 7. 验收与下一阶段条件
++
++已实现真正共享上下文参数、44 维输入、显式 D_hat/U/E/Score、仅 D 更新 b、零 D 更新 A、
++无效排除、人工正反馈改变预测/决策、独立零初始生产运行、100 个真实不同动作、完整矩阵/事件恢复和原 192 项回归。
++种子/场景/族、实际奖励、最终矩阵及 Random 差异见首节及对应 JSON，保护审计无意外变化。
++
++工程上具备进入阶段 6 的接口条件：固定维数扩展接口、schema 驱动模型、可替换数字先验初始化、
++真实反馈保持不变的更新协议与可核验运行日志。但缺少真实可信缺陷正例，不能推断模型具备实际缺陷发现收益；
++阶段 6 仍需要另行授权，正式研究应使用隔离的新候选空间及独立语义审查证据。
++本次未实现 LLM 特征/API/先验拟合、动态 λ、超参数搜索、新 MR、原生适用性审计或正式大规模缺陷对比。
++阶段 5 完成后停止。
+diff --git a/second_point/README.md b/second_point/README.md
+index c01ac69..bda504f 100644
+--- a/second_point/README.md
++++ b/second_point/README.md
+@@ -1,3 +1,9 @@
++# 阶段 5 当前状态
++
++已新增共享线性模型的 LinUCB 式决策，复用冻结的 44 维 AST 特征与阶段 3/4 在线执行、奖励和 journal。
++只用有效缺陷奖励 D 更新 b；有效 D=0 仍更新 A，E 直接由当前运行历史计算。无 LLM 或新 MR。
++实际验收和单次工程对照见 [阶段 5 报告](docs/STAGE5_CONTEXTUAL_BANDIT.md)；下文保留既有阶段历史说明。
++
+ # EDGM 第二研究点：阶段 0–3
+ 
+ 独立于 EDGM 的只读基础框架。已实现环境记录、合法候选 P0 加载与双编译器验证、主文件 AST 提取。
+@@ -230,3 +236,30 @@ python3 -m unittest discover -s second_point/tests -v
+ 异常固定三次观察，自动状态最多到 REPRODUCIBLE_CANDIDATE；CONFIRMED_DEFECT 要有经人工审查的依据。
+ 初步模式签名不是根因去重；query(reward_eligible_only=True) 只筛数据资格，也不意味着确认缺陷。
+ 阶段 3 不增加 MR、LLM、D/E 奖励、Bandit 或正式策略对比；后续阶段 4 需另行开展。
++
++## 阶段 5：共享 LinUCB、受控学习与真实在线更新
++
++策略使用 `theta=solve(A,b)`、`U=sqrt(x^T solve(A,x))` 和
++`Score=0.8*(x^T theta+1.0*U)+0.2*E`；初始 A=I、b=0，更新为 A+=xx^T、b+=D*x。
++采用标准库 Cholesky 和三角求解，无显式逆或新增依赖。预测值不是缺陷概率。
++候选无放回，精确最高分并列时按固定种子随机选择；失败不更新模型。
++奖励 journal 为提交点，模型快照从事件前缀重建并核验，避免中断导致重复更新。
++
++先恢复旧归档、准备既有 S/runtime/工具链路径；使用新输出根，保持阶段 4 特征与历史只读：
++
++```bash
++export PYTHONDONTWRITEBYTECODE=1
++export PYTHONPATH=second_point/src
++python3 -m edgm_second.bandit_evaluation --phase setup --root second_point/evidence/stage5_reproduction
++python3 -m edgm_second.synthetic_bandit second_point/evidence/stage5_reproduction/synthetic_bandit
++python3 -m edgm_second.bandit_run --root second_point/evidence/stage5_reproduction/contextual_bandit --budget 100 --seed 20261130 --weight 0.8 --kappa 1.0
++python3 -m edgm_second.bandit_evaluation --phase audit --root second_point/evidence/stage5_reproduction
++python3 -m edgm_second.bandit_evaluation --phase compare --root second_point/evidence/stage5_reproduction
++python3 -m unittest discover -s second_point/tests -v
++```
++
++相同参数、相同根重运行执行入口将重放并恢复，已完成动作不会重编译；配置或模型损坏时失败关闭。
++人工环境标记 SYNTHETIC_BANDIT_ENVIRONMENT，不调用编译器，其状态从不用于真实初始化。
++真实运行是旧工程输入的重新编译，阶段 4 Random 仅只读比较，不重新执行。
++即使语义覆盖或 E/R 更高，也不能声称已证明真实缺陷发现能力、统计显著性或 LLM 的价值。
++阶段 5 完成后停止，不自动开展阶段 6。

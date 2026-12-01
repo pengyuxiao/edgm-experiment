@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c: In function 'func_20':\n/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c:550:46: error: cannot take address of bit-field 'ag_ea3b354b09_44758_1_0_value'\n  550 | unsigned int *ag_ea3b354b09_44758_1_0_left = &ag_ea3b354b09_44758_1_0_object.ag_ea3b354b09_44758_1_0_value;\n      |                                              ^\n/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c:551:47: error: cannot take address of bit-field 'ag_ea3b354b09_44758_1_0_value'\n  551 | unsigned int *ag_ea3b354b09_44758_1_0_right = &ag_ea3b354b09_44758_1_0_object.ag_ea3b354b09_44758_1_0_value;\n      |                                               ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.043184913927689195
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c:550:46: error: address of bit-field requested\n  550 | unsigned int *ag_ea3b354b09_44758_1_0_left = &ag_ea3b354b09_44758_1_0_object.ag_ea3b354b09_44758_1_0_value;\n      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_002/execution/P1.c:551:47: error: address of bit-field requested\n  551 | unsigned int *ag_ea3b354b09_44758_1_0_right = &ag_ea3b354b09_44758_1_0_object.ag_ea3b354b09_44758_1_0_value;\n      |                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06397085590288043
+  }
+}

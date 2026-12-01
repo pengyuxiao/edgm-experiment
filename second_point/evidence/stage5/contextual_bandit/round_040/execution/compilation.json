@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_040/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_040/execution/P1.c: In function 'func_10':\n/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_040/execution/P1.c:485:76: error: incompatible type for argument 1 of 'ag_b366dec1c3_46394_2_0_dispatch.ag_b366dec1c3_46394_2_0_invoke'\n  485 |     return ag_b366dec1c3_46394_2_0_dispatch.ag_b366dec1c3_46394_2_0_invoke(ag_b366dec1c3_46394_2_0_object);\n      |                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                            |\n      |                                                                            ag_b366dec1c3_46394_2_0_argument {aka struct ag_b366dec1c3_46394_2_0_other}\n/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_040/execution/P1.c:485:76: note: expected 'ag_b366dec1c3_46394_2_0_root' {aka 'struct ag_b366dec1c3_46394_2_0_record'} but argument is of type 'ag_b366dec1c3_46394_2_0_argument' {aka 'struct ag_b366dec1c3_46394_2_0_other'}\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.05671573500148952
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_040/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_040/execution/P1.c:485:76: error: passing 'ag_b366dec1c3_46394_2_0_argument' (aka 'struct ag_b366dec1c3_46394_2_0_other') to parameter of incompatible type 'ag_b366dec1c3_46394_2_0_root' (aka 'struct ag_b366dec1c3_46394_2_0_record')\n  485 |     return ag_b366dec1c3_46394_2_0_dispatch.ag_b366dec1c3_46394_2_0_invoke(ag_b366dec1c3_46394_2_0_object);\n      |                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.08838362107053399
+  }
+}

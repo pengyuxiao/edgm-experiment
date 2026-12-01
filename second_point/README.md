@@ -1,3 +1,9 @@
+# 阶段 5 当前状态
+
+已新增共享线性模型的 LinUCB 式决策，复用冻结的 44 维 AST 特征与阶段 3/4 在线执行、奖励和 journal。
+只用有效缺陷奖励 D 更新 b；有效 D=0 仍更新 A，E 直接由当前运行历史计算。无 LLM 或新 MR。
+实际验收和单次工程对照见 [阶段 5 报告](docs/STAGE5_CONTEXTUAL_BANDIT.md)；下文保留既有阶段历史说明。
+
 # EDGM 第二研究点：阶段 0–3
 
 独立于 EDGM 的只读基础框架。已实现环境记录、合法候选 P0 加载与双编译器验证、主文件 AST 提取。
@@ -230,3 +236,30 @@ python3 -m unittest discover -s second_point/tests -v
 异常固定三次观察，自动状态最多到 REPRODUCIBLE_CANDIDATE；CONFIRMED_DEFECT 要有经人工审查的依据。
 初步模式签名不是根因去重；query(reward_eligible_only=True) 只筛数据资格，也不意味着确认缺陷。
 阶段 3 不增加 MR、LLM、D/E 奖励、Bandit 或正式策略对比；后续阶段 4 需另行开展。
+
+## 阶段 5：共享 LinUCB、受控学习与真实在线更新
+
+策略使用 `theta=solve(A,b)`、`U=sqrt(x^T solve(A,x))` 和
+`Score=0.8*(x^T theta+1.0*U)+0.2*E`；初始 A=I、b=0，更新为 A+=xx^T、b+=D*x。
+采用标准库 Cholesky 和三角求解，无显式逆或新增依赖。预测值不是缺陷概率。
+候选无放回，精确最高分并列时按固定种子随机选择；失败不更新模型。
+奖励 journal 为提交点，模型快照从事件前缀重建并核验，避免中断导致重复更新。
+
+先恢复旧归档、准备既有 S/runtime/工具链路径；使用新输出根，保持阶段 4 特征与历史只读：
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=second_point/src
+python3 -m edgm_second.bandit_evaluation --phase setup --root second_point/evidence/stage5_reproduction
+python3 -m edgm_second.synthetic_bandit second_point/evidence/stage5_reproduction/synthetic_bandit
+python3 -m edgm_second.bandit_run --root second_point/evidence/stage5_reproduction/contextual_bandit --budget 100 --seed 20261130 --weight 0.8 --kappa 1.0
+python3 -m edgm_second.bandit_evaluation --phase audit --root second_point/evidence/stage5_reproduction
+python3 -m edgm_second.bandit_evaluation --phase compare --root second_point/evidence/stage5_reproduction
+python3 -m unittest discover -s second_point/tests -v
+```
+
+相同参数、相同根重运行执行入口将重放并恢复，已完成动作不会重编译；配置或模型损坏时失败关闭。
+人工环境标记 SYNTHETIC_BANDIT_ENVIRONMENT，不调用编译器，其状态从不用于真实初始化。
+真实运行是旧工程输入的重新编译，阶段 4 Random 仅只读比较，不重新执行。
+即使语义覆盖或 E/R 更高，也不能声称已证明真实缺陷发现能力、统计显著性或 LLM 的价值。
+阶段 5 完成后停止，不自动开展阶段 6。

@@ -1,0 +1,275 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage5-bandit-707eb4a1541145a7b0bc90bc31e0bb91",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "aaf5e11639f6ed38398a72c7769466f43cdd7f4d23a4db396ae3cce5f5925cd0",
+  "seed_id": "seed_0012_183715985",
+  "p0_id": "66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a",
+  "mr_id": "MR_TYPEDEF_INDIRECT_STRUCT_ARG",
+  "semantic_context_signature": "6d39156dbcd933cce71ab1aa0c62d96bb413d6a4b486e079e92d99c7d8cb0e2f",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+            "line": 518,
+            "column": 88,
+            "coordinate_kind": "display-column",
+            "byte_offset": 115919,
+            "coordinate_status": "EXACT",
+            "raw_message": "incompatible type for argument 1 of 'ag_40fa08a0ff_114885_2_0_dispatch.ag_40fa08a0ff_114885_2_0_invoke'",
+            "normalized_message": "incompatible type for argument 1 of '<id:dispatch>.<id:invoke>'",
+            "diagnostic_category": "incompatible_struct_argument",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c:518:88: error: incompatible type for argument 1 of 'ag_40fa08a0ff_114885_2_0_dispatch.ag_40fa08a0ff_114885_2_0_invoke'"
+              },
+              {
+                "line": 3,
+                "text": "  518 |         (*g_2321) = (ag_40fa08a0ff_114885_2_0_dispatch.ag_40fa08a0ff_114885_2_0_invoke(ag_40fa08a0ff_114885_2_0_object) == 0UL);"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 5,
+                "text": "      |                                                                                        |"
+              },
+              {
+                "line": 6,
+                "text": "      |                                                                                        ag_40fa08a0ff_114885_2_0_argument {aka struct ag_40fa08a0ff_114885_2_0_other}"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:7",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+            "line": 518,
+            "column": 88,
+            "coordinate_kind": "display-column",
+            "byte_offset": 115919,
+            "coordinate_status": "EXACT",
+            "raw_message": "expected 'ag_40fa08a0ff_114885_2_0_root' {aka 'struct ag_40fa08a0ff_114885_2_0_record'} but argument is of type 'ag_40fa08a0ff_114885_2_0_argument' {aka 'struct ag_40fa08a0ff_114885_2_0_other'}",
+            "normalized_message": "expected '<id:root>' {aka 'struct <id:record>'} but argument is of type '<id:argument>' {aka 'struct <id:other>'}",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/gcc.stderr.txt",
+            "raw_output_line": 7,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 7,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c:518:88: note: expected 'ag_40fa08a0ff_114885_2_0_root' {aka 'struct ag_40fa08a0ff_114885_2_0_record'} but argument is of type 'ag_40fa08a0ff_114885_2_0_argument' {aka 'struct ag_40fa08a0ff_114885_2_0_other'}"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c: In function 'func_4':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}"
+            ],
+            "compatible_targets": [
+              "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}",
+                "anchor_roles": [
+                  "argument"
+                ],
+                "expected_roles": [
+                  "argument"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+            "line": 518,
+            "column": 88,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 115919,
+            "coordinate_status": "EXACT",
+            "raw_message": "passing 'ag_40fa08a0ff_114885_2_0_argument' (aka 'struct ag_40fa08a0ff_114885_2_0_other') to parameter of incompatible type 'ag_40fa08a0ff_114885_2_0_root' (aka 'struct ag_40fa08a0ff_114885_2_0_record')",
+            "normalized_message": "passing '<id:argument>' (aka 'struct <id:other>') to parameter of incompatible type '<id:root>' (aka 'struct <id:record>')",
+            "diagnostic_category": "incompatible_struct_argument",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c:518:88: error: passing 'ag_40fa08a0ff_114885_2_0_argument' (aka 'struct ag_40fa08a0ff_114885_2_0_other') to parameter of incompatible type 'ag_40fa08a0ff_114885_2_0_root' (aka 'struct ag_40fa08a0ff_114885_2_0_record')"
+              },
+              {
+                "line": 2,
+                "text": "  518 |         (*g_2321) = (ag_40fa08a0ff_114885_2_0_dispatch.ag_40fa08a0ff_114885_2_0_invoke(ag_40fa08a0ff_114885_2_0_object) == 0UL);"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}"
+            ],
+            "compatible_targets": [
+              "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR_TYPEDEF_INDIRECT_STRUCT_ARG:0:{'kind': 'DECL_REF_EXPR', 'usr': '', 'referenced_usr': 'c:P0.c@114263@F@func_4@ag_40fa08a0ff_114885_2_0_object', 'p0_hash': '66614ed75ea1276ef4b96c67776f12840cb89acf33da1b9a41e535614734696a', 'origin_key': 'DECL_REF_EXPR:115911:115942', 'identity_basis': 'P0 AST identity transported through exact byte edit', 'p1_hash': '6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f', 'p1_ast_observed': False}",
+                "anchor_roles": [
+                  "argument"
+                ],
+                "expected_roles": [
+                  "argument"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_076/execution/P1.c",
+    "p1_sha256": "6c85c6625c52f3c979e3df6e94f3521052a0f4ee1e767ddf0c58438b3c14963f",
+    "oracle_sha256": "e97e485b9137b6a5b5abb071418c18ab56f95040450f566df35c6bd8bda4e834"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

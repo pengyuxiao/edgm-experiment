@@ -1,0 +1,491 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage5-bandit-707eb4a1541145a7b0bc90bc31e0bb91",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "51002fa94aaf28c2b5f4ce561916a13866eca9804a15564bb24c5a2499448321",
+  "seed_id": "seed_0036_1509457500",
+  "p0_id": "a0b8d4420cc0732e6d4cf62ae1983f35cc68b875b1a5393b665678adfccbd9e6",
+  "mr_id": "MR_MEMBER_CONST_AGGREGATE_WRITE",
+  "semantic_context_signature": "4c4663555fc26f5227ba8387f58ce4aeb54b57ed1e7862394abcbe001392a00c",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "line": 1581,
+            "column": 33,
+            "coordinate_kind": "display-column",
+            "byte_offset": 134278,
+            "coordinate_status": "EXACT",
+            "raw_message": "assignment of read-only variable 'ag_26c0094bb9_146122_0_0_object'",
+            "normalized_message": "assignment of read-only variable '<id:object>'",
+            "diagnostic_category": "aggregate_not_modifiable_due_to_const_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c:1581:33: error: assignment of read-only variable 'ag_26c0094bb9_146122_0_0_object'"
+              },
+              {
+                "line": 3,
+                "text": " 1581 | ag_26c0094bb9_146122_0_0_object = ag_26c0094bb9_146122_0_0_left;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                 ^"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:5",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "line": 1582,
+            "column": 33,
+            "coordinate_kind": "display-column",
+            "byte_offset": 134343,
+            "coordinate_status": "EXACT",
+            "raw_message": "assignment of read-only variable 'ag_26c0094bb9_146122_0_0_object'",
+            "normalized_message": "assignment of read-only variable '<id:object>'",
+            "diagnostic_category": "aggregate_not_modifiable_due_to_const_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/gcc.stderr.txt",
+            "raw_output_line": 5,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 5,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c:1582:33: error: assignment of read-only variable 'ag_26c0094bb9_146122_0_0_object'"
+              },
+              {
+                "line": 6,
+                "text": " 1582 | ag_26c0094bb9_146122_0_0_object = ag_26c0094bb9_146122_0_0_left;"
+              },
+              {
+                "line": 7,
+                "text": "      |                                 ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c: In function 'func_55':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240"
+          },
+          {
+            "diagnostic_id": "gcc:5",
+            "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240"
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:5",
+            "location_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240",
+                "anchor_roles": [
+                  "operator"
+                ],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 32,
+                "within_target_expression": true
+              },
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "before",
+                "byte_delta": -33,
+                "within_target_expression": false
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:5",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "after",
+                "byte_delta": 97,
+                "within_target_expression": false
+              },
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305",
+                "anchor_roles": [
+                  "operator"
+                ],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 32,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 2,
+        "observed_error_count": 2,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "line": 1581,
+            "column": 33,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 134278,
+            "coordinate_status": "EXACT",
+            "raw_message": "cannot assign to variable 'ag_26c0094bb9_146122_0_0_object' with const-qualified data member 'ag_26c0094bb9_146122_0_0_value'",
+            "normalized_message": "cannot assign to variable '<id:object>' with const-qualified data member '<id:value>'",
+            "diagnostic_category": "aggregate_not_modifiable_due_to_const_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c:1581:33: error: cannot assign to variable 'ag_26c0094bb9_146122_0_0_object' with const-qualified data member 'ag_26c0094bb9_146122_0_0_value'"
+              },
+              {
+                "line": 2,
+                "text": " 1581 | ag_26c0094bb9_146122_0_0_object = ag_26c0094bb9_146122_0_0_left;"
+              },
+              {
+                "line": 3,
+                "text": "      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:4",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "line": 1578,
+            "column": 52,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 134052,
+            "coordinate_status": "EXACT",
+            "raw_message": "data member 'ag_26c0094bb9_146122_0_0_value' declared const here",
+            "normalized_message": "data member '<id:value>' declared const here",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/clang.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c:1578:52: note: data member 'ag_26c0094bb9_146122_0_0_value' declared const here"
+              },
+              {
+                "line": 5,
+                "text": " 1578 | struct ag_26c0094bb9_146122_0_0_record { const int ag_26c0094bb9_146122_0_0_value; };"
+              },
+              {
+                "line": 6,
+                "text": "      |                                          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:7",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "line": 1582,
+            "column": 33,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 134343,
+            "coordinate_status": "EXACT",
+            "raw_message": "cannot assign to variable 'ag_26c0094bb9_146122_0_0_object' with const-qualified data member 'ag_26c0094bb9_146122_0_0_value'",
+            "normalized_message": "cannot assign to variable '<id:object>' with const-qualified data member '<id:value>'",
+            "diagnostic_category": "aggregate_not_modifiable_due_to_const_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/clang.stderr.txt",
+            "raw_output_line": 7,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 7,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c:1582:33: error: cannot assign to variable 'ag_26c0094bb9_146122_0_0_object' with const-qualified data member 'ag_26c0094bb9_146122_0_0_value'"
+              },
+              {
+                "line": 8,
+                "text": " 1582 | ag_26c0094bb9_146122_0_0_object = ag_26c0094bb9_146122_0_0_left;"
+              },
+              {
+                "line": 9,
+                "text": "      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:10",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+            "line": 1578,
+            "column": 52,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 134052,
+            "coordinate_status": "EXACT",
+            "raw_message": "data member 'ag_26c0094bb9_146122_0_0_value' declared const here",
+            "normalized_message": "data member '<id:value>' declared const here",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/clang.stderr.txt",
+            "raw_output_line": 10,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 10,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c:1578:52: note: data member 'ag_26c0094bb9_146122_0_0_value' declared const here"
+              },
+              {
+                "line": 11,
+                "text": " 1578 | struct ag_26c0094bb9_146122_0_0_record { const int ag_26c0094bb9_146122_0_0_value; };"
+              },
+              {
+                "line": 12,
+                "text": "      |                                          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 13,
+                "text": "2 errors generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240"
+          },
+          {
+            "diagnostic_id": "clang:7",
+            "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240"
+            ]
+          },
+          {
+            "diagnostic_id": "clang:7",
+            "location_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305"
+            ],
+            "compatible_targets": [
+              "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240",
+                "anchor_roles": [
+                  "operator"
+                ],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 32,
+                "within_target_expression": true
+              },
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "before",
+                "byte_delta": -33,
+                "within_target_expression": false
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:7",
+            "relations": [
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:0:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134240",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "after",
+                "byte_delta": 97,
+                "within_target_expression": false
+              },
+              {
+                "target_id": "MR_MEMBER_CONST_AGGREGATE_WRITE:1:c:P0.c@134162@F@func_55@ag_26c0094bb9_146122_0_0_object:DECL_REF_EXPR:134305",
+                "anchor_roles": [
+                  "operator"
+                ],
+                "expected_roles": [
+                  "lhs",
+                  "operator"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 32,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 2,
+        "observed_error_count": 2,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage5/contextual_bandit/round_006/execution/P1.c",
+    "p1_sha256": "0c4fa8fa276cbd794dc2b75c0809c6e213c64b4a2ac1f8c6aee02ecdecc1253f",
+    "oracle_sha256": "0deaa8d3263e39b87f8a08d48792fb8a0501243a3c2d4228746da25854c750ea"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

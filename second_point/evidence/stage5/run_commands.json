@@ -1,0 +1,49 @@
+{
+  "cwd": "/home/pyx/edgm-experiment",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "second_point/src"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s second_point/tests -v",
+      "log": "baseline_all_tests.txt",
+      "exit_code": 0,
+      "scope": "original192"
+    },
+    {
+      "command": "python3 -m edgm_second.synthetic_bandit second_point/evidence/stage5/synthetic_bandit",
+      "exit_code": 0,
+      "scope": "synthetic only"
+    },
+    {
+      "command": "python3 -m edgm_second.bandit_run --root second_point/evidence/stage5/contextual_bandit --budget 100 --seed 20261130 --weight 0.8 --kappa 1.0",
+      "log": "bandit_online.txt",
+      "exit_code": 0,
+      "scope": "100 ONLINE_REAL"
+    },
+    {
+      "command": "python3 -m unittest discover -s second_point/tests -v",
+      "log": "final_all_tests.txt",
+      "exit_code": 0,
+      "scope": "217 final tests"
+    },
+    {
+      "command": "python3 -m edgm_second.bandit_evaluation --phase audit --root second_point/evidence/stage5",
+      "log": "final_audit.txt",
+      "exit_code": 0,
+      "scope": "closed run, all models/scores/diagnostics and readonly"
+    },
+    {
+      "command": "python3 -m edgm_second.bandit_evaluation --phase compare --root second_point/evidence/stage5",
+      "exit_code": 0,
+      "scope": "read-only historical Random reference"
+    }
+  ],
+  "initial_protection_snapshot": "before_hashes.json; captured with thread-pooled SHA256 before implementation, equivalent to setup CLI",
+  "development_live_audit": {
+    "log": "live_audit_attempt.txt",
+    "exit_code": 1,
+    "reason": "offline audit attempted before producer closed; now explicitly rejects live writer"
+  }
+}
