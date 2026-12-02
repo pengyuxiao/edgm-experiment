@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_035/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_035/execution/P1.c:69:175: error: conflicting types for 'b7_19_8ea753e12f_2952_3_2_inner_a'; have 'int[1]'\n   69 | enum {b7_19_8ea753e12f_2952_3_2_inner_N=2};extern int b7_19_8ea753e12f_2952_3_2_inner_a[];extern int b7_19_8ea753e12f_2952_3_2_inner_a[b7_19_8ea753e12f_2952_3_2_inner_N];int b7_19_8ea753e12f_2952_3_2_inner_a[1];\n      |                                                                                                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_035/execution/P1.c:69:102: note: previous declaration of 'b7_19_8ea753e12f_2952_3_2_inner_a' with type 'int[2]'\n   69 | enum {b7_19_8ea753e12f_2952_3_2_inner_N=2};extern int b7_19_8ea753e12f_2952_3_2_inner_a[];extern int b7_19_8ea753e12f_2952_3_2_inner_a[b7_19_8ea753e12f_2952_3_2_inner_N];int b7_19_8ea753e12f_2952_3_2_inner_a[1];\n      |                                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028784790076315403
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_035/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_035/execution/P1.c:69:175: error: redefinition of 'b7_19_8ea753e12f_2952_3_2_inner_a' with a different type: 'int[1]' vs 'int[2]'\n   69 | enum {b7_19_8ea753e12f_2952_3_2_inner_N=2};extern int b7_19_8ea753e12f_2952_3_2_inner_a[];extern int b7_19_8ea753e12f_2952_3_2_inner_a[b7_19_8ea753e12f_2952_3_2_inner_N];int b7_19_8ea753e12f_2952_3_2_inner_a[1];\n      |                                                                                                                                                                               ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_035/execution/P1.c:69:102: note: previous declaration is here\n   69 | enum {b7_19_8ea753e12f_2952_3_2_inner_N=2};extern int b7_19_8ea753e12f_2952_3_2_inner_a[];extern int b7_19_8ea753e12f_2952_3_2_inner_a[b7_19_8ea753e12f_2952_3_2_inner_N];int b7_19_8ea753e12f_2952_3_2_inner_a[1];\n      |                                                                                                      ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.0362399909645319
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c: In function 'b7_59_062c1dd335_11608_2_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c:323:64: error: cannot take address of bit-field 'b'\n  323 | struct b7_59_062c1dd335_11608_2_3_inner_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={b7_59_062c1dd335_11608_2_3_inner_p};return a[(q!=0)-1];\n      |                                                                ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c:323:81: error: 'sizeof' applied to a bit-field\n  323 | struct b7_59_062c1dd335_11608_2_3_inner_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={b7_59_062c1dd335_11608_2_3_inner_p};return a[(q!=0)-1];\n      |                                                                                 ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02677294611930847
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c:323:64: error: address of bit-field requested\n  323 | struct b7_59_062c1dd335_11608_2_3_inner_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={b7_59_062c1dd335_11608_2_3_inner_p};return a[(q!=0)-1];\n      |                                                                ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_102/execution/P1.c:323:81: error: invalid application of 'sizeof' to bit-field\n  323 | struct b7_59_062c1dd335_11608_2_3_inner_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={b7_59_062c1dd335_11608_2_3_inner_p};return a[(q!=0)-1];\n      |                                                                                 ^\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.0376774410251528
+  }
+}

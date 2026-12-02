@@ -1,0 +1,251 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-integration-9cf3f0f4a3f91f225e05",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "7f1f874f37a5769058478fc9cf7967ce33a392165bc362a08992b48919161b68",
+  "seed_id": "seed_0002_1034165428",
+  "p0_id": "483f55ce690cddae1e2a6b6150d6dadb294eeac8ff1ed18e1eaf679b318baf24",
+  "mr_id": "MR10",
+  "semantic_context_signature": "12b5b62647d7478f172c1d88739dfc10e619ad28fcaca274f7324cb7093f891e",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c",
+            "line": 120,
+            "column": 195,
+            "coordinate_kind": "display-column",
+            "byte_offset": 4673,
+            "coordinate_status": "EXACT",
+            "raw_message": "type mismatch in conditional expression",
+            "normalized_message": "type mismatch in conditional expression",
+            "diagnostic_category": "incompatible_conditional",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c:120:195: error: type mismatch in conditional expression"
+              },
+              {
+                "line": 3,
+                "text": "  120 | b7_10_ea79c8bd55_4730_1_1_inner_T a={b7_10_ea79c8bd55_4730_1_1_inner_p};struct b7_10_ea79c8bd55_4730_1_1_inner_A b={b7_10_ea79c8bd55_4730_1_1_inner_p};return (b7_10_ea79c8bd55_4730_1_1_inner_p?a:b).v;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                                                                                                                                   ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c: In function 'b7_10_ea79c8bd55_4730_1_1_inner_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR10:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR10:T0"
+            ],
+            "compatible_targets": [
+              "MR10:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR10:T0",
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 35,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c",
+            "line": 120,
+            "column": 193,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 4671,
+            "coordinate_status": "EXACT",
+            "raw_message": "incompatible operand types ('b7_10_ea79c8bd55_4730_1_1_inner_T' (aka 'struct b7_10_ea79c8bd55_4730_1_1_inner_B') and 'struct b7_10_ea79c8bd55_4730_1_1_inner_A')",
+            "normalized_message": "incompatible operand types ('b7_10_ea79c8bd55_4730_1_1_inner_T' (aka 'struct b7_10_ea79c8bd55_4730_1_1_inner_B') and 'struct b7_10_ea79c8bd55_4730_1_1_inner_A')",
+            "diagnostic_category": "incompatible_conditional",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c:120:193: error: incompatible operand types ('b7_10_ea79c8bd55_4730_1_1_inner_T' (aka 'struct b7_10_ea79c8bd55_4730_1_1_inner_B') and 'struct b7_10_ea79c8bd55_4730_1_1_inner_A')"
+              },
+              {
+                "line": 2,
+                "text": "  120 | b7_10_ea79c8bd55_4730_1_1_inner_T a={b7_10_ea79c8bd55_4730_1_1_inner_p};struct b7_10_ea79c8bd55_4730_1_1_inner_A b={b7_10_ea79c8bd55_4730_1_1_inner_p};return (b7_10_ea79c8bd55_4730_1_1_inner_p?a:b).v;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                                                                                                                 ^~ ~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR10:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR10:T0"
+            ],
+            "compatible_targets": [
+              "MR10:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR10:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 33,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_019/execution/P1.c",
+    "p1_sha256": "a35465dbad8cf56650ea4422080361e35b738e586330da4c85f273aa50be1754",
+    "oracle_sha256": "33e25e2fd7b65e3aa55f6707e6275c418e804376b32342398907acf30b739541"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

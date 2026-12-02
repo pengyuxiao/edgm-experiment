@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_023/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_023/execution/P1.c: In function 'b7_12_4d1d927e15_6418_2_1_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_023/execution/P1.c:143:84: error: invalid operands to binary + (have 'int' and 'b7_12_4d1d927e15_6418_2_1_inner_T' {aka 'struct b7_12_4d1d927e15_6418_2_1_inner_R'})\n  143 | b7_12_4d1d927e15_6418_2_1_inner_T zero={0};return b7_12_4d1d927e15_6418_2_1_inner_p+zero;\n      |                                                                                    ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 2.2213483969680965
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_023/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_023/execution/P1.c:143:84: error: invalid operands to binary expression ('int' and 'b7_12_4d1d927e15_6418_2_1_inner_T' (aka 'struct b7_12_4d1d927e15_6418_2_1_inner_R'))\n  143 | b7_12_4d1d927e15_6418_2_1_inner_T zero={0};return b7_12_4d1d927e15_6418_2_1_inner_p+zero;\n      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.5063251899555326
+  }
+}

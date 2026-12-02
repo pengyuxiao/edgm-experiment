@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c:321:86: error: field 'next' has incomplete type\n  321 | struct b7_17_062c1dd335_11608_1_0_inner_R {struct b7_17_062c1dd335_11608_1_0_inner_R next;int v;};\n      |                                                                                      ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.026816122932359576
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c:321:86: error: field has incomplete type 'struct b7_17_062c1dd335_11608_1_0_inner_R'\n  321 | struct b7_17_062c1dd335_11608_1_0_inner_R {struct b7_17_062c1dd335_11608_1_0_inner_R next;int v;};\n      |                                                                                      ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c:321:8: note: definition of 'struct b7_17_062c1dd335_11608_1_0_inner_R' is not complete until the closing '}'\n  321 | struct b7_17_062c1dd335_11608_1_0_inner_R {struct b7_17_062c1dd335_11608_1_0_inner_R next;int v;};\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.037799561163410544
+  }
+}

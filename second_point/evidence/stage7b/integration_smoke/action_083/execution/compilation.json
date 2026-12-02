@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_083/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_083/execution/P1.c:379:93: error: array type has incomplete element type 'struct b7_48_b0fb9c94ce_15981_1_3_inner_R'\n  379 | struct b7_48_b0fb9c94ce_15981_1_3_inner_R;typedef struct b7_48_b0fb9c94ce_15981_1_3_inner_R b7_48_b0fb9c94ce_15981_1_3_inner_A[1];struct b7_48_b0fb9c94ce_15981_1_3_inner_R {int v;};\n      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028867002110928297
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_083/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_083/execution/P1.c:379:127: error: array has incomplete element type 'struct b7_48_b0fb9c94ce_15981_1_3_inner_R'\n  379 | struct b7_48_b0fb9c94ce_15981_1_3_inner_R;typedef struct b7_48_b0fb9c94ce_15981_1_3_inner_R b7_48_b0fb9c94ce_15981_1_3_inner_A[1];struct b7_48_b0fb9c94ce_15981_1_3_inner_R {int v;};\n      |                                                                                                                               ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_083/execution/P1.c:379:8: note: forward declaration of 'struct b7_48_b0fb9c94ce_15981_1_3_inner_R'\n  379 | struct b7_48_b0fb9c94ce_15981_1_3_inner_R;typedef struct b7_48_b0fb9c94ce_15981_1_3_inner_R b7_48_b0fb9c94ce_15981_1_3_inner_A[1];struct b7_48_b0fb9c94ce_15981_1_3_inner_R {int v;};\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.041004089871421456
+  }
+}

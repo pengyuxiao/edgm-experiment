@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_062/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_062/execution/P1.c:321:58: error: size of array 'b7_33_062c1dd335_11608_2_1_inner_A' is negative\n  321 | enum {b7_33_062c1dd335_11608_2_1_inner_N=-1};typedef int b7_33_062c1dd335_11608_2_1_inner_A[b7_33_062c1dd335_11608_2_1_inner_N];\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028024950064718723
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_062/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_062/execution/P1.c:321:93: error: 'b7_33_062c1dd335_11608_2_1_inner_A' declared as an array with a negative size\n  321 | enum {b7_33_062c1dd335_11608_2_1_inner_N=-1};typedef int b7_33_062c1dd335_11608_2_1_inner_A[b7_33_062c1dd335_11608_2_1_inner_N];\n      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03717210819013417
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_048/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_048/execution/P1.c: In function 'b7_26_062c1dd335_11608_1_4_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_048/execution/P1.c:323:86: error: assignment of read-only variable 'y'\n  323 | int x=0;const int y=0;_Generic((b7_26_062c1dd335_11608_1_4_inner_S)0,int:x,default:y)=b7_26_062c1dd335_11608_1_4_inner_p;return x;\n      |                                                                                      ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.026662529911845922
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_048/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_048/execution/P1.c:323:86: error: cannot assign to variable 'y' with const-qualified type 'const int'\n  323 | int x=0;const int y=0;_Generic((b7_26_062c1dd335_11608_1_4_inner_S)0,int:x,default:y)=b7_26_062c1dd335_11608_1_4_inner_p;return x;\n      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_048/execution/P1.c:323:19: note: variable 'y' declared const here\n  323 | int x=0;const int y=0;_Generic((b7_26_062c1dd335_11608_1_4_inner_S)0,int:x,default:y)=b7_26_062c1dd335_11608_1_4_inner_p;return x;\n      |         ~~~~~~~~~~^~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03981677908450365
+  }
+}

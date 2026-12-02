@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_021/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_021/execution/P1.c: In function 'b7_11_8ea753e12f_2952_1_4_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_021/execution/P1.c:71:87: error: incompatible types when assigning to type 'int' from type 'b7_11_8ea753e12f_2952_1_4_inner_T' {aka 'struct b7_11_8ea753e12f_2952_1_4_inner_R'}\n   71 | b7_11_8ea753e12f_2952_1_4_inner_T a={b7_11_8ea753e12f_2952_1_4_inner_p};int out=0;out=a;return out;\n      |                                                                                       ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02713610208593309
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_021/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_021/execution/P1.c:71:86: error: assigning to 'int' from incompatible type 'b7_11_8ea753e12f_2952_1_4_inner_T' (aka 'struct b7_11_8ea753e12f_2952_1_4_inner_R')\n   71 | b7_11_8ea753e12f_2952_1_4_inner_T a={b7_11_8ea753e12f_2952_1_4_inner_p};int out=0;out=a;return out;\n      |                                                                                      ^~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03590912790969014
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-integration-9cf3f0f4a3f91f225e05",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "85c819de98931313b9c4a3b7b41411a921c9429df68e62b72b0ba018e74691d9",
+  "seed_id": "seed_0001_2674696963",
+  "p0_id": "b4bd9d5539b85fa23b906c6d82f812f7b9fa1867abdffbf8ae66583c2eeee0bb",
+  "mr_id": "MR17",
+  "semantic_context_signature": "984b623bc111ec25e7a2f534ae455ad3eaeb9cdc8192ee8e17381ce6c777c40e",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+            "line": 321,
+            "column": 86,
+            "coordinate_kind": "display-column",
+            "byte_offset": 11602,
+            "coordinate_status": "EXACT",
+            "raw_message": "field 'next' has incomplete type",
+            "normalized_message": "field 'next' has incomplete type",
+            "diagnostic_category": "incomplete_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c:321:86: error: field 'next' has incomplete type"
+              },
+              {
+                "line": 2,
+                "text": "  321 | struct b7_17_062c1dd335_11608_1_0_inner_R {struct b7_17_062c1dd335_11608_1_0_inner_R next;int v;};"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                      ^~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR17:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR17:T0"
+            ],
+            "compatible_targets": [
+              "MR17:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR17:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 42,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+            "line": 321,
+            "column": 86,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 11602,
+            "coordinate_status": "EXACT",
+            "raw_message": "field has incomplete type 'struct b7_17_062c1dd335_11608_1_0_inner_R'",
+            "normalized_message": "field has incomplete type 'struct b7_17_062c1dd335_11608_1_0_inner_R'",
+            "diagnostic_category": "incomplete_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c:321:86: error: field has incomplete type 'struct b7_17_062c1dd335_11608_1_0_inner_R'"
+              },
+              {
+                "line": 2,
+                "text": "  321 | struct b7_17_062c1dd335_11608_1_0_inner_R {struct b7_17_062c1dd335_11608_1_0_inner_R next;int v;};"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                      ^"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:4",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+            "line": 321,
+            "column": 8,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 11524,
+            "coordinate_status": "EXACT",
+            "raw_message": "definition of 'struct b7_17_062c1dd335_11608_1_0_inner_R' is not complete until the closing '}'",
+            "normalized_message": "definition of 'struct b7_17_062c1dd335_11608_1_0_inner_R' is not complete until the closing '}'",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/clang.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c:321:8: note: definition of 'struct b7_17_062c1dd335_11608_1_0_inner_R' is not complete until the closing '}'"
+              },
+              {
+                "line": 5,
+                "text": "  321 | struct b7_17_062c1dd335_11608_1_0_inner_R {struct b7_17_062c1dd335_11608_1_0_inner_R next;int v;};"
+              },
+              {
+                "line": 6,
+                "text": "      |        ^"
+              },
+              {
+                "line": 7,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR17:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR17:T0"
+            ],
+            "compatible_targets": [
+              "MR17:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR17:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 42,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_032/execution/P1.c",
+    "p1_sha256": "806572288cfd57e88c8d9531d848a091a7d5f1993a1288366619cdc1a0cafea0",
+    "oracle_sha256": "c31e972f7022cf24319d82dfbb65f3dde90858f534069ad432b39268677c766e"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

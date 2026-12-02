@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c: In function 'b7_15_e5ccd2434c_11626_2_2_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c:313:128: error: duplicate case value\n  313 | switch(b7_15_e5ccd2434c_11626_2_2_inner_p&1){case b7_15_e5ccd2434c_11626_2_2_inner_K:return b7_15_e5ccd2434c_11626_2_2_inner_p;case b7_15_e5ccd2434c_11626_2_2_inner_L:return b7_15_e5ccd2434c_11626_2_2_inner_p;}return b7_15_e5ccd2434c_11626_2_2_inner_p;\n      |                                                                                                                                ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c:313:46: note: previously used here\n  313 | switch(b7_15_e5ccd2434c_11626_2_2_inner_p&1){case b7_15_e5ccd2434c_11626_2_2_inner_K:return b7_15_e5ccd2434c_11626_2_2_inner_p;case b7_15_e5ccd2434c_11626_2_2_inner_L:return b7_15_e5ccd2434c_11626_2_2_inner_p;}return b7_15_e5ccd2434c_11626_2_2_inner_p;\n      |                                              ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02873396617360413
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c:313:133: error: duplicate case value: 'b7_15_e5ccd2434c_11626_2_2_inner_K' and 'b7_15_e5ccd2434c_11626_2_2_inner_L' both equal '0'\n  313 | switch(b7_15_e5ccd2434c_11626_2_2_inner_p&1){case b7_15_e5ccd2434c_11626_2_2_inner_K:return b7_15_e5ccd2434c_11626_2_2_inner_p;case b7_15_e5ccd2434c_11626_2_2_inner_L:return b7_15_e5ccd2434c_11626_2_2_inner_p;}return b7_15_e5ccd2434c_11626_2_2_inner_p;\n      |                                                                                                                                     ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_001/execution/P1.c:313:51: note: previous case defined here\n  313 | switch(b7_15_e5ccd2434c_11626_2_2_inner_p&1){case b7_15_e5ccd2434c_11626_2_2_inner_K:return b7_15_e5ccd2434c_11626_2_2_inner_p;case b7_15_e5ccd2434c_11626_2_2_inner_L:return b7_15_e5ccd2434c_11626_2_2_inner_p;}return b7_15_e5ccd2434c_11626_2_2_inner_p;\n      |                                                   ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04430846986360848
+  }
+}

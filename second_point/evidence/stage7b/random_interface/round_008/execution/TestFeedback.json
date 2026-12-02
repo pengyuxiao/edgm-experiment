@@ -1,0 +1,248 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-random-b15dedc5aec2428f93ae606526c92154",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "77df2736cb3456a7ee9bf1860caa5f2f7e1b1b07f45fd05f8087f87f04becff8",
+  "seed_id": "seed_0027_2970550013",
+  "p0_id": "343bb9bac91e3aed0bd861e73569552f4207366b268943e6e35197eac18c988c",
+  "mr_id": "MR54",
+  "semantic_context_signature": "98f7f06c43a2e45b949abd5203cb86f0f341be8197300519b0a9ae7cbec3ce43",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c",
+            "line": 29,
+            "column": 60,
+            "coordinate_kind": "display-column",
+            "byte_offset": 504,
+            "coordinate_status": "EXACT",
+            "raw_message": "'_Atomic'-qualified function type",
+            "normalized_message": "'_Atomic'-qualified function type",
+            "diagnostic_category": "invalid_atomic_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c:29:60: error: '_Atomic'-qualified function type"
+              },
+              {
+                "line": 2,
+                "text": "   29 | typedef int b7_54_39e01f9c3a_519_1_0_inner_T(void);typedef _Atomic(b7_54_39e01f9c3a_519_1_0_inner_T) b7_54_39e01f9c3a_519_1_0_inner_A;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                            ^~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR54:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR54:T0"
+            ],
+            "compatible_targets": [
+              "MR54:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR54:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 8,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c",
+            "line": 29,
+            "column": 60,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 504,
+            "coordinate_status": "EXACT",
+            "raw_message": "_Atomic cannot be applied to function type 'b7_54_39e01f9c3a_519_1_0_inner_T' (aka 'int (void)') ",
+            "normalized_message": "_Atomic cannot be applied to function type 'b7_54_39e01f9c3a_519_1_0_inner_T' (aka 'int (void)')",
+            "diagnostic_category": "invalid_atomic_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c:29:60: error: _Atomic cannot be applied to function type 'b7_54_39e01f9c3a_519_1_0_inner_T' (aka 'int (void)') "
+              },
+              {
+                "line": 2,
+                "text": "   29 | typedef int b7_54_39e01f9c3a_519_1_0_inner_T(void);typedef _Atomic(b7_54_39e01f9c3a_519_1_0_inner_T) b7_54_39e01f9c3a_519_1_0_inner_A;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                            ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR54:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR54:T0"
+            ],
+            "compatible_targets": [
+              "MR54:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR54:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 8,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/random_interface/round_008/execution/P1.c",
+    "p1_sha256": "6f357121569b06b3f91b12b17fb50c1799668bacdcb8e56ecb00f4dc29e8f183",
+    "oracle_sha256": "8d32840b62c0d6c03af4c55420bb536d4715b05d055afab57de2bf148d39b82f"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

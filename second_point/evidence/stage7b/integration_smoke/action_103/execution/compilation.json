@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_103/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_103/execution/P1.c:141:110: error: expression in static assertion is not constant\n  141 | typedef long b7_60_4d1d927e15_6418_1_3_inner_S;static int b7_60_4d1d927e15_6418_1_3_inner_k=1;_Static_assert(_Generic((b7_60_4d1d927e15_6418_1_3_inner_S)0,int:1,default:b7_60_4d1d927e15_6418_1_3_inner_k),\"generic constant\");\n      |                                                                                                              ^~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027806602185592055
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_103/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_103/execution/P1.c:141:110: error: static assertion expression is not an integral constant expression\n  141 | typedef long b7_60_4d1d927e15_6418_1_3_inner_S;static int b7_60_4d1d927e15_6418_1_3_inner_k=1;_Static_assert(_Generic((b7_60_4d1d927e15_6418_1_3_inner_S)0,int:1,default:b7_60_4d1d927e15_6418_1_3_inner_k),\"generic constant\");\n      |                                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.040609471034258604
+  }
+}

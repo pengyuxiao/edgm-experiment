@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_020/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_020/execution/P1.c: In function 'b7_10_062c1dd335_11608_3_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_020/execution/P1.c:323:200: error: type mismatch in conditional expression\n  323 | b7_10_062c1dd335_11608_3_3_inner_T a={b7_10_062c1dd335_11608_3_3_inner_p};struct b7_10_062c1dd335_11608_3_3_inner_A b={b7_10_062c1dd335_11608_3_3_inner_p};return (b7_10_062c1dd335_11608_3_3_inner_p?a:b).v;\n      |                                                                                                                                                                                                        ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02654994511976838
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_020/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_020/execution/P1.c:323:198: error: incompatible operand types ('b7_10_062c1dd335_11608_3_3_inner_T' (aka 'struct b7_10_062c1dd335_11608_3_3_inner_B') and 'struct b7_10_062c1dd335_11608_3_3_inner_A')\n  323 | b7_10_062c1dd335_11608_3_3_inner_T a={b7_10_062c1dd335_11608_3_3_inner_p};struct b7_10_062c1dd335_11608_3_3_inner_A b={b7_10_062c1dd335_11608_3_3_inner_p};return (b7_10_062c1dd335_11608_3_3_inner_p?a:b).v;\n      |                                                                                                                                                                                                      ^~ ~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.038383539067581296
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-bandit-ff52b9fc638c4a15b6dbbd9cd252658c",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "a401ba041b0a94f7d91e60aa6fbbd150a04e96c9c29e321c1658f7e0a547e162",
+  "seed_id": "seed_0037_3745103847",
+  "p0_id": "8305e7ea203ec55791c23831025ad47287a1c889ae29be196be3c40057a71918",
+  "mr_id": "MR07",
+  "semantic_context_signature": "94b0e6ea25db86dc022ad7135c86eff62261c531e498be6fa3ea8daa36173473",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "line": 29,
+            "column": 122,
+            "coordinate_kind": "display-column",
+            "byte_offset": 875,
+            "coordinate_status": "EXACT",
+            "raw_message": "incompatible type for argument 1 of 'b7_07_ae7e94e3c9_475_3_3_inner_leaf'",
+            "normalized_message": "incompatible type for argument 1 of 'b7_07_ae7e94e3c9_475_3_3_inner_leaf'",
+            "diagnostic_category": "incompatible_struct_argument",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:29:122: error: incompatible type for argument 1 of 'b7_07_ae7e94e3c9_475_3_3_inner_leaf'"
+              },
+              {
+                "line": 3,
+                "text": "   29 | struct b7_07_ae7e94e3c9_475_3_3_inner_A a={b7_07_ae7e94e3c9_475_3_3_inner_p}; return b7_07_ae7e94e3c9_475_3_3_inner_leaf(a);"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                                                          ^"
+              },
+              {
+                "line": 5,
+                "text": "      |                                                                                                                          |"
+              },
+              {
+                "line": 6,
+                "text": "      |                                                                                                                          struct b7_07_ae7e94e3c9_475_3_3_inner_A"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:7",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "line": 27,
+            "column": 263,
+            "coordinate_kind": "display-column",
+            "byte_offset": 652,
+            "coordinate_status": "EXACT",
+            "raw_message": "expected 'b7_07_ae7e94e3c9_475_3_3_inner_T' {aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B'} but argument is of type 'struct b7_07_ae7e94e3c9_475_3_3_inner_A'",
+            "normalized_message": "expected 'b7_07_ae7e94e3c9_475_3_3_inner_T' {aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B'} but argument is of type 'struct b7_07_ae7e94e3c9_475_3_3_inner_A'",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/gcc.stderr.txt",
+            "raw_output_line": 7,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 7,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:27:263: note: expected 'b7_07_ae7e94e3c9_475_3_3_inner_T' {aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B'} but argument is of type 'struct b7_07_ae7e94e3c9_475_3_3_inner_A'"
+              },
+              {
+                "line": 8,
+                "text": "   27 | struct b7_07_ae7e94e3c9_475_3_3_inner_A {int v;}; struct b7_07_ae7e94e3c9_475_3_3_inner_B {int v;}; typedef struct b7_07_ae7e94e3c9_475_3_3_inner_B b7_07_ae7e94e3c9_475_3_3_inner_T; static int b7_07_ae7e94e3c9_475_3_3_inner_leaf(b7_07_ae7e94e3c9_475_3_3_inner_T a){return a.v;}"
+              },
+              {
+                "line": 9,
+                "text": "      |                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c: In function 'b7_07_ae7e94e3c9_475_3_3_inner_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR07:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR07:T0"
+            ],
+            "compatible_targets": [
+              "MR07:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR07:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 36,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "line": 29,
+            "column": 122,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 875,
+            "coordinate_status": "EXACT",
+            "raw_message": "passing 'struct b7_07_ae7e94e3c9_475_3_3_inner_A' to parameter of incompatible type 'b7_07_ae7e94e3c9_475_3_3_inner_T' (aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B')",
+            "normalized_message": "passing 'struct b7_07_ae7e94e3c9_475_3_3_inner_A' to parameter of incompatible type 'b7_07_ae7e94e3c9_475_3_3_inner_T' (aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B')",
+            "diagnostic_category": "incompatible_struct_argument",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:29:122: error: passing 'struct b7_07_ae7e94e3c9_475_3_3_inner_A' to parameter of incompatible type 'b7_07_ae7e94e3c9_475_3_3_inner_T' (aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B')"
+              },
+              {
+                "line": 2,
+                "text": "   29 | struct b7_07_ae7e94e3c9_475_3_3_inner_A a={b7_07_ae7e94e3c9_475_3_3_inner_p}; return b7_07_ae7e94e3c9_475_3_3_inner_leaf(a);"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                                          ^"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:4",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+            "line": 27,
+            "column": 263,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 652,
+            "coordinate_status": "EXACT",
+            "raw_message": "passing argument to parameter 'a' here",
+            "normalized_message": "passing argument to parameter 'a' here",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/clang.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:27:263: note: passing argument to parameter 'a' here"
+              },
+              {
+                "line": 5,
+                "text": "   27 | struct b7_07_ae7e94e3c9_475_3_3_inner_A {int v;}; struct b7_07_ae7e94e3c9_475_3_3_inner_B {int v;}; typedef struct b7_07_ae7e94e3c9_475_3_3_inner_B b7_07_ae7e94e3c9_475_3_3_inner_T; static int b7_07_ae7e94e3c9_475_3_3_inner_leaf(b7_07_ae7e94e3c9_475_3_3_inner_T a){return a.v;}"
+              },
+              {
+                "line": 6,
+                "text": "      |                                                                                                                                                                                                                                                                       ^"
+              },
+              {
+                "line": 7,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR07:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR07:T0"
+            ],
+            "compatible_targets": [
+              "MR07:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR07:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 36,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c",
+    "p1_sha256": "3d05be5edd6d1696a3f1c5a8d2e3d2820ee5069f49fd95823d283e04a357c9ab",
+    "oracle_sha256": "3eeb4929fc4b7fef16841c20e1c655b34263ed22dd50c40cf195240d12f248c6"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

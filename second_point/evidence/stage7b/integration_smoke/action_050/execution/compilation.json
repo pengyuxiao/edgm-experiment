@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_050/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_050/execution/P1.c: In function 'b7_27_062c1dd335_11608_2_0_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_050/execution/P1.c:323:152: error: request for member 'v' in something not a structure or union\n  323 | struct b7_27_062c1dd335_11608_2_0_inner_R a={b7_27_062c1dd335_11608_2_0_inner_p};return _Generic((b7_27_062c1dd335_11608_2_0_inner_S)0,int:a,default:0).v;\n      |                                                                                                                                                        ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027350455056875944
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_050/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_050/execution/P1.c:323:152: error: member reference base type 'int' is not a structure or union\n  323 | struct b7_27_062c1dd335_11608_2_0_inner_R a={b7_27_062c1dd335_11608_2_0_inner_p};return _Generic((b7_27_062c1dd335_11608_2_0_inner_S)0,int:a,default:0).v;\n      |                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03565383004024625
+  }
+}

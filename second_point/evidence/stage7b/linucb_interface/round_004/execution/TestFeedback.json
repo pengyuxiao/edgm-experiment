@@ -1,0 +1,247 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-bandit-ff52b9fc638c4a15b6dbbd9cd252658c",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "90379b5419178a34d94e31509f6a05cad20614379c7a88659c899896d901ffde",
+  "seed_id": "seed_0082_2935628804",
+  "p0_id": "0f66d0657d38638472c562478fcb171eb65086a2ab74b72241d93696ece0038c",
+  "mr_id": "MR09",
+  "semantic_context_signature": "3b5d288fe25e8cd563b58d231df9ec8147395becf03660d256f2603b49f3ddbc",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c",
+            "line": 434,
+            "column": 84,
+            "coordinate_kind": "display-column",
+            "byte_offset": 17137,
+            "coordinate_status": "EXACT",
+            "raw_message": "'b7_09_43e8603a00_17208_3_1_inner_T' {aka 'struct b7_09_43e8603a00_17208_3_1_inner_B'} has no member named 'v'",
+            "normalized_message": "'b7_09_43e8603a00_17208_3_1_inner_T' {aka 'struct b7_09_43e8603a00_17208_3_1_inner_B'} has no member named 'v'",
+            "diagnostic_category": "missing_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c:434:84: error: 'b7_09_43e8603a00_17208_3_1_inner_T' {aka 'struct b7_09_43e8603a00_17208_3_1_inner_B'} has no member named 'v'"
+              },
+              {
+                "line": 3,
+                "text": "  434 | b7_09_43e8603a00_17208_3_1_inner_T a={b7_09_43e8603a00_17208_3_1_inner_p}; return a.v;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                    ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c: In function 'b7_09_43e8603a00_17208_3_1_inner_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR09:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR09:T0"
+            ],
+            "compatible_targets": [
+              "MR09:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR09:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 1,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c",
+            "line": 434,
+            "column": 85,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 17138,
+            "coordinate_status": "EXACT",
+            "raw_message": "no member named 'v' in 'struct b7_09_43e8603a00_17208_3_1_inner_B'",
+            "normalized_message": "no member named 'v' in 'struct b7_09_43e8603a00_17208_3_1_inner_B'",
+            "diagnostic_category": "missing_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c:434:85: error: no member named 'v' in 'struct b7_09_43e8603a00_17208_3_1_inner_B'"
+              },
+              {
+                "line": 2,
+                "text": "  434 | b7_09_43e8603a00_17208_3_1_inner_T a={b7_09_43e8603a00_17208_3_1_inner_p}; return a.v;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                   ~ ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR09:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR09:T0"
+            ],
+            "compatible_targets": [
+              "MR09:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR09:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 2,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_004/execution/P1.c",
+    "p1_sha256": "5e7f93292c1322256668a1df71f10fdc0c81b7c9fbfa4cd2c02acdd56466c82e",
+    "oracle_sha256": "8a185dd67347a8b1b1c62ccf1935c20125541c996fbfc43a0df0d0aec3cc4b4f"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

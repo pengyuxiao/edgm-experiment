@@ -21,7 +21,7 @@ def checked_oracle(action,w,registry=None):
     if w['mr_id']!=action.mr_id or w['p0_sha256']!=action.p0_sha256:raise ValueError('ACTION_ORACLE_IDENTITY')
     provenance=read(action.provenance_reference)
     registry.bind_provenance(action,provenance)
-    if w['s_sha256']!=provenance['s_sha256'] or Path(w['s_file']).stem!=action.seed_id:raise ValueError('ACTION_SEED_IDENTITY')
+    if w['s_sha256']!=provenance['s_sha256'] or provenance.get('seed_id',Path(w['s_file']).stem)!=action.seed_id:raise ValueError('ACTION_SEED_IDENTITY')
     return registry.replay(w)
 
 

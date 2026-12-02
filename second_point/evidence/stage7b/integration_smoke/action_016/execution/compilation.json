@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_016/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_016/execution/P1.c: In function 'b7_08_ea79c8bd55_4767_2_4_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_016/execution/P1.c:120:8: error: incompatible types when returning type 'b7_08_ea79c8bd55_4767_2_4_inner_T' {aka 'struct b7_08_ea79c8bd55_4767_2_4_inner_R'} but 'int' was expected\n  120 | return b7_08_ea79c8bd55_4767_2_4_inner_leaf(b7_08_ea79c8bd55_4767_2_4_inner_p);\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.0269621720071882
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_016/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_016/execution/P1.c:120:8: error: returning 'b7_08_ea79c8bd55_4767_2_4_inner_T' (aka 'struct b7_08_ea79c8bd55_4767_2_4_inner_R') from a function with incompatible result type 'int'\n  120 | return b7_08_ea79c8bd55_4767_2_4_inner_leaf(b7_08_ea79c8bd55_4767_2_4_inner_p);\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.038606856018304825
+  }
+}

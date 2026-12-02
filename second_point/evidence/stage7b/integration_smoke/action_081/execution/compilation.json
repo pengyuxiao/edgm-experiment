@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_081/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_081/execution/P1.c: In function 'b7_47_8ea753e12f_2952_1_0_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_081/execution/P1.c:71:66: error: compound literal has variable size\n   71 | int n=2;typedef int b7_47_8ea753e12f_2952_1_0_inner_A[n];return ((b7_47_8ea753e12f_2952_1_0_inner_A){b7_47_8ea753e12f_2952_1_0_inner_p})[0];\n      |                                                                  ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.026283598970621824
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_081/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_081/execution/P1.c:71:66: error: compound literal cannot be of variable-length array type\n   71 | int n=2;typedef int b7_47_8ea753e12f_2952_1_0_inner_A[n];return ((b7_47_8ea753e12f_2952_1_0_inner_A){b7_47_8ea753e12f_2952_1_0_inner_p})[0];\n      |                                                                  ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03642790508456528
+  }
+}

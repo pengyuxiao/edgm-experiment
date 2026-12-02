@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c: In function 'b7_13_062c1dd335_11608_3_1_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c:323:9: error: jump into scope of identifier with variably modified type\n  323 | int n=2;goto b7_13_062c1dd335_11608_3_1_inner_label;{typedef int b7_13_062c1dd335_11608_3_1_inner_A[n];b7_13_062c1dd335_11608_3_1_inner_label: return b7_13_062c1dd335_11608_3_1_inner_p+(int)(sizeof(b7_13_062c1dd335_11608_3_1_inner_A)/sizeof(b7_13_062c1dd335_11608_3_1_inner_A)-1);}\n      |         ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c:323:104: note: label 'b7_13_062c1dd335_11608_3_1_inner_label' defined here\n  323 | int n=2;goto b7_13_062c1dd335_11608_3_1_inner_label;{typedef int b7_13_062c1dd335_11608_3_1_inner_A[n];b7_13_062c1dd335_11608_3_1_inner_label: return b7_13_062c1dd335_11608_3_1_inner_p+(int)(sizeof(b7_13_062c1dd335_11608_3_1_inner_A)/sizeof(b7_13_062c1dd335_11608_3_1_inner_A)-1);}\n      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c:323:66: note: 'b7_13_062c1dd335_11608_3_1_inner_A' declared here\n  323 | int n=2;goto b7_13_062c1dd335_11608_3_1_inner_label;{typedef int b7_13_062c1dd335_11608_3_1_inner_A[n];b7_13_062c1dd335_11608_3_1_inner_label: return b7_13_062c1dd335_11608_3_1_inner_p+(int)(sizeof(b7_13_062c1dd335_11608_3_1_inner_A)/sizeof(b7_13_062c1dd335_11608_3_1_inner_A)-1);}\n      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02753106108866632
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c:323:9: error: cannot jump from this goto statement to its label\n  323 | int n=2;goto b7_13_062c1dd335_11608_3_1_inner_label;{typedef int b7_13_062c1dd335_11608_3_1_inner_A[n];b7_13_062c1dd335_11608_3_1_inner_label: return b7_13_062c1dd335_11608_3_1_inner_p+(int)(sizeof(b7_13_062c1dd335_11608_3_1_inner_A)/sizeof(b7_13_062c1dd335_11608_3_1_inner_A)-1);}\n      |         ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_026/execution/P1.c:323:66: note: jump bypasses initialization of VLA typedef\n  323 | int n=2;goto b7_13_062c1dd335_11608_3_1_inner_label;{typedef int b7_13_062c1dd335_11608_3_1_inner_A[n];b7_13_062c1dd335_11608_3_1_inner_label: return b7_13_062c1dd335_11608_3_1_inner_p+(int)(sizeof(b7_13_062c1dd335_11608_3_1_inner_A)/sizeof(b7_13_062c1dd335_11608_3_1_inner_A)-1);}\n      |                                                                  ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03646882902830839
+  }
+}

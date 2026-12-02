@@ -1,0 +1,12 @@
+{
+  "schema_version": "stage7b-generation-plan-v1",
+  "partition_sha256": "3100e6ddd00364221b983cf84909d2a628c0aecff766bff5eb481396ffad8f7a",
+  "enabled_config_sha256": "9a9b1694e0f75a78a8e9505a814ae4531834e4bc2902e7cdfd03e4bba48a644f",
+  "positions_per_MR_per_seed": 2,
+  "order": "partition seed order, workbook MR order, rank0/1; non-main/offset inventory then fixed index+MR first and second differing function/type/operator",
+  "variants": "depth=1+(MR+seed_index+rank)%3; wrapper=(MR+3*seed_index+rank)%5; old3 unchanged legal families",
+  "duplicate_rule": "exact action identity and identical (S_SHA,MR,position,normalized semantic signature) dropped; cross-seed signatures retained and counted",
+  "compiler_boundary": "P0 only during construction; save source-only P1/witness for proof replay, no P1 compiler invocation",
+  "smoke_selection": "first valid per MR then earliest different seed per MR in frozen pool order; no diagnostic filtering",
+  "workers": 4
+}

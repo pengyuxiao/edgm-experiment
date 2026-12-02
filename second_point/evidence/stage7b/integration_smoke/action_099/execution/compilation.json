@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_099/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_099/execution/P1.c:118:71: error: non-thread-local declaration of 'b7_58_ea79c8bd55_4730_1_4_inner_x' follows thread-local declaration\n  118 | static _Thread_local int b7_58_ea79c8bd55_4730_1_4_inner_x;static int b7_58_ea79c8bd55_4730_1_4_inner_x;\n      |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_099/execution/P1.c:118:26: note: previous declaration of 'b7_58_ea79c8bd55_4730_1_4_inner_x' with type 'int'\n  118 | static _Thread_local int b7_58_ea79c8bd55_4730_1_4_inner_x;static int b7_58_ea79c8bd55_4730_1_4_inner_x;\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028235425939783454
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_099/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_099/execution/P1.c:118:71: error: non-thread-local declaration of 'b7_58_ea79c8bd55_4730_1_4_inner_x' follows thread-local declaration\n  118 | static _Thread_local int b7_58_ea79c8bd55_4730_1_4_inner_x;static int b7_58_ea79c8bd55_4730_1_4_inner_x;\n      |                                                                       ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_099/execution/P1.c:118:26: note: previous definition is here\n  118 | static _Thread_local int b7_58_ea79c8bd55_4730_1_4_inner_x;static int b7_58_ea79c8bd55_4730_1_4_inner_x;\n      |                          ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.0401862699072808
+  }
+}

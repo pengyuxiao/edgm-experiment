@@ -57,7 +57,7 @@ def export(root,history,actions):
             for k in totals:totals[k]+=r[k]
         curve.append(dict(round_id=r['round_id'],action_id=r['action_id'],reward_eligible=r['reward_eligible'],**{k:r[k] for k in totals},cumulative=dict(totals)))
     atomic(root/'curves.jsonl',b''.join(canonical(r)+b'\n' for r in curve))
-    result=dict(run_id=history.run_id,purpose='ONLINE_REAL engineering repeats of previously tested inputs; not new-input defect-discovery experiment',
+    result=dict(run_id=history.run_id,purpose='ONLINE_REAL Stage7B engineering interface smoke; not method-effect or formal defect-search experiment' if getattr(history,'registry',None) is not None else 'ONLINE_REAL engineering repeats of previously tested inputs; not new-input defect-discovery experiment',
         attempted_actions=len(history.attempted),completed_actions=len(records),distinct_completed_actions=len({r['action_id'] for r in records}),
         reward_eligible_actions=len(valid),ineligible_actions=history.failures,original_seeds=len({a.seed_id for a in chosen}),
         mr_distribution=dict(Counter(a.mr_id for a in chosen)),family_distribution=dict(Counter(a.enrichment_family for a in chosen)),
@@ -75,14 +75,14 @@ def failed_feedback(action,run_id,reason):
         compiler_observations={},anomaly_records=[],anomaly_signatures=[])
 
 
-def run(root,budget=100,seed=20261130,weight=.8,strategy_factory=UniformRandom,pool_path=None):
+def run(root,budget=100,seed=20261130,weight=.8,strategy_factory=UniformRandom,pool_path=None,*,registry=None,review_handler=None):
     root=Path(root).resolve();root.mkdir(parents=True,exist_ok=True)
     with (root/'.writer.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        return _run(root,budget,seed,weight,strategy_factory,Path(pool_path or POOL))
+        return _run(root,budget,seed,weight,strategy_factory,Path(pool_path or POOL),registry,review_handler)
 
 
-def _run(root,budget,seed,weight,strategy_factory,pool_path):
+def _run(root,budget,seed,weight,strategy_factory,pool_path,registry=None,review_handler=None):
     policy(weight)
     raw=json.loads(pool_path.read_text())['valid_candidates'];actions=[CandidateAction.from_record(a) for a in raw]
     if len({a.action_id for a in actions})!=len(actions):raise ValueError('DUPLICATE_POOL_IDENTITY')
@@ -95,22 +95,28 @@ def _run(root,budget,seed,weight,strategy_factory,pool_path):
     for a in actions:
         f=features[a.action_id]
         if (f['p0_id'],f['seed_id'],f['semantic_context_signature'])!=(a.p0_id,a.seed_id,a.semantic_context_signature):raise ValueError('FEATURE_ACTION_BINDING')
+        schema_value=json.loads(schema.read_text()) if a is actions[0] else schema_value
+        if schema_value['schema_version']=='ast-context-stage7b-v2':
+            from .stage7b_features import encode
+            if encode(f['facts'],schema_value)!=f['vector']:raise ValueError('FROZEN_STAGE7B_ENCODER_MISMATCH')
+    if schema_value['schema_version']=='ast-context-stage7b-v2' and (registry is None or getattr(registry,'config',{}).get('schema_version')!='stage7b-enabled-mrs-v1'):raise ValueError('STAGE7B_REQUIRES_ELIGIBILITY_REGISTRY')
     settings=dict(seed=seed,budget=budget,**{'lambda':weight},strategy=strategy_factory.name,pool_sha256=digest(pool_path.read_bytes()),
         pool_size=len(actions),feature_vectors_sha256=digest(feature_path.read_bytes()),feature_schema_sha256=digest(schema.read_bytes()))
+    if registry is not None:settings['enabled_registry_sha256']=digest(canonical(registry.config))
     manifest_path=root/'manifest.json'
     if manifest_path.exists():
         manifest=json.loads(manifest_path.read_text())
         if manifest['settings']!=settings:raise ValueError('RESUME_CONFIG_CHANGED')
         env=json.loads((root/'environment.json').read_text())
-        if boundary['completed_ns']>=manifest['created_ns']:raise ValueError('FEATURES_AFTER_RUN_CREATION')
+        if boundary.get('completed_ns',boundary.get('created_ns',float('inf')))>=manifest['created_ns']:raise ValueError('FEATURES_AFTER_RUN_CREATION')
     else:
-        manifest=dict(run_id='stage4-random-'+uuid.uuid4().hex,created_ns=time.time_ns(),settings=settings,purpose='engineering repetition only',initial_history='empty',feature_boundary_sha256=digest((feature_root/'feature_predecision_boundary.json').read_bytes()))
-        if boundary['completed_ns']>=manifest['created_ns']:raise ValueError('FEATURES_AFTER_RUN_CREATION')
+        manifest=dict(run_id=('stage7b-random-' if registry is not None else 'stage4-random-')+uuid.uuid4().hex,created_ns=time.time_ns(),settings=settings,purpose='engineering repetition only',initial_history='empty',feature_boundary_sha256=digest((feature_root/'feature_predecision_boundary.json').read_bytes()))
+        if boundary.get('completed_ns',boundary.get('created_ns',float('inf')))>=manifest['created_ns']:raise ValueError('FEATURES_AFTER_RUN_CREATION')
         env=inspect_environment(load_config())
         if not env['ready']:raise ValueError('PINNED_ENVIRONMENT_NOT_READY')
         write(root/'environment.json',env);write(manifest_path,manifest)
     profile=json.loads((ROOT/'evidence/stage2g/integer_profile.json').read_text())
-    history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight);strategy=strategy_factory(seed);remaining=list(actions)
+    history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight,registry=registry);strategy=strategy_factory(seed);remaining=list(actions)
     # Reconstruct the exact RNG sequence. Only the known pool order and seed are used.
     for event in history.events:
         if event['kind']=='COMPLETE':
@@ -137,7 +143,7 @@ def _run(root,budget,seed,weight,strategy_factory,pool_path):
         else:write(decision_path,decision)
         execution=folder/'execution';feedback_path=execution/'TestFeedback.json'
         if not execution.exists():
-            try:online(action,execution,env,profile,manifest['run_id'],history=None)
+            try:online(action,execution,env,profile,manifest['run_id'],history=None,registry=registry)
             except Exception as exc:
                 execution.mkdir(exist_ok=True)
                 (execution/'execution_exception.txt').write_text(f'{type(exc).__name__}: {exc}\n')
@@ -145,7 +151,8 @@ def _run(root,budget,seed,weight,strategy_factory,pool_path):
         elif not feedback_path.exists():
             # Preserve partial evidence. Never silently retry an interrupted learning action.
             write(feedback_path,failed_feedback(action,manifest['run_id'],'INTERRUPTED_EXECUTION'))
-        reward=history.consume(action,feedback_path)
+        review=review_handler(action,feedback_path,history.run_id) if review_handler is not None else None
+        reward=history.consume(action,feedback_path,review=review)
         strategy.observe(reward)
         export(root,history,actions)
         print(json.dumps(dict(round_id=round_id,action_id=action.action_id,reward_eligible=reward['reward_eligible'],D=reward['defect_reward'],E=reward['exploration_reward'],R=reward['joint_reward'])),flush=True)

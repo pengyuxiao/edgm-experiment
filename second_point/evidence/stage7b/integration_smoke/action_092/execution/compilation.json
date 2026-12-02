@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_092/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_092/execution/P1.c:309:65: error: '_Atomic' applied to a qualified type\n  309 | typedef _Atomic(int) b7_52_92c184d78c_12483_1_2_inner_T;typedef _Atomic(b7_52_92c184d78c_12483_1_2_inner_T) b7_52_92c184d78c_12483_1_2_inner_A;\n      |                                                                 ^~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027259143069386482
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_092/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_092/execution/P1.c:309:65: error: _Atomic cannot be applied to atomic type 'b7_52_92c184d78c_12483_1_2_inner_T' (aka '_Atomic(int)') \n  309 | typedef _Atomic(int) b7_52_92c184d78c_12483_1_2_inner_T;typedef _Atomic(b7_52_92c184d78c_12483_1_2_inner_T) b7_52_92c184d78c_12483_1_2_inner_A;\n      |                                                                 ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03619353286921978
+  }
+}

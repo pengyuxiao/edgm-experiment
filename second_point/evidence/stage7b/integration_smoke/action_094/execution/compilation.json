@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_094/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_094/execution/P1.c:321:59: error: '_Atomic'-qualified array type\n  321 | typedef int b7_53_062c1dd335_11608_1_1_inner_T[1];typedef _Atomic(b7_53_062c1dd335_11608_1_1_inner_T) b7_53_062c1dd335_11608_1_1_inner_A;\n      |                                                           ^~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028218381106853485
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_094/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_094/execution/P1.c:321:59: error: _Atomic cannot be applied to array type 'b7_53_062c1dd335_11608_1_1_inner_T' (aka 'int[1]') \n  321 | typedef int b7_53_062c1dd335_11608_1_1_inner_T[1];typedef _Atomic(b7_53_062c1dd335_11608_1_1_inner_T) b7_53_062c1dd335_11608_1_1_inner_A;\n      |                                                           ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03696818184107542
+  }
+}

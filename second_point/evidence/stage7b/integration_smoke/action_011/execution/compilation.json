@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_011/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_011/execution/P1.c: In function 'b7_06_ea79c8bd55_4730_1_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_011/execution/P1.c:120:94: error: too few arguments to function 'f'; expected 2, have 1\n  120 | b7_06_ea79c8bd55_4730_1_3_inner_F f=0; return b7_06_ea79c8bd55_4730_1_3_inner_p+(int)(sizeof(f(0))-sizeof(int));\n      |                                                                                              ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02713073487393558
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_011/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_011/execution/P1.c:120:97: error: too few arguments to function call, expected 2, have 1\n  120 | b7_06_ea79c8bd55_4730_1_3_inner_F f=0; return b7_06_ea79c8bd55_4730_1_3_inner_p+(int)(sizeof(f(0))-sizeof(int));\n      |                                                                                              ~  ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03830601600930095
+  }
+}

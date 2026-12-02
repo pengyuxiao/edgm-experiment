@@ -25,8 +25,8 @@ def atomic(path,data):
 
 
 class RewardHistory:
-    def __init__(self,path,run_id,weight=.8):
-        self.path=Path(path);self.run_id=run_id;self.policy=policy(weight);self.events=[]
+    def __init__(self,path,run_id,weight=.8,registry=None):
+        self.path=Path(path);self.run_id=run_id;self.policy=policy(weight);self.events=[];self.registry=registry
         self.attempted={};self.succeeded=set();self.consumed=set();self.visits={};self.seen=set();self.failures={};self.records=[]
         self.path.parent.mkdir(parents=True,exist_ok=True)
         if self.path.exists():
@@ -42,7 +42,7 @@ class RewardHistory:
         event=dict(seq=len(self.events),prior_hash=self.events[-1]['event_hash'] if self.events else None,run_id=self.run_id,policy=self.policy,kind=kind,payload=payload)
         event['event_hash']=digest(canonical(event));self._validate_event(event)
         # Validate on independent replay before committing durable state.
-        probe=RewardHistory(self.path,self.run_id,self.policy['lambda']);probe._apply(event)
+        probe=RewardHistory(self.path,self.run_id,self.policy['lambda'],registry=self.registry);probe._apply(event)
         atomic(self.path,b''.join(canonical(e)+b'\n' for e in self.events+[event]))
         self._apply(event);self.events.append(event)
 
@@ -73,8 +73,10 @@ class RewardHistory:
         evidence={}
         if record['reward_eligible']:
             refs=feedback['evidence_references'];oracle=Path(refs['oracle']);w=json.loads(oracle.read_text())
-            if digest(oracle.read_bytes())!=refs['oracle_sha256'] or digest(Path(refs['p1']).read_bytes())!=refs['p1_sha256'] or not checked_oracle(action,w):raise ValueError('REWARD_ORACLE_CHECK_FAILED')
-            for artifact in [oracle,Path(refs['p1']),path.parent/'oracle_before_compilation.json',path.parent/'compilation.json',*[Path(p) for p in refs['raw_outputs'].values()]]:
+            if digest(oracle.read_bytes())!=refs['oracle_sha256'] or digest(Path(refs['p1']).read_bytes())!=refs['p1_sha256'] or not checked_oracle(action,w,self.registry):raise ValueError('REWARD_ORACLE_CHECK_FAILED')
+            artifacts=[oracle,Path(refs['p1']),path.parent/'oracle_before_compilation.json',path.parent/'compilation.json',*[Path(p) for p in refs['raw_outputs'].values()]]
+            if self.registry is not None:artifacts.extend([Path(action.admission_reference),Path(action.provenance_reference),Path(action.p0_file),path.parent/'P0_validation.json'])
+            for artifact in artifacts:
                 evidence[str(artifact.resolve())]=digest(artifact.read_bytes())
         self._append('COMPLETE',dict(action_id=action.action_id,feedback_reference=str(path),feedback_sha256=digest(path.read_bytes()),review=review,reward=record,evidence_hashes=evidence))
         return record
@@ -93,6 +95,9 @@ class RewardHistory:
             for ref,sha in p['evidence_hashes'].items():
                 if digest(Path(ref).read_bytes())!=sha:raise ValueError('EXECUTION_EVIDENCE_CHANGED')
             f=json.loads(path.read_text());action=CandidateAction(**self.attempted[aid]['action'])
+            if self.registry is not None and p['evidence_hashes']:
+                refs=f['evidence_references'];w=json.loads(Path(refs['oracle']).read_text())
+                if not checked_oracle(action,w,self.registry):raise ValueError('REPLAY_ORACLE_CHECK_FAILED')
             actual=self._record(action,self.attempted[aid]['decision']['round_id'],f,str(path),p['review'])
             if actual!=p['reward']:raise ValueError('NONDETERMINISTIC_REWARD_REPLAY')
             self.consumed.add(aid);self.records.append(actual)

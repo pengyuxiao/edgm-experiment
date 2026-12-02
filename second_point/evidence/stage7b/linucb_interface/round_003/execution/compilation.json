@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c: In function 'b7_07_ae7e94e3c9_475_3_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:29:122: error: incompatible type for argument 1 of 'b7_07_ae7e94e3c9_475_3_3_inner_leaf'\n   29 | struct b7_07_ae7e94e3c9_475_3_3_inner_A a={b7_07_ae7e94e3c9_475_3_3_inner_p}; return b7_07_ae7e94e3c9_475_3_3_inner_leaf(a);\n      |                                                                                                                          ^\n      |                                                                                                                          |\n      |                                                                                                                          struct b7_07_ae7e94e3c9_475_3_3_inner_A\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:27:263: note: expected 'b7_07_ae7e94e3c9_475_3_3_inner_T' {aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B'} but argument is of type 'struct b7_07_ae7e94e3c9_475_3_3_inner_A'\n   27 | struct b7_07_ae7e94e3c9_475_3_3_inner_A {int v;}; struct b7_07_ae7e94e3c9_475_3_3_inner_B {int v;}; typedef struct b7_07_ae7e94e3c9_475_3_3_inner_B b7_07_ae7e94e3c9_475_3_3_inner_T; static int b7_07_ae7e94e3c9_475_3_3_inner_leaf(b7_07_ae7e94e3c9_475_3_3_inner_T a){return a.v;}\n      |                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.3256225429940969
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:29:122: error: passing 'struct b7_07_ae7e94e3c9_475_3_3_inner_A' to parameter of incompatible type 'b7_07_ae7e94e3c9_475_3_3_inner_T' (aka 'struct b7_07_ae7e94e3c9_475_3_3_inner_B')\n   29 | struct b7_07_ae7e94e3c9_475_3_3_inner_A a={b7_07_ae7e94e3c9_475_3_3_inner_p}; return b7_07_ae7e94e3c9_475_3_3_inner_leaf(a);\n      |                                                                                                                          ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_003/execution/P1.c:27:263: note: passing argument to parameter 'a' here\n   27 | struct b7_07_ae7e94e3c9_475_3_3_inner_A {int v;}; struct b7_07_ae7e94e3c9_475_3_3_inner_B {int v;}; typedef struct b7_07_ae7e94e3c9_475_3_3_inner_B b7_07_ae7e94e3c9_475_3_3_inner_T; static int b7_07_ae7e94e3c9_475_3_3_inner_leaf(b7_07_ae7e94e3c9_475_3_3_inner_T a){return a.v;}\n      |                                                                                                                                                                                                                                                                       ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.035036104964092374
+  }
+}

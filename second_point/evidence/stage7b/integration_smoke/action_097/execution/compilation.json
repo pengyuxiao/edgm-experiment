@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_097/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_097/execution/P1.c: In function 'b7_57_92c184d78c_7259_3_2_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_097/execution/P1.c:86:44: error: invalid use of incomplete typedef 'b7_57_92c184d78c_7259_3_2_inner_T' {aka 'struct b7_57_92c184d78c_7259_3_2_inner_R'}\n   86 | return ((b7_57_92c184d78c_7259_3_2_inner_T){b7_57_92c184d78c_7259_3_2_inner_p}).v;\n      |                                            ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02718580700457096
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_097/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_097/execution/P1.c:86:9: error: variable has incomplete type 'b7_57_92c184d78c_7259_3_2_inner_T' (aka 'struct b7_57_92c184d78c_7259_3_2_inner_R')\n   86 | return ((b7_57_92c184d78c_7259_3_2_inner_T){b7_57_92c184d78c_7259_3_2_inner_p}).v;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_097/execution/P1.c:84:8: note: forward declaration of 'struct b7_57_92c184d78c_7259_3_2_inner_R'\n   84 | struct b7_57_92c184d78c_7259_3_2_inner_R;typedef struct b7_57_92c184d78c_7259_3_2_inner_R b7_57_92c184d78c_7259_3_2_inner_T;\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.038199282018467784
+  }
+}

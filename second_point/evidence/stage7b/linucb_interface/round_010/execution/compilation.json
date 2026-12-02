@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c: In function 'b7_44_87ebf96859_10690_3_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c:221:101: error: storage size of 'a' isn't constant\n  221 | int n=2;typedef int b7_44_87ebf96859_10690_3_3_inner_A[n];static b7_44_87ebf96859_10690_3_3_inner_A a;a[0]=b7_44_87ebf96859_10690_3_3_inner_p;return a[0];\n      |                                                                                                     ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02826353907585144
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c:221:101: error: variable length array declaration cannot have 'static' storage duration\n  221 | int n=2;typedef int b7_44_87ebf96859_10690_3_3_inner_A[n];static b7_44_87ebf96859_10690_3_3_inner_A a;a[0]=b7_44_87ebf96859_10690_3_3_inner_p;return a[0];\n      |                                                        ~                                            ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.037996596889570355
+  }
+}

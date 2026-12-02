@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_089/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_089/execution/P1.c:69:97: error: 'b7_51_8ea753e12f_2952_1_3_inner_F' declared as function returning a function\n   69 | typedef int b7_51_8ea753e12f_2952_1_3_inner_T(void);typedef b7_51_8ea753e12f_2952_1_3_inner_T (*b7_51_8ea753e12f_2952_1_3_inner_F)(void);\n      |                                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.026529832975938916
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_089/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_089/execution/P1.c:69:131: error: function cannot return function type 'b7_51_8ea753e12f_2952_1_3_inner_T' (aka 'int (void)')\n   69 | typedef int b7_51_8ea753e12f_2952_1_3_inner_T(void);typedef b7_51_8ea753e12f_2952_1_3_inner_T (*b7_51_8ea753e12f_2952_1_3_inner_F)(void);\n      |                                                                                                                                   ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03934331494383514
+  }
+}

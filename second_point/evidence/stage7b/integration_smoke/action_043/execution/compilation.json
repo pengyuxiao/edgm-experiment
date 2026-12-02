@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_043/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_043/execution/P1.c: In function 'b7_24_4d1d927e15_6418_2_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_043/execution/P1.c:143:149: error: '_Generic' association has variable length type\n  143 | int n=2;typedef int (*b7_24_4d1d927e15_6418_2_3_inner_T)[n];return _Generic(b7_24_4d1d927e15_6418_2_3_inner_p,int:b7_24_4d1d927e15_6418_2_3_inner_p,b7_24_4d1d927e15_6418_2_3_inner_T:b7_24_4d1d927e15_6418_2_3_inner_p);\n      |                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028179425979033113
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_043/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_043/execution/P1.c:143:149: error: type 'b7_24_4d1d927e15_6418_2_3_inner_T' (aka 'int (*)[n]') in generic association is a variably modified type\n  143 | int n=2;typedef int (*b7_24_4d1d927e15_6418_2_3_inner_T)[n];return _Generic(b7_24_4d1d927e15_6418_2_3_inner_p,int:b7_24_4d1d927e15_6418_2_3_inner_p,b7_24_4d1d927e15_6418_2_3_inner_T:b7_24_4d1d927e15_6418_2_3_inner_p);\n      |                                                                                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03669614810496569
+  }
+}

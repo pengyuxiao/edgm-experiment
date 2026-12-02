@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_008/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_008/execution/P1.c: In function 'b7_57_fb882ee931_16505_3_2_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_008/execution/P1.c:355:45: error: invalid use of incomplete typedef 'b7_57_fb882ee931_16505_3_2_inner_T' {aka 'struct b7_57_fb882ee931_16505_3_2_inner_R'}\n  355 | return ((b7_57_fb882ee931_16505_3_2_inner_T){b7_57_fb882ee931_16505_3_2_inner_p}).v;\n      |                                             ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027922624023631215
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_008/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_008/execution/P1.c:355:9: error: variable has incomplete type 'b7_57_fb882ee931_16505_3_2_inner_T' (aka 'struct b7_57_fb882ee931_16505_3_2_inner_R')\n  355 | return ((b7_57_fb882ee931_16505_3_2_inner_T){b7_57_fb882ee931_16505_3_2_inner_p}).v;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_008/execution/P1.c:353:8: note: forward declaration of 'struct b7_57_fb882ee931_16505_3_2_inner_R'\n  353 | struct b7_57_fb882ee931_16505_3_2_inner_R;typedef struct b7_57_fb882ee931_16505_3_2_inner_R b7_57_fb882ee931_16505_3_2_inner_T;\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03959800605662167
+  }
+}

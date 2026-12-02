@@ -1,0 +1,44 @@
+{
+  "baseline_commit": "4366d7b2a0e1b8784fc8d6527de6fcc913913b8a",
+  "new_and_extended_implementation": {
+    "second_point/src/edgm_second/stage7b_audit.py": "64e501215d31f30f0931d486d15f31123469e4bac4889b720d6a4a81c9991ab1",
+    "second_point/src/edgm_second/stage7b_pool.py": "c76e51b89a8e3feafa17b40cee5fff2473d3d98395ebecc15d973eb0c650dc0a",
+    "second_point/src/edgm_second/stage7b_registry.py": "f95cee7b5f1bea6f30d500de4cb3856a073b5493ff3e20a64fa9751ea25d7665",
+    "second_point/src/edgm_second/stage7b_integration.py": "987787dff381f5b2836a675d454f22953828b95c8392e6b86094657fad96fe38",
+    "second_point/src/edgm_second/stage7b_features.py": "3b27610ab40e254de51c93386606c494288aca4f390feba1ada889f3e53046b8",
+    "second_point/src/edgm_second/stage7b_seeds.py": "9ba0942e1e98221891f672a0a8e87041fe4bfbf500d3b975a2a2eb941d6c5fa4",
+    "second_point/src/edgm_second/stage7b_transform.py": "035311969fdb77489d2edb03cbfd6259dc2dbc02cd0c68b48e5add5ae197993a",
+    "second_point/tests/test_stage7b_archives.py": "95102f9d6de1127d6b9ccf90a4bd023d8de11b1a3786128350f7ae973c4964d5",
+    "second_point/tests/test_stage7b_space.py": "c337295de6814dbdce5cf7f344bae9f478a169c8f91a85cf404a7d3ac7b6ae4a",
+    "second_point/tools/evidence_bundle.py": "c165f69f3b71d9a1dfbf50f978818a3c55b727d5d9e047b5d90f731e5f9e23dc",
+    "second_point/src/edgm_second/active_enrichment.py": "b5f7668bd65b3fb47473ecd7520e53d542bb4ab830aa36ccd2a258b10f5ad039",
+    "second_point/src/edgm_second/stage7_mr.py": "30f14f58d96e8ed4305ef4ea8959995b55a43fbe957053c2db965884b98af076",
+    "second_point/src/edgm_second/unified_execution.py": "9813daca9012e3cf5bde7678a36e36a64788a5b703c41a5e3b7b6771cd3c5b75",
+    "second_point/src/edgm_second/reward_history.py": "a783571e90ee4981b3201137bdc0c1c5bbc561779b520cae00d26670324c3026",
+    "second_point/src/edgm_second/bandit_run.py": "792dab7a7f3919a36e747e784ba2be9f7cab664cf414555c4a635b02085add72",
+    "second_point/src/edgm_second/random_baseline.py": "cc33c9fe465d192e255c8015d3bf5a69b825d21245b880e06cbbfe871952753b",
+    "second_point/tools/restore_evidence.py": "ff547c7228d21bce4e18f2bf6368e42bbddf1d747e40f6d597ef530b0e9adb5a"
+  },
+  "interfaces": {
+    "eligibility": "stage7b_registry.Stage7BRegistry",
+    "pool": "stage7b_pool + CandidateAction",
+    "oracle": "stage7b_transform; legacy MRRegistry dispatch unchanged",
+    "features": "stage7b_features ast-context-stage7b-v2",
+    "execution": "unified_execution.online(registry=...)",
+    "rewards": "RewardHistory(registry=...) unchanged joint_reward definitions",
+    "learning": "unchanged LinUCB class, backward compatible driver registry inputs",
+    "archive": "evidence_bundle + existing restore_evidence dispatch"
+  },
+  "limitations": [
+    "No general native influence closure recognizer; native0 means admitted, not absence",
+    "Fixed approved int MR cores; typed value wrappers expand source reach without claiming arbitrary-C MR generality",
+    "No global UB/reachability proof",
+    "No independently witnessed competing causes introduced",
+    "Only engineering pool; reserve/preexperiment S validation and AST only"
+  ],
+  "actual_LLM_calls": 0,
+  "new_MRs": 0,
+  "linucb_core_modified": false,
+  "DER_modified": false,
+  "stage7a_evidence_modified": false
+}

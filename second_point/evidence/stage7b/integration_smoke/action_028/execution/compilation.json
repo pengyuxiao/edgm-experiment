@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c: In function 'b7_15_062c1dd335_11608_2_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c:323:128: error: duplicate case value\n  323 | switch(b7_15_062c1dd335_11608_2_3_inner_p&1){case b7_15_062c1dd335_11608_2_3_inner_K:return b7_15_062c1dd335_11608_2_3_inner_p;case b7_15_062c1dd335_11608_2_3_inner_L:return b7_15_062c1dd335_11608_2_3_inner_p;}return b7_15_062c1dd335_11608_2_3_inner_p;\n      |                                                                                                                                ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c:323:46: note: previously used here\n  323 | switch(b7_15_062c1dd335_11608_2_3_inner_p&1){case b7_15_062c1dd335_11608_2_3_inner_K:return b7_15_062c1dd335_11608_2_3_inner_p;case b7_15_062c1dd335_11608_2_3_inner_L:return b7_15_062c1dd335_11608_2_3_inner_p;}return b7_15_062c1dd335_11608_2_3_inner_p;\n      |                                              ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027439056895673275
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c:323:133: error: duplicate case value: 'b7_15_062c1dd335_11608_2_3_inner_K' and 'b7_15_062c1dd335_11608_2_3_inner_L' both equal '0'\n  323 | switch(b7_15_062c1dd335_11608_2_3_inner_p&1){case b7_15_062c1dd335_11608_2_3_inner_K:return b7_15_062c1dd335_11608_2_3_inner_p;case b7_15_062c1dd335_11608_2_3_inner_L:return b7_15_062c1dd335_11608_2_3_inner_p;}return b7_15_062c1dd335_11608_2_3_inner_p;\n      |                                                                                                                                     ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_028/execution/P1.c:323:51: note: previous case defined here\n  323 | switch(b7_15_062c1dd335_11608_2_3_inner_p&1){case b7_15_062c1dd335_11608_2_3_inner_K:return b7_15_062c1dd335_11608_2_3_inner_p;case b7_15_062c1dd335_11608_2_3_inner_L:return b7_15_062c1dd335_11608_2_3_inner_p;}return b7_15_062c1dd335_11608_2_3_inner_p;\n      |                                                   ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03685081587173045
+  }
+}

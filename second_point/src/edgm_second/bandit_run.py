@@ -42,6 +42,9 @@ def inputs(pool_path=POOL,feature_root=FEATURE_ROOT):
         if (r['seed_id'],r['p0_id'],r['semantic_context_signature'])!=(a.seed_id,a.p0_id,a.semantic_context_signature):raise ValueError('FEATURE_ACTION_BINDING')
         if r['schema_version']!=schema['schema_version'] or len(r['vector'])!=schema['dimension']:raise ValueError('FEATURE_SCHEMA_BINDING')
         if schema['schema_version']=='ast-context-v1' and FeatureEncoder().encode(r['facts'])!=r['vector']:raise ValueError('FROZEN_ENCODER_MISMATCH')
+        if schema['schema_version']=='ast-context-stage7b-v2':
+            from .stage7b_features import encode
+            if encode(r['facts'],schema)!=r['vector']:raise ValueError('FROZEN_STAGE7B_ENCODER_MISMATCH')
     boundary=json.loads((feature_root/'feature_predecision_boundary.json').read_text())
     hashes=dict(pool_sha256=digest(pool_path.read_bytes()),feature_schema_sha256=digest(schema_path.read_bytes()),feature_vectors_sha256=digest(vectors_path.read_bytes()))
     if (boundary['pool_sha256'],boundary['schema_sha256'],boundary['vectors_sha256'])!=(hashes['pool_sha256'],hashes['feature_schema_sha256'],hashes['feature_vectors_sha256']):raise ValueError('FEATURE_BOUNDARY_MISMATCH')
@@ -112,21 +115,23 @@ def checkpoint_exports(root,history,strategy,actions,updates):
     return summary
 
 
-def run(root,budget=100,seed=20261130,weight=.8,kappa=1.,pool_path=POOL,feature_root=FEATURE_ROOT,*,strategy_factory=LinUCB,initialization=None,review_handler=None):
+def run(root,budget=100,seed=20261130,weight=.8,kappa=1.,pool_path=POOL,feature_root=FEATURE_ROOT,*,strategy_factory=LinUCB,initialization=None,review_handler=None,registry=None):
     root=Path(root).resolve();root.mkdir(parents=True,exist_ok=True)
     with (root/'.writer.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        return _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,initialization,review_handler)
+        return _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,initialization,review_handler,registry)
 
 
-def _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,initialization,review_handler):
+def _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,initialization,review_handler,registry=None):
     config=parameters(weight,kappa);actions,schema,features,hashes=inputs(pool_path,feature_root)
+    if schema['schema_version']=='ast-context-stage7b-v2' and (registry is None or getattr(registry,'config',{}).get('schema_version')!='stage7b-enabled-mrs-v1'):raise ValueError('STAGE7B_REQUIRES_ELIGIBILITY_REGISTRY')
     if not isinstance(budget,int) or isinstance(budget,bool) or not 0<budget<=len(actions):raise ValueError('INVALID_BUDGET')
     settings=dict(config,seed=seed,budget=budget,feature_dimension=schema['dimension'],feature_schema_version=schema['schema_version'],**hashes)
     if initialization is not None:
         settings['strategy_initialization']=initialization
         settings['initialization']='external frozen initialization; see strategy_initialization'
         settings['strategy_version']=getattr(strategy_factory,'name',settings['strategy_version'])
+    if registry is not None:settings['enabled_registry_sha256']=digest(canonical(registry.config))
     manifest_path=root/'manifest.json'
     if manifest_path.exists():
         manifest=json.loads(manifest_path.read_text())
@@ -137,10 +142,10 @@ def _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,i
         env=inspect_environment(load_config())
         if not env['ready']:raise ValueError('PINNED_ENVIRONMENT_NOT_READY')
         write(root/'environment.json',env)
-        manifest=dict(run_id=('stage6-llm-' if initialization is not None else 'stage5-bandit-')+uuid.uuid4().hex,evidence_kind='ONLINE_REAL',created_ns=time.time_ns(),settings=settings,
-            environment_sha256=digest((root/'environment.json').read_bytes()),initial_history='empty',initial_model=initialization if initialization is not None else 'identity A, zero b; no historical warm start',purpose='100 real online repetitions of known engineering inputs')
+        manifest=dict(run_id=('stage7b-bandit-' if registry is not None else 'stage6-llm-' if initialization is not None else 'stage5-bandit-')+uuid.uuid4().hex,evidence_kind='ONLINE_REAL',created_ns=time.time_ns(),settings=settings,
+            environment_sha256=digest((root/'environment.json').read_bytes()),initial_history='empty',initial_model=initialization if initialization is not None else 'identity A, zero b; no historical warm start',purpose='Stage7B engineering interface smoke; no method-effect or defect-search claim' if registry is not None else '100 real online repetitions of known engineering inputs')
         write(manifest_path,manifest)
-    history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight)
+    history=RewardHistory(root/'journal.jsonl',manifest['run_id'],weight,registry=registry)
     strategy,remaining,updates,completed,tip=replay(root,history,actions,schema,features,settings,hashes,feature_root,strategy_factory)
     profile=json.loads((ROOT/'evidence/stage2g/integer_profile.json').read_text())
     for round_id in range(completed+1,budget+1):
@@ -153,7 +158,7 @@ def _run(root,budget,seed,weight,kappa,pool_path,feature_root,strategy_factory,i
         folder=root/f'round_{round_id:03}';folder.mkdir(exist_ok=True);save_checked(folder/'decision.json',d)
         execution=folder/'execution';feedback_path=execution/'TestFeedback.json'
         if not execution.exists():
-            try:online(action,execution,env,profile,manifest['run_id'],history=None)
+            try:online(action,execution,env,profile,manifest['run_id'],history=None,registry=registry)
             except Exception as exc:
                 execution.mkdir(exist_ok=True);(execution/'execution_exception.txt').write_text(f'{type(exc).__name__}: {exc}\n')
                 if not feedback_path.exists():write(feedback_path,failed_feedback(action,manifest['run_id'],'EXECUTION_EXCEPTION'))

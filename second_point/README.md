@@ -331,3 +331,27 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=second_point/src python3 -m unittest discov
 
 证据位于`evidence/stage7a/`，包含114个最终动作的最小/真实增强验证，以及原始失败尝试。
 源程序或Oracle绑定字节改变会阻止复用源码重放证书；重放不调用LLM或启动Bandit。
+
+## 阶段7B：工程候选空间与新上下文接口
+
+[验收报告](docs/STAGE7B_LARGE_SEMANTIC_CANDIDATE_SPACE.md)对应独立目录`evidence/stage7b/`。
+新增500个CsmithEdge原始种子，先划分100个工程、100个预实验、300个正式储备；仅工程池构建候选。
+正式白名单`stage7b-enabled-mrs-v1`包含52项，与安装全部60项代码的`include_stage7a=True`分别管理。
+工程池共10,325个合法增强动作，使用独立的85维`ast-context-stage7b-v2`；旧44维和旧默认三MR保持原样。
+当前识别仍限于已证明的片段及合法值路由，并不等同于任意原生源码识别能力。
+
+新克隆先恢复大体积证据；恢复验证每个文件的哈希并拒绝覆盖不同内容：
+
+```bash
+python3 second_point/tools/restore_evidence.py --manifest second_point/evidence/stage7b/archive_manifest.json
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=second_point/src
+python3 -m edgm_second.stage7b_audit
+python3 -m unittest discover -s second_point/tests -v
+```
+
+`python3 -m edgm_second.stage7b_integration smoke`及`policies`使用已冻结的工程池、白名单和schema；
+完成后的重运行从日志恢复，不重新编译已完成动作。Random/LinUCB各10轮为工程接口验证，不是正式方法对比。
+新池若未显式传入`Stage7BRegistry`会在策略驱动入口拒绝，避免误用旧默认注册表。
+种子和候选生成入口分别为`stage7b_seeds`、`stage7b_pool`；现有划分和在线冻结后禁止覆盖重建。
+封存的400个预实验/正式储备种子没有用于候选增强、P1编译、LLM或学习。本阶段不调用LLM。

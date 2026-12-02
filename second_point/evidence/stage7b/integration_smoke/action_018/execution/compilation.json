@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_018/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_018/execution/P1.c: In function 'b7_09_062c1dd335_11608_2_2_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_018/execution/P1.c:323:84: error: 'b7_09_062c1dd335_11608_2_2_inner_T' {aka 'struct b7_09_062c1dd335_11608_2_2_inner_B'} has no member named 'v'\n  323 | b7_09_062c1dd335_11608_2_2_inner_T a={b7_09_062c1dd335_11608_2_2_inner_p}; return a.v;\n      |                                                                                    ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02755933301523328
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_018/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_018/execution/P1.c:323:85: error: no member named 'v' in 'struct b7_09_062c1dd335_11608_2_2_inner_B'\n  323 | b7_09_062c1dd335_11608_2_2_inner_T a={b7_09_062c1dd335_11608_2_2_inner_p}; return a.v;\n      |                                                                                   ~ ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03545018401928246
+  }
+}

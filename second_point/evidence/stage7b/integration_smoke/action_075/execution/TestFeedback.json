@@ -1,0 +1,249 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-integration-9cf3f0f4a3f91f225e05",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "45365ad6f647281a74a00a661f42f091bcecd3998a6eda86922c6a33c5c635e8",
+  "seed_id": "seed_0002_1034165428",
+  "p0_id": "dbc6aa7e3720c6e22757eae62cb55b6899960c3d2e997770c846d7527ba67653",
+  "mr_id": "MR42",
+  "semantic_context_signature": "5e50f18cc8e7100b044a3101af7fcf1514105d8653ac9cc0ff1dacf7e826df9a",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c",
+            "line": 120,
+            "column": 100,
+            "coordinate_kind": "display-column",
+            "byte_offset": 4395,
+            "coordinate_status": "EXACT",
+            "raw_message": "object with variably modified type must have no linkage",
+            "normalized_message": "object with variably modified type must have no linkage",
+            "diagnostic_category": "vm_linkage",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c:120:100: error: object with variably modified type must have no linkage"
+              },
+              {
+                "line": 3,
+                "text": "  120 | int n=2;typedef int b7_42_ea79c8bd55_4730_1_4_inner_A[n];extern b7_42_ea79c8bd55_4730_1_4_inner_A *ptr;b7_42_ea79c8bd55_4730_1_4_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_ea79c8bd55_4730_1_4_inner_p;return a[0];"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                                    ^~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c: In function 'b7_42_ea79c8bd55_4730_1_4_inner_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR42:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR42:T0"
+            ],
+            "compatible_targets": [
+              "MR42:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR42:T0",
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 42,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c",
+            "line": 120,
+            "column": 100,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 4395,
+            "coordinate_status": "EXACT",
+            "raw_message": "variably modified type declaration cannot have 'extern' linkage",
+            "normalized_message": "variably modified type declaration cannot have 'extern' linkage",
+            "diagnostic_category": "vm_linkage",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c:120:100: error: variably modified type declaration cannot have 'extern' linkage"
+              },
+              {
+                "line": 2,
+                "text": "  120 | int n=2;typedef int b7_42_ea79c8bd55_4730_1_4_inner_A[n];extern b7_42_ea79c8bd55_4730_1_4_inner_A *ptr;b7_42_ea79c8bd55_4730_1_4_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_ea79c8bd55_4730_1_4_inner_p;return a[0];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                    ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR42:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR42:T0"
+            ],
+            "compatible_targets": [
+              "MR42:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR42:T0",
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 42,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_075/execution/P1.c",
+    "p1_sha256": "13959fe076058910de68fa889b3c81b99aecdc909f2335231ffbcb9488650298",
+    "oracle_sha256": "1c013b467ae43531c4763ee48a485088b1584cdefb77fce7fa6edd5a797b882c"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c: In function 'b7_21_92c184d78c_7259_3_1_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c:86:65: error: '_Generic' specifies two compatible types\n   86 | return _Generic((double)0,int:b7_21_92c184d78c_7259_3_1_inner_p,b7_21_92c184d78c_7259_3_1_inner_T:b7_21_92c184d78c_7259_3_1_inner_p,default:b7_21_92c184d78c_7259_3_1_inner_p);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c:86:27: note: compatible type is here\n   86 | return _Generic((double)0,int:b7_21_92c184d78c_7259_3_1_inner_p,b7_21_92c184d78c_7259_3_1_inner_T:b7_21_92c184d78c_7259_3_1_inner_p,default:b7_21_92c184d78c_7259_3_1_inner_p);\n      |                           ^~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027010750956833363
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c:86:65: error: type 'b7_21_92c184d78c_7259_3_1_inner_T' (aka 'int') in generic association compatible with previously specified type 'int'\n   86 | return _Generic((double)0,int:b7_21_92c184d78c_7259_3_1_inner_p,b7_21_92c184d78c_7259_3_1_inner_T:b7_21_92c184d78c_7259_3_1_inner_p,default:b7_21_92c184d78c_7259_3_1_inner_p);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_039/execution/P1.c:86:27: note: compatible type 'int' specified here\n   86 | return _Generic((double)0,int:b7_21_92c184d78c_7259_3_1_inner_p,b7_21_92c184d78c_7259_3_1_inner_T:b7_21_92c184d78c_7259_3_1_inner_p,default:b7_21_92c184d78c_7259_3_1_inner_p);\n      |                           ^~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.038795602042227983
+  }
+}

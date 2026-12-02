@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_078/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_078/execution/P1.c:321:61: error: variably modified 'b7_43_062c1dd335_11608_1_2_inner_A' at file scope\n  321 | static int b7_43_062c1dd335_11608_1_2_inner_n=2;typedef int b7_43_062c1dd335_11608_1_2_inner_A[b7_43_062c1dd335_11608_1_2_inner_n];\n      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.028852061834186316
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_078/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_078/execution/P1.c:321:61: error: variable length array declaration not allowed at file scope\n  321 | static int b7_43_062c1dd335_11608_1_2_inner_n=2;typedef int b7_43_062c1dd335_11608_1_2_inner_A[b7_43_062c1dd335_11608_1_2_inner_n];\n      |                                                             ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03755381400696933
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c: In function 'func_23':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c:438:37: error: cannot take address of bit-field 'ag_12327f41db_16114_1_0_value'\n  438 | int *ag_12327f41db_16114_1_0_left = &ag_12327f41db_16114_1_0_object.ag_12327f41db_16114_1_0_value;\n      |                                     ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c:439:38: error: cannot take address of bit-field 'ag_12327f41db_16114_1_0_value'\n  439 | int *ag_12327f41db_16114_1_0_right = &ag_12327f41db_16114_1_0_object.ag_12327f41db_16114_1_0_value;\n      |                                      ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027373596094548702
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c:438:37: error: address of bit-field requested\n  438 | int *ag_12327f41db_16114_1_0_left = &ag_12327f41db_16114_1_0_object.ag_12327f41db_16114_1_0_value;\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_009/execution/P1.c:439:38: error: address of bit-field requested\n  439 | int *ag_12327f41db_16114_1_0_right = &ag_12327f41db_16114_1_0_object.ag_12327f41db_16114_1_0_value;\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03991318284533918
+  }
+}

@@ -27,13 +27,13 @@ def apply_edits(source,edits):
     return b''.join(chunks),segments
 
 
-def enumerate_positions(path,runtime):
+def enumerate_positions(path,runtime,allowed_kinds=None):
     ctx=Context(path,runtime);choices=[];reasons=Counter()
     for d,n in enumerate(ctx.nodes):
         if n.kind!=K.PARM_DECL or not n.spelling:continue
         typ=n.type.get_canonical();func=n.semantic_parent
         if not func or func.kind!=K.FUNCTION_DECL or not func.is_definition():continue
-        if typ.kind not in (T.INT,T.UINT) or typ.is_const_qualified() or typ.is_volatile_qualified():
+        if typ.kind not in (allowed_kinds or (T.INT,T.UINT)) or typ.is_const_qualified() or typ.is_volatile_qualified():
             reasons['NOT_PLAIN_INT_OR_UINT']+=1;continue
         fi=ctx.index.get(func);bodies=[i for i in ctx.children[fi] if ctx.nodes[i].kind==K.COMPOUND_STMT]
         if len(bodies)!=1:continue

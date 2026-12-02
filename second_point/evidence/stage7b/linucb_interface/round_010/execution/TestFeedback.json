@@ -1,0 +1,247 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7b-bandit-ff52b9fc638c4a15b6dbbd9cd252658c",
+  "evidence_kind": "ONLINE_REAL",
+  "action_id": "1b6071fc8f809f6412babaab87d2bf5459a34ed5d1c7304212b0a6d7a0b1bd56",
+  "seed_id": "seed_0018_555464644",
+  "p0_id": "3e1adbfc3090e13d085167e8d86a925fd148e87bb329afea50c07f30d88d8b3a",
+  "mr_id": "MR44",
+  "semantic_context_signature": "14aa1e394966d4a57d2b0863b2a76981900eeaf55c885f526c39c1be824ad093",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c",
+            "line": 221,
+            "column": 101,
+            "coordinate_kind": "display-column",
+            "byte_offset": 8807,
+            "coordinate_status": "EXACT",
+            "raw_message": "storage size of 'a' isn't constant",
+            "normalized_message": "storage size of 'a' isn't constant",
+            "diagnostic_category": "vla_static_storage",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c:221:101: error: storage size of 'a' isn't constant"
+              },
+              {
+                "line": 3,
+                "text": "  221 | int n=2;typedef int b7_44_87ebf96859_10690_3_3_inner_A[n];static b7_44_87ebf96859_10690_3_3_inner_A a;a[0]=b7_44_87ebf96859_10690_3_3_inner_p;return a[0];"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                                     ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c: In function 'b7_44_87ebf96859_10690_3_3_inner_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR44:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR44:T0"
+            ],
+            "compatible_targets": [
+              "MR44:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR44:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 42,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c",
+            "line": 221,
+            "column": 101,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 8807,
+            "coordinate_status": "EXACT",
+            "raw_message": "variable length array declaration cannot have 'static' storage duration",
+            "normalized_message": "variable length array declaration cannot have 'static' storage duration",
+            "diagnostic_category": "vla_static_storage",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v3",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c:221:101: error: variable length array declaration cannot have 'static' storage duration"
+              },
+              {
+                "line": 2,
+                "text": "  221 | int n=2;typedef int b7_44_87ebf96859_10690_3_3_inner_A[n];static b7_44_87ebf96859_10690_3_3_inner_A a;a[0]=b7_44_87ebf96859_10690_3_3_inner_p;return a[0];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                        ~                                            ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v3"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR44:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR44:T0"
+            ],
+            "compatible_targets": [
+              "MR44:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR44:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 42,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": true,
+  "reward_ineligible_reason": [],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/linucb_interface/round_010/execution/P1.c",
+    "p1_sha256": "301af9db33d7c6efb19f5e5c43a49306c4d870448a46f7de700ab417971a1410",
+    "oracle_sha256": "74a2dc170bf4aebc1572ddbfb21f04c1faa2632ee29775b819b9f4851b1f78a8"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

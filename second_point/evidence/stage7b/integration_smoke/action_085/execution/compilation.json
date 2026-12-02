@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_085/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_085/execution/P1.c:84:95: error: declaration of 'b7_49_92c184d78c_3961_1_4_inner_A' as array of functions\n   84 | typedef int b7_49_92c184d78c_3961_1_4_inner_T(void);typedef b7_49_92c184d78c_3961_1_4_inner_T b7_49_92c184d78c_3961_1_4_inner_A[1];\n      |                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.0282634689938277
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_085/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_085/execution/P1.c:84:128: error: 'b7_49_92c184d78c_3961_1_4_inner_A' declared as array of functions of type 'b7_49_92c184d78c_3961_1_4_inner_T' (aka 'int (void)')\n   84 | typedef int b7_49_92c184d78c_3961_1_4_inner_T(void);typedef b7_49_92c184d78c_3961_1_4_inner_T b7_49_92c184d78c_3961_1_4_inner_A[1];\n      |                                                                                                                                ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.037908051861450076
+  }
+}

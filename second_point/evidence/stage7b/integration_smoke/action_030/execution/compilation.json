@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_030/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_030/execution/P1.c: In function 'b7_16_ea79c8bd55_4730_1_2_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_030/execution/P1.c:120:14: error: invalid application of 'sizeof' to incomplete type 'b7_16_ea79c8bd55_4730_1_2_inner_T' {aka 'struct b7_16_ea79c8bd55_4730_1_2_inner_R'}\n  120 | int a[sizeof(b7_16_ea79c8bd55_4730_1_2_inner_T)]={b7_16_ea79c8bd55_4730_1_2_inner_p};return a[0];\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027680699015036225
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_030/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_030/execution/P1.c:120:7: error: invalid application of 'sizeof' to an incomplete type 'b7_16_ea79c8bd55_4730_1_2_inner_T' (aka 'struct b7_16_ea79c8bd55_4730_1_2_inner_R')\n  120 | int a[sizeof(b7_16_ea79c8bd55_4730_1_2_inner_T)]={b7_16_ea79c8bd55_4730_1_2_inner_p};return a[0];\n      |       ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_030/execution/P1.c:118:8: note: forward declaration of 'struct b7_16_ea79c8bd55_4730_1_2_inner_R'\n  118 | struct b7_16_ea79c8bd55_4730_1_2_inner_R;typedef struct b7_16_ea79c8bd55_4730_1_2_inner_R b7_16_ea79c8bd55_4730_1_2_inner_T;\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03889027703553438
+  }
+}

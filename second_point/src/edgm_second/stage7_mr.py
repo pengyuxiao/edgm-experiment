@@ -57,9 +57,9 @@ def type_fact(t):
     return info
 
 
-def _scan_fresh(path,runtime,e):
+def _scan_fresh(path,runtime,e,*,rendered=None,input_kind='INT'):
     if e['mr_id'] not in IDS:raise ValueError('UNKNOWN_STAGE7_MR')
-    recipe=selected_recipe(e);capsule,spans=render(recipe,e['prefix'],depth=e['depth'])
+    recipe=selected_recipe(e);capsule,spans=rendered if rendered is not None else render(recipe,e['prefix'],depth=e['depth'])
     ctx=Context(path,runtime);a,b=e['capsule_range']
     if ctx.data[a:b]!=capsule or digest(ctx.data)!=e['p0_sha256']:raise ValueError('CAPSULE_OR_P0_HASH_CHANGED')
     if any(a<y and x<b for x,y in ctx.macros):raise ValueError('CAPSULE_MACRO_EXPANSION')
@@ -105,8 +105,8 @@ def _scan_fresh(path,runtime,e):
         i=stack.pop();n=ctx.nodes[i]
         if n.kind==K.DECL_REF_EXPR and n.referenced and n.referenced.kind==K.PARM_DECL:argrefs.append(i)
         stack.extend(ctx.children[i])
-    if len(argrefs)!=1 or ctx.nodes[argrefs[0]].type.get_canonical().kind!=T.INT:raise ValueError('ORIGINAL_INT_PARAMETER_IDENTITY_LOST')
-    if ctx.nodes[call].type.get_canonical().kind!=T.INT:raise ValueError('ROUTE_RETURN_NOT_INT')
+    if len(argrefs)!=1 or ctx.nodes[argrefs[0]].type.get_canonical().kind.name!=input_kind:raise ValueError('ORIGINAL_INT_PARAMETER_IDENTITY_LOST')
+    if ctx.nodes[call].type.get_canonical().kind.name!=input_kind:raise ValueError('ROUTE_RETURN_NOT_INT')
     original=e['position']['operation']
     def mapped(off):
         for seg in e['source_map']:

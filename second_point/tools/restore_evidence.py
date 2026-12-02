@@ -17,6 +17,10 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     manifest = json.loads((args.manifest or root / 'evidence/archive_manifest.json').read_text())
+    if manifest.get('format')=='tar-gzip-sha256-v1':
+        from evidence_bundle import restore
+        restore(root,manifest,args.check)
+        return
     for item in manifest['files']:
         original = (root / item['original']).resolve()
         archive = (root / item['archive']).resolve()

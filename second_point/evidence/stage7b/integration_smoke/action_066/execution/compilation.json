@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_066/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_066/execution/P1.c:118:102: error: bit-field 'b' width not an integer constant\n  118 | static int b7_36_ea79c8bd55_4730_1_3_inner_W=2;struct b7_36_ea79c8bd55_4730_1_3_inner_R{unsigned int b:b7_36_ea79c8bd55_4730_1_3_inner_W;int value;};\n      |                                                                                                      ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027999302837997675
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_066/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_066/execution/P1.c:118:104: error: expression is not an integer constant expression\n  118 | static int b7_36_ea79c8bd55_4730_1_3_inner_W=2;struct b7_36_ea79c8bd55_4730_1_3_inner_R{unsigned int b:b7_36_ea79c8bd55_4730_1_3_inner_W;int value;};\n      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04028301499783993
+  }
+}

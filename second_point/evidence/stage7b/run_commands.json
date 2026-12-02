@@ -1,0 +1,101 @@
+{
+  "cwd": "/home/pyx/edgm-experiment",
+  "environment": {
+    "PYTHONPATH": "second_point/src",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "commands": [
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_seeds",
+      "--count",
+      "500",
+      "--workers",
+      "4"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_pool",
+      "--workers",
+      "4",
+      "--limit",
+      "1"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_pool",
+      "--workers",
+      "4"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_pool",
+      "--aggregate"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_audit"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_integration",
+      "freeze"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_integration",
+      "smoke"
+    ],
+    [
+      "python3",
+      "-m",
+      "edgm_second.stage7b_integration",
+      "policies"
+    ],
+    [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "second_point/tests",
+      "-v"
+    ],
+    [
+      "python3",
+      "second_point/tools/evidence_bundle.py",
+      "--experiment",
+      "second_point/evidence/stage7b"
+    ],
+    [
+      "python3",
+      "second_point/tools/evidence_bundle.py",
+      "--experiment",
+      "second_point/evidence/stage7b",
+      "--segment-existing"
+    ],
+    [
+      "python3",
+      "second_point/tools/restore_evidence.py",
+      "--manifest",
+      "second_point/evidence/stage7b/archive_manifest.json",
+      "--check"
+    ]
+  ],
+  "compiler_contract": [
+    "-std=c11",
+    "-fsyntax-only",
+    "-w"
+  ],
+  "individual_seed_commands": "seed_generation_manifest.json and seeds/*/result.json",
+  "no_credentials_in_commands": true,
+  "feature_refinement": "initial_predecision_export preserves the draft; final static redundancy/semantic flag refinement completed before smoke_selection and any engineering-pool P1 compilation",
+  "checkpoint": "integration_smoke intentionally checkpointed after26 COMPLETE events; no pending action and no recompilation of completed feedback"
+}

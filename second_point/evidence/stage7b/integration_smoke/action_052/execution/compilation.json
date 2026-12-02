@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_052/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_052/execution/P1.c: In function 'b7_28_92c184d78c_12483_1_3_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_052/execution/P1.c:311:147: error: invalid operands to binary + (have 'b7_28_92c184d78c_12483_1_3_inner_T' {aka 'struct b7_28_92c184d78c_12483_1_3_inner_R'} and 'int')\n  311 | b7_28_92c184d78c_12483_1_3_inner_T zero={0};return _Generic(b7_28_92c184d78c_12483_1_3_inner_p,int:b7_28_92c184d78c_12483_1_3_inner_p,default:zero+0);\n      |                                                                                                                                                   ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02749596000649035
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_052/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_052/execution/P1.c:311:147: error: invalid operands to binary expression ('b7_28_92c184d78c_12483_1_3_inner_T' (aka 'struct b7_28_92c184d78c_12483_1_3_inner_R') and 'int')\n  311 | b7_28_92c184d78c_12483_1_3_inner_T zero={0};return _Generic(b7_28_92c184d78c_12483_1_3_inner_p,int:b7_28_92c184d78c_12483_1_3_inner_p,default:zero+0);\n      |                                                                                                                                               ~~~~^~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03804775490425527
+  }
+}

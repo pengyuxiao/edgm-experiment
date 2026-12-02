@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_076/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_076/execution/P1.c: In function 'b7_42_062c1dd335_11608_2_0_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_076/execution/P1.c:323:102: error: object with variably modified type must have no linkage\n  323 | int n=2;typedef int b7_42_062c1dd335_11608_2_0_inner_A[n];extern b7_42_062c1dd335_11608_2_0_inner_A *ptr;b7_42_062c1dd335_11608_2_0_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_062c1dd335_11608_2_0_inner_p;return a[0];\n      |                                                                                                      ^~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.027409168891608715
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_076/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_076/execution/P1.c:323:102: error: variably modified type declaration cannot have 'extern' linkage\n  323 | int n=2;typedef int b7_42_062c1dd335_11608_2_0_inner_A[n];extern b7_42_062c1dd335_11608_2_0_inner_A *ptr;b7_42_062c1dd335_11608_2_0_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_062c1dd335_11608_2_0_inner_p;return a[0];\n      |                                                                                                      ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.0366898609790951
+  }
+}

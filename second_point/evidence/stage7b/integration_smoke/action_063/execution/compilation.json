@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_063/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_063/execution/P1.c:69:153: error: width of 'b' exceeds its type\n   69 | _Static_assert(sizeof(unsigned int)==4,\"ABI premise\");enum {b7_35_8ea753e12f_2952_1_3_inner_W=33};struct b7_35_8ea753e12f_2952_1_3_inner_R{unsigned int b:b7_35_8ea753e12f_2952_1_3_inner_W;int value;};\n      |                                                                                                                                                         ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02692261105403304
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_063/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_063/execution/P1.c:69:153: error: width of bit-field 'b' (33 bits) exceeds the width of its type (32 bits)\n   69 | _Static_assert(sizeof(unsigned int)==4,\"ABI premise\");enum {b7_35_8ea753e12f_2952_1_3_inner_W=33};struct b7_35_8ea753e12f_2952_1_3_inner_R{unsigned int b:b7_35_8ea753e12f_2952_1_3_inner_W;int value;};\n      |                                                                                                                                                         ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03771886881440878
+  }
+}

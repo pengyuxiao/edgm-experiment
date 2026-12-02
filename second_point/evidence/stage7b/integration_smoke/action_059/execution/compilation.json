@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_059/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_059/execution/P1.c: In function 'b7_32_4d1d927e15_7801_3_0_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_059/execution/P1.c:143:11: error: case label does not reduce to an integer constant\n  143 | switch(0){case b7_32_4d1d927e15_7801_3_0_inner_K:return b7_32_4d1d927e15_7801_3_0_inner_p;default:return b7_32_4d1d927e15_7801_3_0_inner_p;}\n      |           ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02875615213997662
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_059/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_059/execution/P1.c:143:16: error: expression is not an integer constant expression\n  143 | switch(0){case b7_32_4d1d927e15_7801_3_0_inner_K:return b7_32_4d1d927e15_7801_3_0_inner_p;default:return b7_32_4d1d927e15_7801_3_0_inner_p;}\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.039806564105674624
+  }
+}

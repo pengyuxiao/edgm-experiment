@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_038/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_038/execution/P1.c: In function 'b7_20_4c050ded1a_17806_1_0_inner_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_038/execution/P1.c:339:40: error: array index in initializer exceeds array bounds\n  339 | b7_20_4c050ded1a_17806_1_0_inner_A a={[1]=b7_20_4c050ded1a_17806_1_0_inner_p,[0]=b7_20_4c050ded1a_17806_1_0_inner_p};return a[0];\n      |                                        ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_038/execution/P1.c:339:40: note: (near initialization for 'a')\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02980193798430264
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_038/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_038/execution/P1.c:339:40: error: array designator index (1) exceeds array bounds (1)\n  339 | b7_20_4c050ded1a_17806_1_0_inner_A a={[1]=b7_20_4c050ded1a_17806_1_0_inner_p,[0]=b7_20_4c050ded1a_17806_1_0_inner_p};return a[0];\n      |                                        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04300452186726034
+  }
+}

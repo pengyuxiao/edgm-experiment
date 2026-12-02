@@ -1,0 +1,3126 @@
+{
+  "schema_version": "stage7b-constraint-witness-v1",
+  "mr_id": "MR40",
+  "constraint_id": "C11:6.7.5p2",
+  "standard": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+  "s_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0006_3061973880/S.c",
+  "s_sha256": "4d1d927e156aed17d661bc72d2d640df43f444e62847eac6f7e33a6ac26e6193",
+  "p0_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+  "p0_sha256": "4a65c78699e06999b09555c63261663ca3ac9f944867c913cab3d1a70379b689",
+  "p1_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_073/execution/P1.c",
+  "p1_sha256": "2d8a43e8c001eb02e5515f754b36c34d69008e2e87eecd1e37a6e6d1fc71785f",
+  "runtime": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+  "enrichment_family": "stage7b_private_value_carrier_callback",
+  "depth": 2,
+  "prefix": "b7_40_4d1d927e15_6868_2_3",
+  "flow_model": "private_value_carrier",
+  "capsule_range": [
+    5720,
+    6596
+  ],
+  "expected_category": "alignment_register_conflict",
+  "targets": [
+    {
+      "identity": "MR40:T0",
+      "category": "alignment_register_conflict",
+      "p0_range": [
+        5814,
+        5870
+      ],
+      "p1_range": [
+        5818,
+        5874
+      ]
+    }
+  ],
+  "proof": {
+    "rule": "An alignment specifier is forbidden on an object declared with register storage class; ordinary reads remain valid.",
+    "p0_ast": {
+      "capsule_range": [
+        5720,
+        6596
+      ],
+      "capsule_sha256": "b855eafd725dab3e1cbb3e237f7c55ef0805733188e95aecae95ed29b6e86e33",
+      "changed_declaration": {
+        "column": 23,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 5870,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+        "kind": "VAR_DECL",
+        "line": 143,
+        "node_identity": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value:VAR_DECL:5809",
+        "offset": 5831,
+        "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+        "source_text": "auto _Alignas(16) int value=b7_40_4d1d927e15_6868_2_3_inner_p",
+        "start_offset": 5809,
+        "usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value"
+      },
+      "changed_type": {
+        "alignment": 4,
+        "canonical": "int",
+        "canonical_kind": "INT",
+        "const": false,
+        "kind": "INT",
+        "size": 4,
+        "spelling": "int",
+        "volatile": false
+      },
+      "closure": "exact builtin/fresh-identity capsule grammar; all AST refs captured; no arbitrary native-C closure claim",
+      "edges": [
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 0
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 0,
+          "target": 1
+        },
+        {
+          "declaration_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 1
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 0,
+          "target": 2
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 2,
+          "target": 3
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 3,
+          "target": 4
+        },
+        {
+          "declaration_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 4
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 4,
+          "target": 5
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 4,
+          "target": 6
+        },
+        {
+          "declaration_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 6
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 6,
+          "target": 7
+        },
+        {
+          "declaration_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 7
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 2,
+          "target": 8
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 8,
+          "target": 9
+        },
+        {
+          "declaration_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 9
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 9,
+          "target": 10
+        },
+        {
+          "declaration_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 10
+        },
+        {
+          "declaration_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 11
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 12
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 12,
+          "target": 13
+        },
+        {
+          "declaration_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 13
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 13,
+          "target": 14
+        },
+        {
+          "declaration_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 14
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 12,
+          "target": 15
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 15,
+          "target": 16
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 16,
+          "target": 17
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 17
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 17,
+          "target": 18
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 18
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 18,
+          "target": 19
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 19
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 17,
+          "target": 20
+        },
+        {
+          "declaration_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 20
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 20,
+          "target": 21
+        },
+        {
+          "declaration_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 21
+        },
+        {
+          "declaration_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 22
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 23
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 23,
+          "target": 24
+        },
+        {
+          "declaration_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 24
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 24,
+          "target": 25
+        },
+        {
+          "declaration_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 25
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 23,
+          "target": 26
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 26,
+          "target": 27
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 27,
+          "target": 28
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 28
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 28,
+          "target": 29
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 29
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 29,
+          "target": 30
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 30
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 28,
+          "target": 31
+        },
+        {
+          "declaration_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 31
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 31,
+          "target": 32
+        },
+        {
+          "declaration_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 32
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 33
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 33,
+          "target": 34
+        },
+        {
+          "declaration_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 34
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 33,
+          "target": 35
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 35,
+          "target": 36
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 36,
+          "target": 37
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 37
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 37,
+          "target": 38
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 38
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 38,
+          "target": 39
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 39
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 37,
+          "target": 40
+        },
+        {
+          "declaration_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 40
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 40,
+          "target": 41
+        },
+        {
+          "declaration_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 41
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 42
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 42,
+          "target": 43
+        },
+        {
+          "declaration_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 43
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 42,
+          "target": 44
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 44,
+          "target": 45
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 45,
+          "target": 46
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 46,
+          "target": 47
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 47
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 47,
+          "target": 48
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 48
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 48,
+          "target": 49
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 49
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 47,
+          "target": 50
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 50,
+          "target": 51
+        },
+        {
+          "declaration_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 51
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 51,
+          "target": 52
+        },
+        {
+          "declaration_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 52
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 53
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 53,
+          "target": 54
+        },
+        {
+          "declaration_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 54
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 53,
+          "target": 55
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 55,
+          "target": 56
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 56,
+          "target": 57
+        },
+        {
+          "declaration_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 57
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 57,
+          "target": 58
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 57,
+          "target": 59
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 59
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 59,
+          "target": 60
+        },
+        {
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 60
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 55,
+          "target": 61
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 61,
+          "target": 62
+        },
+        {
+          "declaration_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 62
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 62,
+          "target": 63
+        },
+        {
+          "declaration_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 63
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 63,
+          "target": 64
+        },
+        {
+          "declaration_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 64
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 62,
+          "target": 65
+        },
+        {
+          "declaration_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 65
+        },
+        {
+          "kind": "AST_PARENT",
+          "source": 65,
+          "target": 66
+        },
+        {
+          "declaration_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "kind": "REFERENCES_DECLARATION_IDENTITY",
+          "target": 66
+        }
+      ],
+      "flow": {
+        "call_depth": 4,
+        "exact_input_value_preserved": true,
+        "identity_result_for_all_int_inputs": true,
+        "input_kind": "INT",
+        "int_embedding": "lossless signed/unsigned narrow promotion",
+        "model": "private_value_carrier",
+        "scope": "local int value preservation and no extra observable effects in the closed single-thread capsule; no global UB/equivalence theorem",
+        "wrapper": {
+          "form": "callback"
+        }
+      },
+      "nodes": [
+        {
+          "anchor": {
+            "column": 12,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5886,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "FUNCTION_DECL",
+            "line": 142,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core:FUNCTION_DECL:5721",
+            "offset": 5732,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+            "source_text": "static int b7_40_4d1d927e15_6868_2_3_inner_core(int b7_40_4d1d927e15_6868_2_3_inner_p){\nauto _Alignas(16) int value=b7_40_4d1d927e15_6868_2_3_inner_p;return value;\n}",
+            "start_offset": 5721,
+            "usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "index": 0,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 53,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5806,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 142,
+            "node_identity": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p:PARM_DECL:5769",
+            "offset": 5773,
+            "referenced_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+            "source_text": "int b7_40_4d1d927e15_6868_2_3_inner_p",
+            "start_offset": 5769,
+            "usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p"
+          },
+          "ast_parent": 1088,
+          "declaration_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "index": 1,
+          "referenced_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 87,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5886,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "COMPOUND_STMT",
+            "line": 142,
+            "node_identity": ":COMPOUND_STMT:5807",
+            "offset": 5807,
+            "referenced_usr": "",
+            "source_text": "{\nauto _Alignas(16) int value=b7_40_4d1d927e15_6868_2_3_inner_p;return value;\n}",
+            "start_offset": 5807,
+            "usr": ""
+          },
+          "ast_parent": 1088,
+          "declaration_usr": null,
+          "index": 2,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 1,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5871,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_STMT",
+            "line": 143,
+            "node_identity": ":DECL_STMT:5809",
+            "offset": 5809,
+            "referenced_usr": "",
+            "source_text": "auto _Alignas(16) int value=b7_40_4d1d927e15_6868_2_3_inner_p;",
+            "start_offset": 5809,
+            "usr": ""
+          },
+          "ast_parent": 1090,
+          "declaration_usr": null,
+          "index": 3,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 23,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5870,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "VAR_DECL",
+            "line": 143,
+            "node_identity": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value:VAR_DECL:5809",
+            "offset": 5831,
+            "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+            "source_text": "auto _Alignas(16) int value=b7_40_4d1d927e15_6868_2_3_inner_p",
+            "start_offset": 5809,
+            "usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value"
+          },
+          "ast_parent": 1091,
+          "declaration_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "index": 4,
+          "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 6,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5822,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "ALIGNED_ATTR",
+            "line": 143,
+            "node_identity": ":ALIGNED_ATTR:5814",
+            "offset": 5814,
+            "referenced_usr": "",
+            "source_text": "_Alignas",
+            "start_offset": 5814,
+            "usr": ""
+          },
+          "ast_parent": 1092,
+          "declaration_usr": null,
+          "index": 5,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 29,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5870,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 143,
+            "node_identity": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p:UNEXPOSED_EXPR:5837",
+            "offset": 5837,
+            "referenced_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_p",
+            "start_offset": 5837,
+            "usr": ""
+          },
+          "ast_parent": 1092,
+          "declaration_usr": null,
+          "index": 6,
+          "referenced_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 29,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5870,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 143,
+            "node_identity": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p:DECL_REF_EXPR:5837",
+            "offset": 5837,
+            "referenced_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_p",
+            "start_offset": 5837,
+            "usr": ""
+          },
+          "ast_parent": 1094,
+          "declaration_usr": null,
+          "index": 7,
+          "referenced_usr": "c:P0.c@5769@F@b7_40_4d1d927e15_6868_2_3_inner_core@b7_40_4d1d927e15_6868_2_3_inner_p",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 63,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5883,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "RETURN_STMT",
+            "line": 143,
+            "node_identity": ":RETURN_STMT:5871",
+            "offset": 5871,
+            "referenced_usr": "",
+            "source_text": "return value",
+            "start_offset": 5871,
+            "usr": ""
+          },
+          "ast_parent": 1090,
+          "declaration_usr": null,
+          "index": 8,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 70,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5883,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 143,
+            "node_identity": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value:UNEXPOSED_EXPR:5878",
+            "offset": 5878,
+            "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+            "source_text": "value",
+            "start_offset": 5878,
+            "usr": ""
+          },
+          "ast_parent": 1096,
+          "declaration_usr": null,
+          "index": 9,
+          "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 70,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5883,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 143,
+            "node_identity": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value:DECL_REF_EXPR:5878",
+            "offset": 5878,
+            "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+            "source_text": "value",
+            "start_offset": 5878,
+            "usr": ""
+          },
+          "ast_parent": 1097,
+          "declaration_usr": null,
+          "index": 10,
+          "referenced_usr": "c:P0.c@5809@F@b7_40_4d1d927e15_6868_2_3_inner_core@value",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 13,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 5935,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "TYPEDEF_DECL",
+            "line": 145,
+            "node_identity": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0:TYPEDEF_DECL:5887",
+            "offset": 5899,
+            "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "source_text": "typedef int b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "start_offset": 5887,
+            "usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+          "index": 11,
+          "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "TYPEDEF",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 12,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6075,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "FUNCTION_DECL",
+            "line": 146,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0:FUNCTION_DECL:5937",
+            "offset": 5948,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+            "source_text": "static int b7_40_4d1d927e15_6868_2_3_inner_level0(b7_40_4d1d927e15_6868_2_3_inner_arg0 v){return b7_40_4d1d927e15_6868_2_3_inner_core(v);}",
+            "start_offset": 5937,
+            "usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "index": 12,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (b7_40_4d1d927e15_6868_2_3_inner_arg0)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 88,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6025,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 146,
+            "node_identity": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v:PARM_DECL:5987",
+            "offset": 6024,
+            "referenced_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_arg0 v",
+            "start_offset": 5987,
+            "usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v"
+          },
+          "ast_parent": 1100,
+          "declaration_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "index": 13,
+          "referenced_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "ELABORATED",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 51,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6023,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "TYPE_REF",
+            "line": 146,
+            "node_identity": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0:TYPE_REF:5987",
+            "offset": 5987,
+            "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "start_offset": 5987,
+            "usr": ""
+          },
+          "ast_parent": 1101,
+          "declaration_usr": null,
+          "index": 14,
+          "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg0",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "TYPEDEF",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 90,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6075,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "COMPOUND_STMT",
+            "line": 146,
+            "node_identity": ":COMPOUND_STMT:6026",
+            "offset": 6026,
+            "referenced_usr": "",
+            "source_text": "{return b7_40_4d1d927e15_6868_2_3_inner_core(v);}",
+            "start_offset": 6026,
+            "usr": ""
+          },
+          "ast_parent": 1100,
+          "declaration_usr": null,
+          "index": 15,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 91,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6073,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "RETURN_STMT",
+            "line": 146,
+            "node_identity": ":RETURN_STMT:6027",
+            "offset": 6027,
+            "referenced_usr": "",
+            "source_text": "return b7_40_4d1d927e15_6868_2_3_inner_core(v)",
+            "start_offset": 6027,
+            "usr": ""
+          },
+          "ast_parent": 1103,
+          "declaration_usr": null,
+          "index": 16,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6073,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CALL_EXPR",
+            "line": 146,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core:CALL_EXPR:6034",
+            "offset": 6034,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_core(v)",
+            "start_offset": 6034,
+            "usr": ""
+          },
+          "ast_parent": 1104,
+          "declaration_usr": null,
+          "index": 17,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6070,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 146,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core:UNEXPOSED_EXPR:6034",
+            "offset": 6034,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_core",
+            "start_offset": 6034,
+            "usr": ""
+          },
+          "ast_parent": 1105,
+          "declaration_usr": null,
+          "index": 18,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6070,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 146,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core:DECL_REF_EXPR:6034",
+            "offset": 6034,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_core",
+            "start_offset": 6034,
+            "usr": ""
+          },
+          "ast_parent": 1106,
+          "declaration_usr": null,
+          "index": 19,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_core",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 135,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6072,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 146,
+            "node_identity": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v:UNEXPOSED_EXPR:6071",
+            "offset": 6071,
+            "referenced_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+            "source_text": "v",
+            "start_offset": 6071,
+            "usr": ""
+          },
+          "ast_parent": 1105,
+          "declaration_usr": null,
+          "index": 20,
+          "referenced_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "ELABORATED",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 135,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6072,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 146,
+            "node_identity": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v:DECL_REF_EXPR:6071",
+            "offset": 6071,
+            "referenced_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+            "source_text": "v",
+            "start_offset": 6071,
+            "usr": ""
+          },
+          "ast_parent": 1108,
+          "declaration_usr": null,
+          "index": 21,
+          "referenced_usr": "c:P0.c@5987@F@b7_40_4d1d927e15_6868_2_3_inner_level0@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "ELABORATED",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg0",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 13,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6124,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "TYPEDEF_DECL",
+            "line": 147,
+            "node_identity": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1:TYPEDEF_DECL:6076",
+            "offset": 6088,
+            "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "source_text": "typedef int b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "start_offset": 6076,
+            "usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+          "index": 22,
+          "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "TYPEDEF",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 12,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6266,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "FUNCTION_DECL",
+            "line": 148,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1:FUNCTION_DECL:6126",
+            "offset": 6137,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+            "source_text": "static int b7_40_4d1d927e15_6868_2_3_inner_level1(b7_40_4d1d927e15_6868_2_3_inner_arg1 v){return b7_40_4d1d927e15_6868_2_3_inner_level0(v);}",
+            "start_offset": 6126,
+            "usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "index": 23,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (b7_40_4d1d927e15_6868_2_3_inner_arg1)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 88,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6214,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 148,
+            "node_identity": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v:PARM_DECL:6176",
+            "offset": 6213,
+            "referenced_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_arg1 v",
+            "start_offset": 6176,
+            "usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v"
+          },
+          "ast_parent": 1111,
+          "declaration_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "index": 24,
+          "referenced_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "ELABORATED",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 51,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6212,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "TYPE_REF",
+            "line": 148,
+            "node_identity": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1:TYPE_REF:6176",
+            "offset": 6176,
+            "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "start_offset": 6176,
+            "usr": ""
+          },
+          "ast_parent": 1112,
+          "declaration_usr": null,
+          "index": 25,
+          "referenced_usr": "c:P0.c@T@b7_40_4d1d927e15_6868_2_3_inner_arg1",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "TYPEDEF",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 90,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6266,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "COMPOUND_STMT",
+            "line": 148,
+            "node_identity": ":COMPOUND_STMT:6215",
+            "offset": 6215,
+            "referenced_usr": "",
+            "source_text": "{return b7_40_4d1d927e15_6868_2_3_inner_level0(v);}",
+            "start_offset": 6215,
+            "usr": ""
+          },
+          "ast_parent": 1111,
+          "declaration_usr": null,
+          "index": 26,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 91,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6264,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "RETURN_STMT",
+            "line": 148,
+            "node_identity": ":RETURN_STMT:6216",
+            "offset": 6216,
+            "referenced_usr": "",
+            "source_text": "return b7_40_4d1d927e15_6868_2_3_inner_level0(v)",
+            "start_offset": 6216,
+            "usr": ""
+          },
+          "ast_parent": 1114,
+          "declaration_usr": null,
+          "index": 27,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6264,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CALL_EXPR",
+            "line": 148,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0:CALL_EXPR:6223",
+            "offset": 6223,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_level0(v)",
+            "start_offset": 6223,
+            "usr": ""
+          },
+          "ast_parent": 1115,
+          "declaration_usr": null,
+          "index": 28,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6261,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 148,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0:UNEXPOSED_EXPR:6223",
+            "offset": 6223,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_level0",
+            "start_offset": 6223,
+            "usr": ""
+          },
+          "ast_parent": 1116,
+          "declaration_usr": null,
+          "index": 29,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(b7_40_4d1d927e15_6868_2_3_inner_arg0)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6261,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 148,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0:DECL_REF_EXPR:6223",
+            "offset": 6223,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_level0",
+            "start_offset": 6223,
+            "usr": ""
+          },
+          "ast_parent": 1117,
+          "declaration_usr": null,
+          "index": 30,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level0",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (b7_40_4d1d927e15_6868_2_3_inner_arg0)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 137,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6263,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 148,
+            "node_identity": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v:UNEXPOSED_EXPR:6262",
+            "offset": 6262,
+            "referenced_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+            "source_text": "v",
+            "start_offset": 6262,
+            "usr": ""
+          },
+          "ast_parent": 1116,
+          "declaration_usr": null,
+          "index": 31,
+          "referenced_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "ELABORATED",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 137,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6263,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 148,
+            "node_identity": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v:DECL_REF_EXPR:6262",
+            "offset": 6262,
+            "referenced_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+            "source_text": "v",
+            "start_offset": 6262,
+            "usr": ""
+          },
+          "ast_parent": 1119,
+          "declaration_usr": null,
+          "index": 32,
+          "referenced_usr": "c:P0.c@6176@F@b7_40_4d1d927e15_6868_2_3_inner_level1@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "ELABORATED",
+            "size": 4,
+            "spelling": "b7_40_4d1d927e15_6868_2_3_inner_arg1",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 12,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6373,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "FUNCTION_DECL",
+            "line": 149,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route:FUNCTION_DECL:6267",
+            "offset": 6278,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+            "source_text": "static int b7_40_4d1d927e15_6868_2_3_inner_route(int v){return b7_40_4d1d927e15_6868_2_3_inner_level1(v);}",
+            "start_offset": 6267,
+            "usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "index": 33,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 54,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6321,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 149,
+            "node_identity": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v:PARM_DECL:6316",
+            "offset": 6320,
+            "referenced_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+            "source_text": "int v",
+            "start_offset": 6316,
+            "usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v"
+          },
+          "ast_parent": 1121,
+          "declaration_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "index": 34,
+          "referenced_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 56,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6373,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "COMPOUND_STMT",
+            "line": 149,
+            "node_identity": ":COMPOUND_STMT:6322",
+            "offset": 6322,
+            "referenced_usr": "",
+            "source_text": "{return b7_40_4d1d927e15_6868_2_3_inner_level1(v);}",
+            "start_offset": 6322,
+            "usr": ""
+          },
+          "ast_parent": 1121,
+          "declaration_usr": null,
+          "index": 35,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 57,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6371,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "RETURN_STMT",
+            "line": 149,
+            "node_identity": ":RETURN_STMT:6323",
+            "offset": 6323,
+            "referenced_usr": "",
+            "source_text": "return b7_40_4d1d927e15_6868_2_3_inner_level1(v)",
+            "start_offset": 6323,
+            "usr": ""
+          },
+          "ast_parent": 1123,
+          "declaration_usr": null,
+          "index": 36,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 64,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6371,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CALL_EXPR",
+            "line": 149,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1:CALL_EXPR:6330",
+            "offset": 6330,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_level1(v)",
+            "start_offset": 6330,
+            "usr": ""
+          },
+          "ast_parent": 1124,
+          "declaration_usr": null,
+          "index": 37,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 64,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6368,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 149,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1:UNEXPOSED_EXPR:6330",
+            "offset": 6330,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_level1",
+            "start_offset": 6330,
+            "usr": ""
+          },
+          "ast_parent": 1125,
+          "declaration_usr": null,
+          "index": 38,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(b7_40_4d1d927e15_6868_2_3_inner_arg1)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 64,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6368,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 149,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1:DECL_REF_EXPR:6330",
+            "offset": 6330,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_level1",
+            "start_offset": 6330,
+            "usr": ""
+          },
+          "ast_parent": 1126,
+          "declaration_usr": null,
+          "index": 39,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_level1",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (b7_40_4d1d927e15_6868_2_3_inner_arg1)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 103,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6370,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 149,
+            "node_identity": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v:UNEXPOSED_EXPR:6369",
+            "offset": 6369,
+            "referenced_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+            "source_text": "v",
+            "start_offset": 6369,
+            "usr": ""
+          },
+          "ast_parent": 1125,
+          "declaration_usr": null,
+          "index": 40,
+          "referenced_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 103,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6370,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 149,
+            "node_identity": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v:DECL_REF_EXPR:6369",
+            "offset": 6369,
+            "referenced_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+            "source_text": "v",
+            "start_offset": 6369,
+            "usr": ""
+          },
+          "ast_parent": 1128,
+          "declaration_usr": null,
+          "index": 41,
+          "referenced_usr": "c:P0.c@6316@F@b7_40_4d1d927e15_6868_2_3_inner_route@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 12,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6484,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "FUNCTION_DECL",
+            "line": 150,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge:FUNCTION_DECL:6374",
+            "offset": 6385,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+            "source_text": "static int b7_40_4d1d927e15_6868_2_3_bridge(int v){return (int)b7_40_4d1d927e15_6868_2_3_inner_route((int)v);}",
+            "start_offset": 6374,
+            "usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "index": 42,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 49,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6423,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 150,
+            "node_identity": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v:PARM_DECL:6418",
+            "offset": 6422,
+            "referenced_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+            "source_text": "int v",
+            "start_offset": 6418,
+            "usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v"
+          },
+          "ast_parent": 1130,
+          "declaration_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "index": 43,
+          "referenced_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 51,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6484,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "COMPOUND_STMT",
+            "line": 150,
+            "node_identity": ":COMPOUND_STMT:6424",
+            "offset": 6424,
+            "referenced_usr": "",
+            "source_text": "{return (int)b7_40_4d1d927e15_6868_2_3_inner_route((int)v);}",
+            "start_offset": 6424,
+            "usr": ""
+          },
+          "ast_parent": 1130,
+          "declaration_usr": null,
+          "index": 44,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 52,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6482,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "RETURN_STMT",
+            "line": 150,
+            "node_identity": ":RETURN_STMT:6425",
+            "offset": 6425,
+            "referenced_usr": "",
+            "source_text": "return (int)b7_40_4d1d927e15_6868_2_3_inner_route((int)v)",
+            "start_offset": 6425,
+            "usr": ""
+          },
+          "ast_parent": 1132,
+          "declaration_usr": null,
+          "index": 45,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 59,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6482,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CSTYLE_CAST_EXPR",
+            "line": 150,
+            "node_identity": ":CSTYLE_CAST_EXPR:6432",
+            "offset": 6432,
+            "referenced_usr": "",
+            "source_text": "(int)b7_40_4d1d927e15_6868_2_3_inner_route((int)v)",
+            "start_offset": 6432,
+            "usr": ""
+          },
+          "ast_parent": 1133,
+          "declaration_usr": null,
+          "index": 46,
+          "referenced_usr": "",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 64,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6482,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CALL_EXPR",
+            "line": 150,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route:CALL_EXPR:6437",
+            "offset": 6437,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_route((int)v)",
+            "start_offset": 6437,
+            "usr": ""
+          },
+          "ast_parent": 1134,
+          "declaration_usr": null,
+          "index": 47,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 64,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6474,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 150,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route:UNEXPOSED_EXPR:6437",
+            "offset": 6437,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_route",
+            "start_offset": 6437,
+            "usr": ""
+          },
+          "ast_parent": 1135,
+          "declaration_usr": null,
+          "index": 48,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 64,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6474,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 150,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route:DECL_REF_EXPR:6437",
+            "offset": 6437,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_inner_route",
+            "start_offset": 6437,
+            "usr": ""
+          },
+          "ast_parent": 1136,
+          "declaration_usr": null,
+          "index": 49,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_inner_route",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 102,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6481,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CSTYLE_CAST_EXPR",
+            "line": 150,
+            "node_identity": ":CSTYLE_CAST_EXPR:6475",
+            "offset": 6475,
+            "referenced_usr": "",
+            "source_text": "(int)v",
+            "start_offset": 6475,
+            "usr": ""
+          },
+          "ast_parent": 1135,
+          "declaration_usr": null,
+          "index": 50,
+          "referenced_usr": "",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 107,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6481,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 150,
+            "node_identity": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v:UNEXPOSED_EXPR:6480",
+            "offset": 6480,
+            "referenced_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+            "source_text": "v",
+            "start_offset": 6480,
+            "usr": ""
+          },
+          "ast_parent": 1138,
+          "declaration_usr": null,
+          "index": 51,
+          "referenced_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 107,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6481,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 150,
+            "node_identity": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v:DECL_REF_EXPR:6480",
+            "offset": 6480,
+            "referenced_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+            "source_text": "v",
+            "start_offset": 6480,
+            "usr": ""
+          },
+          "ast_parent": 1139,
+          "declaration_usr": null,
+          "index": 52,
+          "referenced_usr": "c:P0.c@6418@F@b7_40_4d1d927e15_6868_2_3_bridge@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 12,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6595,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "FUNCTION_DECL",
+            "line": 151,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route:FUNCTION_DECL:6485",
+            "offset": 6496,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+            "source_text": "static int b7_40_4d1d927e15_6868_2_3_route(int v){int (*f)(int)=b7_40_4d1d927e15_6868_2_3_bridge;return f(v);}",
+            "start_offset": 6485,
+            "usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route"
+          },
+          "ast_parent": 0,
+          "declaration_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+          "index": 53,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 48,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6533,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 151,
+            "node_identity": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v:PARM_DECL:6528",
+            "offset": 6532,
+            "referenced_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+            "source_text": "int v",
+            "start_offset": 6528,
+            "usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v"
+          },
+          "ast_parent": 1141,
+          "declaration_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "index": 54,
+          "referenced_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 50,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6595,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "COMPOUND_STMT",
+            "line": 151,
+            "node_identity": ":COMPOUND_STMT:6534",
+            "offset": 6534,
+            "referenced_usr": "",
+            "source_text": "{int (*f)(int)=b7_40_4d1d927e15_6868_2_3_bridge;return f(v);}",
+            "start_offset": 6534,
+            "usr": ""
+          },
+          "ast_parent": 1141,
+          "declaration_usr": null,
+          "index": 55,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 51,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6582,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_STMT",
+            "line": 151,
+            "node_identity": ":DECL_STMT:6535",
+            "offset": 6535,
+            "referenced_usr": "",
+            "source_text": "int (*f)(int)=b7_40_4d1d927e15_6868_2_3_bridge;",
+            "start_offset": 6535,
+            "usr": ""
+          },
+          "ast_parent": 1143,
+          "declaration_usr": null,
+          "index": 56,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 57,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6581,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "VAR_DECL",
+            "line": 151,
+            "node_identity": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f:VAR_DECL:6535",
+            "offset": 6541,
+            "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+            "source_text": "int (*f)(int)=b7_40_4d1d927e15_6868_2_3_bridge",
+            "start_offset": 6535,
+            "usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f"
+          },
+          "ast_parent": 1144,
+          "declaration_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "index": 57,
+          "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 63,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6547,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "PARM_DECL",
+            "line": 151,
+            "node_identity": ":PARM_DECL:6544",
+            "offset": 6547,
+            "referenced_usr": "",
+            "source_text": "int",
+            "start_offset": 6544,
+            "usr": ""
+          },
+          "ast_parent": 1145,
+          "declaration_usr": "",
+          "index": 58,
+          "referenced_usr": "",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 65,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6581,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge:UNEXPOSED_EXPR:6549",
+            "offset": 6549,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_bridge",
+            "start_offset": 6549,
+            "usr": ""
+          },
+          "ast_parent": 1145,
+          "declaration_usr": null,
+          "index": 59,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 65,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6581,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge:DECL_REF_EXPR:6549",
+            "offset": 6549,
+            "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+            "source_text": "b7_40_4d1d927e15_6868_2_3_bridge",
+            "start_offset": 6549,
+            "usr": ""
+          },
+          "ast_parent": 1147,
+          "declaration_usr": null,
+          "index": 60,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_bridge",
+          "type": {
+            "alignment": 4,
+            "canonical": "int (int)",
+            "canonical_kind": "FUNCTIONPROTO",
+            "const": false,
+            "kind": "FUNCTIONPROTO",
+            "size": 1,
+            "spelling": "int (int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 98,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6593,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "RETURN_STMT",
+            "line": 151,
+            "node_identity": ":RETURN_STMT:6582",
+            "offset": 6582,
+            "referenced_usr": "",
+            "source_text": "return f(v)",
+            "start_offset": 6582,
+            "usr": ""
+          },
+          "ast_parent": 1143,
+          "declaration_usr": null,
+          "index": 61,
+          "referenced_usr": "",
+          "type": {
+            "alignment": -1,
+            "canonical": "",
+            "canonical_kind": "INVALID",
+            "const": false,
+            "kind": "INVALID",
+            "size": -1,
+            "spelling": "",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 105,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6593,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "CALL_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f:CALL_EXPR:6589",
+            "offset": 6589,
+            "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+            "source_text": "f(v)",
+            "start_offset": 6589,
+            "usr": ""
+          },
+          "ast_parent": 1149,
+          "declaration_usr": null,
+          "index": 62,
+          "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 105,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6590,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f:UNEXPOSED_EXPR:6589",
+            "offset": 6589,
+            "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+            "source_text": "f",
+            "start_offset": 6589,
+            "usr": ""
+          },
+          "ast_parent": 1150,
+          "declaration_usr": null,
+          "index": 63,
+          "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 105,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6590,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f:DECL_REF_EXPR:6589",
+            "offset": 6589,
+            "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+            "source_text": "f",
+            "start_offset": 6589,
+            "usr": ""
+          },
+          "ast_parent": 1151,
+          "declaration_usr": null,
+          "index": 64,
+          "referenced_usr": "c:P0.c@6535@F@b7_40_4d1d927e15_6868_2_3_route@f",
+          "type": {
+            "alignment": 8,
+            "canonical": "int (*)(int)",
+            "canonical_kind": "POINTER",
+            "const": false,
+            "kind": "POINTER",
+            "pointee_kind": "FUNCTIONPROTO",
+            "size": 8,
+            "spelling": "int (*)(int)",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 107,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6592,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "UNEXPOSED_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v:UNEXPOSED_EXPR:6591",
+            "offset": 6591,
+            "referenced_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+            "source_text": "v",
+            "start_offset": 6591,
+            "usr": ""
+          },
+          "ast_parent": 1150,
+          "declaration_usr": null,
+          "index": 65,
+          "referenced_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        },
+        {
+          "anchor": {
+            "column": 107,
+            "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+            "end_offset": 6592,
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+            "kind": "DECL_REF_EXPR",
+            "line": 151,
+            "node_identity": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v:DECL_REF_EXPR:6591",
+            "offset": 6591,
+            "referenced_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+            "source_text": "v",
+            "start_offset": 6591,
+            "usr": ""
+          },
+          "ast_parent": 1153,
+          "declaration_usr": null,
+          "index": 66,
+          "referenced_usr": "c:P0.c@6528@F@b7_40_4d1d927e15_6868_2_3_route@v",
+          "type": {
+            "alignment": 4,
+            "canonical": "int",
+            "canonical_kind": "INT",
+            "const": false,
+            "kind": "INT",
+            "size": 4,
+            "spelling": "int",
+            "volatile": false
+          }
+        }
+      ],
+      "original_call": {
+        "column": 282,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 7781,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+        "kind": "CALL_EXPR",
+        "line": 181,
+        "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route:CALL_EXPR:7744",
+        "offset": 7744,
+        "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+        "source_text": "b7_40_4d1d927e15_6868_2_3_route(p_16)",
+        "start_offset": 7744,
+        "usr": ""
+      },
+      "original_parameter_read": {
+        "column": 314,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 7780,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+        "kind": "DECL_REF_EXPR",
+        "line": 181,
+        "node_identity": "c:P0.c@6682@F@func_11@p_16:DECL_REF_EXPR:7776",
+        "offset": 7776,
+        "referenced_usr": "c:P0.c@6682@F@func_11@p_16",
+        "source_text": "p_16",
+        "start_offset": 7776,
+        "usr": ""
+      },
+      "original_parameter_usr": "c:P0.c@6682@F@func_11@p_16",
+      "outside_references": [
+        {
+          "column": 282,
+          "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+          "end_offset": 7775,
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+          "kind": "DECL_REF_EXPR",
+          "line": 181,
+          "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route:DECL_REF_EXPR:7744",
+          "offset": 7744,
+          "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+          "source_text": "b7_40_4d1d927e15_6868_2_3_route",
+          "start_offset": 7744,
+          "usr": ""
+        }
+      ],
+      "p0_sha256": "4a65c78699e06999b09555c63261663ca3ac9f944867c913cab3d1a70379b689",
+      "schema_version": "stage7b-closed-ast-v1",
+      "target_spans": {
+        "T0": [
+          5814,
+          5870
+        ]
+      }
+    },
+    "original_computation_link": {
+      "actual_input_read": {
+        "column": 314,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 7780,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+        "kind": "DECL_REF_EXPR",
+        "line": 181,
+        "node_identity": "c:P0.c@6682@F@func_11@p_16:DECL_REF_EXPR:7776",
+        "offset": 7776,
+        "referenced_usr": "c:P0.c@6682@F@func_11@p_16",
+        "source_text": "p_16",
+        "start_offset": 7776,
+        "usr": ""
+      },
+      "actual_operation_P0": {
+        "column": 18,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 7782,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+        "kind": "CALL_EXPR",
+        "line": 181,
+        "node_identity": "c:safe_math.h@F@safe_mod_func_int64_t_s_s:CALL_EXPR:7480",
+        "offset": 7480,
+        "referenced_usr": "c:safe_math.h@F@safe_mod_func_int64_t_s_s",
+        "source_text": "safe_mod_func_int64_t_s_s(((l_201 && (((void*)0 == l_202) , (((safe_mod_func_uint64_t_u_u((((safe_add_func_uint32_t_u_u((safe_add_func_int32_t_s_s(p_13, (**g_161))), p_13)) || (-4L)) >= (*g_173)), 0xFD22C2485C87E2E2LL)) , p_16) >= p_16))) , 0x97BF4D477D6962B2LL), b7_40_4d1d927e15_6868_2_3_route(p_16))",
+        "start_offset": 7480,
+        "usr": ""
+      },
+      "actual_route_call": {
+        "column": 282,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 7781,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c",
+        "kind": "CALL_EXPR",
+        "line": 181,
+        "node_identity": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route:CALL_EXPR:7744",
+        "offset": 7744,
+        "referenced_usr": "c:P0.c@F@b7_40_4d1d927e15_6868_2_3_route",
+        "source_text": "b7_40_4d1d927e15_6868_2_3_route(p_16)",
+        "start_offset": 7744,
+        "usr": ""
+      },
+      "no_full_program_value_flow_claim": true,
+      "original_operation_S": {
+        "column": 18,
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "end_offset": 6873,
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0006_3061973880/S.c",
+        "kind": "CALL_EXPR",
+        "line": 170,
+        "node_identity": "c:safe_math.h@F@safe_mod_func_int64_t_s_s:CALL_EXPR:6604",
+        "offset": 6604,
+        "referenced_usr": "c:safe_math.h@F@safe_mod_func_int64_t_s_s",
+        "source_text": "safe_mod_func_int64_t_s_s(((l_201 && (((void*)0 == l_202) , (((safe_mod_func_uint64_t_u_u((((safe_add_func_uint32_t_u_u((safe_add_func_int32_t_s_s(p_13, (**g_161))), p_13)) || (-4L)) >= (*g_173)), 0xFD22C2485C87E2E2LL)) , p_16) >= p_16))) , 0x97BF4D477D6962B2LL), p_16)",
+        "start_offset": 6604,
+        "usr": ""
+      },
+      "p0_sha256": "4a65c78699e06999b09555c63261663ca3ac9f944867c913cab3d1a70379b689",
+      "relation": "route call is an actual AST descendant feeding the source-transported original computation",
+      "s_sha256": "4d1d927e156aed17d661bc72d2d640df43f444e62847eac6f7e33a6ac26e6193",
+      "schema_version": "stage7b-original-computation-link-v1",
+      "source_map_reference": "enrichment.json"
+    },
+    "proof_model": "unchanged approved int core plus exact typed wrapper grammar, P0 AST closure and immutable source-read identity"
+  },
+  "provenance": {
+    "schema_version": "stage7b-enrichment-v1",
+    "mr_id": "MR40",
+    "seed_id": "seed_0006_3061973880",
+    "s_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0006_3061973880/S.c",
+    "s_sha256": "4d1d927e156aed17d661bc72d2d640df43f444e62847eac6f7e33a6ac26e6193",
+    "prefix": "b7_40_4d1d927e15_6868_2_3",
+    "depth": 2,
+    "variant": {
+      "form": "callback"
+    },
+    "position": {
+      "position_id": "4d1d927e156aed17d661bc72d2d640df43f444e62847eac6f7e33a6ac26e6193:c:S.c@5806@F@func_11@p_16:6868",
+      "read": {
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0006_3061973880/S.c",
+        "line": 170,
+        "column": 282,
+        "offset": 6868,
+        "start_offset": 6868,
+        "end_offset": 6872,
+        "node_identity": "c:S.c@5806@F@func_11@p_16:DECL_REF_EXPR:6868",
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "source_text": "p_16",
+        "usr": "",
+        "referenced_usr": "c:S.c@5806@F@func_11@p_16",
+        "kind": "DECL_REF_EXPR"
+      },
+      "declaration": {
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0006_3061973880/S.c",
+        "line": 141,
+        "column": 96,
+        "offset": 5815,
+        "start_offset": 5806,
+        "end_offset": 5819,
+        "node_identity": "c:S.c@5806@F@func_11@p_16:PARM_DECL:5806",
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "source_text": "int32_t  p_16",
+        "usr": "c:S.c@5806@F@func_11@p_16",
+        "referenced_usr": "c:S.c@5806@F@func_11@p_16",
+        "kind": "PARM_DECL"
+      },
+      "function_offset": 5720,
+      "body_start": 5821,
+      "kind": "INT",
+      "parameter": "p_16",
+      "function_name": "func_11",
+      "function_usr": "c:S.c@F@func_11",
+      "operator": "function_argument",
+      "operation": {
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0006_3061973880/S.c",
+        "line": 170,
+        "column": 18,
+        "offset": 6604,
+        "start_offset": 6604,
+        "end_offset": 6873,
+        "node_identity": "c:safe_math.h@F@safe_mod_func_int64_t_s_s:CALL_EXPR:6604",
+        "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+        "source_text": "safe_mod_func_int64_t_s_s(((l_201 && (((void*)0 == l_202) , (((safe_mod_func_uint64_t_u_u((((safe_add_func_uint32_t_u_u((safe_add_func_int32_t_s_s(p_13, (**g_161))), p_13)) || (-4L)) >= (*g_173)), 0xFD22C2485C87E2E2LL)) , p_16) >= p_16))) , 0x97BF4D477D6962B2LL), p_16)",
+        "usr": "",
+        "referenced_usr": "c:safe_math.h@F@safe_mod_func_int64_t_s_s",
+        "kind": "CALL_EXPR"
+      },
+      "unit": [
+        6599,
+        7259
+      ],
+      "nested_supported": false,
+      "ancestor_context": [
+        "CALL_EXPR",
+        "IF_STMT",
+        "COMPOUND_STMT"
+      ]
+    },
+    "enrichment_family": "stage7b_private_value_carrier_callback",
+    "semantic_context_signature": "86bfd7763d0d04d2b58763887d69bae17846d5873b6718e5339dcfc00a308aac",
+    "semantic_context": {
+      "mr": "MR40",
+      "input_kind": "INT",
+      "operator": "function_argument",
+      "operation_kind": "CALL_EXPR",
+      "function_role": "ordinary",
+      "ancestor_kinds": [
+        "CALL_EXPR",
+        "IF_STMT",
+        "COMPOUND_STMT"
+      ],
+      "call_type_depth": 2,
+      "wrapper": "callback",
+      "record_depth": 0,
+      "core_flow": "private_value_carrier",
+      "value_conversion": "lossless_into_int_and_back",
+      "constraint_relation": "single_rule_shared_root"
+    },
+    "recipe_definition": {
+      "number": 40,
+      "clause": "6.7.5p2",
+      "category": "alignment_register_conflict",
+      "declaration": "",
+      "body": "⟦D⟧⟦C⟧auto⟦/C⟧ ⟦T0⟧_Alignas(16) int value=$p⟦/T0⟧;⟦/D⟧return value;",
+      "bad": "register",
+      "good": "auto",
+      "reason": "An alignment specifier is forbidden on an object declared with register storage class; ordinary reads remain valid.",
+      "flow": "private_value_carrier",
+      "tail": "",
+      "bad_tail": ""
+    },
+    "source_kind": "Enriched",
+    "value_preservation": {
+      "model": "private_value_carrier",
+      "input_kind": "INT",
+      "wrapper": "callback",
+      "original_read_evaluated_once": true,
+      "scope": "closed private pure wrappers; defined single-thread executions only; int32/uint32 target for UINT split; no global UB theorem"
+    },
+    "p0_sha256": "4a65c78699e06999b09555c63261663ca3ac9f944867c913cab3d1a70379b689",
+    "edits": [
+      {
+        "start": 5720,
+        "end": 5720,
+        "before": "",
+        "after": "\nstatic int b7_40_4d1d927e15_6868_2_3_inner_core(int b7_40_4d1d927e15_6868_2_3_inner_p){\nauto _Alignas(16) int value=b7_40_4d1d927e15_6868_2_3_inner_p;return value;\n}\ntypedef int b7_40_4d1d927e15_6868_2_3_inner_arg0;\nstatic int b7_40_4d1d927e15_6868_2_3_inner_level0(b7_40_4d1d927e15_6868_2_3_inner_arg0 v){return b7_40_4d1d927e15_6868_2_3_inner_core(v);}\ntypedef int b7_40_4d1d927e15_6868_2_3_inner_arg1;\nstatic int b7_40_4d1d927e15_6868_2_3_inner_level1(b7_40_4d1d927e15_6868_2_3_inner_arg1 v){return b7_40_4d1d927e15_6868_2_3_inner_level0(v);}\nstatic int b7_40_4d1d927e15_6868_2_3_inner_route(int v){return b7_40_4d1d927e15_6868_2_3_inner_level1(v);}\nstatic int b7_40_4d1d927e15_6868_2_3_bridge(int v){return (int)b7_40_4d1d927e15_6868_2_3_inner_route((int)v);}\nstatic int b7_40_4d1d927e15_6868_2_3_route(int v){int (*f)(int)=b7_40_4d1d927e15_6868_2_3_bridge;return f(v);}\n"
+      },
+      {
+        "start": 6868,
+        "end": 6872,
+        "before": "p_16",
+        "after": "b7_40_4d1d927e15_6868_2_3_route(p_16)"
+      }
+    ],
+    "source_map": [
+      {
+        "kind": "identity",
+        "s": [
+          0,
+          5720
+        ],
+        "p0": [
+          0,
+          5720
+        ]
+      },
+      {
+        "kind": "generated",
+        "s": [
+          5720,
+          5720
+        ],
+        "p0": [
+          5720,
+          6596
+        ]
+      },
+      {
+        "kind": "identity",
+        "s": [
+          5720,
+          6868
+        ],
+        "p0": [
+          6596,
+          7744
+        ]
+      },
+      {
+        "kind": "replacement",
+        "s": [
+          6868,
+          6872
+        ],
+        "p0": [
+          7744,
+          7781
+        ]
+      },
+      {
+        "kind": "identity",
+        "s": [
+          6872,
+          16684
+        ],
+        "p0": [
+          7781,
+          17593
+        ]
+      }
+    ],
+    "capsule_range": [
+      5720,
+      6596
+    ],
+    "replacement_p0": [
+      7744,
+      7781
+    ],
+    "p0_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/candidates/seed_0006_3061973880/MR40/v0/P0.c"
+  },
+  "source_map": {
+    "edits": [
+      {
+        "start": 5809,
+        "end": 5811,
+        "before": "au",
+        "after": "regis"
+      },
+      {
+        "start": 5812,
+        "end": 5813,
+        "before": "o",
+        "after": "er"
+      },
+      {
+        "start": 5886,
+        "end": 5886,
+        "before": "",
+        "after": "\n"
+      }
+    ],
+    "segments": [
+      {
+        "kind": "identity",
+        "s": [
+          0,
+          5809
+        ],
+        "p0": [
+          0,
+          5809
+        ]
+      },
+      {
+        "kind": "replacement",
+        "s": [
+          5809,
+          5811
+        ],
+        "p0": [
+          5809,
+          5814
+        ]
+      },
+      {
+        "kind": "identity",
+        "s": [
+          5811,
+          5812
+        ],
+        "p0": [
+          5814,
+          5815
+        ]
+      },
+      {
+        "kind": "replacement",
+        "s": [
+          5812,
+          5813
+        ],
+        "p0": [
+          5815,
+          5817
+        ]
+      },
+      {
+        "kind": "identity",
+        "s": [
+          5813,
+          5886
+        ],
+        "p0": [
+          5817,
+          5890
+        ]
+      },
+      {
+        "kind": "generated",
+        "s": [
+          5886,
+          5886
+        ],
+        "p0": [
+          5890,
+          5891
+        ]
+      },
+      {
+        "kind": "identity",
+        "s": [
+          5886,
+          17593
+        ],
+        "p0": [
+          5891,
+          17598
+        ]
+      }
+    ]
+  },
+  "source_map_S_to_P0": [
+    {
+      "kind": "identity",
+      "s": [
+        0,
+        5720
+      ],
+      "p0": [
+        0,
+        5720
+      ]
+    },
+    {
+      "kind": "generated",
+      "s": [
+        5720,
+        5720
+      ],
+      "p0": [
+        5720,
+        6596
+      ]
+    },
+    {
+      "kind": "identity",
+      "s": [
+        5720,
+        6868
+      ],
+      "p0": [
+        6596,
+        7744
+      ]
+    },
+    {
+      "kind": "replacement",
+      "s": [
+        6868,
+        6872
+      ],
+      "p0": [
+        7744,
+        7781
+      ]
+    },
+    {
+      "kind": "identity",
+      "s": [
+        6872,
+        16684
+      ],
+      "p0": [
+        7781,
+        17593
+      ]
+    }
+  ],
+  "expected_error": {
+    "required_severities": [
+      "error",
+      "fatal error"
+    ],
+    "warning_satisfies": false,
+    "exact_caret_mandated_by_standard": false
+  },
+  "proof_sha256": "0f3fbd26e4ea93b58ab523b9b80c041fa9b3f02bd98a0a1f9ecfa860a6c720a0"
+}

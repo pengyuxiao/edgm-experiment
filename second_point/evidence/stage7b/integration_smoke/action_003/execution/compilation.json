@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_003/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_003/execution/P1.c: In function 'func_11':\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_003/execution/P1.c:176:143: error: incompatible type for argument 1 of 'ag_4d1d927e15_6418_2_0_dispatch.ag_4d1d927e15_6418_2_0_invoke'\n  176 |         (*g_197) = func_45(((!func_50(func_55(g_44[g_41], &g_37, p_14), g_8[0], ag_4d1d927e15_6418_2_0_dispatch.ag_4d1d927e15_6418_2_0_invoke(ag_4d1d927e15_6418_2_0_object), g_44[g_41])) <= g_41), g_160, g_160);\n      |                                                                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                                                               |\n      |                                                                                                                                               ag_4d1d927e15_6418_2_0_argument {aka struct ag_4d1d927e15_6418_2_0_other}\n/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_003/execution/P1.c:176:143: note: expected 'ag_4d1d927e15_6418_2_0_root' {aka 'struct ag_4d1d927e15_6418_2_0_record'} but argument is of type 'ag_4d1d927e15_6418_2_0_argument' {aka 'struct ag_4d1d927e15_6418_2_0_other'}\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02686458802781999
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_003/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7b/integration_smoke/action_003/execution/P1.c:176:143: error: passing 'ag_4d1d927e15_6418_2_0_argument' (aka 'struct ag_4d1d927e15_6418_2_0_other') to parameter of incompatible type 'ag_4d1d927e15_6418_2_0_root' (aka 'struct ag_4d1d927e15_6418_2_0_record')\n  176 |         (*g_197) = func_45(((!func_50(func_55(g_44[g_41], &g_37, p_14), g_8[0], ag_4d1d927e15_6418_2_0_dispatch.ag_4d1d927e15_6418_2_0_invoke(ag_4d1d927e15_6418_2_0_object), g_44[g_41])) <= g_41), g_160, g_160);\n      |                                                                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.037439223844558
+  }
+}
