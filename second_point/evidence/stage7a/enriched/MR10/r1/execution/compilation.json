@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c: In function 's7_10_074a51dd_224640_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c:2255:155: error: type mismatch in conditional expression\n 2255 | s7_10_074a51dd_224640_1_T a={s7_10_074a51dd_224640_1_p};struct s7_10_074a51dd_224640_1_A b={s7_10_074a51dd_224640_1_p};return (s7_10_074a51dd_224640_1_p?a:b).v;\n      |                                                                                                                                                           ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.09083081898279488
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c:2255:153: error: incompatible operand types ('s7_10_074a51dd_224640_1_T' (aka 'struct s7_10_074a51dd_224640_1_B') and 'struct s7_10_074a51dd_224640_1_A')\n 2255 | s7_10_074a51dd_224640_1_T a={s7_10_074a51dd_224640_1_p};struct s7_10_074a51dd_224640_1_A b={s7_10_074a51dd_224640_1_p};return (s7_10_074a51dd_224640_1_p?a:b).v;\n      |                                                                                                                                                         ^~ ~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.2983312588185072
+  }
+}

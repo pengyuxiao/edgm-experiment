@@ -1,0 +1,409 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "055b4f2ee4b074f4907ae9348983563e076b0ecfe40e7809a52dc8d0c5a4e004",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "edbfb3d11dcd783f916be8249b81547f4481c6eee874ec6ef74511b0c86e7549",
+  "mr_id": "MR55",
+  "semantic_context_signature": "c29d438f75787cdf397590985c47ea3f3fa89efbe01fb81e6c406bda79c41696",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+            "line": 1867,
+            "column": 1,
+            "coordinate_kind": "display-column",
+            "byte_offset": 129353,
+            "coordinate_status": "EXACT",
+            "raw_message": "invalid use of 'restrict'",
+            "normalized_message": "invalid use of 'restrict'",
+            "diagnostic_category": "invalid_restrict_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c:1867:1: error: invalid use of 'restrict'"
+              },
+              {
+                "line": 2,
+                "text": " 1867 | typedef int s7_55_fdc4e62f_129444_2_T;typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A;"
+              },
+              {
+                "line": 3,
+                "text": "      | ^~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR55:T0",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": -38,
+                "within_target_expression": false
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR55:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+            "line": 1867,
+            "column": 73,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 129425,
+            "coordinate_status": "EXACT",
+            "raw_message": "restrict requires a pointer or reference ('s7_55_fdc4e62f_129444_2_T' (aka 'int') is invalid)",
+            "normalized_message": "restrict requires a pointer or reference ('s7_55_fdc4e62f_129444_2_T' (aka 'int') is invalid)",
+            "diagnostic_category": "invalid_restrict_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c:1867:73: error: restrict requires a pointer or reference ('s7_55_fdc4e62f_129444_2_T' (aka 'int') is invalid)"
+              },
+              {
+                "line": 2,
+                "text": " 1867 | typedef int s7_55_fdc4e62f_129444_2_T;typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                         ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR55:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR55:T0"
+            ],
+            "compatible_targets": [
+              "MR55:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR55:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 34,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "5a749f4225275b2dcd3d23efcab506151c51b0749609445679df92078bfd954b",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "055b4f2ee4b074f4907ae9348983563e076b0ecfe40e7809a52dc8d0c5a4e004",
+      "mr_id": "MR55",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR55:T0",
+          "category": "invalid_restrict_type",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+              "line": 1867,
+              "column": 39,
+              "offset": 129391,
+              "start_offset": 129391,
+              "end_offset": 129459,
+              "node_identity": "MR55:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+              "line": 1867,
+              "column": 47,
+              "offset": 129399,
+              "start_offset": 129391,
+              "end_offset": 129459,
+              "node_identity": "MR55:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+              "line": 1867,
+              "column": 73,
+              "offset": 129425,
+              "start_offset": 129391,
+              "end_offset": 129459,
+              "node_identity": "MR55:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+              "line": 1867,
+              "column": 82,
+              "offset": 129434,
+              "start_offset": 129391,
+              "end_offset": 129459,
+              "node_identity": "MR55:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A"
+            }
+          ],
+          "expression": {
+            "start_offset": 129391,
+            "end_offset": 129459
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "gcc:1",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+          "line": 1867,
+          "column": 1,
+          "coordinate_kind": "display-column",
+          "byte_offset": 129353,
+          "coordinate_status": "EXACT",
+          "raw_message": "invalid use of 'restrict'",
+          "normalized_message": "invalid use of 'restrict'",
+          "diagnostic_category": "invalid_restrict_type",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/gcc.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "stage7a-c11-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c:1867:1: error: invalid use of 'restrict'"
+            },
+            {
+              "line": 2,
+              "text": " 1867 | typedef int s7_55_fdc4e62f_129444_2_T;typedef s7_55_fdc4e62f_129444_2_T restrict s7_55_fdc4e62f_129444_2_A;"
+            },
+            {
+              "line": 3,
+              "text": "      | ^~~~~~~"
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_LOCATION_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "REPRODUCIBLE_CANDIDATE",
+      "signature": {
+        "signature": "c98c987afc5bafa6e3c9e569b3f61371647df9ffb6f5a896a28542fb3aeb7453",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR55",
+          "constraint_category": "invalid_restrict_type",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR55",
+            "depth": 2,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_LOCATION_MISMATCH"
+          ],
+          "expected_categories": [
+            "invalid_restrict_type"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "invalid_restrict_type",
+              "message": "invalid use of 'restrict'",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": -38,
+                "within_target_expression": false
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "c98c987afc5bafa6e3c9e569b3f61371647df9ffb6f5a896a28542fb3aeb7453"
+  ],
+  "reproduction_status": {
+    "gcc": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "gcc": "REPRODUCIBLE_CANDIDATE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR55/r1/execution/P1.c",
+    "p1_sha256": "37ea53a76d908771f97adb787565b9030164b6ffda88a7170f8f2ab5ba619791",
+    "oracle_sha256": "1667a0889174c6fb50d8f5c3627e29539e580d7ab30a39fec29a7525486e5fc0"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

@@ -1,0 +1,9 @@
+struct s7_11_ff4edc88_38_1_R {int v;};typedef struct s7_11_ff4edc88_38_1_R s7_11_ff4edc88_38_1_T;
+static int s7_11_ff4edc88_38_1_core(int s7_11_ff4edc88_38_1_p){
+s7_11_ff4edc88_38_1_T a={s7_11_ff4edc88_38_1_p};int out=0;out=a;return out;
+}
+
+typedef int s7_11_ff4edc88_38_1_arg0;
+static int s7_11_ff4edc88_38_1_level0(s7_11_ff4edc88_38_1_arg0 v){return s7_11_ff4edc88_38_1_core(v);}
+static int s7_11_ff4edc88_38_1_route(int v){return s7_11_ff4edc88_38_1_level0(v);}
+int main(int argc,char **argv){return s7_11_ff4edc88_38_1_route(argc);}

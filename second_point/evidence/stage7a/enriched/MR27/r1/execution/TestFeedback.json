@@ -1,0 +1,277 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "f37688ddc0349365dc9a4c54c146a764c85ec756cd418cedb81d8e1948b06a34",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "5973f2a9cc3db82da365ef184ddfeeba5a03d81837353da56be50b60c2adf335",
+  "mr_id": "MR27",
+  "semantic_context_signature": "150b41aadc6e862d424d5f2feb708dc69009b8f1481643ba686b946ab4413aa3",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c",
+            "line": 1869,
+            "column": 125,
+            "coordinate_kind": "display-column",
+            "byte_offset": 129630,
+            "coordinate_status": "EXACT",
+            "raw_message": "request for member 'v' in something not a structure or union",
+            "normalized_message": "request for member 'v' in something not a structure or union",
+            "diagnostic_category": "invalid_member_access",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c:1869:125: error: request for member 'v' in something not a structure or union"
+              },
+              {
+                "line": 3,
+                "text": " 1869 | struct s7_27_fdc4e62f_129444_2_R a={s7_27_fdc4e62f_129444_2_p};return _Generic((s7_27_fdc4e62f_129444_2_S)0,int:a,default:0).v;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                                                             ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c: In function 's7_27_fdc4e62f_129444_2_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR27:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR27:T0"
+            ],
+            "compatible_targets": [
+              "MR27:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR27:T0",
+                "anchor_roles": [
+                  "constraint_token_15"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 54,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c",
+            "line": 1869,
+            "column": 125,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 129630,
+            "coordinate_status": "EXACT",
+            "raw_message": "member reference base type 'int' is not a structure or union",
+            "normalized_message": "member reference base type 'int' is not a structure or union",
+            "diagnostic_category": "invalid_member_access",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c:1869:125: error: member reference base type 'int' is not a structure or union"
+              },
+              {
+                "line": 2,
+                "text": " 1869 | struct s7_27_fdc4e62f_129444_2_R a={s7_27_fdc4e62f_129444_2_p};return _Generic((s7_27_fdc4e62f_129444_2_S)0,int:a,default:0).v;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR27:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR27:T0"
+            ],
+            "compatible_targets": [
+              "MR27:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR27:T0",
+                "anchor_roles": [
+                  "constraint_token_15"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 54,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c",
+    "p1_sha256": "fe649ea14f1f1e128fe89cbeef1540ad405d9ef4ae9a98ee69a647935fc53b12",
+    "oracle_sha256": "1ba730563a0cbeb1c134ca2dd799eefc3f1153e43a615dd509ebf8071168e4d4"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

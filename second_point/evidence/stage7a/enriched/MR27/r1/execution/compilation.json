@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c: In function 's7_27_fdc4e62f_129444_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c:1869:125: error: request for member 'v' in something not a structure or union\n 1869 | struct s7_27_fdc4e62f_129444_2_R a={s7_27_fdc4e62f_129444_2_p};return _Generic((s7_27_fdc4e62f_129444_2_S)0,int:a,default:0).v;\n      |                                                                                                                             ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04871607990935445
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR27/r1/execution/P1.c:1869:125: error: member reference base type 'int' is not a structure or union\n 1869 | struct s7_27_fdc4e62f_129444_2_R a={s7_27_fdc4e62f_129444_2_p};return _Generic((s7_27_fdc4e62f_129444_2_S)0,int:a,default:0).v;\n      |                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.07271553296595812
+  }
+}

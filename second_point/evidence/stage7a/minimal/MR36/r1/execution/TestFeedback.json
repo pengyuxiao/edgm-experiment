@@ -1,0 +1,433 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "0979d376feab660189f55e817651ecb1490162f6a53cb20fd3f211a57b29842b",
+  "seed_id": "minimal_seed",
+  "p0_id": "162756e1397a7e937f3e2d79f7085b1ed25323c245a860c2354a32cf542793cc",
+  "mr_id": "MR36",
+  "semantic_context_signature": "7a4e3e5ee2363d8f9e7cbaf581efb9be814c4fb81991afee589af10b29bde68c",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+            "line": 1,
+            "column": 78,
+            "coordinate_kind": "display-column",
+            "byte_offset": 77,
+            "coordinate_status": "EXACT",
+            "raw_message": "bit-field 'b' width not an integer constant",
+            "normalized_message": "bit-field 'b' width not an integer constant",
+            "diagnostic_category": "nonconstant_bitfield_width",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c:1:78: error: bit-field 'b' width not an integer constant"
+              },
+              {
+                "line": 2,
+                "text": "    1 | static int s7_36_ff4edc88_38_1_W=2;struct s7_36_ff4edc88_38_1_R{unsigned int b:s7_36_ff4edc88_38_1_W;int value;};"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                              ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR36:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR36:T0"
+            ],
+            "compatible_targets": [
+              "MR36:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR36:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 13,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+            "line": 1,
+            "column": 80,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 79,
+            "coordinate_status": "EXACT",
+            "raw_message": "expression is not an integer constant expression",
+            "normalized_message": "expression is not an integer constant expression",
+            "diagnostic_category": "nonconstant_case",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c:1:80: error: expression is not an integer constant expression"
+              },
+              {
+                "line": 2,
+                "text": "    1 | static int s7_36_ff4edc88_38_1_W=2;struct s7_36_ff4edc88_38_1_R{unsigned int b:s7_36_ff4edc88_38_1_W;int value;};"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                ^~~~~~~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR36:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR36:T0",
+                "anchor_roles": [
+                  "constraint_token_4"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 15,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR36:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "2150a376d114a93a0a32b593967d198fd9ee1d8136f24bac4c1a29740627ef54",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "action_id": "0979d376feab660189f55e817651ecb1490162f6a53cb20fd3f211a57b29842b",
+      "mr_id": "MR36",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR36:T0",
+          "category": "nonconstant_bitfield_width",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+              "line": 1,
+              "column": 65,
+              "offset": 64,
+              "start_offset": 64,
+              "end_offset": 100,
+              "node_identity": "MR36:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "unsigned int b:s7_36_ff4edc88_38_1_W"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+              "line": 1,
+              "column": 74,
+              "offset": 73,
+              "start_offset": 64,
+              "end_offset": 100,
+              "node_identity": "MR36:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "unsigned int b:s7_36_ff4edc88_38_1_W"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+              "line": 1,
+              "column": 78,
+              "offset": 77,
+              "start_offset": 64,
+              "end_offset": 100,
+              "node_identity": "MR36:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "unsigned int b:s7_36_ff4edc88_38_1_W"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+              "line": 1,
+              "column": 79,
+              "offset": 78,
+              "start_offset": 64,
+              "end_offset": 100,
+              "node_identity": "MR36:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "unsigned int b:s7_36_ff4edc88_38_1_W"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+              "line": 1,
+              "column": 80,
+              "offset": 79,
+              "start_offset": 64,
+              "end_offset": 100,
+              "node_identity": "MR36:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "unsigned int b:s7_36_ff4edc88_38_1_W"
+            }
+          ],
+          "expression": {
+            "start_offset": 64,
+            "end_offset": 100
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "clang:1",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+          "line": 1,
+          "column": 80,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 79,
+          "coordinate_status": "EXACT",
+          "raw_message": "expression is not an integer constant expression",
+          "normalized_message": "expression is not an integer constant expression",
+          "diagnostic_category": "nonconstant_case",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/clang.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "stage7a-c11-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c:1:80: error: expression is not an integer constant expression"
+            },
+            {
+              "line": 2,
+              "text": "    1 | static int s7_36_ff4edc88_38_1_W=2;struct s7_36_ff4edc88_38_1_R{unsigned int b:s7_36_ff4edc88_38_1_W;int value;};"
+            },
+            {
+              "line": 3,
+              "text": "      |                                                                                ^~~~~~~~~~~~~~~~~~~~~"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "REPRODUCIBLE_CANDIDATE",
+      "signature": {
+        "signature": "d14403ad758e0b86a49a6409eb549a35a6954fdb381188369198b867c8657043",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "clang",
+          "compiler_version": "22.1.0",
+          "mr_id": "MR36",
+          "constraint_category": "nonconstant_bitfield_width",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR36",
+            "depth": 1,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "nonconstant_bitfield_width"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "nonconstant_case",
+              "message": "expression is not an integer constant expression",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_4"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "d14403ad758e0b86a49a6409eb549a35a6954fdb381188369198b867c8657043"
+  ],
+  "reproduction_status": {
+    "clang": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "clang": "REPRODUCIBLE_CANDIDATE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR36/r1/execution/P1.c",
+    "p1_sha256": "79e9d87d59814a2c067afaf7b20dd7c567c7d4eb461376805bef6ba3f6ecbca8",
+    "oracle_sha256": "508358b549586328dcc569629248a7d6cc2549df474f11ab641bcb08765fdcde"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

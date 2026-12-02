@@ -1,0 +1,253 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "df1566592d480195111b0c75dae6d6b4401a5dd2637b9d80b0936931d76a9023",
+  "seed_id": "seed_0002_1430124932",
+  "p0_id": "2d36900d14ada34db6a2a305a971d346b1f453d576e68466f52a157df299d97b",
+  "mr_id": "MR10",
+  "semantic_context_signature": "8463d42bec14ae03b97ada3412df7da59788f83e7480061586737509df2634c7",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c",
+            "line": 2255,
+            "column": 155,
+            "coordinate_kind": "display-column",
+            "byte_offset": 224927,
+            "coordinate_status": "EXACT",
+            "raw_message": "type mismatch in conditional expression",
+            "normalized_message": "type mismatch in conditional expression",
+            "diagnostic_category": "incompatible_conditional",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c:2255:155: error: type mismatch in conditional expression"
+              },
+              {
+                "line": 3,
+                "text": " 2255 | s7_10_074a51dd_224640_1_T a={s7_10_074a51dd_224640_1_p};struct s7_10_074a51dd_224640_1_A b={s7_10_074a51dd_224640_1_p};return (s7_10_074a51dd_224640_1_p?a:b).v;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                                                                                                           ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c: In function 's7_10_074a51dd_224640_1_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR10:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR10:T0"
+            ],
+            "compatible_targets": [
+              "MR10:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR10:T0",
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 27,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c",
+            "line": 2255,
+            "column": 153,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 224925,
+            "coordinate_status": "EXACT",
+            "raw_message": "incompatible operand types ('s7_10_074a51dd_224640_1_T' (aka 'struct s7_10_074a51dd_224640_1_B') and 'struct s7_10_074a51dd_224640_1_A')",
+            "normalized_message": "incompatible operand types ('s7_10_074a51dd_224640_1_T' (aka 'struct s7_10_074a51dd_224640_1_B') and 'struct s7_10_074a51dd_224640_1_A')",
+            "diagnostic_category": "incompatible_conditional",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c:2255:153: error: incompatible operand types ('s7_10_074a51dd_224640_1_T' (aka 'struct s7_10_074a51dd_224640_1_B') and 'struct s7_10_074a51dd_224640_1_A')"
+              },
+              {
+                "line": 2,
+                "text": " 2255 | s7_10_074a51dd_224640_1_T a={s7_10_074a51dd_224640_1_p};struct s7_10_074a51dd_224640_1_A b={s7_10_074a51dd_224640_1_p};return (s7_10_074a51dd_224640_1_p?a:b).v;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                                                                         ^~ ~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR10:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR10:T0"
+            ],
+            "compatible_targets": [
+              "MR10:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR10:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 25,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR10/r1/execution/P1.c",
+    "p1_sha256": "fcfe1ab9a4b864c7e3c8516fe5a4ddb8f3611112aaedbe8060c5d88518c5c5aa",
+    "oracle_sha256": "b6721cdef4d64f20e767425476fa6c5e0cd993e3f27f8e06a3e65e1c7585b6f2"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

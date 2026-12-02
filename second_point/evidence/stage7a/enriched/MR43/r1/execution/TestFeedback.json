@@ -1,0 +1,449 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "00960c173267e4a0db6dd0ad0bbfc2ea3915e566dcf6a5be136201c099521327",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "c8492e94a6cc460fbd2fa7a7f6ce5fdd571a9974af238f624adb26467147b16c",
+  "mr_id": "MR43",
+  "semantic_context_signature": "efca596f3da3e7b6360d63988e9e92c4f82447e14930e64ab7ee7bd85076b515",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+            "line": 1867,
+            "column": 52,
+            "coordinate_kind": "display-column",
+            "byte_offset": 129404,
+            "coordinate_status": "EXACT",
+            "raw_message": "variably modified 's7_43_fdc4e62f_129444_2_A' at file scope",
+            "normalized_message": "variably modified 's7_43_fdc4e62f_129444_2_A' at file scope",
+            "diagnostic_category": "vm_file_scope",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c:1867:52: error: variably modified 's7_43_fdc4e62f_129444_2_A' at file scope"
+              },
+              {
+                "line": 2,
+                "text": " 1867 | static int s7_43_fdc4e62f_129444_2_n=2;typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR43:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR43:T0"
+            ],
+            "compatible_targets": [
+              "MR43:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR43:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 12,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+            "line": 1867,
+            "column": 52,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 129404,
+            "coordinate_status": "EXACT",
+            "raw_message": "variable length array declaration not allowed at file scope",
+            "normalized_message": "variable length array declaration not allowed at file scope",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c:1867:52: error: variable length array declaration not allowed at file scope"
+              },
+              {
+                "line": 2,
+                "text": " 1867 | static int s7_43_fdc4e62f_129444_2_n=2;typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                    ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR43:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR43:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 12,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR43:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 1,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "bc0b48fd6ce57171f6600ea5a456293447dc5d5621360998688fecba415fd6bf",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "action_id": "00960c173267e4a0db6dd0ad0bbfc2ea3915e566dcf6a5be136201c099521327",
+      "mr_id": "MR43",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR43:T0",
+          "category": "vm_file_scope",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+              "line": 1867,
+              "column": 40,
+              "offset": 129392,
+              "start_offset": 129392,
+              "end_offset": 129456,
+              "node_identity": "MR43:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n]"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+              "line": 1867,
+              "column": 48,
+              "offset": 129400,
+              "start_offset": 129392,
+              "end_offset": 129456,
+              "node_identity": "MR43:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n]"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+              "line": 1867,
+              "column": 52,
+              "offset": 129404,
+              "start_offset": 129392,
+              "end_offset": 129456,
+              "node_identity": "MR43:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n]"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+              "line": 1867,
+              "column": 77,
+              "offset": 129429,
+              "start_offset": 129392,
+              "end_offset": 129456,
+              "node_identity": "MR43:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n]"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+              "line": 1867,
+              "column": 78,
+              "offset": 129430,
+              "start_offset": 129392,
+              "end_offset": 129456,
+              "node_identity": "MR43:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n]"
+            },
+            {
+              "role": "constraint_token_5",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+              "line": 1867,
+              "column": 103,
+              "offset": 129455,
+              "start_offset": 129392,
+              "end_offset": 129456,
+              "node_identity": "MR43:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n]"
+            }
+          ],
+          "expression": {
+            "start_offset": 129392,
+            "end_offset": 129456
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "clang:1",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+          "line": 1867,
+          "column": 52,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 129404,
+          "coordinate_status": "EXACT",
+          "raw_message": "variable length array declaration not allowed at file scope",
+          "normalized_message": "variable length array declaration not allowed at file scope",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/clang.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c:1867:52: error: variable length array declaration not allowed at file scope"
+            },
+            {
+              "line": 2,
+              "text": " 1867 | static int s7_43_fdc4e62f_129444_2_n=2;typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n];"
+            },
+            {
+              "line": 3,
+              "text": "      |                                                    ^"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "TOOL_OR_ORACLE_ISSUE",
+      "signature": {
+        "signature": "15437758e70377e85ab79f5c505136b5d07db71ec898ca0a6a5267f626f8948e",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "clang",
+          "compiler_version": "22.1.0",
+          "mr_id": "MR43",
+          "constraint_category": "vm_file_scope",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR43",
+            "depth": 2,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "vm_file_scope"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "unknown",
+              "message": "variable length array declaration not allowed at file scope",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "15437758e70377e85ab79f5c505136b5d07db71ec898ca0a6a5267f626f8948e"
+  ],
+  "reproduction_status": {
+    "clang": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "clang": "TOOL_OR_ORACLE_ISSUE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA",
+    "clang:INVALID_OR_UNPARSED_EXECUTION"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c",
+    "p1_sha256": "9b2b1c2bee2b436b1af7ccac79fb7c551f84768743404343efab2447d9af584f",
+    "oracle_sha256": "a4c9080407403c59420baca01d9e2789d4779062e18d673c52bb02c27bf065a7"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

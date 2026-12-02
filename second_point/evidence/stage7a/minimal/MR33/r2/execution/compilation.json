@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR33/r2/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR33/r2/execution/P1.c:1:45: error: size of array 's7_33_ff4edc88_38_1_A' is negative\n    1 | enum {s7_33_ff4edc88_38_1_N=-1};typedef int s7_33_ff4edc88_38_1_A[s7_33_ff4edc88_38_1_N];\n      |                                             ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007793115917593241
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR33/r2/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR33/r2/execution/P1.c:1:67: error: 's7_33_ff4edc88_38_1_A' declared as an array with a negative size\n    1 | enum {s7_33_ff4edc88_38_1_N=-1};typedef int s7_33_ff4edc88_38_1_A[s7_33_ff4edc88_38_1_N];\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.00963882589712739
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "83b42061792e19f4aceb76816fc958652968ace7fa845258d23d0d975f951457",
+  "seed_id": "minimal_seed",
+  "p0_id": "cddbc94b40178a6e03d9b0313dd2676bb9d8faf13607de83f7c0538474af60d0",
+  "mr_id": "MR50",
+  "semantic_context_signature": "6af4729d06be4be4fe01423d4160ec0ababa01e7f6f28febd94649be9b8e2950",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c",
+            "line": 1,
+            "column": 70,
+            "coordinate_kind": "display-column",
+            "byte_offset": 69,
+            "coordinate_status": "EXACT",
+            "raw_message": "'s7_50_ff4edc88_38_1_F' declared as function returning an array",
+            "normalized_message": "'s7_50_ff4edc88_38_1_F' declared as function returning an array",
+            "diagnostic_category": "invalid_function_return_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c:1:70: error: 's7_50_ff4edc88_38_1_F' declared as function returning an array"
+              },
+              {
+                "line": 2,
+                "text": "    1 | typedef int s7_50_ff4edc88_38_1_T[1];typedef s7_50_ff4edc88_38_1_T (*s7_50_ff4edc88_38_1_F)(void);"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                      ^~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR50:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR50:T0"
+            ],
+            "compatible_targets": [
+              "MR50:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR50:T0",
+                "anchor_roles": [
+                  "constraint_token_4"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 32,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c",
+            "line": 1,
+            "column": 92,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 91,
+            "coordinate_status": "EXACT",
+            "raw_message": "function cannot return array type 's7_50_ff4edc88_38_1_T' (aka 'int[1]')",
+            "normalized_message": "function cannot return array type 's7_50_ff4edc88_38_1_T' (aka 'int[1]')",
+            "diagnostic_category": "invalid_function_return_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c:1:92: error: function cannot return array type 's7_50_ff4edc88_38_1_T' (aka 'int[1]')"
+              },
+              {
+                "line": 2,
+                "text": "    1 | typedef int s7_50_ff4edc88_38_1_T[1];typedef s7_50_ff4edc88_38_1_T (*s7_50_ff4edc88_38_1_F)(void);"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                            ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR50:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR50:T0"
+            ],
+            "compatible_targets": [
+              "MR50:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR50:T0",
+                "anchor_roles": [
+                  "constraint_token_6"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 54,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR50/r1/execution/P1.c",
+    "p1_sha256": "30cadef314813564d2f6d9a79396125ca3e080555a1f25d84fd932fbb509fa1d",
+    "oracle_sha256": "cc3a0ddab21c4c67a0ade1897da75956b6ead3b85061f2a9590afafcfcebd673"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

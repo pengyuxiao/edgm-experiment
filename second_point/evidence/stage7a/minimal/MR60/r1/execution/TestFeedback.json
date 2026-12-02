@@ -1,0 +1,278 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "6a154711ef5fa9f8c76845112b2305ffaeed2a0578685d9caa1ab5014994f9e3",
+  "seed_id": "minimal_seed",
+  "p0_id": "53cab65134fb708d5b2f03d7735a013013e00552f1e2b6f455cc74e5c8f42ae2",
+  "mr_id": "MR60",
+  "semantic_context_signature": "af03ed75f488636646aa88686fbfa85e4d99e37c9539e8f0f20ea5bcea619ff9",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c",
+            "line": 1,
+            "column": 86,
+            "coordinate_kind": "display-column",
+            "byte_offset": 85,
+            "coordinate_status": "EXACT",
+            "raw_message": "expression in static assertion is not constant",
+            "normalized_message": "expression in static assertion is not constant",
+            "diagnostic_category": "nonconstant_static_assert",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c:1:86: error: expression in static assertion is not constant"
+              },
+              {
+                "line": 2,
+                "text": "    1 | typedef long s7_60_ff4edc88_38_1_S;static int s7_60_ff4edc88_38_1_k=1;_Static_assert(_Generic((s7_60_ff4edc88_38_1_S)0,int:1,default:s7_60_ff4edc88_38_1_k),\"generic constant\");"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                      ^~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR60:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR60:T0"
+            ],
+            "compatible_targets": [
+              "MR60:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR60:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16",
+                  "constraint_token_17",
+                  "constraint_token_18",
+                  "constraint_token_19"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 15,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c",
+            "line": 1,
+            "column": 86,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 85,
+            "coordinate_status": "EXACT",
+            "raw_message": "static assertion expression is not an integral constant expression",
+            "normalized_message": "static assertion expression is not an integral constant expression",
+            "diagnostic_category": "nonconstant_static_assert",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c:1:86: error: static assertion expression is not an integral constant expression"
+              },
+              {
+                "line": 2,
+                "text": "    1 | typedef long s7_60_ff4edc88_38_1_S;static int s7_60_ff4edc88_38_1_k=1;_Static_assert(_Generic((s7_60_ff4edc88_38_1_S)0,int:1,default:s7_60_ff4edc88_38_1_k),\"generic constant\");"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR60:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR60:T0"
+            ],
+            "compatible_targets": [
+              "MR60:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR60:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16",
+                  "constraint_token_17",
+                  "constraint_token_18",
+                  "constraint_token_19"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 15,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c",
+    "p1_sha256": "b6bcc5f40562d627798dbb2be429de048d0eba10fb7a96ded96acf8330116a76",
+    "oracle_sha256": "47295e5d52d0a57ab0b4c061826c085fdcdd26efc6b877dca9c841531efd5221"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

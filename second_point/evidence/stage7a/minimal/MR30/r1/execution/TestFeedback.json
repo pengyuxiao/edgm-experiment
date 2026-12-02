@@ -1,0 +1,300 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "1b7574e1b7b9bb4591b40f51bf2b827a19ae26e6d7645a686a72a6b8a7132794",
+  "seed_id": "minimal_seed",
+  "p0_id": "2eb8e00d12f213b65095f6a6b0e92cb2d67005c5e2109ca5b15c751fbd8f4ac3",
+  "mr_id": "MR30",
+  "semantic_context_signature": "fe8c78f7f0c4f7964b6e3ac3fa21bd6bc37a3bc4c65cba22b2c7757a28d68076",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+            "line": 1,
+            "column": 110,
+            "coordinate_kind": "display-column",
+            "byte_offset": 109,
+            "coordinate_status": "EXACT",
+            "raw_message": "static assertion failed: \"alignment\"",
+            "normalized_message": "static assertion failed: \"alignment\"",
+            "diagnostic_category": "static_assertion_failed",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c:1:110: error: static assertion failed: \"alignment\""
+              },
+              {
+                "line": 2,
+                "text": "    1 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_ff4edc88_38_1_T;_Static_assert(_Alignof(s7_30_ff4edc88_38_1_T)==_Alignof(char),\"alignment\");"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                              ^~~~~~~~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR30:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR30:T0"
+            ],
+            "compatible_targets": [
+              "MR30:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR30:T0",
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+            "line": 1,
+            "column": 125,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 124,
+            "coordinate_status": "EXACT",
+            "raw_message": "static assertion failed due to requirement '_Alignof(long double) == _Alignof(char)': alignment",
+            "normalized_message": "static assertion failed due to requirement '_Alignof(long double) == _Alignof(char)': alignment",
+            "diagnostic_category": "static_assertion_failed",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c:1:125: error: static assertion failed due to requirement '_Alignof(long double) == _Alignof(char)': alignment"
+              },
+              {
+                "line": 2,
+                "text": "    1 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_ff4edc88_38_1_T;_Static_assert(_Alignof(s7_30_ff4edc88_38_1_T)==_Alignof(char),\"alignment\");"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:4",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+            "line": 1,
+            "column": 156,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 155,
+            "coordinate_status": "EXACT",
+            "raw_message": "expression evaluates to '16 == 1'",
+            "normalized_message": "expression evaluates to '16 == 1'",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/clang.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c:1:156: note: expression evaluates to '16 == 1'"
+              },
+              {
+                "line": 5,
+                "text": "    1 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_ff4edc88_38_1_T;_Static_assert(_Alignof(s7_30_ff4edc88_38_1_T)==_Alignof(char),\"alignment\");"
+              },
+              {
+                "line": 6,
+                "text": "      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~"
+              },
+              {
+                "line": 7,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR30:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR30:T0"
+            ],
+            "compatible_targets": [
+              "MR30:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR30:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 15,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c",
+    "p1_sha256": "8e4b4a463634e9db513afd119534f6b3f9fea5231ddfe77ad474f1985fac0702",
+    "oracle_sha256": "7befe46431a866af526b580dc541e5cb8c6caef81aa7a9c19005abd54c85ac9d"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "40a0442d0d3ec90aa0f7a6a6ed5069b3a99d587f7db84a8761be105ce161b22e",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "61f6b10d4b1185585c58aa907dc5a14523e1d94d6f8dc068bbd428b186472efd",
+  "mr_id": "MR11",
+  "semantic_context_signature": "f6b60723bd4cce5f0983e93c70370b2b3fcde148a9dcfee9b70fcaf0b9cc4d66",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c",
+            "line": 1869,
+            "column": 71,
+            "coordinate_kind": "display-column",
+            "byte_offset": 129605,
+            "coordinate_status": "EXACT",
+            "raw_message": "incompatible types when assigning to type 'int' from type 's7_11_fdc4e62f_129444_2_T' {aka 'struct s7_11_fdc4e62f_129444_2_R'}",
+            "normalized_message": "incompatible types when assigning to type 'int' from type 's7_11_fdc4e62f_129444_2_T' {aka 'struct s7_11_fdc4e62f_129444_2_R'}",
+            "diagnostic_category": "incompatible_assignment",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c:1869:71: error: incompatible types when assigning to type 'int' from type 's7_11_fdc4e62f_129444_2_T' {aka 'struct s7_11_fdc4e62f_129444_2_R'}"
+              },
+              {
+                "line": 3,
+                "text": " 1869 | s7_11_fdc4e62f_129444_2_T a={s7_11_fdc4e62f_129444_2_p};int out=0;out=a;return out;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                       ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c: In function 's7_11_fdc4e62f_129444_2_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR11:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR11:T0"
+            ],
+            "compatible_targets": [
+              "MR11:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR11:T0",
+                "anchor_roles": [
+                  "constraint_token_2"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 4,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c",
+            "line": 1869,
+            "column": 70,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 129604,
+            "coordinate_status": "EXACT",
+            "raw_message": "assigning to 'int' from incompatible type 's7_11_fdc4e62f_129444_2_T' (aka 'struct s7_11_fdc4e62f_129444_2_R')",
+            "normalized_message": "assigning to 'int' from incompatible type 's7_11_fdc4e62f_129444_2_T' (aka 'struct s7_11_fdc4e62f_129444_2_R')",
+            "diagnostic_category": "incompatible_assignment",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c:1869:70: error: assigning to 'int' from incompatible type 's7_11_fdc4e62f_129444_2_T' (aka 'struct s7_11_fdc4e62f_129444_2_R')"
+              },
+              {
+                "line": 2,
+                "text": " 1869 | s7_11_fdc4e62f_129444_2_T a={s7_11_fdc4e62f_129444_2_p};int out=0;out=a;return out;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                      ^~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR11:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR11:T0"
+            ],
+            "compatible_targets": [
+              "MR11:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR11:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 3,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [],
+  "anomaly_signatures": [],
+  "reproduction_status": "NOT_REQUIRED",
+  "review_status": "NO_ANOMALY",
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c",
+    "p1_sha256": "2c65b5830d15c9eb0a13de9ddc9820135265a207ecf03ba776147f4bed1ffec1",
+    "oracle_sha256": "b85ec68f30d7c7e5dd7a16b4fedb5b44cabe51d6449b61c13804e350346902c9"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

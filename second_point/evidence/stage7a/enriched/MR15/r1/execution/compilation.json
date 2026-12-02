@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c: In function 's7_15_fdc4e62f_129444_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c:1869:101: error: duplicate case value\n 1869 | switch(s7_15_fdc4e62f_129444_2_p&1){case s7_15_fdc4e62f_129444_2_K:return s7_15_fdc4e62f_129444_2_p;case s7_15_fdc4e62f_129444_2_L:return s7_15_fdc4e62f_129444_2_p;}return s7_15_fdc4e62f_129444_2_p;\n      |                                                                                                     ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c:1869:37: note: previously used here\n 1869 | switch(s7_15_fdc4e62f_129444_2_p&1){case s7_15_fdc4e62f_129444_2_K:return s7_15_fdc4e62f_129444_2_p;case s7_15_fdc4e62f_129444_2_L:return s7_15_fdc4e62f_129444_2_p;}return s7_15_fdc4e62f_129444_2_p;\n      |                                     ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.043473819037899375
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c:1869:106: error: duplicate case value: 's7_15_fdc4e62f_129444_2_K' and 's7_15_fdc4e62f_129444_2_L' both equal '0'\n 1869 | switch(s7_15_fdc4e62f_129444_2_p&1){case s7_15_fdc4e62f_129444_2_K:return s7_15_fdc4e62f_129444_2_p;case s7_15_fdc4e62f_129444_2_L:return s7_15_fdc4e62f_129444_2_p;}return s7_15_fdc4e62f_129444_2_p;\n      |                                                                                                          ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR15/r1/execution/P1.c:1869:42: note: previous case defined here\n 1869 | switch(s7_15_fdc4e62f_129444_2_p&1){case s7_15_fdc4e62f_129444_2_K:return s7_15_fdc4e62f_129444_2_p;case s7_15_fdc4e62f_129444_2_L:return s7_15_fdc4e62f_129444_2_p;}return s7_15_fdc4e62f_129444_2_p;\n      |                                          ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.09189421799965203
+  }
+}

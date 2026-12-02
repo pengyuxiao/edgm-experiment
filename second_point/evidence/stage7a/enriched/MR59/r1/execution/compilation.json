@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c: In function 's7_59_fdc4e62f_129444_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c:1869:55: error: cannot take address of bit-field 'b'\n 1869 | struct s7_59_fdc4e62f_129444_2_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={s7_59_fdc4e62f_129444_2_p};return a[(q!=0)-1];\n      |                                                       ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c:1869:72: error: 'sizeof' applied to a bit-field\n 1869 | struct s7_59_fdc4e62f_129444_2_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={s7_59_fdc4e62f_129444_2_p};return a[(q!=0)-1];\n      |                                                                        ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04428975819610059
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c:1869:55: error: address of bit-field requested\n 1869 | struct s7_59_fdc4e62f_129444_2_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={s7_59_fdc4e62f_129444_2_p};return a[(q!=0)-1];\n      |                                                       ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR59/r1/execution/P1.c:1869:72: error: invalid application of 'sizeof' to bit-field\n 1869 | struct s7_59_fdc4e62f_129444_2_R r={0};unsigned int*q=&r.b;int a[sizeof(r.b)]={s7_59_fdc4e62f_129444_2_p};return a[(q!=0)-1];\n      |                                                                        ^\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06683016289025545
+  }
+}

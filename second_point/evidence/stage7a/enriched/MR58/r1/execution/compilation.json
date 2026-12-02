@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR58/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR58/r1/execution/P1.c:2253:63: error: non-thread-local declaration of 's7_58_074a51dd_224640_1_x' follows thread-local declaration\n 2253 | static _Thread_local int s7_58_074a51dd_224640_1_x;static int s7_58_074a51dd_224640_1_x;\n      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR58/r1/execution/P1.c:2253:26: note: previous declaration of 's7_58_074a51dd_224640_1_x' with type 'int'\n 2253 | static _Thread_local int s7_58_074a51dd_224640_1_x;static int s7_58_074a51dd_224640_1_x;\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06892708106897771
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR58/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR58/r1/execution/P1.c:2253:63: error: non-thread-local declaration of 's7_58_074a51dd_224640_1_x' follows thread-local declaration\n 2253 | static _Thread_local int s7_58_074a51dd_224640_1_x;static int s7_58_074a51dd_224640_1_x;\n      |                                                               ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR58/r1/execution/P1.c:2253:26: note: previous definition is here\n 2253 | static _Thread_local int s7_58_074a51dd_224640_1_x;static int s7_58_074a51dd_224640_1_x;\n      |                          ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.11366749997250736
+  }
+}

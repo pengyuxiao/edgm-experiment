@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR33/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR33/r1/execution/P1.c:379:48: error: size of array 's7_33_fdc4e62f_31882_2_A' is negative\n  379 | enum {s7_33_fdc4e62f_31882_2_N=-1};typedef int s7_33_fdc4e62f_31882_2_A[s7_33_fdc4e62f_31882_2_N];\n      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04573098197579384
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR33/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR33/r1/execution/P1.c:379:73: error: 's7_33_fdc4e62f_31882_2_A' declared as an array with a negative size\n  379 | enum {s7_33_fdc4e62f_31882_2_N=-1};typedef int s7_33_fdc4e62f_31882_2_A[s7_33_fdc4e62f_31882_2_N];\n      |                                                                         ^~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR33/r1/execution/P1.c:381:63: error: subscripted value is not an array, pointer, or vector\n  381 | s7_33_fdc4e62f_31882_2_A a={s7_33_fdc4e62f_31882_2_p};return a[0];\n      |                                                              ~^~\n2 errors generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06535875308327377
+  }
+}

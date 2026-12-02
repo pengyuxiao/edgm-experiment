@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR49/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR49/r1/execution/P1.c:1:71: error: declaration of 's7_49_ff4edc88_38_1_A' as array of functions\n    1 | typedef int s7_49_ff4edc88_38_1_T(void);typedef s7_49_ff4edc88_38_1_T s7_49_ff4edc88_38_1_A[1];\n      |                                                                       ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007169821998104453
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR49/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR49/r1/execution/P1.c:1:92: error: 's7_49_ff4edc88_38_1_A' declared as array of functions of type 's7_49_ff4edc88_38_1_T' (aka 'int (void)')\n    1 | typedef int s7_49_ff4edc88_38_1_T(void);typedef s7_49_ff4edc88_38_1_T s7_49_ff4edc88_38_1_A[1];\n      |                                                                                            ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.02306599891744554
+  }
+}

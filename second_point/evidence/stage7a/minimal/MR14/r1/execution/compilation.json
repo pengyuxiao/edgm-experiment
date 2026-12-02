@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c: In function 's7_14_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c:3:56: error: switch jumps into scope of identifier with variably modified type\n    3 | int n=2;switch(0){typedef int s7_14_ff4edc88_38_1_A[n];case 0:return s7_14_ff4edc88_38_1_p+(int)(sizeof(s7_14_ff4edc88_38_1_A)/sizeof(s7_14_ff4edc88_38_1_A)-1);}return s7_14_ff4edc88_38_1_p;\n      |                                                        ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c:3:9: note: switch starts here\n    3 | int n=2;switch(0){typedef int s7_14_ff4edc88_38_1_A[n];case 0:return s7_14_ff4edc88_38_1_p+(int)(sizeof(s7_14_ff4edc88_38_1_A)/sizeof(s7_14_ff4edc88_38_1_A)-1);}return s7_14_ff4edc88_38_1_p;\n      |         ^~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c:3:31: note: 's7_14_ff4edc88_38_1_A' declared here\n    3 | int n=2;switch(0){typedef int s7_14_ff4edc88_38_1_A[n];case 0:return s7_14_ff4edc88_38_1_p+(int)(sizeof(s7_14_ff4edc88_38_1_A)/sizeof(s7_14_ff4edc88_38_1_A)-1);}return s7_14_ff4edc88_38_1_p;\n      |                               ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007881082128733397
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c:3:56: error: cannot jump from switch statement to this case label\n    3 | int n=2;switch(0){typedef int s7_14_ff4edc88_38_1_A[n];case 0:return s7_14_ff4edc88_38_1_p+(int)(sizeof(s7_14_ff4edc88_38_1_A)/sizeof(s7_14_ff4edc88_38_1_A)-1);}return s7_14_ff4edc88_38_1_p;\n      |                                                        ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR14/r1/execution/P1.c:3:31: note: jump bypasses initialization of VLA typedef\n    3 | int n=2;switch(0){typedef int s7_14_ff4edc88_38_1_A[n];case 0:return s7_14_ff4edc88_38_1_p+(int)(sizeof(s7_14_ff4edc88_38_1_A)/sizeof(s7_14_ff4edc88_38_1_A)-1);}return s7_14_ff4edc88_38_1_p;\n      |                               ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.010340824956074357
+  }
+}

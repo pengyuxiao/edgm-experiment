@@ -1,0 +1,261 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "1cbe68a632a76970af7884d71124fae15f885095618f22154fdd74d2120be3ec",
+  "seed_id": "minimal_seed",
+  "p0_id": "7f3a1d97cc298ae94210c633bc69d911300bef29772361598269bf3adc3883e9",
+  "mr_id": "MR46",
+  "semantic_context_signature": "31e7bb667574303e9b60b6d2304e527c82e67bc3a7f5e3cab3eea134e14cc08e",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "ok",
+        "returncode": 0,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC"
+        ],
+        "matches": [],
+        "edges": [],
+        "relations": [],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR46:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 0,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/P1.c",
+            "line": 3,
+            "column": 97,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 161,
+            "coordinate_status": "EXACT",
+            "raw_message": "fields must have a constant size: 'variable length array in structure' extension will never be supported",
+            "normalized_message": "fields must have a constant size: 'variable length array in structure' extension will never be supported",
+            "diagnostic_category": "vm_record_member",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/P1.c:3:97: error: fields must have a constant size: 'variable length array in structure' extension will never be supported"
+              },
+              {
+                "line": 2,
+                "text": "    3 | int n=2;typedef int s7_46_ff4edc88_38_1_A[n];struct s7_46_ff4edc88_38_1_R{s7_46_ff4edc88_38_1_A a;};struct s7_46_ff4edc88_38_1_R r;r.a[0]=s7_46_ff4edc88_38_1_p;return r.a[0];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                 ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR46:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR46:T0"
+            ],
+            "compatible_targets": [
+              "MR46:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR46:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 22,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "1e205bd4f2c4cb8692bbc8e812d99eb2329e36cf9e4002fc75ea5b4ff5fad1ba",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "1cbe68a632a76970af7884d71124fae15f885095618f22154fdd74d2120be3ec",
+      "mr_id": "MR46",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR46:T0",
+          "category": "vm_record_member",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/P1.c",
+              "line": 3,
+              "column": 75,
+              "offset": 139,
+              "start_offset": 139,
+              "end_offset": 162,
+              "node_identity": "MR46:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_46_ff4edc88_38_1_A a"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/P1.c",
+              "line": 3,
+              "column": 97,
+              "offset": 161,
+              "start_offset": 139,
+              "end_offset": 162,
+              "node_identity": "MR46:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_46_ff4edc88_38_1_A a"
+            }
+          ],
+          "expression": {
+            "start_offset": 139,
+            "end_offset": 162
+          }
+        }
+      ],
+      "observed_diagnostics": [],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "REPRODUCIBLE_CANDIDATE",
+      "signature": {
+        "signature": "fa1273a660924effcac3e899cbfcf94d9a2e8ec781c24171ca2a41f6174ebd83",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR46",
+          "constraint_category": "vm_record_member",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR46",
+            "depth": 1,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC"
+          ],
+          "expected_categories": [
+            "vm_record_member"
+          ],
+          "observed": [],
+          "location_relations": []
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "fa1273a660924effcac3e899cbfcf94d9a2e8ec781c24171ca2a41f6174ebd83"
+  ],
+  "reproduction_status": {
+    "gcc": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "gcc": "REPRODUCIBLE_CANDIDATE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR46/r1/execution/P1.c",
+    "p1_sha256": "261e1884f471b287131ff03c703c0972b11e2d0b2e2e201e2990500e31f94fd2",
+    "oracle_sha256": "d8987b91a9e4d58c14d35323b107531a6b9daa776708804b60af21bc7c943aa0"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

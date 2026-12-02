@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR48/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR48/r1/execution/P1.c:2253:75: error: array type has incomplete element type 'struct s7_48_074a51dd_224640_1_R'\n 2253 | struct s7_48_074a51dd_224640_1_R;typedef struct s7_48_074a51dd_224640_1_R s7_48_074a51dd_224640_1_A[1];struct s7_48_074a51dd_224640_1_R {int v;};\n      |                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.07122963410802186
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR48/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR48/r1/execution/P1.c:2253:100: error: array has incomplete element type 'struct s7_48_074a51dd_224640_1_R'\n 2253 | struct s7_48_074a51dd_224640_1_R;typedef struct s7_48_074a51dd_224640_1_R s7_48_074a51dd_224640_1_A[1];struct s7_48_074a51dd_224640_1_R {int v;};\n      |                                                                                                    ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR48/r1/execution/P1.c:2253:8: note: forward declaration of 'struct s7_48_074a51dd_224640_1_R'\n 2253 | struct s7_48_074a51dd_224640_1_R;typedef struct s7_48_074a51dd_224640_1_R s7_48_074a51dd_224640_1_A[1];struct s7_48_074a51dd_224640_1_R {int v;};\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.119474230799824
+  }
+}

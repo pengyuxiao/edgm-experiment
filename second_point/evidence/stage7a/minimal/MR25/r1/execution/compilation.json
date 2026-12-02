@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR25/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR25/r1/execution/P1.c: In function 's7_25_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR25/r1/execution/P1.c:3:8: error: called object is not a function or function pointer\n    3 | return _Generic((s7_25_ff4edc88_38_1_S)0,int:s7_25_ff4edc88_38_1_leaf,default:0)(s7_25_ff4edc88_38_1_p);\n      |        ^~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.008542385883629322
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR25/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR25/r1/execution/P1.c:3:81: error: called object type 'int' is not a function or function pointer\n    3 | return _Generic((s7_25_ff4edc88_38_1_S)0,int:s7_25_ff4edc88_38_1_leaf,default:0)(s7_25_ff4edc88_38_1_p);\n      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.009477041196078062
+  }
+}

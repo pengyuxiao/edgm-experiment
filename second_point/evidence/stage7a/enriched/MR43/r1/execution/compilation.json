@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c:1867:52: error: variably modified 's7_43_fdc4e62f_129444_2_A' at file scope\n 1867 | static int s7_43_fdc4e62f_129444_2_n=2;typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n];\n      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.047823079163208604
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR43/r1/execution/P1.c:1867:52: error: variable length array declaration not allowed at file scope\n 1867 | static int s7_43_fdc4e62f_129444_2_n=2;typedef int s7_43_fdc4e62f_129444_2_A[s7_43_fdc4e62f_129444_2_n];\n      |                                                    ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06903130887076259
+  }
+}

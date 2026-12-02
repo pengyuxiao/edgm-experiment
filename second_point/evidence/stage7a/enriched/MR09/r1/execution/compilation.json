@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR09/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR09/r1/execution/P1.c: In function 's7_09_fdc4e62f_31882_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR09/r1/execution/P1.c:381:64: error: 's7_09_fdc4e62f_31882_2_T' {aka 'struct s7_09_fdc4e62f_31882_2_B'} has no member named 'v'\n  381 | s7_09_fdc4e62f_31882_2_T a={s7_09_fdc4e62f_31882_2_p}; return a.v;\n      |                                                                ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04408473987132311
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR09/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR09/r1/execution/P1.c:381:65: error: no member named 'v' in 'struct s7_09_fdc4e62f_31882_2_B'\n  381 | s7_09_fdc4e62f_31882_2_T a={s7_09_fdc4e62f_31882_2_p}; return a.v;\n      |                                                               ~ ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06642812909558415
+  }
+}

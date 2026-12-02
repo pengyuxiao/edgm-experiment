@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c:1:1: error: invalid use of 'restrict'\n    1 | typedef int (*s7_56_ff4edc88_38_1_T)(void);typedef s7_56_ff4edc88_38_1_T restrict s7_56_ff4edc88_38_1_A;\n      | ^~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007446235977113247
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c:1:74: error: pointer to function type 'int (void)' may not be 'restrict' qualified\n    1 | typedef int (*s7_56_ff4edc88_38_1_T)(void);typedef s7_56_ff4edc88_38_1_T restrict s7_56_ff4edc88_38_1_A;\n      |                                                                          ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.03733978793025017
+  }
+}

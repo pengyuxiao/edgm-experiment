@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR16/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR16/r1/execution/P1.c: In function 's7_16_074a51dd_224640_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR16/r1/execution/P1.c:2255:14: error: invalid application of 'sizeof' to incomplete type 's7_16_074a51dd_224640_1_T' {aka 'struct s7_16_074a51dd_224640_1_R'}\n 2255 | int a[sizeof(s7_16_074a51dd_224640_1_T)]={s7_16_074a51dd_224640_1_p};return a[0];\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.07089792122133076
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR16/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR16/r1/execution/P1.c:2255:7: error: invalid application of 'sizeof' to an incomplete type 's7_16_074a51dd_224640_1_T' (aka 'struct s7_16_074a51dd_224640_1_R')\n 2255 | int a[sizeof(s7_16_074a51dd_224640_1_T)]={s7_16_074a51dd_224640_1_p};return a[0];\n      |       ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR16/r1/execution/P1.c:2253:8: note: forward declaration of 'struct s7_16_074a51dd_224640_1_R'\n 2253 | struct s7_16_074a51dd_224640_1_R;typedef struct s7_16_074a51dd_224640_1_R s7_16_074a51dd_224640_1_T;\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.11359725520014763
+  }
+}

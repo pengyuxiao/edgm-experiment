@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR12/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR12/r1/execution/P1.c: In function 's7_12_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR12/r1/execution/P1.c:3:60: error: invalid operands to binary + (have 'int' and 's7_12_ff4edc88_38_1_T' {aka 'struct s7_12_ff4edc88_38_1_R'})\n    3 | s7_12_ff4edc88_38_1_T zero={0};return s7_12_ff4edc88_38_1_p+zero;\n      |                                                            ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007719486020505428
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR12/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR12/r1/execution/P1.c:3:60: error: invalid operands to binary expression ('int' and 's7_12_ff4edc88_38_1_T' (aka 'struct s7_12_ff4edc88_38_1_R'))\n    3 | s7_12_ff4edc88_38_1_T zero={0};return s7_12_ff4edc88_38_1_p+zero;\n      |                                       ~~~~~~~~~~~~~~~~~~~~~^~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.009463646216318011
+  }
+}

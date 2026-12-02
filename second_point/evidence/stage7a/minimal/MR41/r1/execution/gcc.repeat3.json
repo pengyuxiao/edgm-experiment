@@ -1,0 +1,129 @@
+{
+  "process": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c: In function 's7_41_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c:3:1: error: address of register variable 'value' requested\n    3 | register int value=s7_41_ff4edc88_38_1_p;int *q=&value;return *q;\n      | ^~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007024695165455341
+  },
+  "parsed": {
+    "schema_version": "diagnostics-v1",
+    "compiler_id": "gcc",
+    "compiler_version": "15.1.0",
+    "coordinate_kind": "display-column",
+    "diagnostics": [
+      {
+        "diagnostic_id": "gcc:2",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "severity": "error",
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c",
+        "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c",
+        "line": 3,
+        "column": 1,
+        "coordinate_kind": "display-column",
+        "byte_offset": 65,
+        "coordinate_status": "EXACT",
+        "raw_message": "address of register variable 'value' requested",
+        "normalized_message": "address of register variable 'value' requested",
+        "diagnostic_category": "address_of_register",
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/gcc.repeat3.stderr.txt",
+        "raw_output_line": 2,
+        "parse_status": "LOCATED",
+        "category_rule_version": "stage7a-c11-category-v1",
+        "raw_lines": [
+          {
+            "line": 2,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c:3:1: error: address of register variable 'value' requested"
+          },
+          {
+            "line": 3,
+            "text": "    3 | register int value=s7_41_ff4edc88_38_1_p;int *q=&value;return *q;"
+          },
+          {
+            "line": 4,
+            "text": "      | ^~~~~~~~"
+          }
+        ]
+      }
+    ],
+    "preamble": [
+      {
+        "line": 1,
+        "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c: In function 's7_41_ff4edc88_38_1_core':"
+      }
+    ],
+    "driver_ice": false,
+    "process_status": "nonzero",
+    "returncode": 1,
+    "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/gcc.repeat3.stderr.txt",
+    "rule_version": "gcc15.1-clang22.1-category-v1",
+    "extension_rule_version": "stage7a-c11-category-v1"
+  },
+  "comparison": {
+    "schema_version": "comparison-v1",
+    "status": "REVIEW_REQUIRED",
+    "anomaly_types": [
+      "MISSING_TARGET_DIAGNOSTIC",
+      "TARGET_LOCATION_MISMATCH"
+    ],
+    "matches": [],
+    "edges": [
+      {
+        "diagnostic_id": "gcc:2",
+        "location_targets": [],
+        "compatible_targets": []
+      }
+    ],
+    "relations": [
+      {
+        "diagnostic_id": "gcc:2",
+        "relations": [
+          {
+            "target_id": "MR41:T0",
+            "anchor_roles": [],
+            "expected_roles": [
+              "constraint_token_0",
+              "constraint_token_1"
+            ],
+            "file_relation": "same_source",
+            "line_relation": "same",
+            "byte_delta": -48,
+            "within_target_expression": false
+          }
+        ]
+      }
+    ],
+    "ambiguity": [],
+    "missing_targets": [
+      "MR41:T0"
+    ],
+    "expected_target_count": 1,
+    "observed_error_count": 1,
+    "unknown_categories": 0,
+    "execution_valid": true,
+    "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+  },
+  "diagnostic_fingerprint": [
+    {
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR41/r1/execution/P1.c",
+      "line": 3,
+      "column": 1,
+      "byte_offset": 65,
+      "message": "address of register variable 'value' requested",
+      "category": "address_of_register",
+      "parse_status": "LOCATED"
+    }
+  ]
+}

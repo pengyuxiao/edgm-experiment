@@ -1,0 +1,630 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "244bc0501d9f8b3e5496eab8dc714adafc889e7808fbcfbc17f84a0401b95df5",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "e7d360de8f0c52bcfb3d75df59ec9c8d924179965e06f2c9906bc4254e711d2c",
+  "mr_id": "MR25",
+  "semantic_context_signature": "df5ffc8a3f3b99c87487c0a0966b7024aafa544981b0bbae9bbf5ced78f3bf59",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+            "line": 381,
+            "column": 8,
+            "coordinate_kind": "display-column",
+            "byte_offset": 30800,
+            "coordinate_status": "EXACT",
+            "raw_message": "called object is not a function or function pointer",
+            "normalized_message": "called object is not a function or function pointer",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c:381:8: error: called object is not a function or function pointer"
+              },
+              {
+                "line": 3,
+                "text": "  381 | return _Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p);"
+              },
+              {
+                "line": 4,
+                "text": "      |        ^~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c: In function 's7_25_fdc4e62f_31882_2_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR25:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR25:T0",
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16",
+                  "constraint_token_17"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR25:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 1,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+            "line": 381,
+            "column": 87,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 30879,
+            "coordinate_status": "EXACT",
+            "raw_message": "called object type 'int' is not a function or function pointer",
+            "normalized_message": "called object type 'int' is not a function or function pointer",
+            "diagnostic_category": "call_non_function",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c:381:87: error: called object type 'int' is not a function or function pointer"
+              },
+              {
+                "line": 2,
+                "text": "  381 | return _Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p);"
+              },
+              {
+                "line": 3,
+                "text": "      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR25:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR25:T0"
+            ],
+            "compatible_targets": [
+              "MR25:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR25:T0",
+                "anchor_roles": [
+                  "constraint_token_15"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16",
+                  "constraint_token_17"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 79,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "9f8484613b831e875807ecb75296e5cff91aadbb8680b2b9a6888c6a17cc84b7",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "244bc0501d9f8b3e5496eab8dc714adafc889e7808fbcfbc17f84a0401b95df5",
+      "mr_id": "MR25",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR25:T0",
+          "category": "call_non_function",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 8,
+              "offset": 30800,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 16,
+              "offset": 30808,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 17,
+              "offset": 30809,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 18,
+              "offset": 30810,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 42,
+              "offset": 30834,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_5",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 43,
+              "offset": 30835,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_6",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 44,
+              "offset": 30836,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_7",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 45,
+              "offset": 30837,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_8",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 48,
+              "offset": 30840,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_9",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 49,
+              "offset": 30841,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_10",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 76,
+              "offset": 30868,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_11",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 77,
+              "offset": 30869,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_12",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 84,
+              "offset": 30876,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_13",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 85,
+              "offset": 30877,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_14",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 86,
+              "offset": 30878,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_15",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 87,
+              "offset": 30879,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_16",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 88,
+              "offset": 30880,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            },
+            {
+              "role": "constraint_token_17",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+              "line": 381,
+              "column": 112,
+              "offset": 30904,
+              "start_offset": 30800,
+              "end_offset": 30905,
+              "node_identity": "MR25:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "_Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p)"
+            }
+          ],
+          "expression": {
+            "start_offset": 30800,
+            "end_offset": 30905
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "gcc:2",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+          "line": 381,
+          "column": 8,
+          "coordinate_kind": "display-column",
+          "byte_offset": 30800,
+          "coordinate_status": "EXACT",
+          "raw_message": "called object is not a function or function pointer",
+          "normalized_message": "called object is not a function or function pointer",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/gcc.stderr.txt",
+          "raw_output_line": 2,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 2,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c:381:8: error: called object is not a function or function pointer"
+            },
+            {
+              "line": 3,
+              "text": "  381 | return _Generic((s7_25_fdc4e62f_31882_2_S)0,int:s7_25_fdc4e62f_31882_2_leaf,default:0)(s7_25_fdc4e62f_31882_2_p);"
+            },
+            {
+              "line": 4,
+              "text": "      |        ^~~~~~~~"
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "TOOL_OR_ORACLE_ISSUE",
+      "signature": {
+        "signature": "d0dc1392add5fd447e66c904bcd451bfe39b0d6efc568646593205a7bd5329d1",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR25",
+          "constraint_category": "call_non_function",
+          "dependency_type": "stage7a_runtime_generic_call",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR25",
+            "depth": 2,
+            "flow": "runtime_generic_call"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "call_non_function"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "unknown",
+              "message": "called object is not a function or function pointer",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5",
+                  "constraint_token_6",
+                  "constraint_token_7",
+                  "constraint_token_8",
+                  "constraint_token_9",
+                  "constraint_token_10",
+                  "constraint_token_11",
+                  "constraint_token_12",
+                  "constraint_token_13",
+                  "constraint_token_14",
+                  "constraint_token_15",
+                  "constraint_token_16",
+                  "constraint_token_17"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "d0dc1392add5fd447e66c904bcd451bfe39b0d6efc568646593205a7bd5329d1"
+  ],
+  "reproduction_status": {
+    "gcc": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "gcc": "TOOL_OR_ORACLE_ISSUE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA",
+    "gcc:INVALID_OR_UNPARSED_EXECUTION"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR25/r1/execution/P1.c",
+    "p1_sha256": "3a12be442e4122da241d8b5fc7db05f5bee3030fe607c13988852119db4374f7",
+    "oracle_sha256": "90abd016ae9728085c4233411108da645197ef508a74fb698d25106686145eee"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

@@ -1,0 +1,126 @@
+{
+  "process": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c:1:1: error: invalid use of 'restrict'\n    1 | typedef int (*s7_56_ff4edc88_38_1_T)(void);typedef s7_56_ff4edc88_38_1_T restrict s7_56_ff4edc88_38_1_A;\n      | ^~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007675318047404289
+  },
+  "parsed": {
+    "schema_version": "diagnostics-v1",
+    "compiler_id": "gcc",
+    "compiler_version": "15.1.0",
+    "coordinate_kind": "display-column",
+    "diagnostics": [
+      {
+        "diagnostic_id": "gcc:1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "severity": "error",
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c",
+        "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c",
+        "line": 1,
+        "column": 1,
+        "coordinate_kind": "display-column",
+        "byte_offset": 0,
+        "coordinate_status": "EXACT",
+        "raw_message": "invalid use of 'restrict'",
+        "normalized_message": "invalid use of 'restrict'",
+        "diagnostic_category": "invalid_restrict_type",
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/gcc.repeat3.stderr.txt",
+        "raw_output_line": 1,
+        "parse_status": "LOCATED",
+        "category_rule_version": "stage7a-c11-category-v1",
+        "raw_lines": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c:1:1: error: invalid use of 'restrict'"
+          },
+          {
+            "line": 2,
+            "text": "    1 | typedef int (*s7_56_ff4edc88_38_1_T)(void);typedef s7_56_ff4edc88_38_1_T restrict s7_56_ff4edc88_38_1_A;"
+          },
+          {
+            "line": 3,
+            "text": "      | ^~~~~~~"
+          }
+        ]
+      }
+    ],
+    "preamble": [],
+    "driver_ice": false,
+    "process_status": "nonzero",
+    "returncode": 1,
+    "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/gcc.repeat3.stderr.txt",
+    "rule_version": "gcc15.1-clang22.1-category-v1",
+    "extension_rule_version": "stage7a-c11-category-v1"
+  },
+  "comparison": {
+    "schema_version": "comparison-v1",
+    "status": "REVIEW_REQUIRED",
+    "anomaly_types": [
+      "MISSING_TARGET_DIAGNOSTIC",
+      "TARGET_LOCATION_MISMATCH"
+    ],
+    "matches": [],
+    "edges": [
+      {
+        "diagnostic_id": "gcc:1",
+        "location_targets": [],
+        "compatible_targets": []
+      }
+    ],
+    "relations": [
+      {
+        "diagnostic_id": "gcc:1",
+        "relations": [
+          {
+            "target_id": "MR56:T0",
+            "anchor_roles": [],
+            "expected_roles": [
+              "constraint_token_0",
+              "constraint_token_1",
+              "constraint_token_2",
+              "constraint_token_3"
+            ],
+            "file_relation": "same_source",
+            "line_relation": "same",
+            "byte_delta": -43,
+            "within_target_expression": false
+          }
+        ]
+      }
+    ],
+    "ambiguity": [],
+    "missing_targets": [
+      "MR56:T0"
+    ],
+    "expected_target_count": 1,
+    "observed_error_count": 1,
+    "unknown_categories": 0,
+    "execution_valid": true,
+    "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+  },
+  "diagnostic_fingerprint": [
+    {
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR56/r1/execution/P1.c",
+      "line": 1,
+      "column": 1,
+      "byte_offset": 0,
+      "message": "invalid use of 'restrict'",
+      "category": "invalid_restrict_type",
+      "parse_status": "LOCATED"
+    }
+  ]
+}

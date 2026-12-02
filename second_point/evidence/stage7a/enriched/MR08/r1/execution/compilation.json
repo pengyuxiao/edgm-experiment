@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR08/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR08/r1/execution/P1.c: In function 's7_08_074a51dd_224640_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR08/r1/execution/P1.c:2255:8: error: incompatible types when returning type 's7_08_074a51dd_224640_1_T' {aka 'struct s7_08_074a51dd_224640_1_R'} but 'int' was expected\n 2255 | return s7_08_074a51dd_224640_1_leaf(s7_08_074a51dd_224640_1_p);\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.07785537815652788
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR08/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR08/r1/execution/P1.c:2255:8: error: returning 's7_08_074a51dd_224640_1_T' (aka 'struct s7_08_074a51dd_224640_1_R') from a function with incompatible result type 'int'\n 2255 | return s7_08_074a51dd_224640_1_leaf(s7_08_074a51dd_224640_1_p);\n      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.12006761413067579
+  }
+}

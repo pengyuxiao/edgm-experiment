@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c: In function 's7_07_fdc4e62f_129444_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c:1869:101: error: incompatible type for argument 1 of 's7_07_fdc4e62f_129444_2_leaf'\n 1869 | struct s7_07_fdc4e62f_129444_2_A a={s7_07_fdc4e62f_129444_2_p}; return s7_07_fdc4e62f_129444_2_leaf(a);\n      |                                                                                                     ^\n      |                                                                                                     |\n      |                                                                                                     struct s7_07_fdc4e62f_129444_2_A\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c:1867:221: note: expected 's7_07_fdc4e62f_129444_2_T' {aka 'struct s7_07_fdc4e62f_129444_2_B'} but argument is of type 'struct s7_07_fdc4e62f_129444_2_A'\n 1867 | struct s7_07_fdc4e62f_129444_2_A {int v;}; struct s7_07_fdc4e62f_129444_2_B {int v;}; typedef struct s7_07_fdc4e62f_129444_2_B s7_07_fdc4e62f_129444_2_T; static int s7_07_fdc4e62f_129444_2_leaf(s7_07_fdc4e62f_129444_2_T a){return a.v;}\n      |                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.046265112003311515
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c:1869:101: error: passing 'struct s7_07_fdc4e62f_129444_2_A' to parameter of incompatible type 's7_07_fdc4e62f_129444_2_T' (aka 'struct s7_07_fdc4e62f_129444_2_B')\n 1869 | struct s7_07_fdc4e62f_129444_2_A a={s7_07_fdc4e62f_129444_2_p}; return s7_07_fdc4e62f_129444_2_leaf(a);\n      |                                                                                                     ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR07/r1/execution/P1.c:1867:221: note: passing argument to parameter 'a' here\n 1867 | struct s7_07_fdc4e62f_129444_2_A {int v;}; struct s7_07_fdc4e62f_129444_2_B {int v;}; typedef struct s7_07_fdc4e62f_129444_2_B s7_07_fdc4e62f_129444_2_T; static int s7_07_fdc4e62f_129444_2_leaf(s7_07_fdc4e62f_129444_2_T a){return a.v;}\n      |                                                                                                                                                                                                                             ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06734435702674091
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR17/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR17/r1/execution/P1.c:1:60: error: field 'next' has incomplete type\n    1 | struct s7_17_ff4edc88_38_1_R {struct s7_17_ff4edc88_38_1_R next;int v;};\n      |                                                            ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007072682958096266
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR17/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR17/r1/execution/P1.c:1:60: error: field has incomplete type 'struct s7_17_ff4edc88_38_1_R'\n    1 | struct s7_17_ff4edc88_38_1_R {struct s7_17_ff4edc88_38_1_R next;int v;};\n      |                                                            ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR17/r1/execution/P1.c:1:8: note: definition of 'struct s7_17_ff4edc88_38_1_R' is not complete until the closing '}'\n    1 | struct s7_17_ff4edc88_38_1_R {struct s7_17_ff4edc88_38_1_R next;int v;};\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.010320429923012853
+  }
+}

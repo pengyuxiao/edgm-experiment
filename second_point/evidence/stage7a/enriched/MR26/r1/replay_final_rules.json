@@ -1,0 +1,368 @@
+{
+  "mr_id": "MR26",
+  "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1",
+  "kind": "enriched",
+  "initial_status": "EXECUTED",
+  "source_replay_reused_for_classifier_only": true,
+  "status": "REPLAYED",
+  "oracle_replay": true,
+  "oracle_before_compilation": true,
+  "oracle_sha256": "9544f5330de1a9f30159a92dc6fdb330b1abe9c163f3f9147e51ed850cefc5bb",
+  "action_id": "9d5eff8c36bd8e1d33cc731f9fef488136eebecfb6e1751f63b0be5b1c3bbcec",
+  "source_hashes": {
+    "s": "074a51ddf75cb6cfc13fd7705cca775b8d9d9395ad69be0142ba803a179a7104",
+    "p0": "a4e86b91b8aa9129bf667b9a75727d696148171efd6be7a960285fa9209be1fd",
+    "p1": "2bbd77bfa6765e303a6f467686e504d363d64185c0511a310e52a10ecb72697c"
+  },
+  "source": "/home/pyx/edgm-experiment/data/seeds/diverse/clean_diversify_syntax/seed_0002_1430124932.c",
+  "flow": "generic_assignment_forward",
+  "depth": 1,
+  "source_position": {
+    "position_id": "074a51ddf75cb6cfc13fd7705cca775b8d9d9395ad69be0142ba803a179a7104:c:seed_0002_1430124932.c@224559@F@main@argc:224640",
+    "read": {
+      "file": "/home/pyx/edgm-experiment/data/seeds/diverse/clean_diversify_syntax/seed_0002_1430124932.c",
+      "line": 2257,
+      "column": 9,
+      "offset": 224640,
+      "start_offset": 224640,
+      "end_offset": 224644,
+      "node_identity": "c:seed_0002_1430124932.c@224559@F@main@argc:DECL_REF_EXPR:224640",
+      "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+      "source_text": "argc",
+      "usr": "",
+      "referenced_usr": "c:seed_0002_1430124932.c@224559@F@main@argc",
+      "kind": "DECL_REF_EXPR"
+    },
+    "declaration": {
+      "file": "/home/pyx/edgm-experiment/data/seeds/diverse/clean_diversify_syntax/seed_0002_1430124932.c",
+      "line": 2253,
+      "column": 15,
+      "offset": 224563,
+      "start_offset": 224559,
+      "end_offset": 224567,
+      "node_identity": "c:seed_0002_1430124932.c@224559@F@main@argc:PARM_DECL:224559",
+      "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+      "source_text": "int argc",
+      "usr": "c:seed_0002_1430124932.c@224559@F@main@argc",
+      "referenced_usr": "c:seed_0002_1430124932.c@224559@F@main@argc",
+      "kind": "PARM_DECL"
+    },
+    "function_offset": 224549,
+    "body_start": 224583,
+    "kind": "INT",
+    "parameter": "argc",
+    "function_name": "main",
+    "function_usr": "c:@F@main",
+    "operator": "==",
+    "operation": {
+      "file": "/home/pyx/edgm-experiment/data/seeds/diverse/clean_diversify_syntax/seed_0002_1430124932.c",
+      "line": 2257,
+      "column": 9,
+      "offset": 224640,
+      "start_offset": 224640,
+      "end_offset": 224649,
+      "node_identity": ":BINARY_OPERATOR:224640",
+      "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+      "source_text": "argc == 2",
+      "usr": "",
+      "referenced_usr": "",
+      "kind": "BINARY_OPERATOR"
+    },
+    "unit": [
+      224636,
+      224701
+    ],
+    "nested_supported": true,
+    "ancestor_context": [
+      "BINARY_OPERATOR",
+      "IF_STMT",
+      "COMPOUND_STMT"
+    ]
+  },
+  "target_count": 1,
+  "P0_dual_valid": true,
+  "legal_control_dual_valid": true,
+  "observations": {
+    "gcc": {
+      "schema_version": "diagnostics-v1",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "coordinate_kind": "display-column",
+      "diagnostics": [
+        {
+          "diagnostic_id": "gcc:2",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c",
+          "line": 2255,
+          "column": 77,
+          "coordinate_kind": "display-column",
+          "byte_offset": 224737,
+          "coordinate_status": "EXACT",
+          "raw_message": "assignment of read-only variable 'y'",
+          "normalized_message": "assignment of read-only variable 'y'",
+          "diagnostic_category": "not_modifiable_lvalue",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/gcc.stderr.txt",
+          "raw_output_line": 2,
+          "parse_status": "LOCATED",
+          "category_rule_version": "stage7a-c11-category-v3",
+          "raw_lines": [
+            {
+              "line": 2,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c:2255:77: error: assignment of read-only variable 'y'"
+            },
+            {
+              "line": 3,
+              "text": " 2255 | int x=0;const int y=0;_Generic((s7_26_074a51dd_224640_1_S)0,int:x,default:y)=s7_26_074a51dd_224640_1_p;return x;"
+            },
+            {
+              "line": 4,
+              "text": "      |                                                                             ^"
+            }
+          ]
+        }
+      ],
+      "preamble": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c: In function 's7_26_074a51dd_224640_1_core':"
+        }
+      ],
+      "driver_ice": false,
+      "process_status": "nonzero",
+      "returncode": 1,
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/gcc.stderr.txt",
+      "rule_version": "gcc15.1-clang22.1-category-v1",
+      "extension_rule_version": "stage7a-c11-category-v3"
+    },
+    "clang": {
+      "schema_version": "diagnostics-v1",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "coordinate_kind": "utf8-byte-column",
+      "diagnostics": [
+        {
+          "diagnostic_id": "clang:1",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c",
+          "line": 2255,
+          "column": 77,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 224737,
+          "coordinate_status": "EXACT",
+          "raw_message": "cannot assign to variable 'y' with const-qualified type 'const int'",
+          "normalized_message": "cannot assign to variable 'y' with const-qualified type 'const int'",
+          "diagnostic_category": "not_modifiable_lvalue",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/clang.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "stage7a-c11-category-v3",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c:2255:77: error: cannot assign to variable 'y' with const-qualified type 'const int'"
+            },
+            {
+              "line": 2,
+              "text": " 2255 | int x=0;const int y=0;_Generic((s7_26_074a51dd_224640_1_S)0,int:x,default:y)=s7_26_074a51dd_224640_1_p;return x;"
+            },
+            {
+              "line": 3,
+              "text": "      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^"
+            }
+          ]
+        },
+        {
+          "diagnostic_id": "clang:4",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "note",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c",
+          "line": 2255,
+          "column": 19,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 224679,
+          "coordinate_status": "EXACT",
+          "raw_message": "variable 'y' declared const here",
+          "normalized_message": "variable 'y' declared const here",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/clang.stderr.txt",
+          "raw_output_line": 4,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 4,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/P1.c:2255:19: note: variable 'y' declared const here"
+            },
+            {
+              "line": 5,
+              "text": " 2255 | int x=0;const int y=0;_Generic((s7_26_074a51dd_224640_1_S)0,int:x,default:y)=s7_26_074a51dd_224640_1_p;return x;"
+            },
+            {
+              "line": 6,
+              "text": "      |         ~~~~~~~~~~^~~"
+            },
+            {
+              "line": 7,
+              "text": "1 error generated."
+            }
+          ]
+        }
+      ],
+      "preamble": [],
+      "driver_ice": false,
+      "process_status": "nonzero",
+      "returncode": 1,
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR26/r1/execution/clang.stderr.txt",
+      "rule_version": "gcc15.1-clang22.1-category-v1",
+      "extension_rule_version": "stage7a-c11-category-v3"
+    }
+  },
+  "comparisons": {
+    "gcc": {
+      "schema_version": "comparison-v1",
+      "status": "NORMAL",
+      "anomaly_types": [],
+      "matches": [
+        {
+          "diagnostic_id": "gcc:2",
+          "target_id": "MR26:T0"
+        }
+      ],
+      "edges": [
+        {
+          "diagnostic_id": "gcc:2",
+          "location_targets": [
+            "MR26:T0"
+          ],
+          "compatible_targets": [
+            "MR26:T0"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "diagnostic_id": "gcc:2",
+          "relations": [
+            {
+              "target_id": "MR26:T0",
+              "anchor_roles": [
+                "constraint_token_15"
+              ],
+              "expected_roles": [
+                "constraint_token_0",
+                "constraint_token_1",
+                "constraint_token_2",
+                "constraint_token_3",
+                "constraint_token_4",
+                "constraint_token_5",
+                "constraint_token_6",
+                "constraint_token_7",
+                "constraint_token_8",
+                "constraint_token_9",
+                "constraint_token_10",
+                "constraint_token_11",
+                "constraint_token_12",
+                "constraint_token_13",
+                "constraint_token_14",
+                "constraint_token_15",
+                "constraint_token_16"
+              ],
+              "file_relation": "same_source",
+              "line_relation": "same",
+              "byte_delta": 54,
+              "within_target_expression": true
+            }
+          ]
+        }
+      ],
+      "ambiguity": [],
+      "missing_targets": [],
+      "expected_target_count": 1,
+      "observed_error_count": 1,
+      "unknown_categories": 0,
+      "execution_valid": true,
+      "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+    },
+    "clang": {
+      "schema_version": "comparison-v1",
+      "status": "NORMAL",
+      "anomaly_types": [],
+      "matches": [
+        {
+          "diagnostic_id": "clang:1",
+          "target_id": "MR26:T0"
+        }
+      ],
+      "edges": [
+        {
+          "diagnostic_id": "clang:1",
+          "location_targets": [
+            "MR26:T0"
+          ],
+          "compatible_targets": [
+            "MR26:T0"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "diagnostic_id": "clang:1",
+          "relations": [
+            {
+              "target_id": "MR26:T0",
+              "anchor_roles": [
+                "constraint_token_15"
+              ],
+              "expected_roles": [
+                "constraint_token_0",
+                "constraint_token_1",
+                "constraint_token_2",
+                "constraint_token_3",
+                "constraint_token_4",
+                "constraint_token_5",
+                "constraint_token_6",
+                "constraint_token_7",
+                "constraint_token_8",
+                "constraint_token_9",
+                "constraint_token_10",
+                "constraint_token_11",
+                "constraint_token_12",
+                "constraint_token_13",
+                "constraint_token_14",
+                "constraint_token_15",
+                "constraint_token_16"
+              ],
+              "file_relation": "same_source",
+              "line_relation": "same",
+              "byte_delta": 54,
+              "within_target_expression": true
+            }
+          ]
+        }
+      ],
+      "ambiguity": [],
+      "missing_targets": [],
+      "expected_target_count": 1,
+      "observed_error_count": 1,
+      "unknown_categories": 0,
+      "execution_valid": true,
+      "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+    }
+  },
+  "returncodes": {
+    "gcc": 1,
+    "clang": 1
+  },
+  "target_categories": [
+    "not_modifiable_lvalue"
+  ],
+  "independent_defect_confirmation": false
+}

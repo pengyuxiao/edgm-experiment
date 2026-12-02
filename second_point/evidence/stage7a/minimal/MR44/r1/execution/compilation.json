@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR44/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR44/r1/execution/P1.c: In function 's7_44_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR44/r1/execution/P1.c:3:75: error: storage size of 'a' isn't constant\n    3 | int n=2;typedef int s7_44_ff4edc88_38_1_A[n];static s7_44_ff4edc88_38_1_A a;a[0]=s7_44_ff4edc88_38_1_p;return a[0];\n      |                                                                           ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007555157877504826
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR44/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR44/r1/execution/P1.c:3:75: error: variable length array declaration cannot have 'static' storage duration\n    3 | int n=2;typedef int s7_44_ff4edc88_38_1_A[n];static s7_44_ff4edc88_38_1_A a;a[0]=s7_44_ff4edc88_38_1_p;return a[0];\n      |                                           ~                               ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.00929655903019011
+  }
+}

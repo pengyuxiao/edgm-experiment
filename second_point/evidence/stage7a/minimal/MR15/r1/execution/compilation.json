@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c: In function 's7_15_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c:3:89: error: duplicate case value\n    3 | switch(s7_15_ff4edc88_38_1_p&1){case s7_15_ff4edc88_38_1_K:return s7_15_ff4edc88_38_1_p;case s7_15_ff4edc88_38_1_L:return s7_15_ff4edc88_38_1_p;}return s7_15_ff4edc88_38_1_p;\n      |                                                                                         ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c:3:33: note: previously used here\n    3 | switch(s7_15_ff4edc88_38_1_p&1){case s7_15_ff4edc88_38_1_K:return s7_15_ff4edc88_38_1_p;case s7_15_ff4edc88_38_1_L:return s7_15_ff4edc88_38_1_p;}return s7_15_ff4edc88_38_1_p;\n      |                                 ^~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007558409823104739
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c:3:94: error: duplicate case value: 's7_15_ff4edc88_38_1_K' and 's7_15_ff4edc88_38_1_L' both equal '0'\n    3 | switch(s7_15_ff4edc88_38_1_p&1){case s7_15_ff4edc88_38_1_K:return s7_15_ff4edc88_38_1_p;case s7_15_ff4edc88_38_1_L:return s7_15_ff4edc88_38_1_p;}return s7_15_ff4edc88_38_1_p;\n      |                                                                                              ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR15/r1/execution/P1.c:3:38: note: previous case defined here\n    3 | switch(s7_15_ff4edc88_38_1_p&1){case s7_15_ff4edc88_38_1_K:return s7_15_ff4edc88_38_1_p;case s7_15_ff4edc88_38_1_L:return s7_15_ff4edc88_38_1_p;}return s7_15_ff4edc88_38_1_p;\n      |                                      ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.024701168993487954
+  }
+}

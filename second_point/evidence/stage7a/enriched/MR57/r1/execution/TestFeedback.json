@@ -1,0 +1,484 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "12b7d3062ab4dc440554435ab203273d20d4420113daa0ab44cafda7264f51e9",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "da428497a6630ccc9b12260b5ec72cad4b1d33c63bd28bb80babb1d3d755c024",
+  "mr_id": "MR57",
+  "semantic_context_signature": "4067e4a24f2b04db008b0fc84d4d1f69cfc06f9a32c3989d1ffe439008bb0f1d",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+            "line": 381,
+            "column": 35,
+            "coordinate_kind": "display-column",
+            "byte_offset": 30830,
+            "coordinate_status": "EXACT",
+            "raw_message": "invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}",
+            "normalized_message": "invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:381:35: error: invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}"
+              },
+              {
+                "line": 3,
+                "text": "  381 | return ((s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}).v;"
+              },
+              {
+                "line": 4,
+                "text": "      |                                   ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c: In function 's7_57_fdc4e62f_31882_2_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR57:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR57:T0",
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 26,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR57:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 1,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+            "line": 381,
+            "column": 9,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 30804,
+            "coordinate_status": "EXACT",
+            "raw_message": "variable has incomplete type 's7_57_fdc4e62f_31882_2_T' (aka 'struct s7_57_fdc4e62f_31882_2_R')",
+            "normalized_message": "variable has incomplete type 's7_57_fdc4e62f_31882_2_T' (aka 'struct s7_57_fdc4e62f_31882_2_R')",
+            "diagnostic_category": "incomplete_compound_literal",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:381:9: error: variable has incomplete type 's7_57_fdc4e62f_31882_2_T' (aka 'struct s7_57_fdc4e62f_31882_2_R')"
+              },
+              {
+                "line": 2,
+                "text": "  381 | return ((s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}).v;"
+              },
+              {
+                "line": 3,
+                "text": "      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:4",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+            "line": 379,
+            "column": 8,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 30635,
+            "coordinate_status": "EXACT",
+            "raw_message": "forward declaration of 'struct s7_57_fdc4e62f_31882_2_R'",
+            "normalized_message": "forward declaration of 'struct s7_57_fdc4e62f_31882_2_R'",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/clang.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:379:8: note: forward declaration of 'struct s7_57_fdc4e62f_31882_2_R'"
+              },
+              {
+                "line": 5,
+                "text": "  379 | struct s7_57_fdc4e62f_31882_2_R;typedef struct s7_57_fdc4e62f_31882_2_R s7_57_fdc4e62f_31882_2_T;"
+              },
+              {
+                "line": 6,
+                "text": "      |        ^"
+              },
+              {
+                "line": 7,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR57:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR57:T0"
+            ],
+            "compatible_targets": [
+              "MR57:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR57:T0",
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "fd6e35feebe086f480f04dca7aef10d9e4c88b9b46b32633192b6ae5272e7e13",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "12b7d3062ab4dc440554435ab203273d20d4420113daa0ab44cafda7264f51e9",
+      "mr_id": "MR57",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR57:T0",
+          "category": "incomplete_compound_literal",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+              "line": 381,
+              "column": 9,
+              "offset": 30804,
+              "start_offset": 30804,
+              "end_offset": 30856,
+              "node_identity": "MR57:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+              "line": 381,
+              "column": 10,
+              "offset": 30805,
+              "start_offset": 30804,
+              "end_offset": 30856,
+              "node_identity": "MR57:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+              "line": 381,
+              "column": 34,
+              "offset": 30829,
+              "start_offset": 30804,
+              "end_offset": 30856,
+              "node_identity": "MR57:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+              "line": 381,
+              "column": 35,
+              "offset": 30830,
+              "start_offset": 30804,
+              "end_offset": 30856,
+              "node_identity": "MR57:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+              "line": 381,
+              "column": 36,
+              "offset": 30831,
+              "start_offset": 30804,
+              "end_offset": 30856,
+              "node_identity": "MR57:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}"
+            },
+            {
+              "role": "constraint_token_5",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+              "line": 381,
+              "column": 60,
+              "offset": 30855,
+              "start_offset": 30804,
+              "end_offset": 30856,
+              "node_identity": "MR57:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}"
+            }
+          ],
+          "expression": {
+            "start_offset": 30804,
+            "end_offset": 30856
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "gcc:2",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+          "line": 381,
+          "column": 35,
+          "coordinate_kind": "display-column",
+          "byte_offset": 30830,
+          "coordinate_status": "EXACT",
+          "raw_message": "invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}",
+          "normalized_message": "invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/gcc.stderr.txt",
+          "raw_output_line": 2,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 2,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:381:35: error: invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}"
+            },
+            {
+              "line": 3,
+              "text": "  381 | return ((s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}).v;"
+            },
+            {
+              "line": 4,
+              "text": "      |                                   ^"
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "TOOL_OR_ORACLE_ISSUE",
+      "signature": {
+        "signature": "345ba0e89c9c58f65e82c7a3173d925fe18c97dd88f4673919db57b2b3dbedde",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR57",
+          "constraint_category": "incomplete_compound_literal",
+          "dependency_type": "stage7a_compound_value_forward",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR57",
+            "depth": 2,
+            "flow": "compound_value_forward"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "incomplete_compound_literal"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "unknown",
+              "message": "invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "345ba0e89c9c58f65e82c7a3173d925fe18c97dd88f4673919db57b2b3dbedde"
+  ],
+  "reproduction_status": {
+    "gcc": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "gcc": "TOOL_OR_ORACLE_ISSUE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA",
+    "gcc:INVALID_OR_UNPARSED_EXECUTION"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c",
+    "p1_sha256": "04dd3c63cd91e1bd3af31a6906aec9015a3594a43dd7db5f96948f1c8ae512fc",
+    "oracle_sha256": "74f14e24996768b7892c80bf0135b474b76444405417a10038631d0caf5d2fea"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

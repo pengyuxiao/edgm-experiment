@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c: In function 's7_57_fdc4e62f_31882_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:381:35: error: invalid use of incomplete typedef 's7_57_fdc4e62f_31882_2_T' {aka 'struct s7_57_fdc4e62f_31882_2_R'}\n  381 | return ((s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}).v;\n      |                                   ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04493101220577955
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:381:9: error: variable has incomplete type 's7_57_fdc4e62f_31882_2_T' (aka 'struct s7_57_fdc4e62f_31882_2_R')\n  381 | return ((s7_57_fdc4e62f_31882_2_T){s7_57_fdc4e62f_31882_2_p}).v;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR57/r1/execution/P1.c:379:8: note: forward declaration of 'struct s7_57_fdc4e62f_31882_2_R'\n  379 | struct s7_57_fdc4e62f_31882_2_R;typedef struct s7_57_fdc4e62f_31882_2_R s7_57_fdc4e62f_31882_2_T;\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06726791709661484
+  }
+}

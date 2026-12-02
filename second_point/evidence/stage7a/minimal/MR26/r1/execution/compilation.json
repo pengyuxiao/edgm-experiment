@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR26/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR26/r1/execution/P1.c: In function 's7_26_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR26/r1/execution/P1.c:3:73: error: assignment of read-only variable 'y'\n    3 | int x=0;const int y=0;_Generic((s7_26_ff4edc88_38_1_S)0,int:x,default:y)=s7_26_ff4edc88_38_1_p;return x;\n      |                                                                         ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.006942379055544734
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR26/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR26/r1/execution/P1.c:3:73: error: cannot assign to variable 'y' with const-qualified type 'const int'\n    3 | int x=0;const int y=0;_Generic((s7_26_ff4edc88_38_1_S)0,int:x,default:y)=s7_26_ff4edc88_38_1_p;return x;\n      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR26/r1/execution/P1.c:3:19: note: variable 'y' declared const here\n    3 | int x=0;const int y=0;_Generic((s7_26_ff4edc88_38_1_S)0,int:x,default:y)=s7_26_ff4edc88_38_1_p;return x;\n      |         ~~~~~~~~~~^~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.015156876994296908
+  }
+}

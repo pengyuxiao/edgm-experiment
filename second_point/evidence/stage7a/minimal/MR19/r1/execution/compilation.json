@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:127: error: conflicting types for 's7_19_ff4edc88_38_1_a'; have 'int[1]'\n    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];\n      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:78: note: previous declaration of 's7_19_ff4edc88_38_1_a' with type 'int[2]'\n    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];\n      |                                                                              ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007758297957479954
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:127: error: redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'\n    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];\n      |                                                                                                                               ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:78: note: previous declaration is here\n    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];\n      |                                                                              ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.017146816942840815
+  }
+}

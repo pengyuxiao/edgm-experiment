@@ -1,0 +1,384 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "0eef7c62c886713cefc77bb138ef6614a87df8778a09da71d1957f94d9eb36b2",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "584f99ff0834dfbedde56787135467cbf6a99a561d798279040177ee53bc2bf3",
+  "mr_id": "MR41",
+  "semantic_context_signature": "c6c92ac28c794dc0aef7bc8bef7cf0b44b908e98571f1fcffbf7edc44faeefc0",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+            "line": 381,
+            "column": 1,
+            "coordinate_kind": "display-column",
+            "byte_offset": 30699,
+            "coordinate_status": "EXACT",
+            "raw_message": "address of register variable 'value' requested",
+            "normalized_message": "address of register variable 'value' requested",
+            "diagnostic_category": "address_of_register",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c:381:1: error: address of register variable 'value' requested"
+              },
+              {
+                "line": 3,
+                "text": "  381 | register int value=s7_41_fdc4e62f_31882_2_p;int *q=&value;return *q;"
+              },
+              {
+                "line": 4,
+                "text": "      | ^~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c: In function 's7_41_fdc4e62f_31882_2_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR41:T0",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": -51,
+                "within_target_expression": false
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR41:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+            "line": 381,
+            "column": 52,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 30750,
+            "coordinate_status": "EXACT",
+            "raw_message": "address of register variable requested",
+            "normalized_message": "address of register variable requested",
+            "diagnostic_category": "address_of_register",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c:381:52: error: address of register variable requested"
+              },
+              {
+                "line": 2,
+                "text": "  381 | register int value=s7_41_fdc4e62f_31882_2_p;int *q=&value;return *q;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                    ^~~~~~"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR41:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR41:T0"
+            ],
+            "compatible_targets": [
+              "MR41:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR41:T0",
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "ce1d0e9b50563167ad5f72d070a8c03a7d94abe288e1971ef87d53eb547318df",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "0eef7c62c886713cefc77bb138ef6614a87df8778a09da71d1957f94d9eb36b2",
+      "mr_id": "MR41",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR41:T0",
+          "category": "address_of_register",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+              "line": 381,
+              "column": 52,
+              "offset": 30750,
+              "start_offset": 30750,
+              "end_offset": 30756,
+              "node_identity": "MR41:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "&value"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+              "line": 381,
+              "column": 53,
+              "offset": 30751,
+              "start_offset": 30750,
+              "end_offset": 30756,
+              "node_identity": "MR41:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "&value"
+            }
+          ],
+          "expression": {
+            "start_offset": 30750,
+            "end_offset": 30756
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "gcc:2",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+          "line": 381,
+          "column": 1,
+          "coordinate_kind": "display-column",
+          "byte_offset": 30699,
+          "coordinate_status": "EXACT",
+          "raw_message": "address of register variable 'value' requested",
+          "normalized_message": "address of register variable 'value' requested",
+          "diagnostic_category": "address_of_register",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/gcc.stderr.txt",
+          "raw_output_line": 2,
+          "parse_status": "LOCATED",
+          "category_rule_version": "stage7a-c11-category-v1",
+          "raw_lines": [
+            {
+              "line": 2,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c:381:1: error: address of register variable 'value' requested"
+            },
+            {
+              "line": 3,
+              "text": "  381 | register int value=s7_41_fdc4e62f_31882_2_p;int *q=&value;return *q;"
+            },
+            {
+              "line": 4,
+              "text": "      | ^~~~~~~~"
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_LOCATION_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "REPRODUCIBLE_CANDIDATE",
+      "signature": {
+        "signature": "09b4fab23f242de1e3d8865acb19214fb5e639d69d6382cff3a61da119051592",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR41",
+          "constraint_category": "address_of_register",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR41",
+            "depth": 2,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_LOCATION_MISMATCH"
+          ],
+          "expected_categories": [
+            "address_of_register"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "address_of_register",
+              "message": "address of register variable 'value' requested",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": -51,
+                "within_target_expression": false
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "09b4fab23f242de1e3d8865acb19214fb5e639d69d6382cff3a61da119051592"
+  ],
+  "reproduction_status": {
+    "gcc": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "gcc": "REPRODUCIBLE_CANDIDATE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR41/r1/execution/P1.c",
+    "p1_sha256": "ee88793540fc6e741026c138eeff771749a0ff299f2c381b1ceb8f2fa5e58c63",
+    "oracle_sha256": "d898f555900bf60cea445d63fcc23d03bec72d33eb890317fb20d5897786af38"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

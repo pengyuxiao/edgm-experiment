@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR49/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR49/r1/execution/P1.c:379:77: error: declaration of 's7_49_fdc4e62f_31882_2_A' as array of functions\n  379 | typedef int s7_49_fdc4e62f_31882_2_T(void);typedef s7_49_fdc4e62f_31882_2_T s7_49_fdc4e62f_31882_2_A[1];\n      |                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04384099203161895
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR49/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR49/r1/execution/P1.c:379:101: error: 's7_49_fdc4e62f_31882_2_A' declared as array of functions of type 's7_49_fdc4e62f_31882_2_T' (aka 'int (void)')\n  379 | typedef int s7_49_fdc4e62f_31882_2_T(void);typedef s7_49_fdc4e62f_31882_2_T s7_49_fdc4e62f_31882_2_A[1];\n      |                                                                                                     ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06963570904918015
+  }
+}

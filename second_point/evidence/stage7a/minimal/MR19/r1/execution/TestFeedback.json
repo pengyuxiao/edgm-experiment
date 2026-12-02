@@ -1,0 +1,536 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "f12d93584111a1b4013fa9a12077eb6910ec3e2b4f37dea8442f54f4bd01b384",
+  "seed_id": "minimal_seed",
+  "p0_id": "2c815486208df20be2c746eaebfb99cd8d85f0446a53813b37fc3fcffd8e68de",
+  "mr_id": "MR19",
+  "semantic_context_signature": "af2bd17bec10dcf66b34290507b353c1f21f3f8e49f7b15f0d259d67649e97c0",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "line": 1,
+            "column": 127,
+            "coordinate_kind": "display-column",
+            "byte_offset": 126,
+            "coordinate_status": "EXACT",
+            "raw_message": "conflicting types for 's7_19_ff4edc88_38_1_a'; have 'int[1]'",
+            "normalized_message": "conflicting types for 's7_19_ff4edc88_38_1_a'; have 'int[1]'",
+            "diagnostic_category": "conflicting_array_declarations",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:127: error: conflicting types for 's7_19_ff4edc88_38_1_a'; have 'int[1]'"
+              },
+              {
+                "line": 2,
+                "text": "    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "gcc:4",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "line": 1,
+            "column": 78,
+            "coordinate_kind": "display-column",
+            "byte_offset": 77,
+            "coordinate_status": "EXACT",
+            "raw_message": "previous declaration of 's7_19_ff4edc88_38_1_a' with type 'int[2]'",
+            "normalized_message": "previous declaration of 's7_19_ff4edc88_38_1_a' with type 'int[2]'",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:78: note: previous declaration of 's7_19_ff4edc88_38_1_a' with type 'int[2]'"
+              },
+              {
+                "line": 5,
+                "text": "    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];"
+              },
+              {
+                "line": 6,
+                "text": "      |                                                                              ^~~~~~~~~~~~~~~~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:1",
+            "target_id": "MR19:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR19:T0"
+            ],
+            "compatible_targets": [
+              "MR19:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR19:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 4,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "line": 1,
+            "column": 127,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 126,
+            "coordinate_status": "EXACT",
+            "raw_message": "redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'",
+            "normalized_message": "redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:127: error: redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'"
+              },
+              {
+                "line": 2,
+                "text": "    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                                                                                               ^"
+              }
+            ]
+          },
+          {
+            "diagnostic_id": "clang:4",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "note",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+            "line": 1,
+            "column": 78,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 77,
+            "coordinate_status": "EXACT",
+            "raw_message": "previous declaration is here",
+            "normalized_message": "previous declaration is here",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/clang.stderr.txt",
+            "raw_output_line": 4,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 4,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:78: note: previous declaration is here"
+              },
+              {
+                "line": 5,
+                "text": "    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];"
+              },
+              {
+                "line": 6,
+                "text": "      |                                                                              ^"
+              },
+              {
+                "line": 7,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR19:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR19:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 4,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR19:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 1,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "3f452a6f83725ff9951d5d8830cca8dc6892e33e678de275e925e1ee3a3c92e6",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "action_id": "f12d93584111a1b4013fa9a12077eb6910ec3e2b4f37dea8442f54f4bd01b384",
+      "mr_id": "MR19",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR19:T0",
+          "category": "conflicting_array_declarations",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+              "line": 1,
+              "column": 123,
+              "offset": 122,
+              "start_offset": 122,
+              "end_offset": 150,
+              "node_identity": "MR19:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "int s7_19_ff4edc88_38_1_a[1]"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+              "line": 1,
+              "column": 127,
+              "offset": 126,
+              "start_offset": 122,
+              "end_offset": 150,
+              "node_identity": "MR19:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "int s7_19_ff4edc88_38_1_a[1]"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+              "line": 1,
+              "column": 148,
+              "offset": 147,
+              "start_offset": 122,
+              "end_offset": 150,
+              "node_identity": "MR19:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "int s7_19_ff4edc88_38_1_a[1]"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+              "line": 1,
+              "column": 149,
+              "offset": 148,
+              "start_offset": 122,
+              "end_offset": 150,
+              "node_identity": "MR19:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "int s7_19_ff4edc88_38_1_a[1]"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+              "line": 1,
+              "column": 150,
+              "offset": 149,
+              "start_offset": 122,
+              "end_offset": 150,
+              "node_identity": "MR19:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "int s7_19_ff4edc88_38_1_a[1]"
+            }
+          ],
+          "expression": {
+            "start_offset": 122,
+            "end_offset": 150
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "clang:1",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+          "line": 1,
+          "column": 127,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 126,
+          "coordinate_status": "EXACT",
+          "raw_message": "redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'",
+          "normalized_message": "redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/clang.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:127: error: redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'"
+            },
+            {
+              "line": 2,
+              "text": "    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];"
+            },
+            {
+              "line": 3,
+              "text": "      |                                                                                                                               ^"
+            }
+          ]
+        },
+        {
+          "diagnostic_id": "clang:4",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "note",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+          "line": 1,
+          "column": 78,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 77,
+          "coordinate_status": "EXACT",
+          "raw_message": "previous declaration is here",
+          "normalized_message": "previous declaration is here",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/clang.stderr.txt",
+          "raw_output_line": 4,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 4,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c:1:78: note: previous declaration is here"
+            },
+            {
+              "line": 5,
+              "text": "    1 | enum {s7_19_ff4edc88_38_1_N=2};extern int s7_19_ff4edc88_38_1_a[];extern int s7_19_ff4edc88_38_1_a[s7_19_ff4edc88_38_1_N];int s7_19_ff4edc88_38_1_a[1];"
+            },
+            {
+              "line": 6,
+              "text": "      |                                                                              ^"
+            },
+            {
+              "line": 7,
+              "text": "1 error generated."
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "TOOL_OR_ORACLE_ISSUE",
+      "signature": {
+        "signature": "2d47f91072947063be55beec17d5bd30d1c5bf2b2ac1a0b9a471f511f413b451",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "clang",
+          "compiler_version": "22.1.0",
+          "mr_id": "MR19",
+          "constraint_category": "conflicting_array_declarations",
+          "dependency_type": "stage7a_private_zero_dependency",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR19",
+            "depth": 1,
+            "flow": "private_zero_dependency"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "conflicting_array_declarations"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "unknown",
+              "message": "redefinition of 's7_19_ff4edc88_38_1_a' with a different type: 'int[1]' vs 'int[2]'",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "2d47f91072947063be55beec17d5bd30d1c5bf2b2ac1a0b9a471f511f413b451"
+  ],
+  "reproduction_status": {
+    "clang": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "clang": "TOOL_OR_ORACLE_ISSUE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA",
+    "clang:INVALID_OR_UNPARSED_EXECUTION"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR19/r1/execution/P1.c",
+    "p1_sha256": "b4320af8b52a162ce54a162c1ded45f8181ccf2a11ff97df2ba0b6e79cafecee",
+    "oracle_sha256": "fe7be923dbddbbe539318876b9f5d1e688afa7949277df171e722778c6ead757"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

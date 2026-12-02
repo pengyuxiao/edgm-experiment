@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR05/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR05/r1/execution/P1.c: In function 's7_05_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR05/r1/execution/P1.c:3:76: error: subscripted value is neither array nor pointer nor vector\n    3 | s7_05_ff4edc88_38_1_B a={0}; return s7_05_ff4edc88_38_1_p+(int)(sizeof(a[0][0])-sizeof(int));\n      |                                                                            ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.024165184004232287
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR05/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR05/r1/execution/P1.c:3:76: error: subscripted value is not an array, pointer, or vector\n    3 | s7_05_ff4edc88_38_1_B a={0}; return s7_05_ff4edc88_38_1_p+(int)(sizeof(a[0][0])-sizeof(int));\n      |                                                                        ~~~~^~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.009018501965329051
+  }
+}

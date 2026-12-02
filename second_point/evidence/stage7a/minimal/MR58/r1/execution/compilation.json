@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR58/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR58/r1/execution/P1.c:1:59: error: non-thread-local declaration of 's7_58_ff4edc88_38_1_x' follows thread-local declaration\n    1 | static _Thread_local int s7_58_ff4edc88_38_1_x;static int s7_58_ff4edc88_38_1_x;\n      |                                                           ^~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR58/r1/execution/P1.c:1:26: note: previous declaration of 's7_58_ff4edc88_38_1_x' with type 'int'\n    1 | static _Thread_local int s7_58_ff4edc88_38_1_x;static int s7_58_ff4edc88_38_1_x;\n      |                          ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007644939934834838
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR58/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR58/r1/execution/P1.c:1:59: error: non-thread-local declaration of 's7_58_ff4edc88_38_1_x' follows thread-local declaration\n    1 | static _Thread_local int s7_58_ff4edc88_38_1_x;static int s7_58_ff4edc88_38_1_x;\n      |                                                           ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR58/r1/execution/P1.c:1:26: note: previous definition is here\n    1 | static _Thread_local int s7_58_ff4edc88_38_1_x;static int s7_58_ff4edc88_38_1_x;\n      |                          ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.017804590985178947
+  }
+}

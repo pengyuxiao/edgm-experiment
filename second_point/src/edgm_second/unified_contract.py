@@ -37,6 +37,11 @@ class MRRegistry:
     """Frozen three-entry registry: no MR or historical Oracle rewriting."""
     ids=(BITFIELD,TYPEDEF,CONST)
 
+    def __init__(self,include_stage7a=False):
+        if include_stage7a:
+            from .stage7_mr import IDS
+            self.ids=type(self).ids+IDS
+
     def bind_provenance(self,action,enrichment):
         expected=(action.mr_id,action.p0_sha256,action.position_id,action.semantic_context_signature,action.enrichment_family)
         actual=(enrichment['mr_id'],enrichment['p0_sha256'],enrichment['position']['position_id'],enrichment['semantic_context_signature'],enrichment['enrichment_family'])
@@ -49,16 +54,26 @@ class MRRegistry:
         if action.mr_id not in self.ids:raise ValueError('UNREGISTERED_MR')
         self.bind_provenance(action,enrichment)
         if digest(Path(action.p0_file).read_bytes())!=action.p0_sha256:raise ValueError('ACTION_P0_HASH')
+        if action.mr_id.startswith('MR') and action.mr_id[2:].isdigit():
+            from .stage7_mr import build as stage7_build
+            return stage7_build(action.p0_file,p1_path,runtime,admission,enrichment)
         if action.mr_id==CONST:return build(action.p0_file,p1_path,runtime,admission,enrichment)
         return build_oracle(action.p0_file,p1_path,enrichment,runtime,profile,admission)
 
     def replay(self,w):
         if w['mr_id'] not in self.ids:raise ValueError('UNREGISTERED_MR')
         args=[Path(w[k]).read_bytes() for k in ('s_file','p0_file','p1_file')]
+        if w.get('schema_version')=='stage7a-constraint-witness-v1':
+            from .stage7_mr import replay
+            return replay(w,*args)
         return verify(w,*args) if w['mr_id']==CONST else verify_active_oracle(w,*args)
 
     def view(self,w):
         """Only call after replay. Targets have independent identity, not caret ID."""
+        if w.get('schema_version')=='stage7a-constraint-witness-v1':
+            if w['mr_id'] not in self.ids:raise ValueError('UNREGISTERED_MR')
+            from .stage7_mr import make_view
+            return make_view(w,Path(w['p1_file']).read_bytes())
         f=w if w['mr_id']==CONST else w['formal_witness'];targets=[]
         if w['mr_id']==TYPEDEF:
             a=f['source_anchors']['argument']['p1'];uses=[dict(argument=dict(p1=a))];roles=('argument',)

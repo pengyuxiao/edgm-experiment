@@ -1,0 +1,445 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "dab7077bcea7045968336e40705acaf3ffb4ef0f51b5f01563c2b2a089bc9829",
+  "seed_id": "seed_0002_1430124932",
+  "p0_id": "121e2d6ce51a290adbb6409edef59ee54f74fe822cbc95005f558d31fd590e30",
+  "mr_id": "MR54",
+  "semantic_context_signature": "90f41b94c3a41dc2c41f8e1666a158bbf5e6c33ad1d3842844a29307054f434e",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:1",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+            "line": 2253,
+            "column": 53,
+            "coordinate_kind": "display-column",
+            "byte_offset": 224601,
+            "coordinate_status": "EXACT",
+            "raw_message": "'_Atomic'-qualified function type",
+            "normalized_message": "'_Atomic'-qualified function type",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c:2253:53: error: '_Atomic'-qualified function type"
+              },
+              {
+                "line": 2,
+                "text": " 2253 | typedef int s7_54_074a51dd_224640_1_T(void);typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                     ^~~~~~~"
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:1",
+            "location_targets": [
+              "MR54:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:1",
+            "relations": [
+              {
+                "target_id": "MR54:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 8,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR54:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 1,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+            "line": 2253,
+            "column": 53,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 224601,
+            "coordinate_status": "EXACT",
+            "raw_message": "_Atomic cannot be applied to function type 's7_54_074a51dd_224640_1_T' (aka 'int (void)') ",
+            "normalized_message": "_Atomic cannot be applied to function type 's7_54_074a51dd_224640_1_T' (aka 'int (void)')",
+            "diagnostic_category": "invalid_atomic_type",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c:2253:53: error: _Atomic cannot be applied to function type 's7_54_074a51dd_224640_1_T' (aka 'int (void)') "
+              },
+              {
+                "line": 2,
+                "text": " 2253 | typedef int s7_54_074a51dd_224640_1_T(void);typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A;"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                     ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "clang:1",
+            "target_id": "MR54:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR54:T0"
+            ],
+            "compatible_targets": [
+              "MR54:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR54:T0",
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 8,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "ae25ed5f09b6b1e9cc40885c5cffe7030ab64e6ac07ad4bc5403c8dea4cdae88",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "action_id": "dab7077bcea7045968336e40705acaf3ffb4ef0f51b5f01563c2b2a089bc9829",
+      "mr_id": "MR54",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR54:T0",
+          "category": "invalid_atomic_type",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+              "line": 2253,
+              "column": 45,
+              "offset": 224593,
+              "start_offset": 224593,
+              "end_offset": 224661,
+              "node_identity": "MR54:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+              "line": 2253,
+              "column": 53,
+              "offset": 224601,
+              "start_offset": 224593,
+              "end_offset": 224661,
+              "node_identity": "MR54:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+              "line": 2253,
+              "column": 60,
+              "offset": 224608,
+              "start_offset": 224593,
+              "end_offset": 224661,
+              "node_identity": "MR54:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+              "line": 2253,
+              "column": 61,
+              "offset": 224609,
+              "start_offset": 224593,
+              "end_offset": 224661,
+              "node_identity": "MR54:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+              "line": 2253,
+              "column": 86,
+              "offset": 224634,
+              "start_offset": 224593,
+              "end_offset": 224661,
+              "node_identity": "MR54:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A"
+            },
+            {
+              "role": "constraint_token_5",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+              "line": 2253,
+              "column": 88,
+              "offset": 224636,
+              "start_offset": 224593,
+              "end_offset": 224661,
+              "node_identity": "MR54:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A"
+            }
+          ],
+          "expression": {
+            "start_offset": 224593,
+            "end_offset": 224661
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "gcc:1",
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+          "line": 2253,
+          "column": 53,
+          "coordinate_kind": "display-column",
+          "byte_offset": 224601,
+          "coordinate_status": "EXACT",
+          "raw_message": "'_Atomic'-qualified function type",
+          "normalized_message": "'_Atomic'-qualified function type",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/gcc.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c:2253:53: error: '_Atomic'-qualified function type"
+            },
+            {
+              "line": 2,
+              "text": " 2253 | typedef int s7_54_074a51dd_224640_1_T(void);typedef _Atomic(s7_54_074a51dd_224640_1_T) s7_54_074a51dd_224640_1_A;"
+            },
+            {
+              "line": 3,
+              "text": "      |                                                     ^~~~~~~"
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "TOOL_OR_ORACLE_ISSUE",
+      "signature": {
+        "signature": "95666dbccaa31aaba635f781a3080711fd45a4c3da517ab4e4ec93f2045bff36",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "gcc",
+          "compiler_version": "15.1.0",
+          "mr_id": "MR54",
+          "constraint_category": "invalid_atomic_type",
+          "dependency_type": "stage7a_type_bound_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR54",
+            "depth": 1,
+            "flow": "type_bound_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "invalid_atomic_type"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "unknown",
+              "message": "'_Atomic'-qualified function type",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_1"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "95666dbccaa31aaba635f781a3080711fd45a4c3da517ab4e4ec93f2045bff36"
+  ],
+  "reproduction_status": {
+    "gcc": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "gcc": "TOOL_OR_ORACLE_ISSUE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA",
+    "gcc:INVALID_OR_UNPARSED_EXECUTION"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR54/r1/execution/P1.c",
+    "p1_sha256": "0e87068a7d837c75520185a05c6253085061fb8ba952f4231fa7ba728bdc3aaa",
+    "oracle_sha256": "8ddfe54a1baff4e4462f68bd4f7a6686e3bddbccddca3c9cdcccc82a4335c3fa"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

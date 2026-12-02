@@ -1,0 +1,448 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "c567a3a6b6da0eae90f1f938a0c93c72d2c0fb68cf8370b75a305b22b4ef304a",
+  "seed_id": "minimal_seed",
+  "p0_id": "76f850e505d9af9f5f80f43e3dd4050e4564d27a05a0a730f2d2a15c09b5b78a",
+  "mr_id": "MR45",
+  "semantic_context_signature": "8fc9ee02222979c831105f8f1d4b7c517f0336afacc994154642ab95c129d5de",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+            "line": 3,
+            "column": 70,
+            "coordinate_kind": "display-column",
+            "byte_offset": 134,
+            "coordinate_status": "EXACT",
+            "raw_message": "variable-sized object may not be initialized except with an empty initializer",
+            "normalized_message": "variable-sized object may not be initialized except with an empty initializer",
+            "diagnostic_category": "vla_initialization",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c:3:70: error: variable-sized object may not be initialized except with an empty initializer"
+              },
+              {
+                "line": 3,
+                "text": "    3 | int n=2;typedef int s7_45_ff4edc88_38_1_A[n];s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p};return a[0];"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                                      ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c: In function 's7_45_ff4edc88_38_1_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR45:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR45:T0"
+            ],
+            "compatible_targets": [
+              "MR45:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR45:T0",
+                "anchor_roles": [
+                  "constraint_token_3"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 24,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+            "line": 3,
+            "column": 43,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 107,
+            "coordinate_status": "EXACT",
+            "raw_message": "variable-sized object may not be initialized",
+            "normalized_message": "variable-sized object may not be initialized",
+            "diagnostic_category": "vla_initialization",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c:3:43: error: variable-sized object may not be initialized"
+              },
+              {
+                "line": 2,
+                "text": "    3 | int n=2;typedef int s7_45_ff4edc88_38_1_A[n];s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p};return a[0];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                           ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR45:T0",
+                "anchor_roles": [],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": -3,
+                "within_target_expression": false
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR45:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "05378fe8534660561faf1497df9add0307b8ce359bc913e7a1592573468c0472",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "action_id": "c567a3a6b6da0eae90f1f938a0c93c72d2c0fb68cf8370b75a305b22b4ef304a",
+      "mr_id": "MR45",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR45:T0",
+          "category": "vla_initialization",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+              "line": 3,
+              "column": 46,
+              "offset": 110,
+              "start_offset": 110,
+              "end_offset": 157,
+              "node_identity": "MR45:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p}"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+              "line": 3,
+              "column": 68,
+              "offset": 132,
+              "start_offset": 110,
+              "end_offset": 157,
+              "node_identity": "MR45:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p}"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+              "line": 3,
+              "column": 69,
+              "offset": 133,
+              "start_offset": 110,
+              "end_offset": 157,
+              "node_identity": "MR45:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p}"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+              "line": 3,
+              "column": 70,
+              "offset": 134,
+              "start_offset": 110,
+              "end_offset": 157,
+              "node_identity": "MR45:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p}"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+              "line": 3,
+              "column": 71,
+              "offset": 135,
+              "start_offset": 110,
+              "end_offset": 157,
+              "node_identity": "MR45:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p}"
+            },
+            {
+              "role": "constraint_token_5",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+              "line": 3,
+              "column": 92,
+              "offset": 156,
+              "start_offset": 110,
+              "end_offset": 157,
+              "node_identity": "MR45:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p}"
+            }
+          ],
+          "expression": {
+            "start_offset": 110,
+            "end_offset": 157
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "clang:1",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+          "line": 3,
+          "column": 43,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 107,
+          "coordinate_status": "EXACT",
+          "raw_message": "variable-sized object may not be initialized",
+          "normalized_message": "variable-sized object may not be initialized",
+          "diagnostic_category": "vla_initialization",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/clang.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "stage7a-c11-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c:3:43: error: variable-sized object may not be initialized"
+            },
+            {
+              "line": 2,
+              "text": "    3 | int n=2;typedef int s7_45_ff4edc88_38_1_A[n];s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p};return a[0];"
+            },
+            {
+              "line": 3,
+              "text": "      |                                           ^"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_LOCATION_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "REPRODUCIBLE_CANDIDATE",
+      "signature": {
+        "signature": "cb5cc071bf98854583979f7f0fc390724ec3f7f989fdd450bf83914a9134756e",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "clang",
+          "compiler_version": "22.1.0",
+          "mr_id": "MR45",
+          "constraint_category": "vla_initialization",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR45",
+            "depth": 1,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_LOCATION_MISMATCH"
+          ],
+          "expected_categories": [
+            "vla_initialization"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "vla_initialization",
+              "message": "variable-sized object may not be initialized",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": -3,
+                "within_target_expression": false
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "cb5cc071bf98854583979f7f0fc390724ec3f7f989fdd450bf83914a9134756e"
+  ],
+  "reproduction_status": {
+    "clang": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "clang": "REPRODUCIBLE_CANDIDATE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/execution/P1.c",
+    "p1_sha256": "65b686adafcdf0cd1062320525cce76f17ca1491eb717e80d0f0f468ca93117b",
+    "oracle_sha256": "2bae977eb2601886bc31de7475ddab27ce6f1599872b6c956426f3cac409e87a"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

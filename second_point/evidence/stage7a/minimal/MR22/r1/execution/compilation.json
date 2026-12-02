@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR22/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR22/r1/execution/P1.c: In function 's7_22_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR22/r1/execution/P1.c:3:45: error: '_Generic' selector of type 'long int' is not compatible with any association\n    3 | s7_22_ff4edc88_38_1_T x={0};return _Generic(x,int:s7_22_ff4edc88_38_1_p);\n      |                                             ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.008407006040215492
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR22/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR22/r1/execution/P1.c:3:45: error: controlling expression type 's7_22_ff4edc88_38_1_T' (aka 'long') not compatible with any generic association type\n    3 | s7_22_ff4edc88_38_1_T x={0};return _Generic(x,int:s7_22_ff4edc88_38_1_p);\n      |                                             ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.011262791929766536
+  }
+}

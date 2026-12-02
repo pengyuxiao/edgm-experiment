@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR39/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR39/r1/execution/P1.c: In function 's7_39_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR39/r1/execution/P1.c:3:35: error: '_Alignas' specifiers cannot reduce alignment of 'tag'\n    3 | _Alignas(1) s7_39_ff4edc88_38_1_T tag=0;struct{s7_39_ff4edc88_38_1_T tag;int value;}a={tag,s7_39_ff4edc88_38_1_p};return a.value;\n      |                                   ^~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007327015046030283
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR39/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR39/r1/execution/P1.c:3:1: error: requested alignment is less than minimum alignment of 16 for type 's7_39_ff4edc88_38_1_T' (aka 'long double')\n    3 | _Alignas(1) s7_39_ff4edc88_38_1_T tag=0;struct{s7_39_ff4edc88_38_1_T tag;int value;}a={tag,s7_39_ff4edc88_38_1_p};return a.value;\n      | ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.009991600876674056
+  }
+}

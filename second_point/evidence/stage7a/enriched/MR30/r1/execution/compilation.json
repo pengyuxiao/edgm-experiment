@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR30/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR30/r1/execution/P1.c:2253:114: error: static assertion failed: \"alignment\"\n 2253 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_074a51dd_224640_1_T;_Static_assert(_Alignof(s7_30_074a51dd_224640_1_T)==_Alignof(char),\"alignment\");\n      |                                                                                                                  ^~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.07022442016750574
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR30/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR30/r1/execution/P1.c:2253:129: error: static assertion failed due to requirement '_Alignof(long double) == _Alignof(char)': alignment\n 2253 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_074a51dd_224640_1_T;_Static_assert(_Alignof(s7_30_074a51dd_224640_1_T)==_Alignof(char),\"alignment\");\n      |                                                                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR30/r1/execution/P1.c:2253:164: note: expression evaluates to '16 == 1'\n 2253 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_074a51dd_224640_1_T;_Static_assert(_Alignof(s7_30_074a51dd_224640_1_T)==_Alignof(char),\"alignment\");\n      |                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.11634598299860954
+  }
+}

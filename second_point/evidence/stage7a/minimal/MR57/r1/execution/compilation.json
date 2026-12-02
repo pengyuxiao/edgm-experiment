@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR57/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR57/r1/execution/P1.c: In function 's7_57_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR57/r1/execution/P1.c:3:32: error: invalid use of incomplete typedef 's7_57_ff4edc88_38_1_T' {aka 'struct s7_57_ff4edc88_38_1_R'}\n    3 | return ((s7_57_ff4edc88_38_1_T){s7_57_ff4edc88_38_1_p}).v;\n      |                                ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.008226281963288784
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR57/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR57/r1/execution/P1.c:3:9: error: variable has incomplete type 's7_57_ff4edc88_38_1_T' (aka 'struct s7_57_ff4edc88_38_1_R')\n    3 | return ((s7_57_ff4edc88_38_1_T){s7_57_ff4edc88_38_1_p}).v;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR57/r1/execution/P1.c:1:8: note: forward declaration of 'struct s7_57_ff4edc88_38_1_R'\n    1 | struct s7_57_ff4edc88_38_1_R;typedef struct s7_57_ff4edc88_38_1_R s7_57_ff4edc88_38_1_T;\n      |        ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.009517448022961617
+  }
+}

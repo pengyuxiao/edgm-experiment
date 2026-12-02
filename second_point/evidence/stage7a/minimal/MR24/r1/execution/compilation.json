@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR24/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR24/r1/execution/P1.c: In function 's7_24_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR24/r1/execution/P1.c:3:113: error: '_Generic' association has variable length type\n    3 | int n=2;typedef int (*s7_24_ff4edc88_38_1_T)[n];return _Generic(s7_24_ff4edc88_38_1_p,int:s7_24_ff4edc88_38_1_p,s7_24_ff4edc88_38_1_T:s7_24_ff4edc88_38_1_p);\n      |                                                                                                                 ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007333432091400027
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR24/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR24/r1/execution/P1.c:3:113: error: type 's7_24_ff4edc88_38_1_T' (aka 'int (*)[n]') in generic association is a variably modified type\n    3 | int n=2;typedef int (*s7_24_ff4edc88_38_1_T)[n];return _Generic(s7_24_ff4edc88_38_1_p,int:s7_24_ff4edc88_38_1_p,s7_24_ff4edc88_38_1_T:s7_24_ff4edc88_38_1_p);\n      |                                                                                                                 ^~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.020741394953802228
+  }
+}

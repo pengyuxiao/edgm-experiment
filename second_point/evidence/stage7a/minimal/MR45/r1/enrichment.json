@@ -1,0 +1,161 @@
+{
+  "schema_version": "stage7a-enrichment-v1",
+  "mr_id": "MR45",
+  "seed_id": "minimal_seed",
+  "s_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal_seed.c",
+  "s_sha256": "ff4edc881ccb49b816e5f8385d7710f1d9f306e92c38cbeadf9cd9c0e7e9c1b9",
+  "p0_sha256": "76f850e505d9af9f5f80f43e3dd4050e4564d27a05a0a730f2d2a15c09b5b78a",
+  "p0_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR45/r1/P0.c",
+  "prefix": "s7_45_ff4edc88_38_1",
+  "depth": 1,
+  "capsule_range": [
+    0,
+    397
+  ],
+  "replacement_p0": [
+    435,
+    466
+  ],
+  "position": {
+    "position_id": "ff4edc881ccb49b816e5f8385d7710f1d9f306e92c38cbeadf9cd9c0e7e9c1b9:c:minimal_seed.c@9@F@main@argc:38",
+    "read": {
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal_seed.c",
+      "line": 1,
+      "column": 39,
+      "offset": 38,
+      "start_offset": 38,
+      "end_offset": 42,
+      "node_identity": "c:minimal_seed.c@9@F@main@argc:DECL_REF_EXPR:38",
+      "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+      "source_text": "argc",
+      "usr": "",
+      "referenced_usr": "c:minimal_seed.c@9@F@main@argc",
+      "kind": "DECL_REF_EXPR"
+    },
+    "declaration": {
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal_seed.c",
+      "line": 1,
+      "column": 14,
+      "offset": 13,
+      "start_offset": 9,
+      "end_offset": 17,
+      "node_identity": "c:minimal_seed.c@9@F@main@argc:PARM_DECL:9",
+      "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+      "source_text": "int argc",
+      "usr": "c:minimal_seed.c@9@F@main@argc",
+      "referenced_usr": "c:minimal_seed.c@9@F@main@argc",
+      "kind": "PARM_DECL"
+    },
+    "function_offset": 0,
+    "body_start": 30,
+    "kind": "INT",
+    "parameter": "argc",
+    "function_name": "main",
+    "function_usr": "c:@F@main",
+    "operator": "return_value",
+    "operation": {
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal_seed.c",
+      "line": 1,
+      "column": 32,
+      "offset": 31,
+      "start_offset": 31,
+      "end_offset": 42,
+      "node_identity": ":RETURN_STMT:31",
+      "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+      "source_text": "return argc",
+      "usr": "",
+      "referenced_usr": "",
+      "kind": "RETURN_STMT"
+    },
+    "unit": [
+      31,
+      43
+    ],
+    "nested_supported": true,
+    "ancestor_context": [
+      "RETURN_STMT",
+      "RETURN_STMT",
+      "COMPOUND_STMT"
+    ]
+  },
+  "enrichment_family": "stage7a_private_value_carrier",
+  "semantic_context_signature": "8fc9ee02222979c831105f8f1d4b7c517f0336afacc994154642ab95c129d5de",
+  "edits": [
+    {
+      "start": 0,
+      "end": 0,
+      "before": "",
+      "after": "\nstatic int s7_45_ff4edc88_38_1_core(int s7_45_ff4edc88_38_1_p){\nint n=2;typedef int s7_45_ff4edc88_38_1_A[2];s7_45_ff4edc88_38_1_A a={s7_45_ff4edc88_38_1_p};return a[0];\n}\ntypedef int s7_45_ff4edc88_38_1_arg0;\nstatic int s7_45_ff4edc88_38_1_level0(s7_45_ff4edc88_38_1_arg0 v){return s7_45_ff4edc88_38_1_core(v);}\nstatic int s7_45_ff4edc88_38_1_route(int v){return s7_45_ff4edc88_38_1_level0(v);}\n"
+    },
+    {
+      "start": 38,
+      "end": 42,
+      "before": "argc",
+      "after": "s7_45_ff4edc88_38_1_route(argc)"
+    }
+  ],
+  "source_map": [
+    {
+      "kind": "identity",
+      "s": [
+        0,
+        0
+      ],
+      "p0": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "generated",
+      "s": [
+        0,
+        0
+      ],
+      "p0": [
+        0,
+        397
+      ]
+    },
+    {
+      "kind": "identity",
+      "s": [
+        0,
+        38
+      ],
+      "p0": [
+        397,
+        435
+      ]
+    },
+    {
+      "kind": "replacement",
+      "s": [
+        38,
+        42
+      ],
+      "p0": [
+        435,
+        466
+      ]
+    },
+    {
+      "kind": "identity",
+      "s": [
+        42,
+        45
+      ],
+      "p0": [
+        466,
+        469
+      ]
+    }
+  ],
+  "value_preservation": {
+    "model": "private_value_carrier",
+    "immutable_int_parameter": true,
+    "evaluation_at_original_read": true,
+    "scope": "one selected read only; defined single-thread executions; no whole-program UB proof",
+    "deeper_semantics_claim": false
+  }
+}

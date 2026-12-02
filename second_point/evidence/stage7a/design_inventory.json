@@ -1,0 +1,546 @@
+{
+  "source_workbook": "/home/pyx/edgm-experiment/second_point/蜕变策略.xlsx",
+  "source_sha256": "0cdf8c12500058a0e9baf3f8ed5b6ecbaf561e9724594467f6d962a4febee62d",
+  "items": [
+    {
+      "number": 1,
+      "mr_id": "MR01",
+      "name": "位域地址属性传播",
+      "transformation": "普通成员变为合法位域，保留远端取地址操作",
+      "expected_diagnostic": "位域不可取地址",
+      "source": "补充12深化",
+      "original_completion": ""
+    },
+    {
+      "number": 2,
+      "mr_id": "MR02",
+      "name": "typedef间接调用冲突",
+      "transformation": "重定向多级typedef，保留函数指针调用",
+      "expected_diagnostic": "实参类型不兼容",
+      "source": "I19深化",
+      "original_completion": ""
+    },
+    {
+      "number": 3,
+      "mr_id": "MR03",
+      "name": "聚合可修改性传播",
+      "transformation": "内部成员增加const，保留外层整体赋值",
+      "expected_diagnostic": "聚合对象不可修改",
+      "source": "补充3深化",
+      "original_completion": ""
+    },
+    {
+      "number": 4,
+      "mr_id": "MR04",
+      "name": "多级指针解引用失效",
+      "transformation": "修改上游指针派生层级，保留远端解引用链",
+      "expected_diagnostic": "非法指针解引用",
+      "source": "补充6深化",
+      "original_completion": ""
+    },
+    {
+      "number": 5,
+      "mr_id": "MR05",
+      "name": "多维数组维度传播",
+      "transformation": "修改数组别名维度，保留多级下标访问",
+      "expected_diagnostic": "非法数组下标操作",
+      "source": "补充5深化",
+      "original_completion": ""
+    },
+    {
+      "number": 6,
+      "mr_id": "MR06",
+      "name": "函数参数数量传播",
+      "transformation": "修改函数类型别名中的形参数量，保留间接调用",
+      "expected_diagnostic": "实参数量不匹配",
+      "source": "P3深化",
+      "original_completion": ""
+    },
+    {
+      "number": 7,
+      "mr_id": "MR07",
+      "name": "函数形参类型传播",
+      "transformation": "修改参数依赖类型，保留原有调用链",
+      "expected_diagnostic": "实参类型不匹配",
+      "source": "I6深化",
+      "original_completion": ""
+    },
+    {
+      "number": 8,
+      "mr_id": "MR08",
+      "name": "函数返回值传播",
+      "transformation": "修改返回类型别名，使远端使用失效",
+      "expected_diagnostic": "返回值类型不兼容",
+      "source": "I7深化",
+      "original_completion": ""
+    },
+    {
+      "number": 9,
+      "mr_id": "MR09",
+      "name": "结构体身份重定向",
+      "transformation": "改变typedef所绑定的记录类型",
+      "expected_diagnostic": "成员不存在",
+      "source": "I8深化",
+      "original_completion": ""
+    },
+    {
+      "number": 10,
+      "mr_id": "MR10",
+      "name": "聚合条件表达式冲突",
+      "transformation": "改变一个分支的规范记录类型",
+      "expected_diagnostic": "条件表达式类型不兼容",
+      "source": "补充7深化",
+      "original_completion": ""
+    },
+    {
+      "number": 11,
+      "mr_id": "MR11",
+      "name": "隐式赋值转换失效",
+      "transformation": "修改右侧表达式所依赖的上游类型",
+      "expected_diagnostic": "赋值类型不兼容",
+      "source": "补充7深化",
+      "original_completion": ""
+    },
+    {
+      "number": 12,
+      "mr_id": "MR12",
+      "name": "算术操作类型传播",
+      "transformation": "修改操作数声明类型，保持原运算不变",
+      "expected_diagnostic": "非法算术操作数",
+      "source": "C5深化",
+      "original_completion": ""
+    },
+    {
+      "number": 13,
+      "mr_id": "MR13",
+      "name": "goto作用域侵入",
+      "transformation": "固定数组类型变为VLA，保留原有goto",
+      "expected_diagnostic": "跳入可变修改类型作用域",
+      "source": "I16深化",
+      "original_completion": ""
+    },
+    {
+      "number": 14,
+      "mr_id": "MR14",
+      "name": "switch作用域侵入",
+      "transformation": "改变case之前的类型声明属性",
+      "expected_diagnostic": "switch非法进入VM作用域",
+      "source": "I20深化",
+      "original_completion": ""
+    },
+    {
+      "number": 15,
+      "mr_id": "MR15",
+      "name": "case整数转换碰撞",
+      "transformation": "修改枚举依赖，使两个case转换后数值相同",
+      "expected_diagnostic": "重复case值",
+      "source": "补充8深化",
+      "original_completion": ""
+    },
+    {
+      "number": 16,
+      "mr_id": "MR16",
+      "name": "不完整类型时序传播",
+      "transformation": "移动完整定义，保留前向声明与远端sizeof",
+      "expected_diagnostic": "不完整类型使用",
+      "source": "P5深化",
+      "original_completion": ""
+    },
+    {
+      "number": 17,
+      "mr_id": "MR17",
+      "name": "递归记录包含冲突",
+      "transformation": "将间接指针包含关系变为按值包含",
+      "expected_diagnostic": "不完整类型成员",
+      "source": "I18深化",
+      "original_completion": ""
+    },
+    {
+      "number": 18,
+      "mr_id": "MR18",
+      "name": "静态初始化常量失效",
+      "transformation": "修改上游常量的声明属性",
+      "expected_diagnostic": "初始化表达式不是常量",
+      "source": "I14深化",
+      "original_completion": ""
+    },
+    {
+      "number": 19,
+      "mr_id": "MR19",
+      "name": "跨声明复合数组冲突",
+      "transformation": "修改一条数组维度依赖链",
+      "expected_diagnostic": "同一对象的声明类型冲突",
+      "source": "C3深化",
+      "original_completion": ""
+    },
+    {
+      "number": 20,
+      "mr_id": "MR20",
+      "name": "指定初始化类型传播",
+      "transformation": "修改数组长度或记录类型，保留designator",
+      "expected_diagnostic": "初始化下标越界或成员无效",
+      "source": "I15深化",
+      "original_completion": ""
+    },
+    {
+      "number": 21,
+      "mr_id": "MR21",
+      "name": "泛型关联类型碰撞",
+      "transformation": "重定向typedef，使不同泛型关联变为兼容类型",
+      "expected_diagnostic": "_Generic重复兼容类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 22,
+      "mr_id": "MR22",
+      "name": "泛型匹配丢失",
+      "transformation": "修改控制表达式的上游类型，保留无default的关联列表",
+      "expected_diagnostic": "泛型选择无匹配类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 23,
+      "mr_id": "MR23",
+      "name": "泛型关联不完整化",
+      "transformation": "延迟关联记录类型的完整定义",
+      "expected_diagnostic": "泛型关联类型不完整",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 24,
+      "mr_id": "MR24",
+      "name": "泛型关联VM化",
+      "transformation": "将关联中的数组指针类型变为可变修改类型",
+      "expected_diagnostic": "泛型关联不能使用VM类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 25,
+      "mr_id": "MR25",
+      "name": "泛型结果可调用性变化",
+      "transformation": "修改控制类型，使选中结果由函数指针变为整数",
+      "expected_diagnostic": "被调用对象不是函数",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 26,
+      "mr_id": "MR26",
+      "name": "泛型结果可修改性变化",
+      "transformation": "改变泛型匹配结果，由普通左值切换为const左值",
+      "expected_diagnostic": "泛型结果不可赋值",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 27,
+      "mr_id": "MR27",
+      "name": "泛型结果的成员属性变化",
+      "transformation": "改变匹配类型，使结果由记录切换为标量",
+      "expected_diagnostic": "非法成员访问",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 28,
+      "mr_id": "MR28",
+      "name": "泛型未选分支语义失效",
+      "transformation": "修改未选关联所依赖的声明类型",
+      "expected_diagnostic": "未选关联中的语义约束违反",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 29,
+      "mr_id": "MR29",
+      "name": "静态断言尺寸传播",
+      "transformation": "修改嵌套数组维度，使原有sizeof断言失效",
+      "expected_diagnostic": "静态断言失败",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 30,
+      "mr_id": "MR30",
+      "name": "静态断言对齐传播",
+      "transformation": "修改类型属性，使原有_Alignof断言失效",
+      "expected_diagnostic": "对齐相关静态断言失败",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 31,
+      "mr_id": "MR31",
+      "name": "静态断言ICE属性丢失",
+      "transformation": "将枚举常量依赖变为普通对象读取",
+      "expected_diagnostic": "静态断言表达式不是整型常量表达式",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 32,
+      "mr_id": "MR32",
+      "name": "case常量表达式失效",
+      "transformation": "将case依赖的常量声明变为运行时变量",
+      "expected_diagnostic": "case表达式不是整型常量表达式",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 33,
+      "mr_id": "MR33",
+      "name": "数组界限负值传播",
+      "transformation": "修改上游枚举运算，使派生数组长度为负",
+      "expected_diagnostic": "数组长度为负",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 34,
+      "mr_id": "MR34",
+      "name": "枚举可表示性破坏",
+      "transformation": "修改常量依赖，使枚举值超出int范围",
+      "expected_diagnostic": "枚举值不可表示",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 35,
+      "mr_id": "MR35",
+      "name": "合法位宽依赖失效",
+      "transformation": "修改成员位宽依赖的常量，使宽度超过基础类型",
+      "expected_diagnostic": "位域宽度超过类型宽度",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 36,
+      "mr_id": "MR36",
+      "name": "位域宽度ICE失效",
+      "transformation": "将位宽依赖的枚举常量变为普通变量",
+      "expected_diagnostic": "位域宽度不是整型常量表达式",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 37,
+      "mr_id": "MR37",
+      "name": "位域尺寸查询失效",
+      "transformation": "普通成员变为合法位域，保留原sizeof表达式",
+      "expected_diagnostic": "sizeof不能应用于位域",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 38,
+      "mr_id": "MR38",
+      "name": "对齐值合法性传播",
+      "transformation": "修改对齐常量，使其成为不受支持的对齐值",
+      "expected_diagnostic": "非法对齐值",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 39,
+      "mr_id": "MR39",
+      "name": "自然对齐约束冲突",
+      "transformation": "修改对象类型，提高其自然对齐要求，保留原_Alignas",
+      "expected_diagnostic": "指定对齐小于自然对齐",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 40,
+      "mr_id": "MR40",
+      "name": "对齐与存储类别冲突",
+      "transformation": "将具有显式对齐要求的局部对象变为register对象",
+      "expected_diagnostic": "register对象不能指定对齐",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 41,
+      "mr_id": "MR41",
+      "name": "寄存器地址属性传播",
+      "transformation": "修改局部对象存储类别为register，保留远端取地址",
+      "expected_diagnostic": "register对象不可取地址",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 42,
+      "mr_id": "MR42",
+      "name": "VM类型链接属性冲突",
+      "transformation": "将具有链接属性的数组指针改为VM派生类型",
+      "expected_diagnostic": "VM类型标识符不能具有链接属性",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 43,
+      "mr_id": "MR43",
+      "name": "VM类型文件作用域冲突",
+      "transformation": "将运行时界限依赖引入文件作用域数组声明",
+      "expected_diagnostic": "文件作用域不能使用VM类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 44,
+      "mr_id": "MR44",
+      "name": "VLA静态存储期冲突",
+      "transformation": "固定数组别名变为VLA，保留static对象声明",
+      "expected_diagnostic": "静态存储期对象不能是VLA",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 45,
+      "mr_id": "MR45",
+      "name": "VLA初始化约束冲突",
+      "transformation": "固定数组类型变为VLA，保留原初始化列表",
+      "expected_diagnostic": "VLA不能初始化",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 46,
+      "mr_id": "MR46",
+      "name": "VLA记录成员传播",
+      "transformation": "改变数组别名的界限属性，保留记录成员声明",
+      "expected_diagnostic": "结构体成员不能具有VM类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 47,
+      "mr_id": "MR47",
+      "name": "VLA复合字面量冲突",
+      "transformation": "改变复合字面量依赖的数组类型，使其成为VLA",
+      "expected_diagnostic": "复合字面量不能使用VLA类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 48,
+      "mr_id": "MR48",
+      "name": "数组元素类型不完整化",
+      "transformation": "改变元素记录类型的完成时序",
+      "expected_diagnostic": "数组元素类型不完整",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 49,
+      "mr_id": "MR49",
+      "name": "数组元素函数化",
+      "transformation": "将数组元素所依赖的typedef变为函数类型",
+      "expected_diagnostic": "数组元素不能是函数",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 50,
+      "mr_id": "MR50",
+      "name": "函数返回数组传播",
+      "transformation": "将函数返回类型别名重定向至数组",
+      "expected_diagnostic": "函数不能返回数组",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 51,
+      "mr_id": "MR51",
+      "name": "函数返回函数传播",
+      "transformation": "将返回类型别名重定向至函数类型",
+      "expected_diagnostic": "函数不能返回函数",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 52,
+      "mr_id": "MR52",
+      "name": "原子类型重复限定",
+      "transformation": "修改typedef基础类型，使其已有_Atomic属性",
+      "expected_diagnostic": "非法重复构造原子类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 53,
+      "mr_id": "MR53",
+      "name": "原子数组类型冲突",
+      "transformation": "将_Atomic类型所依赖的typedef改为数组类型",
+      "expected_diagnostic": "原子类型不能是数组",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 54,
+      "mr_id": "MR54",
+      "name": "原子函数类型冲突",
+      "transformation": "将_Atomic依赖类型改为函数类型",
+      "expected_diagnostic": "原子类型不能是函数",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 55,
+      "mr_id": "MR55",
+      "name": "restrict限定属性失效",
+      "transformation": "将带restrict的指针别名重定向至非指针类型",
+      "expected_diagnostic": "restrict不能限定该类型",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 56,
+      "mr_id": "MR56",
+      "name": "restrict函数指针冲突",
+      "transformation": "将restrict依赖的对象指针变为函数指针",
+      "expected_diagnostic": "restrict限定类型非法",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 57,
+      "mr_id": "MR57",
+      "name": "复合字面量完整性失效",
+      "transformation": "改变复合字面量所依赖记录的完成时序",
+      "expected_diagnostic": "不完整类型复合字面量",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 58,
+      "mr_id": "MR58",
+      "name": "线程存储期跨声明冲突",
+      "transformation": "修改同一对象部分声明的_Thread_local属性",
+      "expected_diagnostic": "线程局部存储声明不一致",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 59,
+      "mr_id": "MR59",
+      "name": "多约束位域属性传播",
+      "transformation": "同一字段变为位域，同时保留取地址和sizeof",
+      "expected_diagnostic": "位域取地址与sizeof双重错误",
+      "source": "",
+      "original_completion": ""
+    },
+    {
+      "number": 60,
+      "mr_id": "MR60",
+      "name": "多机制泛型与常量约束组合",
+      "transformation": "修改泛型选择的类型依赖，使选中结果不再满足静态断言常量要求",
+      "expected_diagnostic": "静态断言常量表达式错误",
+      "source": "",
+      "original_completion": ""
+    }
+  ]
+}

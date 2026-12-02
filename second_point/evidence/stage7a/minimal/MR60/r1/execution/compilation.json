@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c:1:86: error: expression in static assertion is not constant\n    1 | typedef long s7_60_ff4edc88_38_1_S;static int s7_60_ff4edc88_38_1_k=1;_Static_assert(_Generic((s7_60_ff4edc88_38_1_S)0,int:1,default:s7_60_ff4edc88_38_1_k),\"generic constant\");\n      |                                                                                      ^~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.007236086996272206
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR60/r1/execution/P1.c:1:86: error: static assertion expression is not an integral constant expression\n    1 | typedef long s7_60_ff4edc88_38_1_S;static int s7_60_ff4edc88_38_1_k=1;_Static_assert(_Generic((s7_60_ff4edc88_38_1_S)0,int:1,default:s7_60_ff4edc88_38_1_k),\"generic constant\");\n      |                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.01087186811491847
+  }
+}

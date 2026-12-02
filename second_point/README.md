@@ -316,3 +316,18 @@ python3 -m edgm_second.llm_bandit --root second_point/evidence/stage6_reproducti
 独立目录为 `evidence/stage6_categories_v2/`；入口 `PYTHONPATH=second_point/src python3 second_point/scripts/run_stage6_categories_v2.py`，
 仅固定15项及各两份重复，已完成后重运行会复用回执。用 `python3 -m edgm_second.llm_category_review --root second_point/evidence/stage6_categories_v2`
 生成审查材料时也需设置 `PYTHONPATH=second_point/src`。本轮未通过语义可用性验收，不冻结特征、不拟合先验或启动Bandit。
+
+## 阶段7A：60项策略清单
+
+[验收报告](docs/STAGE7A_SEMANTIC_MR_LIBRARY_EXPANSION.md)及[更新策略表](evidence/stage7a/蜕变策略_阶段7A更新.xlsx)：
+旧3项复用；新57项均有受限实现和最终状态，其中49项严格通过、5项位置待复核、3项受固定error-only合同限制。
+`MRRegistry(include_stage7a=True)`显式启用57项，默认旧三MR行为保留。
+识别范围是经证明的封闭片段及合法增强，不能据此宣称任意原生源码已支持。
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=second_point/src python3 -m edgm_second.stage7_audit --reuse-source-replay
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=second_point/src python3 -m unittest discover -s second_point/tests -v
+```
+
+证据位于`evidence/stage7a/`，包含114个最终动作的最小/真实增强验证，以及原始失败尝试。
+源程序或Oracle绑定字节改变会阻止复用源码重放证书；重放不调用LLM或启动Bandit。

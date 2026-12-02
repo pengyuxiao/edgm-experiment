@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR38/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR38/r1/execution/P1.c: In function 's7_38_074a51dd_224640_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR38/r1/execution/P1.c:2255:1: error: requested alignment '24' is not a positive power of 2\n 2255 | _Alignas(s7_38_074a51dd_224640_1_A) int value=s7_38_074a51dd_224640_1_p;return value;\n      | ^~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.07292797206901014
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR38/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR38/r1/execution/P1.c:2255:1: error: requested alignment is not a power of 2\n 2255 | _Alignas(s7_38_074a51dd_224640_1_A) int value=s7_38_074a51dd_224640_1_p;return value;\n      | ^        ~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.11632869718596339
+  }
+}

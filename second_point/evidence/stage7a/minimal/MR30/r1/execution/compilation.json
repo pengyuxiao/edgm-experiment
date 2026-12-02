@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c:1:110: error: static assertion failed: \"alignment\"\n    1 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_ff4edc88_38_1_T;_Static_assert(_Alignof(s7_30_ff4edc88_38_1_T)==_Alignof(char),\"alignment\");\n      |                                                                                                              ^~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.008197952061891556
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c:1:125: error: static assertion failed due to requirement '_Alignof(long double) == _Alignof(char)': alignment\n    1 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_ff4edc88_38_1_T;_Static_assert(_Alignof(s7_30_ff4edc88_38_1_T)==_Alignof(char),\"alignment\");\n      |                                                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR30/r1/execution/P1.c:1:156: note: expression evaluates to '16 == 1'\n    1 | _Static_assert(_Alignof(long double)>_Alignof(char),\"ABI premise\");typedef long double s7_30_ff4edc88_38_1_T;_Static_assert(_Alignof(s7_30_ff4edc88_38_1_T)==_Alignof(char),\"alignment\");\n      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.009417727123945951
+  }
+}

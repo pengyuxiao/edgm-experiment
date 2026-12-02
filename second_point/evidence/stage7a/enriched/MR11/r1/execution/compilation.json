@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c: In function 's7_11_fdc4e62f_129444_2_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c:1869:71: error: incompatible types when assigning to type 'int' from type 's7_11_fdc4e62f_129444_2_T' {aka 'struct s7_11_fdc4e62f_129444_2_R'}\n 1869 | s7_11_fdc4e62f_129444_2_T a={s7_11_fdc4e62f_129444_2_p};int out=0;out=a;return out;\n      |                                                                       ^\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.04419555212371051
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR11/r1/execution/P1.c:1869:70: error: assigning to 'int' from incompatible type 's7_11_fdc4e62f_129444_2_T' (aka 'struct s7_11_fdc4e62f_129444_2_R')\n 1869 | s7_11_fdc4e62f_129444_2_T a={s7_11_fdc4e62f_129444_2_p};int out=0;out=a;return out;\n      |                                                                      ^~\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.06839098897762597
+  }
+}

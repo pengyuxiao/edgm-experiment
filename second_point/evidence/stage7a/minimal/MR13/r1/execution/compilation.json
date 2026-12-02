@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c: In function 's7_13_ff4edc88_38_1_core':\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c:3:9: error: jump into scope of identifier with variably modified type\n    3 | int n=2;goto s7_13_ff4edc88_38_1_label;{typedef int s7_13_ff4edc88_38_1_A[n];s7_13_ff4edc88_38_1_label: return s7_13_ff4edc88_38_1_p+(int)(sizeof(s7_13_ff4edc88_38_1_A)/sizeof(s7_13_ff4edc88_38_1_A)-1);}\n      |         ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c:3:78: note: label 's7_13_ff4edc88_38_1_label' defined here\n    3 | int n=2;goto s7_13_ff4edc88_38_1_label;{typedef int s7_13_ff4edc88_38_1_A[n];s7_13_ff4edc88_38_1_label: return s7_13_ff4edc88_38_1_p+(int)(sizeof(s7_13_ff4edc88_38_1_A)/sizeof(s7_13_ff4edc88_38_1_A)-1);}\n      |                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c:3:53: note: 's7_13_ff4edc88_38_1_A' declared here\n    3 | int n=2;goto s7_13_ff4edc88_38_1_label;{typedef int s7_13_ff4edc88_38_1_A[n];s7_13_ff4edc88_38_1_label: return s7_13_ff4edc88_38_1_p+(int)(sizeof(s7_13_ff4edc88_38_1_A)/sizeof(s7_13_ff4edc88_38_1_A)-1);}\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.020093950908631086
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c:3:9: error: cannot jump from this goto statement to its label\n    3 | int n=2;goto s7_13_ff4edc88_38_1_label;{typedef int s7_13_ff4edc88_38_1_A[n];s7_13_ff4edc88_38_1_label: return s7_13_ff4edc88_38_1_p+(int)(sizeof(s7_13_ff4edc88_38_1_A)/sizeof(s7_13_ff4edc88_38_1_A)-1);}\n      |         ^\n/home/pyx/edgm-experiment/second_point/evidence/stage7a/minimal/MR13/r1/execution/P1.c:3:53: note: jump bypasses initialization of VLA typedef\n    3 | int n=2;goto s7_13_ff4edc88_38_1_label;{typedef int s7_13_ff4edc88_38_1_A[n];s7_13_ff4edc88_38_1_label: return s7_13_ff4edc88_38_1_p+(int)(sizeof(s7_13_ff4edc88_38_1_A)/sizeof(s7_13_ff4edc88_38_1_A)-1);}\n      |                                                     ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.013369953026995063
+  }
+}

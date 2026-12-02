@@ -1,0 +1,454 @@
+{
+  "schema_version": "test-feedback-v1",
+  "run_id": "stage7a-closed-library",
+  "evidence_kind": "STAGE7A_VALIDATION",
+  "action_id": "d910593973746a51666887b8732addf753170e65bf7c5e437ed46c6106664f05",
+  "seed_id": "seed_0004_1594631173",
+  "p0_id": "7309a02c0944a925dd3792107c0252ddcb5fcb724f812b9a601a126381e682f8",
+  "mr_id": "MR47",
+  "semantic_context_signature": "a61d65190cdc3caee7c01f7cff94b6be9d18762cf299eba3d9180addcba430a5",
+  "generation_status": "GENERATED",
+  "oracle_valid": true,
+  "execution_valid": true,
+  "compiler_observations": {
+    "gcc": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "gcc",
+        "compiler_version": "15.1.0",
+        "coordinate_kind": "display-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "gcc:2",
+            "compiler_id": "gcc",
+            "compiler_version": "15.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+            "line": 1869,
+            "column": 58,
+            "coordinate_kind": "display-column",
+            "byte_offset": 129483,
+            "coordinate_status": "EXACT",
+            "raw_message": "compound literal has variable size",
+            "normalized_message": "compound literal has variable size",
+            "diagnostic_category": "vla_initialization",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/gcc.stderr.txt",
+            "raw_output_line": 2,
+            "parse_status": "LOCATED",
+            "category_rule_version": "stage7a-c11-category-v1",
+            "raw_lines": [
+              {
+                "line": 2,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c:1869:58: error: compound literal has variable size"
+              },
+              {
+                "line": 3,
+                "text": " 1869 | int n=2;typedef int s7_47_fdc4e62f_129444_2_A[n];return ((s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p})[0];"
+              },
+              {
+                "line": 4,
+                "text": "      |                                                          ^"
+              }
+            ]
+          }
+        ],
+        "preamble": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c: In function 's7_47_fdc4e62f_129444_2_core':"
+          }
+        ],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/gcc.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "NORMAL",
+        "anomaly_types": [],
+        "matches": [
+          {
+            "diagnostic_id": "gcc:2",
+            "target_id": "MR47:T0"
+          }
+        ],
+        "edges": [
+          {
+            "diagnostic_id": "gcc:2",
+            "location_targets": [
+              "MR47:T0"
+            ],
+            "compatible_targets": [
+              "MR47:T0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "gcc:2",
+            "relations": [
+              {
+                "target_id": "MR47:T0",
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 0,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    },
+    "clang": {
+      "parsed": {
+        "schema_version": "diagnostics-v1",
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "diagnostics": [
+          {
+            "diagnostic_id": "clang:1",
+            "compiler_id": "clang",
+            "compiler_version": "22.1.0",
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+            "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+            "line": 1869,
+            "column": 58,
+            "coordinate_kind": "utf8-byte-column",
+            "byte_offset": 129483,
+            "coordinate_status": "EXACT",
+            "raw_message": "compound literal cannot be of variable-length array type",
+            "normalized_message": "compound literal cannot be of variable-length array type",
+            "diagnostic_category": "unknown",
+            "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/clang.stderr.txt",
+            "raw_output_line": 1,
+            "parse_status": "LOCATED",
+            "category_rule_version": "gcc15.1-clang22.1-category-v1",
+            "raw_lines": [
+              {
+                "line": 1,
+                "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c:1869:58: error: compound literal cannot be of variable-length array type"
+              },
+              {
+                "line": 2,
+                "text": " 1869 | int n=2;typedef int s7_47_fdc4e62f_129444_2_A[n];return ((s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p})[0];"
+              },
+              {
+                "line": 3,
+                "text": "      |                                                          ^"
+              },
+              {
+                "line": 4,
+                "text": "1 error generated."
+              }
+            ]
+          }
+        ],
+        "preamble": [],
+        "driver_ice": false,
+        "process_status": "nonzero",
+        "returncode": 1,
+        "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/clang.stderr.txt",
+        "rule_version": "gcc15.1-clang22.1-category-v1",
+        "extension_rule_version": "stage7a-c11-category-v1"
+      },
+      "comparison": {
+        "schema_version": "comparison-v1",
+        "status": "REVIEW_REQUIRED",
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "matches": [],
+        "edges": [
+          {
+            "diagnostic_id": "clang:1",
+            "location_targets": [
+              "MR47:T0"
+            ],
+            "compatible_targets": []
+          }
+        ],
+        "relations": [
+          {
+            "diagnostic_id": "clang:1",
+            "relations": [
+              {
+                "target_id": "MR47:T0",
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "byte_delta": 0,
+                "within_target_expression": true
+              }
+            ]
+          }
+        ],
+        "ambiguity": [],
+        "missing_targets": [
+          "MR47:T0"
+        ],
+        "expected_target_count": 1,
+        "observed_error_count": 1,
+        "unknown_categories": 1,
+        "execution_valid": true,
+        "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11"
+      }
+    }
+  },
+  "anomaly_records": [
+    {
+      "anomaly_id": "930fb544181699cecfd85b56a32814487beabf7393febc79f953867918cb0c3b",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "action_id": "d910593973746a51666887b8732addf753170e65bf7c5e437ed46c6106664f05",
+      "mr_id": "MR47",
+      "oracle_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/Oracle.json",
+      "expected_diagnostics": [
+        {
+          "target_id": "MR47:T0",
+          "category": "vla_initialization",
+          "anchors": [
+            {
+              "role": "constraint_token_0",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+              "line": 1869,
+              "column": 58,
+              "offset": 129483,
+              "start_offset": 129483,
+              "end_offset": 129537,
+              "node_identity": "MR47:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p}"
+            },
+            {
+              "role": "constraint_token_1",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+              "line": 1869,
+              "column": 59,
+              "offset": 129484,
+              "start_offset": 129483,
+              "end_offset": 129537,
+              "node_identity": "MR47:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p}"
+            },
+            {
+              "role": "constraint_token_2",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+              "line": 1869,
+              "column": 84,
+              "offset": 129509,
+              "start_offset": 129483,
+              "end_offset": 129537,
+              "node_identity": "MR47:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p}"
+            },
+            {
+              "role": "constraint_token_3",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+              "line": 1869,
+              "column": 85,
+              "offset": 129510,
+              "start_offset": 129483,
+              "end_offset": 129537,
+              "node_identity": "MR47:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p}"
+            },
+            {
+              "role": "constraint_token_4",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+              "line": 1869,
+              "column": 86,
+              "offset": 129511,
+              "start_offset": 129483,
+              "end_offset": 129537,
+              "node_identity": "MR47:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p}"
+            },
+            {
+              "role": "constraint_token_5",
+              "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+              "line": 1869,
+              "column": 111,
+              "offset": 129536,
+              "start_offset": 129483,
+              "end_offset": 129537,
+              "node_identity": "MR47:T0",
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "source_text": "(s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p}"
+            }
+          ],
+          "expression": {
+            "start_offset": 129483,
+            "end_offset": 129537
+          }
+        }
+      ],
+      "observed_diagnostics": [
+        {
+          "diagnostic_id": "clang:1",
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "severity": "error",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+          "line": 1869,
+          "column": 58,
+          "coordinate_kind": "utf8-byte-column",
+          "byte_offset": 129483,
+          "coordinate_status": "EXACT",
+          "raw_message": "compound literal cannot be of variable-length array type",
+          "normalized_message": "compound literal cannot be of variable-length array type",
+          "diagnostic_category": "unknown",
+          "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/clang.stderr.txt",
+          "raw_output_line": 1,
+          "parse_status": "LOCATED",
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c:1869:58: error: compound literal cannot be of variable-length array type"
+            },
+            {
+              "line": 2,
+              "text": " 1869 | int n=2;typedef int s7_47_fdc4e62f_129444_2_A[n];return ((s7_47_fdc4e62f_129444_2_A){s7_47_fdc4e62f_129444_2_p})[0];"
+            },
+            {
+              "line": 3,
+              "text": "      |                                                          ^"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ]
+        }
+      ],
+      "anomaly_types": [
+        "MISSING_TARGET_DIAGNOSTIC",
+        "TARGET_CATEGORY_MISMATCH"
+      ],
+      "evidence_status": "STAGE7A_VALIDATION",
+      "reproduction_status": "STABLE_THREE_OBSERVATIONS",
+      "review_status": "TOOL_OR_ORACLE_ISSUE",
+      "signature": {
+        "signature": "b0cbc307ccc9942b0b92c10540203a84db04aa8685955280003d573c140844cb",
+        "payload": {
+          "version": "anomaly-pattern-v2",
+          "compiler": "clang",
+          "compiler_version": "22.1.0",
+          "mr_id": "MR47",
+          "constraint_category": "vla_initialization",
+          "dependency_type": "stage7a_private_value_carrier",
+          "dependency_facts": {
+            "closed_grammar": true,
+            "recipe": "MR47",
+            "depth": 2,
+            "flow": "private_value_carrier"
+          },
+          "anomaly_types": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_CATEGORY_MISMATCH"
+          ],
+          "expected_categories": [
+            "vla_initialization"
+          ],
+          "observed": [
+            {
+              "severity": "error",
+              "category": "unknown",
+              "message": "compound literal cannot be of variable-length array type",
+              "parse_status": "LOCATED"
+            }
+          ],
+          "location_relations": [
+            [
+              {
+                "anchor_roles": [
+                  "constraint_token_0"
+                ],
+                "expected_roles": [
+                  "constraint_token_0",
+                  "constraint_token_1",
+                  "constraint_token_2",
+                  "constraint_token_3",
+                  "constraint_token_4",
+                  "constraint_token_5"
+                ],
+                "file_relation": "same_source",
+                "line_relation": "same",
+                "within_target_expression": true
+              }
+            ]
+          ]
+        },
+        "meaning": "preliminary diagnostic pattern, not a shared defect root cause"
+      },
+      "confirmed_defect": false
+    }
+  ],
+  "anomaly_signatures": [
+    "b0cbc307ccc9942b0b92c10540203a84db04aa8685955280003d573c140844cb"
+  ],
+  "reproduction_status": {
+    "clang": "STABLE_THREE_OBSERVATIONS"
+  },
+  "review_status": {
+    "clang": "TOOL_OR_ORACLE_ISSUE"
+  },
+  "reward_eligible": false,
+  "reward_ineligible_reason": [
+    "STAGE7A_VALIDATION_NOT_ONLINE_REWARD_DATA",
+    "clang:INVALID_OR_UNPARSED_EXECUTION"
+  ],
+  "evidence_references": {
+    "directory": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution",
+    "oracle": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/Oracle.json",
+    "raw_outputs": {
+      "gcc": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/gcc.stderr.txt",
+      "clang": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/clang.stderr.txt"
+    },
+    "p1": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR47/r1/execution/P1.c",
+    "p1_sha256": "e5704a2705f575aa35a5c0f6a38cca43b62fd40dab8f32aad091edbd294da127",
+    "oracle_sha256": "0f8935d763974d7eea59de895e71d54531867f704212748e96b9987a01017520"
+  },
+  "detail": null,
+  "reward_scope": "data validity only; no defect confirmation, D/E values, scores or reward computation"
+}

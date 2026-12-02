@@ -1,0 +1,36 @@
+{
+  "gcc": {
+    "command": [
+      "/opt/gcc-15.1.0/bin/gcc",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR46/r1/execution/P1.c"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "status": "ok",
+    "exception": null,
+    "elapsed_seconds": 0.06672965595498681
+  },
+  "clang": {
+    "command": [
+      "/opt/llvm-22.1.0/bin/clang-22",
+      "-std=c11",
+      "-fsyntax-only",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR46/r1/execution/P1.c"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage7a/enriched/MR46/r1/execution/P1.c:2255:109: error: fields must have a constant size: 'variable length array in structure' extension will never be supported\n 2255 | int n=2;typedef int s7_46_074a51dd_224640_1_A[n];struct s7_46_074a51dd_224640_1_R{s7_46_074a51dd_224640_1_A a;};struct s7_46_074a51dd_224640_1_R r;r.a[0]=s7_46_074a51dd_224640_1_p;return r.a[0];\n      |                                                                                                             ^\n1 error generated.\n",
+    "status": "nonzero",
+    "exception": null,
+    "elapsed_seconds": 0.11413530795834959
+  }
+}
