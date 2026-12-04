@@ -1,0 +1,17 @@
+{
+  "python_flags": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=second_point/src",
+  "baseline": "python3 -m unittest discover -s second_point/tests -v",
+  "environment_snapshot": "python3 second_point/scripts/verify_stage8b_environment.py snapshot",
+  "plan": "python3 -m edgm_second.stage8b prepare",
+  "pilot": "python3 -m edgm_second.stage8b run --workers 5 --limit 10",
+  "full_execution": "python3 -m edgm_second.stage8b run --workers 5",
+  "resume_proof": "python3 second_point/scripts/record_stage8b_resume.py",
+  "final_test": "python3 -m unittest discover -s second_point/tests -v",
+  "check_stage7b_archive": "python3 second_point/tools/restore_evidence.py --check --manifest second_point/evidence/stage7b/archive_manifest.json",
+  "check_stage7d_archive": "python3 second_point/tools/restore_evidence.py --check --manifest second_point/evidence/stage7d/archive_manifest.json",
+  "replay": "python3 second_point/scripts/summarize_stage8b.py",
+  "verify_readonly": "python3 second_point/scripts/verify_stage8b_environment.py verify",
+  "archive": "python3 second_point/tools/evidence_bundle.py --experiment second_point/evidence/stage8b --include-dir execution --include-dir interrupted",
+  "segment_archive": "python3 second_point/tools/evidence_bundle.py --experiment second_point/evidence/stage8b --segment-existing",
+  "verify_archive": "python3 second_point/tools/restore_evidence.py --check --manifest second_point/evidence/stage8b/archive_manifest.json"
+}
