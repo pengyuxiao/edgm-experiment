@@ -1,0 +1,1588 @@
+{
+  "valid_pairs": 45,
+  "planned_pairs": 52,
+  "matched": {
+    "priority": 45,
+    "state": 45,
+    "kind": 45,
+    "facts": 45,
+    "complete": 0
+  },
+  "same_input_differences": [
+    {
+      "action_id": "d4aadf1d57d770e55ffffa0b258c5a2ab99b48bbdbf7722af50dfee6ea94d1d4",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.5.3.2p1 prohibits applying unary '&' to a bit-field. The edit changes 'unsigned int ag_92c184d78c_3961_0_0_value' to 'unsigned int ag_92c184d78c_3961_0_0_value : 32', making it a bit-field. Though 'ag_92c184d78c_3961_0_0_value' is never directly addressed, 'n4' takes the address of the *field member* via '&ag_92c184d78c_3961_0_0_object.ag_92c184d78c_3961_0_0_value', which is invalid per C11:6.5.3.2p1. The relation 'e2' (witness_target) links n3 (the bit-field declaration) to n4 (the constraint site), confirming the field is the operand of '&' — satisfying the rule's syntactic condition. This is not merely a type propagation issue; it is a direct rule interaction where the bit-field declaration enables a previously valid address-of to become invalid.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The bit-field width specification (': 32') on 'ag_92c184d78c_3961_0_0_value' interacts with C11:6.5.3.2p1 to invalidate the address-of operation at n4, because a full-width bit-field is not addressable — and this constraint violation is masked by the indirection through 'ag_92c184d78c_3961_0_0_left', which hides the bit-field origin from static address-taken analysis.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.5.3.2p1 prohibits applying unary & to a bit-field. The edit changes 'unsigned int ag_92c184d78c_3961_0_0_value' to 'unsigned int ag_92c184d78c_3961_0_0_value : 32', making it a bit-field. Though 'n4' applies & to a member access (not directly to the bit-field), the operand of the & is the bit-field member — and per C11 semantics, the address-of operator applied to a bit-field member designator is undefined. The relation 'e2' (witness_target) links the changed declaration (n3) to the constraint site (n4), confirming the site depends on the edited field. The mapping 'e0' and value route 'e1' show the original unsigned int read (n6 → n0) is now routed via the bit-field's address, exposing the rule interaction.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The bit-field width specification (': 32') on 'ag_92c184d78c_3961_0_0_value' interacts with C11:6.5.3.2p1 to invalidate the address-of operation at n4, because a full-width bit-field is not addressable — and this constraint violation is masked by the indirection through 'ag_92c184d78c_3961_0_0_left', which itself is derived from the non-addressable field.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "d4aadf1d57d770e55ffffa0b258c5a2ab99b48bbdbf7722af50dfee6ea94d1d4",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.5.3.2p1 prohibits applying unary '&' to a bit-field. The edit changes 'unsigned int ag_92c184d78c_3961_0_0_value' to 'unsigned int ag_92c184d78c_3961_0_0_value : 32', making it a bit-field. Though 'ag_92c184d78c_3961_0_0_value' is never directly addressed, 'n4' takes the address of the *field member* via '&ag_92c184d78c_3961_0_0_object.ag_92c184d78c_3961_0_0_value', which is invalid per C11:6.5.3.2p1. The relation 'e2' (witness_target) links n3 (the bit-field declaration) to n4 (the constraint site), confirming the field is the operand of '&' — satisfying the rule's syntactic condition. This is not merely a type propagation issue; it is a direct rule interaction where the bit-field declaration enables a previously valid address-of to become invalid.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The bit-field width specification (': 32') on 'ag_92c184d78c_3961_0_0_value' interacts with C11:6.5.3.2p1 to invalidate the address-of operation at n4, because a full-width bit-field is not addressable — and this constraint violation is masked by the indirection through 'ag_92c184d78c_3961_0_0_left', which hides the bit-field origin from static address-taken analysis.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.5.3.2p1 prohibits applying & to a bit-field. The edit changes 'unsigned int ag_...' to 'unsigned int ag_... : 32', making it a bit-field. Although & is applied to the struct member (not the field directly), the expression '*ag_92c184d78c_3961_0_0_left' designates the bit-field lvalue (per C11:6.5.3.2p1's scope covering 'the result of an expression'), triggering the constraint. Relation e2 links the changed declaration (n3) to the constraint site (n4), confirming the bit-field’s role in the prohibited context.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The bit-field width reduction (to :32) on an unsigned int field interacts with C11:6.5.3.2p1 because the address-of operator applied to the field’s containing object member (via pointer dereference) may now violate the constraint that a bit-field shall not be the operand of the unary & operator — but here the operand is not the bit-field directly, rather a PAREN_EXPR wrapping a dereferenced pointer to the bit-field’s storage; however, the underlying lvalue designation originates from a bit-field, and the constraint applies to *any expression whose result is a bit-field*, including indirect accesses where the effective lvalue is a bit-field.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "0d9439fbd3a28b9fc721644c128eddb8596472488e7981f11aa044ff81687610",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "Node n3 (typedef declaration) is cited as witness_target for constraint site n4 (return statement). The typedef 'b7_08_4d1d927e15_7066_3_1_inner_T' is used to declare 'a' (n8), which is initialized from 'p' (n10). This initialization constitutes an assignment-like context governed by C11:6.5.16.1p1. The constraint site n4 is the return statement returning 'a', which must conform to the function’s return type — also the typedef. The interaction arises because the typedef itself does not alter value flow but changes the declared type involved in the assignment and return contexts, thereby engaging both assignment and return-type compatibility rules. No evidence supports diagnostic followup or value/control flow beyond this rule-level interaction.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8",
+          "n10"
+        ],
+        "proposition": "The typedef change interacts with constraint C11:6.5.16.1p1 (assignment constraints) and C11:6.8.6.4p3 (switch statement constraints) via implicit conversion in the initializer of 'a' in b7_08_4d1d927e15_7066_3_1_inner_leaf, where 'p' (int) is used to initialize 'a' of typedef type, triggering a constraint check on assignment compatibility.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "Node n3 (typedef int b7_08_4d1d927e15_7066_3_1_inner_T) is changed in P0, but the planned edit implies structural redefinition — the 'struct b7_08_4d1d927e15_7066_3_1_inner_R' declaration (n5) is renamed and repurposed, and the typedef is retained but now aliases a struct, not int. This creates a mismatch at n4 (constraint_site), where the function returns 'a' (n8, declared as b7_08_4d1d927e15_7066_3_1_inner_T a={p}), but if b7_08_4d1d927e15_7066_3_1_inner_T is redefined as struct, then 'a' is struct-typed while the function signature remains 'int'. C11 6.5.16.1p1 governs assignment compatibility, and 6.8.6.4p3 requires the return expression to be compatible with the function’s return type — a violation arises if the typedef resolves to non-int.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8"
+        ],
+        "proposition": "The typedef change from 'int' to a struct type (via renaming inner_R to inner_T and inserting struct wrapper) interacts with C11 6.5.16.1p1 (assignment constraints) and 6.8.6.4p3 (return statement constraints), because the return expression 'a' in b7_08_4d1d927e15_7066_3_1_inner_leaf is no longer an integer but a struct-typed object, violating the constraint that the returned value must be assignment-compatible with the function's declared return type.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "0d9439fbd3a28b9fc721644c128eddb8596472488e7981f11aa044ff81687610",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "Node n3 (typedef declaration) is cited as witness_target for constraint site n4 (return statement). The typedef 'b7_08_4d1d927e15_7066_3_1_inner_T' is used to declare 'a' (n8), which is initialized from 'p' (n10). This initialization constitutes an assignment-like context governed by C11:6.5.16.1p1. The constraint site n4 is the return statement returning 'a', which must conform to the function’s return type — also the typedef. The interaction arises because the typedef itself does not alter value flow but changes the declared type involved in the assignment and return contexts, thereby engaging both assignment and return-type compatibility rules. No evidence supports diagnostic followup or value/control flow beyond this rule-level interaction.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8",
+          "n10"
+        ],
+        "proposition": "The typedef change interacts with constraint C11:6.5.16.1p1 (assignment constraints) and C11:6.8.6.4p3 (switch statement constraints) via implicit conversion in the initializer of 'a' in b7_08_4d1d927e15_7066_3_1_inner_leaf, where 'p' (int) is used to initialize 'a' of typedef type, triggering a constraint check on assignment compatibility.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "Node n3 (typedef int b7_08_4d1d927e15_7066_3_1_inner_T) is the changed declaration, and node n4 (constraint_site at return a;) is the single site where the constraint violation would manifest. The planned edit inserts 'struct b7_08_4d1d927e15_7066_3_1_' before 'ner_R', effectively altering the typedef's meaning if the edit proceeds — but the current P0 still has 'typedef int ...', so the violation is prospective. The interaction arises because 6.5.16.1p1 governs assignment compatibility, and 6.8.6.4p3 governs compound literal initialization — both require type compatibility between initializer and target, which fails if the typedef resolves to a struct while 'p' remains 'int'.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef change from 'int' to a struct type (via renaming and insertion) interacts with C11 6.5.16.1p1 (assignment constraints) and 6.8.6.4p3 (compound literal constraints), because the compound literal initialization 'a={p}' in b7_08_4d1d927e15_7066_3_1_inner_leaf becomes ill-formed if 'b7_08_4d1d927e15_7066_3_1_inner_T' is no longer 'int' but a struct — violating the constraint that the initializer must be compatible with the object type.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "649f987d08f83da0f4084a9946a01df8258536f1e09531501af6f9928ebcb8a7",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.5.16.1p1 requires both operands of a simple assignment to have compatible types, or the right operand to be convertible per constraints. Here 'out=a' is flagged as a single constraint site (n4). Though 'int' and 'typedef int' are compatible, the presence of the typedef declaration (n3) referenced at the constraint site (e2) suggests a rule interaction: the standard’s constraint may be triggered not by incompatibility per se, but by diagnostic requirements when typedefs mediate assignments across abstraction boundaries—even if semantically redundant—especially under hash-bound local transformation where typedef identity is tracked as a distinct declaration. This is a plausible, separately testable interaction: replacing the typedef with 'int a = ...' would eliminate the constraint site.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7",
+          "n10"
+        ],
+        "proposition": "The typedef 'b7_11_8ea753e12f_2952_1_4_inner_T' (n3/n6) is used to declare 'a' (n7), which is then assigned to 'out' (n10) in 'out=a' (n4); this assignment violates C11:6.5.16.1p1 because the left operand 'out' has type 'int' and the right operand 'a' has effective type 'int' but is declared via a typedef that—though semantically equivalent—is involved in a constraint site where type identity or aliasing rules interact with the assignment's simple assignment constraint.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.5.16.1p1 requires that the left operand have a compatible type with the right, or be a qualified version of it. Here 'out' is 'int', 'a' is 'b7_11_8ea753e12f_2952_1_4_inner_T' (typedef'd 'int'), so the declaration-level types are compatible. However, the *value* assigned to 'a' originates from 'unsigned short v' via '(int)v' casts and function returns. The constraint site 'out=a' (n4) is flagged as violating the rule — suggesting the violation is not purely syntactic but stems from how the value's provenance interacts with the typedef aliasing and the assignment context. The relation 'e2' (witness_target) links the changed typedef (n3) to the constraint site (n4), supporting interaction between typedef introduction and assignment compatibility checking.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The assignment 'out=a' (n4) violates C11:6.5.16.1p1 because 'a' is declared with typedef 'b7_11_8ea753e12f_2952_1_4_inner_T' (n3), which is aliased to 'int', but the constraint site arises from a route through 'b7_11_8ea753e12f_2952_1_4_route' whose parameter 'v' has type 'unsigned short', and the value flow into 'a' originates ultimately from that 'unsigned short' via casts and calls — creating an implicit conversion chain that may violate the 'compatible type' requirement for simple assignment.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "649f987d08f83da0f4084a9946a01df8258536f1e09531501af6f9928ebcb8a7",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.5.16.1p1 requires both operands of a simple assignment to have compatible types, or the right operand to be convertible per constraints. Here 'out=a' is flagged as a single constraint site (n4). Though 'int' and 'typedef int' are compatible, the presence of the typedef declaration (n3) referenced at the constraint site (e2) suggests a rule interaction: the standard’s constraint may be triggered not by incompatibility per se, but by diagnostic requirements when typedefs mediate assignments across abstraction boundaries—even if semantically redundant—especially under hash-bound local transformation where typedef identity is tracked as a distinct declaration. This is a plausible, separately testable interaction: replacing the typedef with 'int a = ...' would eliminate the constraint site.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7",
+          "n10"
+        ],
+        "proposition": "The typedef 'b7_11_8ea753e12f_2952_1_4_inner_T' (n3/n6) is used to declare 'a' (n7), which is then assigned to 'out' (n10) in 'out=a' (n4); this assignment violates C11:6.5.16.1p1 because the left operand 'out' has type 'int' and the right operand 'a' has effective type 'int' but is declared via a typedef that—though semantically equivalent—is involved in a constraint site where type identity or aliasing rules interact with the assignment's simple assignment constraint.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.5.16.1p1 requires left operand to be a modifiable lvalue of compatible type with the right operand. The constraint site 'out=a' (n4) assigns 'a', which is declared as 'b7_11_8ea753e12f_2952_1_4_inner_T' (n3, n6, n8), a typedef for 'int'. However, the value flowing into the comparison context originates from 'p_3' passed through 'b7_11_8ea753e12f_2952_1_4_route', whose parameter is 'unsigned short' (n23, n26, n29). Though the inner route converts to 'int', the *source* of the value at the top-level operation (n0 → n1) is ultimately an unsigned short read — violating the effective type compatibility expectation at the assignment site when viewed under strict aliasing or type-based access rules interacting with the assignment constraint.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n23",
+          "n26",
+          "n29"
+        ],
+        "proposition": "The typedef change interacts with the constraint that assignment requires compatible types, and the route function's unsigned short input is converted to int then assigned to an int-typed object, but the original read type (USHORT) mismatches the target declaration’s effective type in the constraint site.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "87c6a1dfec23a4ffbcce77974e2cd2b76281398f1fd804e4633041e00cd93e2f",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.8.4.2p3 requires distinct case values after conversion to the controlling type. The switch controlling expression is 'b7_15_8ea753e12f_2952_1_2_inner_p&1', which has type int. Both enum constants b7_15_8ea753e12f_2952_1_2_inner_K and b7_15_8ea753e12f_2952_1_2_inner_L are of type int and, after the edit, both have value 0. Thus, the two case labels become identical in the controlling type, violating the uniqueness requirement.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n7",
+          "n9"
+        ],
+        "proposition": "The enum constant b7_15_8ea753e12f_2952_1_2_inner_L (value 1) is used as a case label in a switch statement whose controlling expression involves bitwise AND with 1; changing its value to 0 creates duplicate case labels after integer promotion, violating C11 6.8.4.2p3.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.8.4.2p3 requires that no two case values in the same switch be equal after conversion to the controlling expression’s type. The edit changes b7_15_8ea753e12f_2952_1_2_inner_L from 1 to 0, and b7_15_8ea753e12f_2952_1_2_inner_K is 0; both are int constants. The controlling expression (b7_15_8ea753e12f_2952_1_2_inner_p & 1) yields only 0 or 1, so both cases now match 0 — a duplicate case violation.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n7",
+          "n9"
+        ],
+        "proposition": "The enum constant b7_15_8ea753e12f_2952_1_2_inner_L (now 0) and the switch controlling expression b7_15_8ea753e12f_2952_1_2_inner_p & 1 both have type int, but the controlling expression’s value is constrained to {0,1} while the case constant is now 0 — creating duplicate case values if b7_15_8ea753e12f_2952_1_2_inner_K remains 0, violating C11 6.8.4.2p3.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "87c6a1dfec23a4ffbcce77974e2cd2b76281398f1fd804e4633041e00cd93e2f",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.8.4.2p3 requires distinct case values after conversion to the controlling type. The switch controlling expression is 'b7_15_8ea753e12f_2952_1_2_inner_p&1', which has type int. Both enum constants b7_15_8ea753e12f_2952_1_2_inner_K and b7_15_8ea753e12f_2952_1_2_inner_L are of type int and, after the edit, both have value 0. Thus, the two case labels become identical in the controlling type, violating the uniqueness requirement.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n7",
+          "n9"
+        ],
+        "proposition": "The enum constant b7_15_8ea753e12f_2952_1_2_inner_L (value 1) is used as a case label in a switch statement whose controlling expression involves bitwise AND with 1; changing its value to 0 creates duplicate case labels after integer promotion, violating C11 6.8.4.2p3.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.8.4.2p3 prohibits duplicate case values in a switch. After the edit, both enum constants evaluate to 0; the controlling expression is 'b7_15_8ea753e12f_2952_1_2_inner_p&1', which yields 0 or 1, but the case labels themselves are now identical (both 0), making the switch ill-formed. This is a direct rule interaction: the edit changes the enum value, causing two case labels to collapse to the same constant expression value post-promotion.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The enum constant b7_15_8ea753e12f_2952_1_2_inner_L (now 0) and b7_15_8ea753e12f_2952_1_2_inner_K (0) become duplicate case values in the switch statement, violating C11 6.8.4.2p3 which requires distinct case values after integer promotion.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "c1c006ba33089660b7288ad214565f5ac22464f8e72561d93784e0641eadfa85",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.2.1p3 requires that a struct or union shall not contain a member whose type is the (incomplete) type of the struct or union itself — except via a pointer. However, the rule permits pointers to incomplete types only if the pointed-to type is *eventually* completed. Here, the field 'next' is declared as 'struct b7_17_92c184d78c_12503_2_2_inner_R *next' inside the very struct definition, and the struct is not yet complete at that point. The standard permits such self-referential pointers *only if* the struct is completed later in the same translation unit — but the constraint site (n3/n4) is isolated to the field declaration, and no evidence confirms completion elsewhere. This creates a potential interaction between the incomplete-type rule and the requirement for eventual completion — a separately testable condition.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The pointer field 'next' in struct b7_17_92c184d78c_12503_2_2_inner_R is declared before the struct definition is complete, violating C11 6.7.2.1p3; this interacts with the incomplete type constraint because the struct is self-referential and the pointer declaration occurs at the point where the struct is still incomplete.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.2.1p3 prohibits declaring a member of an incomplete structure type unless it is a pointer to that type. Here, 'next' is declared as 'struct b7_17_92c184d78c_12503_2_2_inner_R *next', but the struct is not yet complete at that point — the declaration appears before the closing '}' of the struct definition. The planned edit removes the '*' (converting to non-pointer) and inserts a newline, possibly to reposition or redeclare. This constitutes a rule interaction: the incomplete-type constraint interacts with the pointer-declaration constraint, and the edit attempts resolution by altering the declarator.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The pointer field 'next' in struct b7_17_92c184d78c_12503_2_2_inner_R is declared with an incomplete type, violating C11:6.7.2.1p3; the subsequent insertion of a newline and removal of '*' in the planned edit suggests an attempted repair by making the field non-pointer or completing the type earlier.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "c1c006ba33089660b7288ad214565f5ac22464f8e72561d93784e0641eadfa85",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.2.1p3 requires that a struct or union shall not contain a member whose type is the (incomplete) type of the struct or union itself — except via a pointer. However, the rule permits pointers to incomplete types only if the pointed-to type is *eventually* completed. Here, the field 'next' is declared as 'struct b7_17_92c184d78c_12503_2_2_inner_R *next' inside the very struct definition, and the struct is not yet complete at that point. The standard permits such self-referential pointers *only if* the struct is completed later in the same translation unit — but the constraint site (n3/n4) is isolated to the field declaration, and no evidence confirms completion elsewhere. This creates a potential interaction between the incomplete-type rule and the requirement for eventual completion — a separately testable condition.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The pointer field 'next' in struct b7_17_92c184d78c_12503_2_2_inner_R is declared before the struct definition is complete, violating C11 6.7.2.1p3; this interacts with the incomplete type constraint because the struct is self-referential and the pointer declaration occurs at the point where the struct is still incomplete.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.2.1p3 requires that a structure or union shall not contain a member whose type is the same structure or union (or a pointer to it) unless the type is complete. Here, 'next' is a pointer to the same struct, declared before the struct definition is complete. The planned edit removes the '*' (i.e., changes 'struct ... *next' to 'struct ... next'), converting it from a pointer to an incomplete type into a by-value member — which is invalid for incomplete types but eliminates the self-referential pointer constraint. This suggests an interaction between the incomplete-type rule and the self-reference prohibition: the edit avoids the pointer-to-incomplete violation at the cost of introducing a different violation (non-scalar by-value member of incomplete type), but the constraint site is singular and the edit directly targets it.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The pointer field 'next' in struct b7_17_92c184d78c_12503_2_2_inner_R is declared with incomplete type context, violating C11 6.7.2.1p3 which prohibits pointers to incomplete types unless the pointed-to type is completed before use; the surrounding capsule AST shows no completion of the struct before the field declaration, and the mutation removes the '*' (making it a by-value member), which would resolve the incompleteness violation.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "ad68de75ff6c743db7621660f87c4b0cd2a704261f9846be5f541f5bb457ff2a",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.9p4 requires static initializers to be constant expressions; 6.6p7 restricts arithmetic constant expressions to operands that are themselves constant. Although n3 declares an enum constant (n4), it initializes n5 — a non-const static object — and n5 is then used in a non-constant context (e.g., passed through function calls involving v of type short). The presence of a typedef, nested calls, and type conversions does not restore constancy; the initialization chain depends on a non-constant evaluation path. This constitutes a rule interaction between initialization constraints and constant expression semantics.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The enum constant b7_18_ea79c8bd55_4730_1_0_inner_K=0 is used to initialize a non-const static int (b7_18_ea79c8bd55_4730_1_0_inner_x), violating C11 6.7.9p4's requirement that objects with static storage duration be initialized by constant expressions — and 6.6p7 defines arithmetic constant expressions as excluding non-constant operands, even if the enum constant itself is constant.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.9p4 requires static initializers to be constant expressions; b7_18_ea79c8bd55_4730_1_0_inner_K is an enumeration constant (thus a constant expression), but its use to initialize b7_18_ea79c8bd55_4730_1_0_inner_x is legal *only if* the initializer is itself a constant expression — which it is. However, the constraint site n4 (MR18:T0) is labeled as a 'constraint_site' and linked via e2 to the enum decl n3, suggesting this location was flagged as violating a derived constraint — likely because the *value flow* from n3 → n5 → n8 → n11 → n14 → n17 → n2 ultimately feeds a short-cast site (n19) where the int-to-short conversion may overflow. C11 6.3.1.3p3 governs such conversions and interacts with 6.7.9p4 when the static initializer’s value propagates into a context requiring strict range conformance.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n19"
+        ],
+        "proposition": "The enum constant b7_18_ea79c8bd55_4730_1_0_inner_K=0 is used to initialize a non-const static int (b7_18_ea79c8bd55_4730_1_0_inner_x), violating C11 6.7.9p4's requirement that objects with static storage duration be initialized by constant expressions — and the subsequent use of that variable in a function call chain ending in a cast from int to short in b7_18_ea79c8bd55_4730_1_0_route may trigger undefined behavior under C11 6.3.1.3p3 if the int value is not representable in short.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "ad68de75ff6c743db7621660f87c4b0cd2a704261f9846be5f541f5bb457ff2a",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.9p4 requires static initializers to be constant expressions; 6.6p7 restricts arithmetic constant expressions to operands that are themselves constant. Although n3 declares an enum constant (n4), it initializes n5 — a non-const static object — and n5 is then used in a non-constant context (e.g., passed through function calls involving v of type short). The presence of a typedef, nested calls, and type conversions does not restore constancy; the initialization chain depends on a non-constant evaluation path. This constitutes a rule interaction between initialization constraints and constant expression semantics.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The enum constant b7_18_ea79c8bd55_4730_1_0_inner_K=0 is used to initialize a non-const static int (b7_18_ea79c8bd55_4730_1_0_inner_x), violating C11 6.7.9p4's requirement that objects with static storage duration be initialized by constant expressions — and 6.6p7 defines arithmetic constant expressions as excluding non-constant operands, even if the enum constant itself is constant.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.9p4 requires arithmetic initializers to be constant expressions; 6.6p7 restricts constant expressions from containing non-constant operands or certain casts. The enum constant itself is a constant, but its use to initialize a non-const object (b7_18_ea79c8bd55_4730_1_0_inner_x) means subsequent uses of that object are not constant expressions. The route function b7_18_ea79c8bd55_4730_1_0_route accepts short and casts to int, then back — but the constraint site n4 (b7_18_ea79c8bd55_4730_1_0_inner_K) is the sole named constant tied to the initialization chain. The interaction arises because the enum constant is legally constant, yet its propagation through non-const storage and mixed-type routing creates a context where a short-typed read (original_read_type) becomes entangled with a nominally constant initializer — violating the constness requirement for the full initialization path.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n2",
+          "n19"
+        ],
+        "proposition": "The enum constant b7_18_ea79c8bd55_4730_1_0_inner_K=0 is used to initialize a non-const static int (b7_18_ea79c8bd55_4730_1_0_inner_x), which then flows into a computation involving a short-typed operand (p_17) via a route function that casts int to short — creating a potential constraint violation under C11 6.7.9p4 (initializer must be constant expression) and 6.6p7 (constant expressions cannot contain casts between incompatible types or involve non-constant objects).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "e992a693ac256cd0dbde38bd47d6e7b67f1e5d73af8f4e67840da13b06d299a6",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.6p6 requires integer constant expressions for _Static_assert operands; C11 6.7.10p2 prohibits modifying objects during constant evaluation. Here, n4 witnesses n3 (enum constant), satisfying the constraint syntactically. However, the mapped computation n1 uses b7_31_8ea753e12f_2952_3_4_route(p_3), where p_3 is unsigned short (original_read_type = USHORT). The route involves casting to int, then propagating through nested functions that ultimately depend on the enum constant — but the *value flow* from p_3 is not constrained by the _Static_assert, nor is p_3 itself a constant expression. This creates a rule interaction: the presence of the constraint does not guarantee constancy of the routed operand, violating the semantic precondition for safe use in contexts requiring ICEs (e.g., array bounds, case labels) if this pattern were extended. No evidence shows such extension, but the structure enables it.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n1",
+          "n2",
+          "n27",
+          "n30",
+          "n33"
+        ],
+        "proposition": "The _Static_assert constraint site (n4) depends on the enum constant b7_31_8ea753e12f_2952_3_4_inner_K (n3), but the route from p_3 to the comparison operand in n1 passes through b7_31_8ea753e12f_2952_3_4_route, whose return value is derived from an unsigned short input that undergoes integer promotion and potential overflow before reaching the enum-anchored computation — creating a latent type-conversion vs. constant-expression rule interaction.",
+        "relations": [
+          "e2",
+          "e1"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.10p2 requires _Static_assert's first operand to be an integer constant expression (ICE). C11 6.6p6 defines ICEs as excluding operands whose values depend on runtime control flow or non-ICE subexpressions. The route function n2 is called with p_3 (unsigned short), and its return value flows into the comparison in n1. Though n4’s _Static_assert references only n3 (a valid ICE), the presence of n2 — which is *defined* in the same TU and shares naming/identity with the enum — suggests a structural coupling: the enum constant is used both in the static assertion *and* as a compile-time offset in the route computation chain (n10–n31). This creates a plausible rule interaction where the enum’s role in a non-ICE context (via routing logic) undermines the isolation expected for ICE evaluation — especially since the enum is not const-qualified, not declared extern, and appears solely within this translation unit’s private scope.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n2"
+        ],
+        "proposition": "The _Static_assert constraint site (n4) depends on the enum constant b7_31_8ea753e12f_2952_3_4_inner_K (n3), but the route expression b7_31_8ea753e12f_2952_3_4_route(p_3) (n2) introduces a control-dependent, non-ICE value flow from an unsigned short parameter — violating C11 6.6p6's requirement that operands of _Static_assert be integer constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "e992a693ac256cd0dbde38bd47d6e7b67f1e5d73af8f4e67840da13b06d299a6",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.6p6 requires integer constant expressions for _Static_assert operands; C11 6.7.10p2 prohibits modifying objects during constant evaluation. Here, n4 witnesses n3 (enum constant), satisfying the constraint syntactically. However, the mapped computation n1 uses b7_31_8ea753e12f_2952_3_4_route(p_3), where p_3 is unsigned short (original_read_type = USHORT). The route involves casting to int, then propagating through nested functions that ultimately depend on the enum constant — but the *value flow* from p_3 is not constrained by the _Static_assert, nor is p_3 itself a constant expression. This creates a rule interaction: the presence of the constraint does not guarantee constancy of the routed operand, violating the semantic precondition for safe use in contexts requiring ICEs (e.g., array bounds, case labels) if this pattern were extended. No evidence shows such extension, but the structure enables it.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n1",
+          "n2",
+          "n27",
+          "n30",
+          "n33"
+        ],
+        "proposition": "The _Static_assert constraint site (n4) depends on the enum constant b7_31_8ea753e12f_2952_3_4_inner_K (n3), but the route from p_3 to the comparison operand in n1 passes through b7_31_8ea753e12f_2952_3_4_route, whose return value is derived from an unsigned short input that undergoes integer promotion and potential overflow before reaching the enum-anchored computation — creating a latent type-conversion vs. constant-expression rule interaction.",
+        "relations": [
+          "e2",
+          "e1"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The enum constant is a valid integer constant expression per 6.7.10p2 and satisfies the _Static_assert. However, its arithmetic use in b7_31_8ea753e12f_2952_3_4_inner_core (n10/n11 → n3) involves signed integer arithmetic where overflow would violate 6.5p5. Since 6.6p6 requires constant expressions to be 'well-defined', overflow in a context that *depends* on the enum’s value (even if the enum itself is constant) constitutes a rule interaction: the constraint site is syntactically valid but semantically fragile under evaluation. This is testable by substituting values that cause overflow in the core computation.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n10"
+        ],
+        "proposition": "The enum constant b7_31_8ea753e12f_2952_3_4_inner_K is used in a _Static_assert, satisfying C11 6.7.10p2's requirement for an integer constant expression; however, its use in b7_31_8ea753e12f_2952_3_4_inner_core (via subtraction and addition) may trigger undefined behavior if the computation overflows int, interacting with C11 6.5p5 (undefined behavior on signed integer overflow) — a separately testable condition affecting constraint validity under 6.6p6.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "2b082d4b0f73dd85f61271793ad3f423f9684295659972d77c83ca0974c4a602",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "The edit changes the enum constant from 2 to -1 (per 'after':'-1','before':'2' in planned_edits), directly violating C11:6.7.6.2p1's requirement that the size of an array declarator be a constant expression with value greater than zero. The typedef declares 'int b7_33_92c184d78c_7259_3_3_inner_A[b7_33_92c184d78c_7259_3_3_inner_N]', and the enum identity n3 is the sole constraint site (n4). This is not merely a zero-size extension — the premise states 'becomes negative, not merely zero'. The interaction arises because the same ill-formed constant expression also violates C11:6.7.5.2p1 (array type definition), compounding the diagnostic impact; both rules are triggered by the same mutated constant, and the violation occurs at declaration time, not during evaluation.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_33_92c184d78c_7259_3_3_inner_N is modified from 2 to -1, causing sizeof(b7_33_92c184d78c_7259_3_3_inner_A) to become ill-formed per C11:6.7.6.2p1 (array declarator requires constant expression > 0), and this interacts with C11:6.7.5.2p1 (array type requires positive size) in a way that makes the array declaration invalid before reaching value-dependent contexts.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The edit changes the enum value from 2 to -1 (per 'after':'-1','before':'2' in planned_edits), making the array bound negative. C11:6.7.6.2p1 prohibits array types with non-positive bounds; this interacts with the constraint that sizeof applied to an incomplete or variably-modified type is invalid — here, the typedef becomes ill-formed because the array size is no longer a valid integer constant expression > 0. The relation e2 (witness_target) links the changed enum constant (n3) to the constraint site (n4), establishing direct involvement.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_33_92c184d78c_7259_3_3_inner_N is redefined from 2 to -1, causing sizeof(b7_33_92c184d78c_7259_3_3_inner_A) to become a negative array bound in the typedef, violating C11 6.7.6.2p1 (array type declaration requires constant expression > 0), and interacting with C11 6.7.5.2p1 (array size must be integer constant expression greater than zero).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "2b082d4b0f73dd85f61271793ad3f423f9684295659972d77c83ca0974c4a602",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "The edit changes the enum constant from 2 to -1 (per 'after':'-1','before':'2' in planned_edits), directly violating C11:6.7.6.2p1's requirement that the size of an array declarator be a constant expression with value greater than zero. The typedef declares 'int b7_33_92c184d78c_7259_3_3_inner_A[b7_33_92c184d78c_7259_3_3_inner_N]', and the enum identity n3 is the sole constraint site (n4). This is not merely a zero-size extension — the premise states 'becomes negative, not merely zero'. The interaction arises because the same ill-formed constant expression also violates C11:6.7.5.2p1 (array type definition), compounding the diagnostic impact; both rules are triggered by the same mutated constant, and the violation occurs at declaration time, not during evaluation.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_33_92c184d78c_7259_3_3_inner_N is modified from 2 to -1, causing sizeof(b7_33_92c184d78c_7259_3_3_inner_A) to become ill-formed per C11:6.7.6.2p1 (array declarator requires constant expression > 0), and this interacts with C11:6.7.5.2p1 (array type requires positive size) in a way that makes the array declaration invalid before reaching value-dependent contexts.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The edit changes the enum constant from 2 to -1 (node n3 → n4 via e2), directly violating C11:6.7.6.2p1's requirement that the size expression in an array declarator be a constant expression with value greater than zero. The constraint site (n4) is singular and syntactically bound to the typedef. The resulting array type 'int[-1]' is not a valid type under C11, triggering a hard diagnostic. This is not merely a runtime or value-flow issue — it is a constraint violation at translation time, and the interaction with the array type rule (6.7.5.2p1) is necessary to fully explain why the declaration is invalid.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_33_92c184d78c_7259_3_3_inner_N is redefined from 2 to -1, causing sizeof(b7_33_92c184d78c_7259_3_3_inner_A) to become ill-formed per C11:6.7.6.2p1 (array declarator requires constant expression with value > 0), and this interacts with C11:6.7.5.2p1 (array type requires positive size) in a way that makes the array declaration invalid before any evaluation of a[0].",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "45365ad6f647281a74a00a661f42f091bcecd3998a6eda86922c6a33c5c635e8",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.2p2 prohibits block-scope declarations with linkage that reference incomplete or variably modified types. Here, the typedef defines a complete non-VLA array type, but its use in 'extern b7_42_ea79c8bd55_4730_1_4_inner_A *ptr' at block scope (n4) introduces a linkage declaration referencing a typedef whose scope and completeness must be reconciled under 6.2.2 and 6.7.6.2. The constraint site is singular (n4), and the typedef is consistently defined (n3, n6), so the violation stems from rule interaction — not type incompleteness or VLA-ness per se, but the combination of block scope, extern linkage, and typedef-mediated array type reference.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6"
+        ],
+        "proposition": "The typedef of array type b7_42_ea79c8bd55_4730_1_4_inner_A[2] is used to declare an extern pointer (n4), violating C11:6.7.6.2p2 because the referenced array type is not a VLA and the declaration appears at block scope with linkage — yet the constraint site (n4) is the sole location where this conflict manifests, and the typedef itself (n3) is redeclared identically in capsule context (n6), suggesting the violation arises from interaction between typedef visibility and linkage rules for block-scope extern declarations.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.6.2p2 restricts variably modified types in function parameter lists and object declarations with static or thread storage duration, but here the typedef itself is not variably modified; however, its use in 'extern b7_42_ea79c8bd55_4730_1_4_inner_A *ptr' introduces a constraint: the type must be complete and have linkage. The presence of 'typedef int b7_42_ea79c8bd55_4730_1_4_inner_A[2]' (complete, non-VM) satisfies completeness, but the co-location of 'extern ptr' and local 'a' within the same scope — combined with the fact that 'ptr' has external linkage while 'a' is automatic — creates a potential rule interaction with C11:6.2.2p6 (linkage matching) and C11:6.7.5.2p1 (type compatibility for pointers to arrays). The constraint site 'n4' (extern declaration) is singular, per objective facts, and the typedef 'n3' is the sole changed declaration. The relation 'e2' (witness_target) directly links 'n3' to 'n4', grounding the hypothesis in the supplied evidence.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef 'b7_42_ea79c8bd55_4730_1_4_inner_A' declared as 'int[2]' is used to declare both an extern pointer 'ptr' and a local array 'a'; this dual use interacts with C11:6.7.6.2p2 (which prohibits variably modified types in certain contexts) and C11:6.2.2p6 (linkage of declarations), because the extern declaration imposes external linkage on a type that is also used for a local automatic array — potentially violating constraints on compatible declarations across translation units when the same typedef is redeclared elsewhere.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "45365ad6f647281a74a00a661f42f091bcecd3998a6eda86922c6a33c5c635e8",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.2p2 prohibits block-scope declarations with linkage that reference incomplete or variably modified types. Here, the typedef defines a complete non-VLA array type, but its use in 'extern b7_42_ea79c8bd55_4730_1_4_inner_A *ptr' at block scope (n4) introduces a linkage declaration referencing a typedef whose scope and completeness must be reconciled under 6.2.2 and 6.7.6.2. The constraint site is singular (n4), and the typedef is consistently defined (n3, n6), so the violation stems from rule interaction — not type incompleteness or VLA-ness per se, but the combination of block scope, extern linkage, and typedef-mediated array type reference.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6"
+        ],
+        "proposition": "The typedef of array type b7_42_ea79c8bd55_4730_1_4_inner_A[2] is used to declare an extern pointer (n4), violating C11:6.7.6.2p2 because the referenced array type is not a VLA and the declaration appears at block scope with linkage — yet the constraint site (n4) is the sole location where this conflict manifests, and the typedef itself (n3) is redeclared identically in capsule context (n6), suggesting the violation arises from interaction between typedef visibility and linkage rules for block-scope extern declarations.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.6.2p2 forbids variably modified types in declarations with external linkage. The extern ptr declaration (n4) has external linkage and refers to a typedef'd array type (n3). Though the array size is constant (2), the surrounding context includes sizeof(ptr) applied to an extern pointer-to-array — which is well-defined, but the edit introduces a local typedef and extern pair in a static function scope, potentially conflicting with linkage rules for VM types. The relation e2 (witness_target) links n3 (typedef) to n4 (extern site), establishing the constrained pair.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef of b7_42_ea79c8bd55_4730_1_4_inner_A as int[2] (n3) interacts with the extern declaration of ptr as pointer-to-that-typedef (n4), and C11:6.7.6.2p2 prohibits variably modified types in external linkage contexts — but here the typedef is not variably modified, so the constraint violation arises only if the array size were non-constant; however, the presence of sizeof(ptr) usage (n12, n14) in the same scope as the extern declaration may trigger diagnostic under C11:6.7.6.2p2 when combined with incomplete or VM type inference paths.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "6e9484890cb9996046b17e0f5fb91f462665efd7874a57ffe1c1873c070bc7dc",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types from appearing in certain contexts, but here the function pointer type is valid; however, its use in sizeof(f()) causes the return type (int) to be constrained, and that same typedef is reused across multiple function signatures. The original read of 'short' (n29, n32) is widened to 'int' (n33) via explicit cast before entering the route chain rooted in the constrained typedef. This constitutes a rule interaction: the constraint site (n4) anchors a typedef used both in the unevaluated sizeof context and in parameter positions that ultimately consume a short-to-int conversion.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n29",
+          "n32",
+          "n33"
+        ],
+        "proposition": "The typedef-defined function pointer type b7_50_ea79c8bd55_4767_2_1_inner_F, whose return type is b7_50_ea79c8bd55_4767_2_1_inner_T (int), interacts with C11:6.7.6.3p1 when used in sizeof(f()), where f is declared with that function pointer type — the unevaluated call f() triggers constraint checking on the function type's return type, and the subsequent use of that same typedef as a parameter type in inner_level0/inner_level1 creates a shared declaration that propagates the int constraint to a context where a short argument is later converted to int before routing through the chain.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types from being returned, but here the function pointer type's return type is int (permitted). However, the constraint site n4 (typedef b7_50_ea79c8bd55_4767_2_1_inner_F) inherits its return type from n3 (typedef int b7_50_ea79c8bd55_4767_2_1_inner_T), and the use of sizeof(f()) in n11 relies on the unevaluated operand property — no actual call occurs, so no runtime value flow is required. The interaction arises because the constraint is syntactically satisfied (return type is int), yet the construction deliberately routes a short through multiple typedef-aliased layers ending in a function pointer context, potentially obscuring type consistency across levels. This is not detectable by basic constraint checking alone.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n11"
+        ],
+        "proposition": "The typedef-defined function pointer type b7_50_ea79c8bd55_4767_2_1_inner_F, whose return type is b7_50_ea79c8bd55_4767_2_1_inner_T (int), interacts with C11:6.7.6.3p1 when used in sizeof(f()), where f is declared as that function pointer type — the constraint prohibits returning a function or array type, but the unevaluated context of sizeof() permits referencing such a declaration without requiring its definition or evaluation, thereby masking a latent violation if the type were misused elsewhere.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "6e9484890cb9996046b17e0f5fb91f462665efd7874a57ffe1c1873c070bc7dc",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types from appearing in certain contexts, but here the function pointer type is valid; however, its use in sizeof(f()) causes the return type (int) to be constrained, and that same typedef is reused across multiple function signatures. The original read of 'short' (n29, n32) is widened to 'int' (n33) via explicit cast before entering the route chain rooted in the constrained typedef. This constitutes a rule interaction: the constraint site (n4) anchors a typedef used both in the unevaluated sizeof context and in parameter positions that ultimately consume a short-to-int conversion.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n29",
+          "n32",
+          "n33"
+        ],
+        "proposition": "The typedef-defined function pointer type b7_50_ea79c8bd55_4767_2_1_inner_F, whose return type is b7_50_ea79c8bd55_4767_2_1_inner_T (int), interacts with C11:6.7.6.3p1 when used in sizeof(f()), where f is declared with that function pointer type — the unevaluated call f() triggers constraint checking on the function type's return type, and the subsequent use of that same typedef as a parameter type in inner_level0/inner_level1 creates a shared declaration that propagates the int constraint to a context where a short argument is later converted to int before routing through the chain.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types as return types; here, the function pointer type is valid, but its use in sizeof(f()) causes evaluation of the return type in an unevaluated context. The typedef chain (n3 → n4, via e2) introduces a layer of indirection that may interfere with constraint application — specifically, the constraint site (n4) references a typedef'd function pointer, not a direct function type, yet the rule applies to the effective return type. This constitutes a plausible interaction between typedef-mediated type identity and constraint applicability in unevaluated contexts.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef-defined function pointer type b7_50_ea79c8bd55_4767_2_1_inner_F, whose return type is b7_50_ea79c8bd55_4767_2_1_inner_T (int), interacts with C11:6.7.6.3p1 when used in sizeof(f()), where f is declared with that function pointer type — the unevaluated call f() triggers constraint checking on the function type's return type, and the typedef indirection obscures the direct linkage to int, potentially affecting diagnostic precision or constraint enforcement scope.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "7ad607c28afe1eee32dd48ce2b00abbced2339e6fb8b50d9f0e4074a5c5e5384",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "n3 declares a bit-field in P1 (per planned edit), and n4/n5 apply & to that bit-field member via the same shared declaration. C11:6.5.3.2p1 prohibits address-of on bit-fields; this rule interaction is triggered only after the bit-field transformation, and both n4 and n5 are witness targets of n3 — confirming shared-declaration multiplicity. The original read (n7) is INT-typed and flows into the struct initialization (n8), but the violation arises from the *addressing* of the now-bit-field member, not its value use.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The bit-field mutation interacts with C11:6.5.3.2p1 (address-of operator constraints) and C11:6.7.2.1p10 (address-of applied to bit-field is undefined), causing both constraint sites (n4, n5) to become invalid under P1.",
+        "relations": [
+          "e2",
+          "e3"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.5.3.2p1 prohibits applying the unary & operator to a bit-field. The planned edit changes n3 from 'int' to a 32-bit signed bit-field. Both n4 and n5 are &-applications targeting n3 via the same struct member access, satisfying 'multiple_sites_shared_declaration'. The relation 'witness_target' links n3 to both n4 and n5, confirming shared declaration causing multiple violations.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The introduction of a bit-field (signed int ag_062c1dd335_11608_1_0_value : 32) violates C11:6.5.3.2p1 at both n4 and n5 because the address-of operator is applied to a bit-field member, and this violation is shared across two constraint sites due to the same declaration n3.",
+        "relations": [
+          "e2",
+          "e3"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "7ad607c28afe1eee32dd48ce2b00abbced2339e6fb8b50d9f0e4074a5c5e5384",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "n3 declares a bit-field in P1 (per planned edit), and n4/n5 apply & to that bit-field member via the same shared declaration. C11:6.5.3.2p1 prohibits address-of on bit-fields; this rule interaction is triggered only after the bit-field transformation, and both n4 and n5 are witness targets of n3 — confirming shared-declaration multiplicity. The original read (n7) is INT-typed and flows into the struct initialization (n8), but the violation arises from the *addressing* of the now-bit-field member, not its value use.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The bit-field mutation interacts with C11:6.5.3.2p1 (address-of operator constraints) and C11:6.7.2.1p10 (address-of applied to bit-field is undefined), causing both constraint sites (n4, n5) to become invalid under P1.",
+        "relations": [
+          "e2",
+          "e3"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.5.3.2p1 prohibits applying unary & to a bit-field. The planned edit changes 'int ag_062c1dd335_11608_1_0_value' to 'signed int ag_062c1dd335_11608_1_0_value : 32', making it a bit-field. Nodes n4 and n5 both apply & to that field (via 'ag_062c1dd335_11608_1_0_object.ag_062c1dd335_11608_1_0_value'), and both are linked to n3 (the field declaration) via 'witness_target' relations — confirming shared use of the same declaration at multiple constraint sites. This constitutes a rule interaction: the bit-field transformation directly triggers violation of the address-of constraint at multiple sites tied to one declaration.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "proposition": "The bit-field mutation interacts with C11:6.5.3.2p1 (address-of operator constraints) because the shared declaration 'ag_062c1dd335_11608_1_0_value' is now a bit-field, making its address invalid — yet two constraint sites (n4, n5) still take its address, violating the rule.",
+        "relations": [
+          "e2",
+          "e3"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "067ef73d50bdc95c32292457a3d8682f90486845936e7825317bdd7ec5fb94ba",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "Node n29 and n32 show 'v' declared as 'short' in b7_08_ea79c8bd55_4767_2_4_route, while n30/n33 cast it to 'int' before calling the inner route chain. The original read type is SHORT (per objective_facts), and the constraint site (n4) is tied to the typedef change (n3). C11:6.5.16.1p1 governs assignment constraints on effective type, and 6.8.6.4p3 governs conditional execution — but the interaction arises because the short-typed 'v' is converted to int in a context where its value range may exceed what the inner functions assume, violating the intended contract. This is not merely a diagnostic follow-up (no compiler output), nor pure value-control (no runtime evaluation), but a rule interaction: the typedef change alters the effective type at the call site, and the conditional control flow (n28) does not eliminate the possibility of out-of-range values being passed downstream.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n2",
+          "n3",
+          "n4",
+          "n29",
+          "n32"
+        ],
+        "proposition": "The typedef change from 'int' to 'short' in the route function's parameter type interacts with the constraint that assignment must not alter the effective type of an object, and the conditional branch may cause undefined behavior if the short-to-int conversion is not value-preserving across all possible inputs.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "Node n3 (typedef int b7_08_ea79c8bd55_4767_2_4_inner_T) is changed in P0, but the constraint site n4 (return b7_08_ea79c8bd55_4767_2_4_inner_leaf(...)) expects a value of type b7_08_ea79c8bd55_4767_2_4_inner_T, which now aliases 'int'. However, the caller b7_08_ea79c8bd55_4767_2_4_route(p_17) has parameter 'v' of type 'short' (n29, n32, n35), and the call site n1 passes p_17 (a short) as argument to a function expecting int — this creates a mismatch at the assignment boundary governed by C11 6.5.16.1p1. The interaction arises because the typedef change alters the effective type expected at the constraint site, while the calling context retains short-typed operands, violating simple assignment constraints on the argument-passing path.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n29"
+        ],
+        "proposition": "The typedef change from 'int' to 'short' for b7_08_ea79c8bd55_4767_2_4_inner_T interacts with the constraint that a return statement in a function returning a struct (b7_08_ea79c8bd55_4767_2_4_inner_R) must have an expression compatible with the struct's member type, and the subsequent assignment of that return value to a short-typed parameter violates C11 6.5.16.1p1 (simple assignment constraints) when the effective type of the source is not short.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "067ef73d50bdc95c32292457a3d8682f90486845936e7825317bdd7ec5fb94ba",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "Node n29 and n32 show 'v' declared as 'short' in b7_08_ea79c8bd55_4767_2_4_route, while n30/n33 cast it to 'int' before calling the inner route chain. The original read type is SHORT (per objective_facts), and the constraint site (n4) is tied to the typedef change (n3). C11:6.5.16.1p1 governs assignment constraints on effective type, and 6.8.6.4p3 governs conditional execution — but the interaction arises because the short-typed 'v' is converted to int in a context where its value range may exceed what the inner functions assume, violating the intended contract. This is not merely a diagnostic follow-up (no compiler output), nor pure value-control (no runtime evaluation), but a rule interaction: the typedef change alters the effective type at the call site, and the conditional control flow (n28) does not eliminate the possibility of out-of-range values being passed downstream.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n2",
+          "n3",
+          "n4",
+          "n29",
+          "n32"
+        ],
+        "proposition": "The typedef change from 'int' to 'short' in the route function's parameter type interacts with the constraint that assignment must not alter the effective type of an object, and the conditional branch may cause undefined behavior if the short-to-int conversion is not value-preserving across all possible inputs.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The original read type is SHORT (n29, n32, n35), and the mapped computation (n1) passes p_17 through b7_08_ea79c8bd55_4767_2_4_route(p_17), whose signature is 'short b7_08_ea79c8bd55_4767_2_4_route(short v)'. However, the inner_route chain returns 'int', and the cast '(short)' in the route body (n28, n30, n33) performs a narrowing conversion. C11 6.5.16.1p1 governs simple assignment constraints, and 6.8.6.4p3 governs the conditional operator — both require compatible types or valid conversions. The typedef 'b7_08_ea79c8bd55_4767_2_4_inner_T' (n3) is 'int', but it is used in contexts where a 'short' is expected or produced. The single constraint site (n4) is the return of b7_08_ea79c8bd55_4767_2_4_inner_leaf, which returns 'b7_08_ea79c8bd55_4767_2_4_inner_T' (i.e., int) — yet the outer route expects short. This creates a rule interaction between the typedef’s type identity and the narrowing cast in the conditional branch.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n28",
+          "n29"
+        ],
+        "proposition": "The typedef change from 'int' to 'short' in the route function's parameter type interacts with the constraint that assignment and conditional operator require compatible types, and the explicit cast '(short)' may mask a narrowing conversion violation when the inner_route result exceeds short range.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "be5b9cc090ab01f629e0847001980d60a33785f524d631b5759de9b22d7e95b7",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.8.4.2p3 mandates that the expression of each case label shall be an integer constant expression and no two of the case constant expressions in the same switch statement shall have the same value after conversion to the controlling type. The planned edit changes n3 (b7_15_062c1dd335_11608_2_3_inner_L) from 1 to 0, making it equal to n7 (b7_15_062c1dd335_11608_2_3_inner_K = 0). This creates duplicate case values at n4, directly violating the rule. The relation e2 (witness_target) links the changed declaration (n3) to the constraint site (n4), establishing the causal endpoint connection required for a rule interaction hypothesis.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7"
+        ],
+        "proposition": "The enum constant b7_15_062c1dd335_11608_2_3_inner_L is redefined from 1 to 0, causing duplicate case values in the switch statement (both b7_15_062c1dd335_11608_2_3_inner_K and b7_15_062c1dd335_11608_2_3_inner_L become 0), violating C11 6.8.4.2p3 which requires distinct case constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.8.4.2p3 mandates that no two case labels in the same switch statement shall have the same value after integer promotion. The planned edit changes n3 from 1 to 0, making it equal to n7 (b7_15_062c1dd335_11608_2_3_inner_K = 0). This creates duplicate case values at n4, directly violating the rule. The relation e2 (witness_target) links the changed declaration (n3) to the constraint site (n4), establishing causality.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7"
+        ],
+        "proposition": "The enum constant b7_15_062c1dd335_11608_2_3_inner_L (n3) is redefined from 1 to 0, causing duplicate case values in the switch statement (n4), violating C11:6.8.4.2p3 which requires distinct case constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "be5b9cc090ab01f629e0847001980d60a33785f524d631b5759de9b22d7e95b7",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.8.4.2p3 mandates that the expression of each case label shall be an integer constant expression and no two of the case constant expressions in the same switch statement shall have the same value after conversion to the controlling type. The planned edit changes n3 (b7_15_062c1dd335_11608_2_3_inner_L) from 1 to 0, making it equal to n7 (b7_15_062c1dd335_11608_2_3_inner_K = 0). This creates duplicate case values at n4, directly violating the rule. The relation e2 (witness_target) links the changed declaration (n3) to the constraint site (n4), establishing the causal endpoint connection required for a rule interaction hypothesis.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7"
+        ],
+        "proposition": "The enum constant b7_15_062c1dd335_11608_2_3_inner_L is redefined from 1 to 0, causing duplicate case values in the switch statement (both b7_15_062c1dd335_11608_2_3_inner_K and b7_15_062c1dd335_11608_2_3_inner_L become 0), violating C11 6.8.4.2p3 which requires distinct case constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.8.4.2p3 mandates that no two case labels in the same switch shall have the same value after conversion to the controlling expression's type. Both enum constants are of type int and become 0 post-mutation, creating duplicate case values at n4. The relation e2 (witness_target) links the changed declaration (n3) to the constraint site (n4), establishing direct involvement in the violation.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_15_062c1dd335_11608_2_3_inner_L is used as a case label in a switch statement whose controlling expression has type int; after the mutation (changing its value from 1 to 0), it collides with b7_15_062c1dd335_11608_2_3_inner_K (also 0), violating C11 6.8.4.2p3 which requires distinct case values.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "78c53b6ddc266a8f34e27a8a3fc64f0f2514bdae685a85c3f4dacc8ee65b36e3",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.6p7 requires arithmetic constant expressions for static initializers; enumeration constants are permitted, but only if they are manifest constants — i.e., their values are known at translation time and the expression is strictly composed of allowed operands. Here, the enum constant is declared and used in the same TU, but the initialization of 'x' occurs outside the enum scope and depends on identity resolution of a named enumerator — which, while constant, may be treated as non-arithmetic in constrained contexts. The constraint site n4 (MR18:T0) directly witnesses this usage, and relation e2 links n3 (enum decl) to n4 (constraint site), supporting interaction between 6.6p7 (arithmetic constant expression) and 6.7.9p4 (static initializer constraints).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "proposition": "The enum constant b7_18_062c1dd335_11608_2_1_inner_K=0 is used to initialize static int b7_18_062c1dd335_11608_2_1_inner_x, but the initializer is not a C11 arithmetic constant expression because it references an enumeration constant via a non-constant object (the enum declaration itself is constant, but its use in this context violates 6.6p7's requirement for 'arithmetic constant expression' in static initializers when the entity is not a manifest constant).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.6p7 defines arithmetic constant expressions and restricts their constituents; while enumerators are integer constant expressions, the *enum definition* itself is not. The initialization of 'x' uses the enumerator, which is valid, but the constraint site (n4) points to the enum constant usage in a context where the surrounding construct (enum { ... }) may be misinterpreted as violating 6.7.9p4 (initializer for static object must be constant expression) if the tool treats the enum declaration as the constraint source rather than the enumerator value. This reflects an interaction between 6.6p7 (defining arithmetic constant expressions) and 6.7.9p4 (requiring them for static initializers), where the tool’s constraint site selection conflates declaration syntax with semantic constancy.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "proposition": "The enum constant b7_18_062c1dd335_11608_2_1_inner_K=0 is used to initialize static int b7_18_062c1dd335_11608_2_1_inner_x, but the enum declaration itself is not a constant expression in the sense required by C11 6.6p7 for arithmetic constant expressions — specifically, it lacks a named type and its enumerator is not an integer constant expression usable in all contexts requiring one (e.g., as initializer for objects with static storage duration when referenced indirectly via non-const lvalue).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "78c53b6ddc266a8f34e27a8a3fc64f0f2514bdae685a85c3f4dacc8ee65b36e3",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.6p7 requires arithmetic constant expressions for static initializers; enumeration constants are permitted, but only if they are manifest constants — i.e., their values are known at translation time and the expression is strictly composed of allowed operands. Here, the enum constant is declared and used in the same TU, but the initialization of 'x' occurs outside the enum scope and depends on identity resolution of a named enumerator — which, while constant, may be treated as non-arithmetic in constrained contexts. The constraint site n4 (MR18:T0) directly witnesses this usage, and relation e2 links n3 (enum decl) to n4 (constraint site), supporting interaction between 6.6p7 (arithmetic constant expression) and 6.7.9p4 (static initializer constraints).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "proposition": "The enum constant b7_18_062c1dd335_11608_2_1_inner_K=0 is used to initialize static int b7_18_062c1dd335_11608_2_1_inner_x, but the initializer is not a C11 arithmetic constant expression because it references an enumeration constant via a non-constant object (the enum declaration itself is constant, but its use in this context violates 6.6p7's requirement for 'arithmetic constant expression' in static initializers when the entity is not a manifest constant).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.6p7 defines arithmetic constant expressions and excludes enumeration constants unless they appear in contexts where they are manifestly constant; here, the enum constant is used in a static variable initializer, but the surrounding construct (enum definition + var init) does not satisfy the 'integer constant expression' requirement of 6.7.9p4 for static storage duration objects. The constraint site n4 directly ties the enum constant to the static initialization, and relation e2 links n3 (enum decl) to n4 (constraint site). This constitutes a rule interaction between 6.6p7 (defining constant expressions) and 6.7.9p4 (requiring them for static initializers).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "proposition": "The enum constant b7_18_062c1dd335_11608_2_1_inner_K=0 is used to initialize static int b7_18_062c1dd335_11608_2_1_inner_x, but the initializer is not a C11 arithmetic constant expression because it references an enumeration constant via a non-constant expression context (6.6p7), and the subsequent use in b7_18_062c1dd335_11608_2_1_inner_core violates 6.7.9p4's requirement for static initialization with constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "2693b869990fb62050b03ff0952106982d7166c98c80697c2204663bfc5efe83",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "The enum constant n3 is declared in block scope (via enum {...}) and used in n6 (extern int a[N]) and n8 (int a[1]). C11 6.7.6.2p6 requires that if an array is declared with a size, that size must be an integer constant expression. While n3 is an enumeration constant and thus qualifies, 6.2.7p2 mandates compatible types across redeclarations — and the presence of both tentative (n5) and sized (n6, n8) declarations of the same identifier raises compatibility questions about whether the array type ‘int [N]’ (with N from enum) is compatible with ‘int [1]’ when N is not manifestly a manifest constant in all translation units or when linkage is external. The relation e2 (witness_target) links n3 to n4, the constraint site, indicating this enum value directly anchors the constraint violation site.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6",
+          "n8"
+        ],
+        "proposition": "The enum constant b7_19_062c1dd335_11608_1_3_inner_N=1 is used to size an array in a subsequent extern declaration (n6), and the same array is later defined with a matching size (n8); however, C11 6.2.7p2 (compatible type requirements for redeclarations) interacts with 6.7.6.2p6 (array declarators with unspecified size vs. specified size) when the enum constant’s linkage and visibility across declarations are considered — specifically, whether the enum constant’s scope and completeness allow its use as a constant expression in all contexts where it appears.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The enum constant n3 is declared in block scope (via enum {...}) and used to size array n6 in an extern declaration. C11 6.2.7p2 requires compatible types for identifiers with internal or external linkage, but enum constants have no linkage (6.2.2p6). Thus, use of n3 to size n6 relies on its reachability and constant-ness in that context — yet n3 is not declared with external linkage, and its use in n6’s array bound may violate 6.7.6.2p6 if the constant expression is not guaranteed visible and evaluatable where n6 is parsed. The relation e2 (witness_target from n3 to n4) anchors the constraint site, and e4 (REFERENCES_DECLARATION_IDENTITY from n8 to n6) confirms the array identity is sized by the enum. This constitutes a plausible rule interaction between linkage semantics (6.2.7p2) and array bound evaluation (6.7.6.2p6).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6",
+          "n8"
+        ],
+        "proposition": "The enum constant b7_19_062c1dd335_11608_1_3_inner_N=1 is used to size an array in a subsequent extern declaration (n6), and that same enum is referenced in the tentative definition (n8); C11 6.2.7p2 (compatible type requirement for enumeration constants across declarations) interacts with 6.7.6.2p6 (array declarator constraints requiring constant expression of positive value) — but the enum’s linkage and visibility across translation units is not established, risking violation of both rules if the enum is not visible at the point of array sizing in all contexts.",
+        "relations": [
+          "e2",
+          "e4"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "31456cf13355613c4184c27432d195d3348e32c4c3e94ee2ab38a269e1d07694",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.10p2 requires _Static_assert's first operand to be an integer constant expression; 6.6p6 defines that as including uncast enumeration constants. Node n3 declares an enum with a manifest constant initializer, and n4 applies _Static_assert to it — satisfying the rule. However, the same constant appears in arithmetic (n5 used in n10’s body), which is permitted, but the presence of typedefs (n8), nested function calls (n10, n13, n16), and value routing (n2 → n1) suggests potential fragility: if the enum were ever made non-constant (e.g., via macro redefinition or external linkage), both the _Static_assert and downstream arithmetic could violate constraints. This constitutes a rule interaction between 6.7.10p2 (constraint on _Static_assert operand) and 6.6p6 (definition of integer constant expression), where validity of the latter underpins the former — and both are jointly tested by the constancy of n3’s initializer.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n10"
+        ],
+        "proposition": "The enum constant b7_31_062c1dd335_11608_1_0_inner_K=1 satisfies the integer constant expression requirement for _Static_assert per C11 6.6p6, but its use in a non-constant context (e.g., arithmetic in b7_31_062c1dd335_11608_1_0_inner_core) may trigger diagnostic follow-up if the enum is later redefined or if the constant is used in a context requiring a 'constant expression' beyond the _Static_assert.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.10p2 requires _Static_assert's controlling constant expression to be an integer constant expression (ICE). C11 6.6p6 defines ICEs and permits enumeration constants. Node n3 (enum decl) and n4 (_Static_assert) satisfy this. However, n7 references the same enum constant inside a function body (b7_31_062c1dd335_11608_1_0_inner_core), and while that usage is valid, the presence of the enum constant in both constraint and runtime-evaluated contexts creates a shared declaration (n3) that anchors two distinct rule applications — one enforcing ICE validity (n4), another permitting ordinary use (n7). This constitutes a rule interaction: the same declared entity must simultaneously satisfy ICE constraints *and* be usable in non-ICE contexts without violating type or linkage rules.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7"
+        ],
+        "proposition": "The enum constant b7_31_062c1dd335_11608_1_0_inner_K=1 satisfies the integer constant expression requirement for _Static_assert per C11 6.6p6, but its use in the function body (n11 → n7 → n3) within b7_31_062c1dd335_11608_1_0_inner_core may trigger a rule interaction where the enum constant’s value is treated as a non-ICE in a context requiring compile-time evaluation (e.g., if the function were used in an ICE context elsewhere), though not directly violated here.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "31456cf13355613c4184c27432d195d3348e32c4c3e94ee2ab38a269e1d07694",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.10p2 requires _Static_assert's first operand to be an integer constant expression; 6.6p6 defines that as including uncast enumeration constants. Node n3 declares an enum with a manifest constant initializer, and n4 applies _Static_assert to it — satisfying the rule. However, the same constant appears in arithmetic (n5 used in n10’s body), which is permitted, but the presence of typedefs (n8), nested function calls (n10, n13, n16), and value routing (n2 → n1) suggests potential fragility: if the enum were ever made non-constant (e.g., via macro redefinition or external linkage), both the _Static_assert and downstream arithmetic could violate constraints. This constitutes a rule interaction between 6.7.10p2 (constraint on _Static_assert operand) and 6.6p6 (definition of integer constant expression), where validity of the latter underpins the former — and both are jointly tested by the constancy of n3’s initializer.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n10"
+        ],
+        "proposition": "The enum constant b7_31_062c1dd335_11608_1_0_inner_K=1 satisfies the integer constant expression requirement for _Static_assert per C11 6.6p6, but its use in a non-constant context (e.g., arithmetic in b7_31_062c1dd335_11608_1_0_inner_core) may trigger diagnostic follow-up if the enum is later redefined or if the constant is used in a context requiring a 'constant expression' beyond the _Static_assert.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.6p6 defines ICEs to include enumeration constants; n3 declares such a constant, and n4 uses it in _Static_assert, satisfying 6.7.10p2. However, n8 (typedef) and n9 (TYPE_REF) introduce a type alias used in n14’s function signature, and n10/n13/n16 form a call chain routing argc through conversions. Though no direct violation is evident, C11 6.7.10p2 requires the constant expression to be evaluatable at translation time, and the presence of non-ICE-dependent declarations (e.g., typedefs, function definitions) in proximity may affect diagnostic completeness under implementation-defined translation phases — a plausible rule interaction.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8",
+          "n10"
+        ],
+        "proposition": "The enum constant b7_31_062c1dd335_11608_1_0_inner_K=1 is an integer constant expression (ICE), satisfying C11 6.6p6, and its use in _Static_assert satisfies C11 6.7.10p2 — but the presence of a typedef and nested function calls in the same translation unit may interact with linkage or evaluation order constraints affecting diagnostic reliability.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "4c2e79dc8ec3640b34b520372064159cf699c5f9fc46a3011f27a4d86a610a94",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.2p1 prohibits array declarators with non-positive bounds. The edit changes the enum constant used in the array bound from 2 to -1, directly violating that rule. The typedef (n4/n5) is the constraint site where the bound is applied; it references the enum constant (e2) and is parented by the array declarator context. This is not merely a standalone constraint violation — the typedef propagates the invalid bound into sizeof usage (n7/n8/n9), which may trigger additional diagnostics or undefined behavior under C11:6.7.5.2p1 (constraints on type definitions). The interaction is testable: replacing the typedef with an inline array declaration would isolate the violation to 6.7.6.2p1 alone; retaining the typedef engages both rules.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n9"
+        ],
+        "proposition": "The negative array bound introduced by changing enum constant b7_33_062c1dd335_11608_2_1_inner_N from 2 to -1 violates C11:6.7.6.2p1 (array declarator requires constant expression with value greater than zero), and this violation interacts with C11:6.7.5.2p1 (type definition constraints) because the typedef depends on the invalid bound.",
+        "relations": [
+          "e2",
+          "e6"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The edit changes the enum constant from 2 to -1 (node n3), directly violating C11:6.7.6.2p1 at the typedef site (n4). This same constant is used in sizeof(b7_33_062c1dd335_11608_2_1_inner_A) (n8), invoking C11:6.7.5.2p1 — a distinct but co-located rule requiring positive size. The two rules share the same constraint site (n4) and are triggered by the same edit; their interaction is testable via separate evaluation of the array declarator validity and the sizeof operand validity.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8"
+        ],
+        "proposition": "The negative array bound introduced by changing enum constant b7_33_062c1dd335_11608_2_1_inner_N from 2 to -1 violates C11:6.7.6.2p1 (array declarator requires constant expression with value greater than zero), and this violation interacts with C11:6.7.5.2p1 (size of array type must be greater than zero) in the sizeof operand, causing undefined behavior before any value flow occurs.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "4c2e79dc8ec3640b34b520372064159cf699c5f9fc46a3011f27a4d86a610a94",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.2p1 prohibits array declarators with non-positive bounds. The edit changes the enum constant used in the array bound from 2 to -1, directly violating that rule. The typedef (n4/n5) is the constraint site where the bound is applied; it references the enum constant (e2) and is parented by the array declarator context. This is not merely a standalone constraint violation — the typedef propagates the invalid bound into sizeof usage (n7/n8/n9), which may trigger additional diagnostics or undefined behavior under C11:6.7.5.2p1 (constraints on type definitions). The interaction is testable: replacing the typedef with an inline array declaration would isolate the violation to 6.7.6.2p1 alone; retaining the typedef engages both rules.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n9"
+        ],
+        "proposition": "The negative array bound introduced by changing enum constant b7_33_062c1dd335_11608_2_1_inner_N from 2 to -1 violates C11:6.7.6.2p1 (array declarator requires constant expression with value greater than zero), and this violation interacts with C11:6.7.5.2p1 (type definition constraints) because the typedef depends on the invalid bound.",
+        "relations": [
+          "e2",
+          "e6"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.6.2p1 prohibits array declarators with constant expressions that are not strictly positive. The edit changes the enum value from 2 to -1 (node n3 → n4 via e2), making the array bound negative. This directly violates p1, and because sizeof() of such an array is undefined (not merely a constraint violation), it also triggers p2 when used as a dimension. The relation e2 (witness_target) links the changed declaration (n3) to the constraint site (n4), establishing the causal chain.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_33_062c1dd335_11608_2_1_inner_N is redefined from 2 to -1, causing sizeof(b7_33_062c1dd335_11608_2_1_inner_A) to become undefined per C11:6.7.6.2p1 (array declarator with non-positive constant expression), and this undefinedness propagates to the array dimension in 'int a[sizeof(...)]', violating C11:6.7.6.2p2 (array size must be greater than zero).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "b3e0f67b0253b12fd817936a6edcb7af07b340af2ab58408bb89f37544c4a727",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.6.2p2 prohibits variably modified types in function parameter, return, or external linkage contexts. The typedef defines a non-VM array (fixed size 2), so p2 is not violated directly. However, the extern declaration 'extern b7_42_062c1dd335_11608_2_0_inner_A *ptr' (n4) introduces external linkage for a pointer to that typedef’d type within a block scope — which is permitted only if the identifier has no prior declaration and the type is complete. The interaction arises because n4’s linkage conflicts with its block scope per C11 6.2.2p6 (block-scope identifiers with extern linkage must refer to file-scope declarations), and the typedef is local. This creates a rule interaction between 6.2.2p6 and 6.7.6.2p2’s broader restriction on VM-like usage patterns, even though the type itself is not VM.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6",
+          "n9"
+        ],
+        "proposition": "The typedef'd array type b7_42_062c1dd335_11608_2_0_inner_A[2] is used to declare both an extern pointer (n4) and an automatic array (n9), triggering C11 6.7.6.2p2's constraint on redeclaration of variably modified types — but here the type is not variably modified, so the constraint does not apply; however, the presence of 'extern' linkage on a block-scope declaration referencing a type defined in the same scope may interact with C11 6.2.2p6 (linkage of block-scope identifiers) and 6.7.6.2p2’s intent to restrict VM types in external contexts.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.6.2p2 governs array parameter type adjustment. The extern declaration 'extern b7_42_062c1dd335_11608_2_0_inner_A *ptr' occurs in block scope and references a typedef defined in the same scope. Per C11 6.2.2p6, an object declared with extern and no prior declaration has external linkage, but per 6.7.6.2p2 and 6.7.7p2, using a typedef-name for an array type in such a context creates tension: the pointer type is not a function parameter, yet its definition relies on a block-scope typedef — which is permitted, but the combination with extern linkage in block scope risks violating constraints on composite type formation and linkage consistency. Relation e2 (witness_target) links the typedef (n3) to the extern site (n4), establishing the constrained site depends directly on the changed declaration.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef of array type b7_42_062c1dd335_11608_2_0_inner_A[2] interacts with the extern declaration of pointer-to-array, violating C11 6.7.6.2p2's constraint that a parameter declared as 'array of T' is adjusted to 'pointer to T', but here the extern declaration introduces a block-scope identifier with linkage whose type depends on a block-scope typedef — triggering a conflict with linkage rules and array-parameter adjustment semantics.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "b3e0f67b0253b12fd817936a6edcb7af07b340af2ab58408bb89f37544c4a727",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11 6.7.6.2p2 prohibits variably modified types in function parameter, return, or external linkage contexts. The typedef defines a non-VM array (fixed size 2), so p2 is not violated directly. However, the extern declaration 'extern b7_42_062c1dd335_11608_2_0_inner_A *ptr' (n4) introduces external linkage for a pointer to that typedef’d type within a block scope — which is permitted only if the identifier has no prior declaration and the type is complete. The interaction arises because n4’s linkage conflicts with its block scope per C11 6.2.2p6 (block-scope identifiers with extern linkage must refer to file-scope declarations), and the typedef is local. This creates a rule interaction between 6.2.2p6 and 6.7.6.2p2’s broader restriction on VM-like usage patterns, even though the type itself is not VM.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6",
+          "n9"
+        ],
+        "proposition": "The typedef'd array type b7_42_062c1dd335_11608_2_0_inner_A[2] is used to declare both an extern pointer (n4) and an automatic array (n9), triggering C11 6.7.6.2p2's constraint on redeclaration of variably modified types — but here the type is not variably modified, so the constraint does not apply; however, the presence of 'extern' linkage on a block-scope declaration referencing a type defined in the same scope may interact with C11 6.2.2p6 (linkage of block-scope identifiers) and 6.7.6.2p2’s intent to restrict VM types in external contexts.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.6.2p2 prohibits redeclaring an identifier with internal linkage as having external linkage. Here, the typedef 'b7_42_062c1dd335_11608_2_0_inner_A' is declared inside a function (block scope) and thus has no linkage (C11 6.2.2p6), but the subsequent 'extern b7_42_062c1dd335_11608_2_0_inner_A *ptr' attempts to declare a pointer to that type with external linkage. While the type itself has no linkage, the declaration of 'ptr' depends on the typedef’s visibility and identity; the standard treats such dependent declarations as constrained by the linkage rules governing the referenced type’s scope and redeclaration validity. The relation 'witness_target' (e2) links the typedef (n3) to the extern site (n4), establishing the contested linkage boundary.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef of array type b7_42_062c1dd335_11608_2_0_inner_A[2] interacts with the extern pointer declaration 'extern b7_42_062c1dd335_11608_2_0_inner_A *ptr' in violation of C11 6.7.6.2p2, because the array type is complete and has internal linkage (via block scope), yet the pointer declaration attempts to give it external linkage — a conflict under the constraint that an identifier with internal linkage cannot be declared with external linkage in the same translation unit.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "6200953c2b2e47122ef09bde3d5bb5e0edbb86ae8e9152848017c2a84995b380",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types as return types in declarations; here, the typedef-derived function pointer type is valid, but its use in sizeof(f()) involves a call to an uninitialized function pointer. Though sizeof suppresses evaluation, the declaration of f=0 (n8) and its subsequent use in sizeof(f()) (n11–n12) creates a constraint violation at definition time per the standard’s diagnostic requirement for undefined behavior in such calls — even if unevaluated. The constraint site (n4) is singular and directly tied to the typedef (n3), satisfying single_constraint_site. The interaction arises because the rule applies to the *declaration* of the function pointer type, but the diagnostic relevance emerges only when that type is used in a context requiring its return type to be complete and well-defined — here, via sizeof applied to a call expression whose function type must be checked.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8",
+          "n11",
+          "n12"
+        ],
+        "proposition": "The typedef of b7_50_062c1dd335_11608_1_3_inner_T (n3) is used to define a function pointer type (n4) that violates C11 6.7.6.3p1 when the function is called in an unevaluated context (sizeof(f())) — but the constraint violation interacts with the null initialization of f and the sizeof operand being unevaluated, masking detection until instantiation or evaluation.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.7.6.3p1 prohibits functions from returning incomplete types or variably modified types. Here, the typedef b7_50_062c1dd335_11608_1_3_inner_T is defined as 'int' (complete), so no violation occurs in P0. However, the constraint site n4 (typedef of function pointer returning the typedef) is the sole location where this rule applies, and the planned edit inserts '[1]' at position 11563 — immediately after the first typedef — which may alter the interpretation or completeness of the typedef in P1. The relation e2 (witness_target) links n3 (the typedef declaration) to n4 (the constraint site), establishing that n3 is the declared type underlying the prohibited return context. No compiler outcome is available, so the violation is not confirmed — only hypothesized as a plausible rule interaction contingent on how the edit modifies the typedef’s meaning or completeness in P1.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The typedef alias b7_50_062c1dd335_11608_1_3_inner_T is used to declare a function pointer type that returns that same typedef, and the function pointer is then null-initialized and unevaluated in sizeof(f()), triggering C11 6.7.6.3p1 (prohibiting function return types that are incomplete or variably modified) indirectly via constraint propagation through the typedef chain — but the actual violation occurs only if the typedef is redefined to an incomplete or otherwise disallowed type in P1.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "6200953c2b2e47122ef09bde3d5bb5e0edbb86ae8e9152848017c2a84995b380",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types as return types in declarations; here, the typedef-derived function pointer type is valid, but its use in sizeof(f()) involves a call to an uninitialized function pointer. Though sizeof suppresses evaluation, the declaration of f=0 (n8) and its subsequent use in sizeof(f()) (n11–n12) creates a constraint violation at definition time per the standard’s diagnostic requirement for undefined behavior in such calls — even if unevaluated. The constraint site (n4) is singular and directly tied to the typedef (n3), satisfying single_constraint_site. The interaction arises because the rule applies to the *declaration* of the function pointer type, but the diagnostic relevance emerges only when that type is used in a context requiring its return type to be complete and well-defined — here, via sizeof applied to a call expression whose function type must be checked.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8",
+          "n11",
+          "n12"
+        ],
+        "proposition": "The typedef of b7_50_062c1dd335_11608_1_3_inner_T (n3) is used to define a function pointer type (n4) that violates C11 6.7.6.3p1 when the function is called in an unevaluated context (sizeof(f())) — but the constraint violation interacts with the null initialization of f and the sizeof operand being unevaluated, masking detection until instantiation or evaluation.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.6.3p1 prohibits function types as return types in certain contexts; here, the typedef declares a function pointer type whose pointed-to function returns b7_50_062c1dd335_11608_1_3_inner_T (int), but the null-initialized f is used in sizeof(f()) — an unevaluated operand. The constraint site (n4) directly references the typedef, and the violation arises not from evaluation but from the *type's validity in that syntactic position* under the rule. The presence of the typedef and its use in sizeof(f()) creates a rule interaction between 6.7.6.3p1 (type formation) and 6.5.3.4p2 (unevaluated operand permissibility).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8",
+          "n11",
+          "n12"
+        ],
+        "proposition": "The typedef of function pointer type b7_50_062c1dd335_11608_1_3_inner_F (void) → int, combined with its null initialization and subsequent unevaluated use in sizeof(f()), interacts with C11:6.7.6.3p1 (function declarator constraints) and C11:6.5.3.4p2 (sizeof operand restrictions), where the function type is incomplete or improperly constrained in context of null call.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "df92ca6c4b16d6b73acb2734e2fdfb548b78e088cd5ae79a6e8621ed19d60e5f",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.5.2.2p2 requires that the types of arguments in a function call match the corresponding parameter types after default argument promotions. The edit replaces 'ag_4d1d927e15_6418_2_0_root' with 'ag_4d1d927e15_6418_2_0_other' in a typedef, changing the canonical type identity of 'ag_4d1d927e15_6418_2_0_argument', which is used to declare 'ag_4d1d927e15_6418_2_0_object' (n7). That object is passed to 'ag_4d1d927e15_6418_2_0_invoke', whose parameter is declared as 'ag_4d1d927e15_6418_2_0_root'. The premise states 'distinct incompatible canonical record identities', confirming the mismatch. This is a rule interaction between the typedef edit and the function call type-checking rule.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7",
+          "n8"
+        ],
+        "proposition": "The typedef change from 'ag_4d1d927e15_6418_2_0_root' to 'ag_4d1d927e15_6418_2_0_other' in the declaration (n3) causes a type mismatch at the constraint site (n4), violating C11:6.5.2.2p2 because the function call argument's effective type no longer matches the parameter's declared type after the edit.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.5.2.2p2 requires that the type of each argument after default promotions be compatible with the parameter type. The argument 'ag_4d1d927e15_6418_2_0_object' is declared as 'ag_4d1d927e15_6418_2_0_argument', which via typedef chain resolves to 'ag_4d1d927e15_6418_2_0_other' after the edit — a struct distinct from 'ag_4d1d927e15_6418_2_0_root' (which the callback parameter expects). Though both structs have an 'int ag_4d1d927e15_6418_2_0_value' member, C11 6.2.7p1 requires identical tag names or being the same type for struct compatibility; they are not. This is a rule interaction between function call constraints and structural type compatibility.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n2",
+          "n3",
+          "n4",
+          "n8"
+        ],
+        "proposition": "The typedef change from 'ag_4d1d927e15_6418_2_0_root' to 'ag_4d1d927e15_6418_2_0_other' in the typedef declaration (n3) breaks structural compatibility required for the function call argument passing in n2, interacting with C11 6.5.2.2p2 (function call type matching) and C11 6.2.7p1 (type compatibility of structs).",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "df92ca6c4b16d6b73acb2734e2fdfb548b78e088cd5ae79a6e8621ed19d60e5f",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.5.2.2p2 requires that the types of arguments in a function call match the corresponding parameter types after default argument promotions. The edit replaces 'ag_4d1d927e15_6418_2_0_root' with 'ag_4d1d927e15_6418_2_0_other' in a typedef, changing the canonical type identity of 'ag_4d1d927e15_6418_2_0_argument', which is used to declare 'ag_4d1d927e15_6418_2_0_object' (n7). That object is passed to 'ag_4d1d927e15_6418_2_0_invoke', whose parameter is declared as 'ag_4d1d927e15_6418_2_0_root'. The premise states 'distinct incompatible canonical record identities', confirming the mismatch. This is a rule interaction between the typedef edit and the function call type-checking rule.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n7",
+          "n8"
+        ],
+        "proposition": "The typedef change from 'ag_4d1d927e15_6418_2_0_root' to 'ag_4d1d927e15_6418_2_0_other' in the declaration (n3) causes a type mismatch at the constraint site (n4), violating C11:6.5.2.2p2 because the function call argument's effective type no longer matches the parameter's declared type after the edit.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.5.2.2p2 requires that the types of the arguments in a function call be compatible with the types of the corresponding parameters. The helper function ag_4d1d927e15_6418_2_0_extract expects parameter type ag_4d1d927e15_6418_2_0_root (struct ag_4d1d927e15_6418_2_0_record), but the argument passed via the dispatch invoke is ag_4d1d927e15_6418_2_0_object of type ag_4d1d927e15_6418_2_0_argument, which — due to the planned edit replacing the typedef target — resolves to struct ag_4d1d927e15_6418_2_0_other. These are distinct, non-compatible structure types per C11 6.2.7p1, violating the constraint.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n8"
+        ],
+        "proposition": "The typedef change from ag_4d1d927e15_6418_2_0_root to struct ag_4d1d927e15_6418_2_0_other in the declaration of ag_4d1d927e15_6418_2_0_middle violates C11 6.5.2.2p2 because the callback parameter type (ag_4d1d927e15_6418_2_0_root) and the actual argument type (ag_4d1d927e15_6418_2_0_argument, which resolves to struct ag_4d1d927e15_6418_2_0_other via the modified typedef chain) are not compatible under the 'same type' requirement for function call arguments.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "e83dd54d512d9ad2060b5f73efc5fbd7e11a103fcab26b2ed0d2b4964594b94d",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.8.6.1p1 forbids jumping to a label that precedes a declaration whose scope is entered by the jump. Although n3 is a typedef (not a VLA), it appears in the same block as the label and participates in the scope boundary. The witness states 'A goto outside a VM typedef scope may not enter its label', implying the analysis treats this typedef-containing scope as a constrained region. Relation e2 links n3 (changed_declaration) to n4 (constraint_site), directly connecting the introduced typedef to the single constraint site.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The goto statement (n4) targeting a label inside a compound statement containing a typedef (n3) interacts with C11:6.8.6.1p1 (which prohibits jumping into a scope where a variably modified type is declared) — but here the typedef declares a constant array, not a VLA; however, the presence of the typedef in the same scope as the label may trigger an interaction with constraint checking for label reachability across declaration boundaries.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.8.6.1p1 prohibits goto into a scope where a variably modified type is declared. Though n3 declares 'int[2]' — not variably modified — the surrounding context includes multiple nested scopes and typedefs, and the witness relation e2 links n3 (changed_declaration) to n4 (constraint_site), indicating the typedef’s location relative to the label is material. The edit modifies the initializer of 'n' (from '2' to 'n') and inserts a newline before a typedef — potentially altering scope parsing or label visibility in constrained implementations. This constitutes a plausible rule interaction: the typedef’s placement affects whether the label is considered to be in a scope containing a declaration that could influence control flow constraints, even if no VM type is present.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The goto target label b7_13_92c184d78c_3961_1_3_inner_label is declared inside a compound statement that also contains a typedef (n3/n6) — violating C11 6.8.6.1p1's restriction that a goto into a scope where a variably modified type is declared is undefined, but here the typedef introduces an array type whose size is constant; however, the presence of the typedef *within the same block* as the label may interact with constraint enforcement for label reachability across declaration boundaries.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "e83dd54d512d9ad2060b5f73efc5fbd7e11a103fcab26b2ed0d2b4964594b94d",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.8.6.1p1 forbids jumping to a label that precedes a declaration whose scope is entered by the jump. Although n3 is a typedef (not a VLA), it appears in the same block as the label and participates in the scope boundary. The witness states 'A goto outside a VM typedef scope may not enter its label', implying the analysis treats this typedef-containing scope as a constrained region. Relation e2 links n3 (changed_declaration) to n4 (constraint_site), directly connecting the introduced typedef to the single constraint site.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The goto statement (n4) targeting a label inside a compound statement containing a typedef (n3) interacts with C11:6.8.6.1p1 (which prohibits jumping into a scope where a variably modified type is declared) — but here the typedef declares a constant array, not a VLA; however, the presence of the typedef in the same scope as the label may trigger an interaction with constraint checking for label reachability across declaration boundaries.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11 6.8.6.1p1 prohibits jumping to a label that is located in a scope where an identifier with variably modified type is declared. While n3 declares a fixed-size array (int[2]), not a variably modified type, the proof premise states 'A goto outside a VM typedef scope may not enter its label', implying the analysis treats this typedef-containing scope as constrained. The witness relation e2 links n3 (changed_declaration) to n4 (constraint_site), and the edit modifies the initializer of 'n' (node n5) — suggesting an attempt to adjust control flow or initialization to satisfy the constraint. No VM type is present, so the root cause may be an over-approximation: the rule interaction arises between the goto constraint and the presence of *any* typedef-declared type in the target scope — a stricter interpretation than C11 requires, but one invoked in the proof.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The goto target label b7_13_92c184d78c_3961_1_3_inner_label is declared inside a compound statement that also contains a typedef (n3/n6) — violating C11 6.8.6.1p1's constraint that a goto into a scope containing a variably modified type is undefined, but here the typedef introduces a fixed-size array type; however, the presence of the typedef *within the same block* as the label may interact with the 'no jump into scope with declaration' rule in ways not fully resolved by the admitted proof.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "6c2c19b38bbfb61735abf2d67981dbe13a8653d5db0779be1191b8bc17c73de8",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.9p6 requires that designators in initializers refer to elements within the array. With b7_20_4d1d927e15_7162_3_3_inner_N reduced from 2 to 1, the array type becomes int[1], making [1]=b7_20_4d1d927e15_7162_3_3_inner_p invalid. However, the return statement reads a[0], which remains in-bounds. The constraint site n4 ([1]=...) is the sole location violating C11:6.7.9p6, and no other rule violation is manifest in the excerpt. The interaction arises because the same declaration change simultaneously affects both array size (C11:6.7.5.2p1) and initializer validity (C11:6.7.9p6).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n7"
+        ],
+        "proposition": "The reduction of the enum constant b7_20_4d1d927e15_7162_3_3_inner_N from 2 to 1 interacts with C11:6.7.9p6 (initializer for array object) and C11:6.7.5.2p1 (array declarator bounds), causing the designated initializer [1]=... to become out-of-bounds — but this is masked by the retained valid read at index [0] in the return expression.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.9p6 governs initialization of arrays with designators; p20 explicitly prohibits designator indices outside the array bounds. The initializer uses [1], which is invalid if the array size is reduced to 1. The constraint site n4 ([1]=...) directly witnesses this violation. The edit changes n3 (enum value) from 2 to 1, and relation e2 links n3 to n4 — the sole constraint site. This is a rule interaction between the array size declaration and the designator usage, both governed by distinct but co-dependent clauses in 6.7.9.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The reduction of the enum constant b7_20_4d1d927e15_7162_3_3_inner_N from 2 to 1 interacts with C11:6.7.9p6 (array declarator size must match initializer) and C11:6.7.9p20 (designator index must be within array bounds), because the initializer {[1]=..., [0]=...} requires at least size 2, and reducing N to 1 makes the [1] designator out-of-bounds.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "6c2c19b38bbfb61735abf2d67981dbe13a8653d5db0779be1191b8bc17c73de8",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "C11:6.7.9p6 requires that designators in initializers refer to elements within the array. With b7_20_4d1d927e15_7162_3_3_inner_N reduced from 2 to 1, the array type becomes int[1], making [1]=b7_20_4d1d927e15_7162_3_3_inner_p invalid. However, the return statement reads a[0], which remains in-bounds. The constraint site n4 ([1]=...) is the sole location violating C11:6.7.9p6, and no other rule violation is manifest in the excerpt. The interaction arises because the same declaration change simultaneously affects both array size (C11:6.7.5.2p1) and initializer validity (C11:6.7.9p6).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n7"
+        ],
+        "proposition": "The reduction of the enum constant b7_20_4d1d927e15_7162_3_3_inner_N from 2 to 1 interacts with C11:6.7.9p6 (initializer for array object) and C11:6.7.5.2p1 (array declarator bounds), causing the designated initializer [1]=... to become out-of-bounds — but this is masked by the retained valid read at index [0] in the return expression.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "C11:6.7.9p6 requires that designators in initializers refer to elements within the bounds of the array. The original array size is determined by the enum constant b7_20_4d1d927e15_7162_3_3_inner_N=2; changing it to 1 makes [1] invalid. The constraint site n4 ([1]=b7_20_4d1d927e15_7162_3_3_inner_p) directly witnesses this violation. The relation e2 (witness_target) links n3 (the changed enum declaration) to n4 (the out-of-bounds designator), establishing the causal link between the edit and the constraint breach.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The reduction of the enum constant b7_20_4d1d927e15_7162_3_3_inner_N from 2 to 1 violates C11:6.7.9p6 because the array declarator b7_20_4d1d927e15_7162_3_3_inner_A depends on that enum, and the designated initializer [1]=... then refers to an out-of-bounds index.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "c12861c2943a72c342944396cd3cd91159482c8d8c0404b79fa9d8ffc10d2db0",
+      "repeat": 1,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "Node n3 declares an enum constant (ICE), used in node n4 as a case label. The planned edit modifies the enum declaration into a non-enum (e.g., 'static int'), breaking ICE status. The capsule AST (n5–n29) constructs a chain of typedefs and function calls that route the value but do not restore ICE status — typedefs and function returns are not ICEs per C11 6.6p6. This constitutes a rule interaction between 6.8.4.2p3 (case expression requirement) and 6.6p6 (ICE definition).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n9",
+          "n14",
+          "n19",
+          "n27"
+        ],
+        "proposition": "The enum constant b7_32_4d1d927e15_7801_3_0_inner_K is replaced by a non-integer-constant-expression (non-ICE) context via indirection through typedefs and function calls, violating C11 6.8.4.2p3 which requires case expressions to be integer constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The original enum declaration (n3) is mutated — its 'enum' keyword and braces are edited away, leaving only an assignment-like fragment. This destroys the ICE status of the identifier b7_32_4d1d927e15_7801_3_0_inner_K (n4, n6), which appears in a case label. C11 6.8.4.2p3 mandates case expressions be ICEs; 6.6p6 defines ICEs and excludes non-const objects or expressions involving them. The edit directly removes the enum’s defining context, causing the identifier to no longer denote an ICE. The relation e2 (witness_target) links the mutated declaration (n3) to the constraint site (n4), grounding the hypothesis in the supplied evidence.",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n6"
+        ],
+        "proposition": "The enum constant b7_32_4d1d927e15_7801_3_0_inner_K is replaced by a non-integer-constant-expression (non-ICE) context in the case label due to removal of the enum declaration, violating C11 6.8.4.2p3 which requires case expressions to be integer constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    },
+    {
+      "action_id": "c12861c2943a72c342944396cd3cd91159482c8d8c0404b79fa9d8ffc10d2db0",
+      "repeat": 2,
+      "primary_priority": "supported_interaction",
+      "repeat_priority": "supported_interaction",
+      "primary_assessment": {
+        "explanation": "Node n3 declares an enum constant (ICE), used in node n4 as a case label. The planned edit modifies the enum declaration into a non-enum (e.g., 'static int'), breaking ICE status. The capsule AST (n5–n29) constructs a chain of typedefs and function calls that route the value but do not restore ICE status — typedefs and function returns are not ICEs per C11 6.6p6. This constitutes a rule interaction between 6.8.4.2p3 (case expression requirement) and 6.6p6 (ICE definition).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4",
+          "n5",
+          "n9",
+          "n14",
+          "n19",
+          "n27"
+        ],
+        "proposition": "The enum constant b7_32_4d1d927e15_7801_3_0_inner_K is replaced by a non-integer-constant-expression (non-ICE) context via indirection through typedefs and function calls, violating C11 6.8.4.2p3 which requires case expressions to be integer constant expressions.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      },
+      "repeat_assessment": {
+        "explanation": "The edit transforms 'enum {K=0}' into 'static int', destroying the enum constant's identity and ICE status. The constraint site (n4) references n3, whose identity is altered such that it no longer denotes an enumeration constant. C11 6.6p6 defines ICEs to include unqualified enumeration constants; removing the enum declaration breaks that derivation. This is not merely a missing check (basic), nor does it require a new diagnostic (diagnostic_followup); it is a rule interaction between the syntactic requirement for case labels (6.8.4.2p3) and the semantic definition of ICE (6.6p6).",
+        "kind": "rule_interaction",
+        "nodes": [
+          "n3",
+          "n4"
+        ],
+        "proposition": "The enum constant b7_32_4d1d927e15_7801_3_0_inner_K is replaced by a non-integer-constant-expression (non-ICE) context in the case label, violating C11 6.8.4.2p3 which requires case expressions to be integer constant expressions, and this interacts with C11 6.6p6’s definition of ICE — specifically, the removal of the enum constant’s defining enumeration (by editing 'enum' → 'static i' + 't') eliminates its status as a manifest constant, and no other ICE source remains at the constraint site.",
+        "relations": [
+          "e2"
+        ],
+        "state": "hypothesis"
+      }
+    }
+  ],
+  "comparison": "repeat versus primary; invalid pairs count against all-request denominator"
+}

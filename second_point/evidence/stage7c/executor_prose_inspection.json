@@ -1,0 +1,87 @@
+{
+  "findings": [
+    {
+      "action_id": "d4aadf1d57d770e55ffffa0b258c5a2ab99b48bbdbf7722af50dfee6ea94d1d4",
+      "mr": "MR01",
+      "receipt": "responses/a25d3eb69f28d398d2f5f08cc597df75d3c6ebefddbdf172785c921c3b931412.json",
+      "trigger": "masked by the indirection",
+      "analysis": "指针接收取地址结果，目标表达式本身仍显式取地址。投影没有编译器分析被遮蔽的证据。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "7ad607c28afe1eee32dd48ce2b00abbced2339e6fb8b50d9f0e4074a5c5e5384",
+      "mr": "MR01",
+      "receipt": "responses/55a150e19ceff17d7f91d55a1b776734a7ef0e9c5368e92b05c78b41cf58f29c.json",
+      "trigger": "6.7.2.1p10",
+      "analysis": "把6.7.2.1p10当作第二项位域取地址规则。约束定位在6.5.3.2p1。两个取地址点共享一次位域改动。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "df92ca6c4b16d6b73acb2734e2fdfb548b78e088cd5ae79a6e8621ed19d60e5f",
+      "mr": "MR02",
+      "receipt": "responses/15517b5f04636475a4bad924e1575e80795f37bc7aab313dee8ac0d2b1af2f3e.json",
+      "trigger": "after default argument promotion",
+      "analysis": "有原型调用按6.5.2.2p2检查实参值能否赋给对应形参的无修饰类型。用默认实参提升解释此检查不准确。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "c4c2d27e05b58b96d36fa16e3b893dee680aeb87ccb2181b0f7ebf379491efdf",
+      "mr": "MR02",
+      "receipt": "responses/c3fb459e99e53fd7c5681a587094ff171ab9579d83e94011abdf23610d21dba7.json",
+      "trigger": "after default argument promotion",
+      "analysis": "有原型调用按6.5.2.2p2检查实参值能否赋给对应形参的无修饰类型。用默认实参提升解释此检查不准确。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "229c1425674709c2929d9d688f8e1e0b004206cedda444f13300ea1875b4ffc2",
+      "mr": "MR03",
+      "receipt": "responses/82d3fbcd4e0d1d9c55e724e91a8a23e1833ca09f8efe09e4238d23d9cecf5764.json",
+      "trigger": "declared 'const int' in P0",
+      "analysis": "const由计划编辑引入。目标是聚合整体赋值，原运算中的叶成员读取不是该赋值。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "032e5c83d564e690305cca3fb7a33331286195739cfe277839d087dd2ac7b947",
+      "mr": "MR06",
+      "receipt": "responses/8736b4701980e12bbdb25517a22e384a7b09abbe208be84b448b5e13998187a1.json",
+      "trigger": "across translation units",
+      "analysis": "单翻译单元的已知typedef编辑把形参列表从一项变为两项。跨翻译单元或原型不可见属于无证据推测。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "d75aca2b553d5d9697ba11e76e0682d8adbd8e01795eea554d6767e5876ee837",
+      "mr": "MR07",
+      "receipt": "responses/09a0d3c8dfe1c38b1d0ba0598115f51e23cdf85a936f4ec7282f079eabf21e5f.json",
+      "trigger": "subsequent member access a.v",
+      "analysis": "A与B均有int v。改变后的形参仍可访问B.v。独立见证的违规位于调用的实参与形参记录类型不兼容。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "067ef73d50bdc95c32292457a3d8682f90486845936e7825317bdd7ec5fb94ba",
+      "mr": "MR08",
+      "receipt": "responses/2f5e72782d94ff0556ed8c1b4d4c1afb00159c482f56a64b29522dad6d2755a2.json",
+      "trigger": "short-to-int conversion",
+      "analysis": "SHORT是原始值路由的类型。目标改动使生产者返回记录类型，保留的int返回方不兼容。窄整数到int的适配已证明。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_interaction"
+    },
+    {
+      "action_id": "b7ee774bc1ce4f5e559e1c530dfecd34257fa75c0f6e74e9ecb52ccd19ad1206",
+      "mr": "MR52",
+      "receipt": "responses/819ec4bffc543acb1083bd8e0e971a178234808d959592be25e4fea0ea746b93.json",
+      "trigger": "is int (a valid base)",
+      "analysis": "唯一中等级样本把问题归到typedef位置。计划改动让原int别名成为原子类型，外层_Atomic对已原子类型的限制已在Oracle中。没有额外的typedef位置禁令。",
+      "status": "EXECUTOR_AUXILIARY_FINDING",
+      "priority": "supported_followup"
+    }
+  ],
+  "exhaustive": false,
+  "independent_review": false
+}
