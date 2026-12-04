@@ -1,0 +1,17 @@
+{
+  "cwd": "/home/pyx/edgm-experiment",
+  "pythonpath": "second_point/src",
+  "commands": [
+    "python3 -m edgm_second.stage7d_search snapshot",
+    "python3 -m edgm_second.stage7d_pairs prepare",
+    "python3 -m edgm_second.stage7d_search prepare",
+    "python3 -m edgm_second.stage7d_pairs collect",
+    "python3 -m edgm_second.stage7d_pairs verify-alpha",
+    "python3 -m edgm_second.stage7d_search run",
+    "python3 -m edgm_second.stage7d_analysis",
+    "python3 -m unittest discover -s second_point/tests -v",
+    "python3 second_point/tools/evidence_bundle.py --experiment second_point/evidence/stage7d --include-dir defect_exploration",
+    "python3 second_point/tools/evidence_bundle.py --experiment second_point/evidence/stage7d --segment-existing",
+    "python3 second_point/tools/restore_evidence.py --manifest second_point/evidence/stage7d/archive_manifest.json --check"
+  ]
+}

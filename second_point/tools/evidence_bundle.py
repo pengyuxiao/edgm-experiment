@@ -31,16 +31,18 @@ def member(tar,name,data):
     tar.addfile(info,io.BytesIO(data))
 
 
-def pack(root,experiment,max_bytes=128*1024*1024):
+def pack(root,experiment,max_bytes=128*1024*1024,*,extra_dirs=()):
     root=Path(root).resolve();experiment=Path(experiment).resolve()
     if not experiment.is_relative_to(root/'evidence'):raise ValueError('EXPERIMENT_OUTSIDE_EVIDENCE')
     mp=experiment/'archive_manifest.json'
     if mp.exists():raise FileExistsError('ARCHIVE_MANIFEST_ALREADY_EXISTS')
+    if any(Path(d).name!=d or d in ('','.','..','archives') for d in extra_dirs):
+        raise ValueError('EXTRA_DIRECTORY_BASENAME_REQUIRED')
     selected=[]
     for p in sorted(experiment.rglob('*')):
         if not p.is_file() or p.is_symlink():continue
         rel=p.relative_to(experiment)
-        if rel.parts[0] in ('candidates','seeds','seed_candidates','initial_predecision_export') or (len(rel.parts)==1 and p.stat().st_size>5*1024*1024):selected.append(p)
+        if rel.parts[0] in ('candidates','seeds','seed_candidates','initial_predecision_export',*extra_dirs) or (len(rel.parts)==1 and p.stat().st_size>5*1024*1024):selected.append(p)
     parts=[];group=[];size=0
     for p in selected:
         if group and size+p.stat().st_size>max_bytes:parts.append(group);group=[];size=0
@@ -134,5 +136,12 @@ def segment(root,experiment,segment_bytes=2*1024*1024):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--experiment',type=Path,required=True);p.add_argument('--segment-existing',action='store_true');a=p.parse_args()
-    (segment if a.segment_existing else pack)(Path(__file__).resolve().parents[1],a.experiment)
+    p=argparse.ArgumentParser();p.add_argument('--experiment',type=Path,required=True);p.add_argument('--segment-existing',action='store_true')
+    p.add_argument('--include-dir',action='append',default=[])
+    a=p.parse_args()
+    root=Path(__file__).resolve().parents[1]
+    if a.segment_existing:
+        if a.include_dir:p.error('--include-dir only applies when packing')
+        segment(root,a.experiment)
+    else:
+        pack(root,a.experiment,extra_dirs=a.include_dir)
