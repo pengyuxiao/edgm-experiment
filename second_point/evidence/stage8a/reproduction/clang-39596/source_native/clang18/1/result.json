@@ -1,0 +1,129 @@
+{
+  "command": [
+    "/usr/bin/env",
+    "LD_LIBRARY_PATH=/tmp/stage8a-debs/root/usr/lib/x86_64-linux-gnu",
+    "/tmp/stage8a-debs/root/usr/bin/clang-18",
+    "-resource-dir",
+    "/usr/lib/llvm-18/lib/clang/18",
+    "-Wall",
+    "-Wextra",
+    "-std=c11",
+    "-pedantic-errors",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c:1:9: error: a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]\n    1 | int main()\n      |         ^\n      |          void\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c:3:3: warning: expression result unused [-Wunused-value]\n    3 |   (_Atomic int)0;\n      |   ^            ~\n1 warning and 1 error generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.020537770000373712,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "35b40bcf8b64b0a61f2341174b01e9e19f628e3f633f03f325b07d09c4f31017",
+  "tool_sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+  "tool_version": "18.1.3",
+  "result": "OTHER_OBSERVATION",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c",
+      "line": 1,
+      "column": 9,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 8,
+      "coordinate_status": "EXACT",
+      "raw_message": "a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]",
+      "normalized_message": "a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39596/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c:1:9: error: a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]"
+        },
+        {
+          "line": 2,
+          "text": "    1 | int main()"
+        },
+        {
+          "line": 3,
+          "text": "      |         ^"
+        },
+        {
+          "line": 4,
+          "text": "      |          void"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:5",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c",
+      "line": 3,
+      "column": 3,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 15,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39596/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 5,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 5,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39596/trigger.c:3:3: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 6,
+          "text": "    3 |   (_Atomic int)0;"
+        },
+        {
+          "line": 7,
+          "text": "      |   ^            ~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:8",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "error",
+      "file": null,
+      "reported_file": null,
+      "line": null,
+      "column": null,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": null,
+      "coordinate_status": "MISSING_LOCATION",
+      "raw_message": "1 warning and 1 error generated.",
+      "normalized_message": "1 warning and 1 error generated.",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39596/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 8,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 8,
+          "text": "1 warning and 1 error generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

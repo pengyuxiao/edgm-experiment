@@ -1,0 +1,96 @@
+{
+  "command": [
+    "/opt/llvm-22.1.0/bin/clang-22",
+    "-std=c23",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c:3:27: error: unnamed enumeration must be a definition\n    3 |     (void)_Generic(0, enum:long{A}:1, default: 0);\n      |                           ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c:6:30: error: expected expression\n    6 |     (void)_Generic(0, enum E:long{B}:1, default: 0);\n      |                              ^\n2 errors generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.008932660000937176,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "bf20286bbabdb8a336dfb67e170a5a4e08d20f9173838a4f2fa35cd1d931e8fb",
+  "tool_sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+  "tool_version": "22.1.0",
+  "result": "REPORTED_SYMPTOM",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c",
+      "line": 3,
+      "column": 27,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 100,
+      "coordinate_status": "EXACT",
+      "raw_message": "unnamed enumeration must be a definition",
+      "normalized_message": "unnamed enumeration must be a definition",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-207357/source_native/clang22/3/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c:3:27: error: unnamed enumeration must be a definition"
+        },
+        {
+          "line": 2,
+          "text": "    3 |     (void)_Generic(0, enum:long{A}:1, default: 0);"
+        },
+        {
+          "line": 3,
+          "text": "      |                           ^"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:4",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c",
+      "line": 6,
+      "column": 30,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 195,
+      "coordinate_status": "EXACT",
+      "raw_message": "expected expression",
+      "normalized_message": "expected expression",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-207357/source_native/clang22/3/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-207357/trigger.c:6:30: error: expected expression"
+        },
+        {
+          "line": 5,
+          "text": "    6 |     (void)_Generic(0, enum E:long{B}:1, default: 0);"
+        },
+        {
+          "line": 6,
+          "text": "      |                              ^"
+        },
+        {
+          "line": 7,
+          "text": "2 errors generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

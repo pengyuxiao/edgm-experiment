@@ -1,0 +1,93 @@
+{
+  "command": [
+    "/opt/gcc-15.1.0/bin/gcc",
+    "-std=c99",
+    "-pedantic-errors",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c:6:6: error: ISO C forbids forward references to 'enum' types [-Wpedantic]\n    6 | enum e1; /* { dg-error \"ISO C forbids forward references to 'enum' types\" } */\n      |      ^~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c:8:6: error: empty declaration of 'enum' type does not redeclare tag [-Wpedantic]\n    8 | enum e2; /* { dg-error \"empty declaration of 'enum' type does not redeclare tag\" } */\n      |      ^~\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.006928487000550376,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "af6a273214650696947235dc1f0c836eae491931696cc55a0bd46aaf4de3d963",
+  "tool_sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+  "tool_version": "15.1.0",
+  "result": "EXPECTED_NORMAL",
+  "diagnostics": [
+    {
+      "diagnostic_id": "gcc:1",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c",
+      "line": 6,
+      "column": 6,
+      "coordinate_kind": "display-column",
+      "byte_offset": 230,
+      "coordinate_status": "EXACT",
+      "raw_message": "ISO C forbids forward references to 'enum' types [-Wpedantic]",
+      "normalized_message": "ISO C forbids forward references to 'enum' types [-Wpedantic]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-107164/source_native/gcc15/1/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c:6:6: error: ISO C forbids forward references to 'enum' types [-Wpedantic]"
+        },
+        {
+          "line": 2,
+          "text": "    6 | enum e1; /* { dg-error \"ISO C forbids forward references to 'enum' types\" } */"
+        },
+        {
+          "line": 3,
+          "text": "      |      ^~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "gcc:4",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c",
+      "line": 8,
+      "column": 6,
+      "coordinate_kind": "display-column",
+      "byte_offset": 324,
+      "coordinate_status": "EXACT",
+      "raw_message": "empty declaration of 'enum' type does not redeclare tag [-Wpedantic]",
+      "normalized_message": "empty declaration of 'enum' type does not redeclare tag [-Wpedantic]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-107164/source_native/gcc15/1/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-107164/trigger.c:8:6: error: empty declaration of 'enum' type does not redeclare tag [-Wpedantic]"
+        },
+        {
+          "line": 5,
+          "text": "    8 | enum e2; /* { dg-error \"empty declaration of 'enum' type does not redeclare tag\" } */"
+        },
+        {
+          "line": 6,
+          "text": "      |      ^~"
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

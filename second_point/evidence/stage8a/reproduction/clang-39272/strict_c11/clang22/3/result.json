@@ -1,0 +1,97 @@
+{
+  "command": [
+    "/opt/llvm-22.1.0/bin/clang-22",
+    "-std=c11",
+    "-fsyntax-only",
+    "-w",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'\n   11 | struct T {\n      |        ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:5:12: note: previous definition is here\n    5 |     struct T {\n      |            ^\n1 error generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.008375069999601692,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+  "tool_sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+  "tool_version": "22.1.0",
+  "result": "REPORTED_SYMPTOM",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+      "line": 11,
+      "column": 8,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 85,
+      "coordinate_status": "EXACT",
+      "raw_message": "redefinition of 'T'",
+      "normalized_message": "redefinition of 'T'",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39272/strict_c11/clang22/3/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'"
+        },
+        {
+          "line": 2,
+          "text": "   11 | struct T {"
+        },
+        {
+          "line": 3,
+          "text": "      |        ^"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:4",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "note",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+      "line": 5,
+      "column": 12,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 43,
+      "coordinate_status": "EXACT",
+      "raw_message": "previous definition is here",
+      "normalized_message": "previous definition is here",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39272/strict_c11/clang22/3/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:5:12: note: previous definition is here"
+        },
+        {
+          "line": 5,
+          "text": "    5 |     struct T {"
+        },
+        {
+          "line": 6,
+          "text": "      |            ^"
+        },
+        {
+          "line": 7,
+          "text": "1 error generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

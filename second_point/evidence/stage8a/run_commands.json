@@ -1,0 +1,15 @@
+{
+  "commands_from_repository_root": [
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=second_point/src python3 -m unittest discover -s second_point/tests -v",
+    "PYTHONPATH=second_point/src python3 second_point/scripts/prepare_stage8a.py",
+    "PYTHONPATH=second_point/src python3 -m edgm_second.stage8a run",
+    "PYTHONPATH=second_point/src python3 second_point/scripts/summarize_stage8a.py"
+  ],
+  "preparation": [
+    "Fetch the upstream official query inputs in search_queries.json and use the commit identifiers in the catalog for GCC patches.",
+    "In /tmp/stage8a-debs use apt-get download clang-18 libclang-cpp18 with the versions in historical_toolchain_manifest.json.",
+    "Extract each downloaded package with dpkg-deb -x into /tmp/stage8a-debs/root. Verify package SHA-256 against authenticated apt indexes.",
+    "The observed Clang resource path and GCC13 distro dependency are recorded in the toolchain manifest."
+  ],
+  "notes": "Run preparation only in an independent copy. Committed run receipts bind the original absolute paths and streams."
+}

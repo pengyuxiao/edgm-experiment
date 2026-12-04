@@ -1,0 +1,58 @@
+{
+  "command": [
+    "/opt/gcc-15.1.0/bin/gcc",
+    "-std=gnu11",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-32122/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-32122/trigger.c: In function 'foo':\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-32122/trigger.c:4:27: error: computed goto must be pointer type\n    4 | void foo(void *a) { goto *10000000; } /* { dg-error \"computed goto must be pointer type\" } */\n      |                           ^~~~~~~~\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.007323006999286008,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "1ce1afb194d1746ae1aee91511476172428a4dba1b71b8891f7e5a6b0e246dcc",
+  "tool_sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+  "tool_version": "15.1.0",
+  "result": "EXPECTED_NORMAL",
+  "diagnostics": [
+    {
+      "diagnostic_id": "gcc:2",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-32122/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-32122/trigger.c",
+      "line": 4,
+      "column": 27,
+      "coordinate_kind": "display-column",
+      "byte_offset": 91,
+      "coordinate_status": "EXACT",
+      "raw_message": "computed goto must be pointer type",
+      "normalized_message": "computed goto must be pointer type",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-32122/source_native/gcc15/1/stderr.txt",
+      "raw_output_line": 2,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 2,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-32122/trigger.c:4:27: error: computed goto must be pointer type"
+        },
+        {
+          "line": 3,
+          "text": "    4 | void foo(void *a) { goto *10000000; } /* { dg-error \"computed goto must be pointer type\" } */"
+        },
+        {
+          "line": 4,
+          "text": "      |                           ^~~~~~~~"
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

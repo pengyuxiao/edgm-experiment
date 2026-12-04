@@ -1,0 +1,66 @@
+{
+  "command": [
+    "/usr/bin/env",
+    "LD_LIBRARY_PATH=/tmp/stage8a-debs/root/usr/lib/x86_64-linux-gnu",
+    "/tmp/stage8a-debs/root/usr/bin/clang-18",
+    "-resource-dir",
+    "/usr/lib/llvm-18/lib/clang/18",
+    "-std=c11",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-179403/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-179403/trigger.c:18:19: error: invalid operands to binary expression ('atomic_size_t' (aka '_Atomic(size_t)') and 'atomic_size_t')\n   18 |     return foo(a) != b;\n      |            ~~~~~~ ^  ~\n1 error generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.02121233000070788,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "2ec5862a59d2c7b9a62553cdb415715b5650e4273bb9af9492daa0ea184b7b66",
+  "tool_sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+  "tool_version": "18.1.3",
+  "result": "REPORTED_SYMPTOM",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-179403/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-179403/trigger.c",
+      "line": 18,
+      "column": 19,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 334,
+      "coordinate_status": "EXACT",
+      "raw_message": "invalid operands to binary expression ('atomic_size_t' (aka '_Atomic(size_t)') and 'atomic_size_t')",
+      "normalized_message": "invalid operands to binary expression ('atomic_size_t' (aka '_Atomic(size_t)') and 'atomic_size_t')",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-179403/source_native/clang18/3/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-179403/trigger.c:18:19: error: invalid operands to binary expression ('atomic_size_t' (aka '_Atomic(size_t)') and 'atomic_size_t')"
+        },
+        {
+          "line": 2,
+          "text": "   18 |     return foo(a) != b;"
+        },
+        {
+          "line": 3,
+          "text": "      |            ~~~~~~ ^  ~"
+        },
+        {
+          "line": 4,
+          "text": "1 error generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

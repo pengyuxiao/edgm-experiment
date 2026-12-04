@@ -1,0 +1,59 @@
+{
+  "command": [
+    "/usr/bin/gcc-13",
+    "-std=gnu11",
+    "-O2",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "In file included from /home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c:5:\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c: In function 'foo':\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c:14:19: error: second argument to 'va_arg' is a function type 'int(void)'\n   14 |   e = va_arg (ap, int (void)) ();       /* { dg-error \"second argument to 'va_arg' is a function type\" } */\n      |                   ^~~\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.047697764999611536,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "8ac44ecf2de4b512030899384be3fa7986107ee02f51863e502b24d6ab1352fd",
+  "tool_sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+  "tool_version": "13.3.0",
+  "result": "EXPECTED_NORMAL",
+  "diagnostics": [
+    {
+      "diagnostic_id": "gcc:3",
+      "compiler_id": "gcc",
+      "compiler_version": "13.3.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c",
+      "line": 14,
+      "column": 19,
+      "coordinate_kind": "display-column",
+      "byte_offset": 177,
+      "coordinate_status": "EXACT",
+      "raw_message": "second argument to 'va_arg' is a function type 'int(void)'",
+      "normalized_message": "second argument to 'va_arg' is a function type 'int(void)'",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-105149/source_native/gcc13/1/stderr.txt",
+      "raw_output_line": 3,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 3,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-105149/trigger.c:14:19: error: second argument to 'va_arg' is a function type 'int(void)'"
+        },
+        {
+          "line": 4,
+          "text": "   14 |   e = va_arg (ap, int (void)) ();       /* { dg-error \"second argument to 'va_arg' is a function type\" } */"
+        },
+        {
+          "line": 5,
+          "text": "      |                   ^~~"
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

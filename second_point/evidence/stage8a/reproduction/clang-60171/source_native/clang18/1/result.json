@@ -1,0 +1,168 @@
+{
+  "command": [
+    "/usr/bin/env",
+    "LD_LIBRARY_PATH=/tmp/stage8a-debs/root/usr/lib/x86_64-linux-gnu",
+    "/tmp/stage8a-debs/root/usr/bin/clang-18",
+    "-resource-dir",
+    "/usr/lib/llvm-18/lib/clang/18",
+    "-std=gnu11",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:5:6: error: invalid argument type '_Atomic(_Bool)' to unary expression\n    5 |     !!({ foo; });\n      |      ^~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:8:5: error: invalid argument type '_Atomic(int)' to unary expression\n    8 |     -({ bar; });\n      |     ^~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:4:5: warning: expression result unused [-Wunused-value]\n    4 |     !!foo;\n      |     ^~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:7:5: warning: expression result unused [-Wunused-value]\n    7 |     -bar;\n      |     ^~~~\n2 warnings and 2 errors generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.018868684999688412,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "aa631e9d3faba6c7ba389f910283d3cdbf4eff29226ac7d4c766a2a1a94a7885",
+  "tool_sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+  "tool_version": "18.1.3",
+  "result": "REPORTED_SYMPTOM",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 5,
+      "column": 6,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 71,
+      "coordinate_status": "EXACT",
+      "raw_message": "invalid argument type '_Atomic(_Bool)' to unary expression",
+      "normalized_message": "invalid argument type '_Atomic(_Bool)' to unary expression",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:5:6: error: invalid argument type '_Atomic(_Bool)' to unary expression"
+        },
+        {
+          "line": 2,
+          "text": "    5 |     !!({ foo; });"
+        },
+        {
+          "line": 3,
+          "text": "      |      ^~~~~~~~~~~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:4",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 8,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 103,
+      "coordinate_status": "EXACT",
+      "raw_message": "invalid argument type '_Atomic(int)' to unary expression",
+      "normalized_message": "invalid argument type '_Atomic(int)' to unary expression",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:8:5: error: invalid argument type '_Atomic(int)' to unary expression"
+        },
+        {
+          "line": 5,
+          "text": "    8 |     -({ bar; });"
+        },
+        {
+          "line": 6,
+          "text": "      |     ^~~~~~~~~~~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:7",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 4,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 59,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 7,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 7,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:4:5: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 8,
+          "text": "    4 |     !!foo;"
+        },
+        {
+          "line": 9,
+          "text": "      |     ^~~~~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:10",
+      "compiler_id": "clang",
+      "compiler_version": "18.1.3",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 7,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 93,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang18/1/stderr.txt",
+      "raw_output_line": 10,
+      "parse_status": "UNSUPPORTED_COMPILER_VERSION",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 10,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:7:5: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 11,
+          "text": "    7 |     -bar;"
+        },
+        {
+          "line": 12,
+          "text": "      |     ^~~~"
+        },
+        {
+          "line": 13,
+          "text": "2 warnings and 2 errors generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

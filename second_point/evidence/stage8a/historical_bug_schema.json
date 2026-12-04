@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "compiler",
+    "official_bug_url",
+    "report_title",
+    "official_status",
+    "confirmation_evidence",
+    "root_cause_group",
+    "source_references",
+    "affected_versions",
+    "expected_diagnostic",
+    "original_trigger_file",
+    "original_trigger_sha256",
+    "original_compiler_arguments",
+    "semantic_constraint_family",
+    "diagnostic_defect_category"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "historical-diagnostic-bug-v1"
+    },
+    "compiler": {
+      "enum": [
+        "gcc",
+        "clang",
+        "edgm"
+      ]
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_cause_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_trigger_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "original_trigger_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

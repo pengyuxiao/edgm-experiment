@@ -1,0 +1,97 @@
+{
+  "command": [
+    "/opt/llvm-22.1.0/bin/clang-22",
+    "-std=c11",
+    "-fsyntax-only",
+    "-w",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c:4:16: error: typedef redefinition with different types ('void (int (*)[*])' vs 'void (int (*)[*])')\n    4 |   typedef void t(int (*)[*]);\n      |                ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c:3:16: note: previous definition is here\n    3 |   typedef void t(int (*)[*]);\n      |                ^\n1 error generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.008432820000962238,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "e3ec52646646b5f68eb7ac065c20660ec4cd322acfe24dd897dd4ef1ad4c3d76",
+  "tool_sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+  "tool_version": "22.1.0",
+  "result": "REPORTED_SYMPTOM",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c",
+      "line": 4,
+      "column": 16,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 58,
+      "coordinate_status": "EXACT",
+      "raw_message": "typedef redefinition with different types ('void (int (*)[*])' vs 'void (int (*)[*])')",
+      "normalized_message": "typedef redefinition with different types ('void (int (*)[*])' vs 'void (int (*)[*])')",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39491/strict_c11/clang22/1/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c:4:16: error: typedef redefinition with different types ('void (int (*)[*])' vs 'void (int (*)[*])')"
+        },
+        {
+          "line": 2,
+          "text": "    4 |   typedef void t(int (*)[*]);"
+        },
+        {
+          "line": 3,
+          "text": "      |                ^"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:4",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "note",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c",
+      "line": 3,
+      "column": 16,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 28,
+      "coordinate_status": "EXACT",
+      "raw_message": "previous definition is here",
+      "normalized_message": "previous definition is here",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39491/strict_c11/clang22/1/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c:3:16: note: previous definition is here"
+        },
+        {
+          "line": 5,
+          "text": "    3 |   typedef void t(int (*)[*]);"
+        },
+        {
+          "line": 6,
+          "text": "      |                ^"
+        },
+        {
+          "line": 7,
+          "text": "1 error generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

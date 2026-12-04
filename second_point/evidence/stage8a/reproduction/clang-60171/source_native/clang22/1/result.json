@@ -1,0 +1,164 @@
+{
+  "command": [
+    "/opt/llvm-22.1.0/bin/clang-22",
+    "-std=gnu11",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:4:5: warning: expression result unused [-Wunused-value]\n    4 |     !!foo;\n      |     ^~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:5:5: warning: expression result unused [-Wunused-value]\n    5 |     !!({ foo; });\n      |     ^~~~~~~~~~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:7:5: warning: expression result unused [-Wunused-value]\n    7 |     -bar;\n      |     ^~~~\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:8:5: warning: expression result unused [-Wunused-value]\n    8 |     -({ bar; });\n      |     ^~~~~~~~~~~\n4 warnings generated.\n",
+  "status": "ok",
+  "exception": null,
+  "elapsed_seconds": 0.008089180000752094,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "aa631e9d3faba6c7ba389f910283d3cdbf4eff29226ac7d4c766a2a1a94a7885",
+  "tool_sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+  "tool_version": "22.1.0",
+  "result": "EXPECTED_NORMAL",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 4,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 59,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang22/1/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:4:5: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 2,
+          "text": "    4 |     !!foo;"
+        },
+        {
+          "line": 3,
+          "text": "      |     ^~~~~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:4",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 5,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 70,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang22/1/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:5:5: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 5,
+          "text": "    5 |     !!({ foo; });"
+        },
+        {
+          "line": 6,
+          "text": "      |     ^~~~~~~~~~~~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:7",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 7,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 93,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang22/1/stderr.txt",
+      "raw_output_line": 7,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 7,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:7:5: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 8,
+          "text": "    7 |     -bar;"
+        },
+        {
+          "line": 9,
+          "text": "      |     ^~~~"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "clang:10",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "warning",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c",
+      "line": 8,
+      "column": 5,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 103,
+      "coordinate_status": "EXACT",
+      "raw_message": "expression result unused [-Wunused-value]",
+      "normalized_message": "expression result unused [-Wunused-value]",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-60171/source_native/clang22/1/stderr.txt",
+      "raw_output_line": 10,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 10,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-60171/trigger.c:8:5: warning: expression result unused [-Wunused-value]"
+        },
+        {
+          "line": 11,
+          "text": "    8 |     -({ bar; });"
+        },
+        {
+          "line": 12,
+          "text": "      |     ^~~~~~~~~~~"
+        },
+        {
+          "line": 13,
+          "text": "4 warnings generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

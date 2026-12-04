@@ -1,0 +1,64 @@
+{
+  "command": [
+    "/opt/llvm-22.1.0/bin/clang-22",
+    "-std=c11",
+    "-pedantic-errors",
+    "-w",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39276/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39276/trigger.c:4:3: error: use of undeclared identifier 'x'\n    4 |   x;\n      |   ^\n1 error generated.\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.008601789000749704,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "1eb78e0d2adb0c160b68e305c30654199136680d753c81a731b8c7b79dc1b857",
+  "tool_sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+  "tool_version": "22.1.0",
+  "result": "REPORTED_SYMPTOM",
+  "diagnostics": [
+    {
+      "diagnostic_id": "clang:1",
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39276/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39276/trigger.c",
+      "line": 4,
+      "column": 3,
+      "coordinate_kind": "utf8-byte-column",
+      "byte_offset": 30,
+      "coordinate_status": "EXACT",
+      "raw_message": "use of undeclared identifier 'x'",
+      "normalized_message": "use of undeclared identifier 'x'",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/clang-39276/source_native/clang22/2/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39276/trigger.c:4:3: error: use of undeclared identifier 'x'"
+        },
+        {
+          "line": 2,
+          "text": "    4 |   x;"
+        },
+        {
+          "line": 3,
+          "text": "      |   ^"
+        },
+        {
+          "line": 4,
+          "text": "1 error generated."
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}

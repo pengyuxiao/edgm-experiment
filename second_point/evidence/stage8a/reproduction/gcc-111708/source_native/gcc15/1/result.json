@@ -1,0 +1,130 @@
+{
+  "command": [
+    "/opt/gcc-15.1.0/bin/gcc",
+    "-std=gnu11",
+    "-fsyntax-only",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c:5:12: error: static declaration of 'a' follows non-static declaration\n    5 | static int a(void);     /* { dg-error \"static declaration of 'a' follows non-static declaration\" } */\n      |            ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c:4:12: note: previous declaration of 'a' with type 'int(void)'\n    4 | extern int a(void);     // external linkage (6.2.2p4)\n      |            ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c: In function 'x':\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c:39:28: error: function previously declared 'static' redeclared 'extern'\n   39 |                 extern int j(void);     /* { dg-error \"function previously declared 'static' redeclared 'extern'\" } */\n      |                            ^\n",
+  "status": "nonzero",
+  "exception": null,
+  "elapsed_seconds": 0.007263147999765351,
+  "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+  "source_sha256": "98b99341dfa50b8e750ce92f87dee0f6d2ade4fcbad8ab076f9c10450abf0418",
+  "tool_sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+  "tool_version": "15.1.0",
+  "result": "EXPECTED_NORMAL",
+  "diagnostics": [
+    {
+      "diagnostic_id": "gcc:1",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c",
+      "line": 5,
+      "column": 12,
+      "coordinate_kind": "display-column",
+      "byte_offset": 110,
+      "coordinate_status": "EXACT",
+      "raw_message": "static declaration of 'a' follows non-static declaration",
+      "normalized_message": "static declaration of 'a' follows non-static declaration",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-111708/source_native/gcc15/1/stderr.txt",
+      "raw_output_line": 1,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c:5:12: error: static declaration of 'a' follows non-static declaration"
+        },
+        {
+          "line": 2,
+          "text": "    5 | static int a(void);     /* { dg-error \"static declaration of 'a' follows non-static declaration\" } */"
+        },
+        {
+          "line": 3,
+          "text": "      |            ^"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "gcc:4",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "severity": "note",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c",
+      "line": 4,
+      "column": 12,
+      "coordinate_kind": "display-column",
+      "byte_offset": 60,
+      "coordinate_status": "EXACT",
+      "raw_message": "previous declaration of 'a' with type 'int(void)'",
+      "normalized_message": "previous declaration of 'a' with type 'int(void)'",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-111708/source_native/gcc15/1/stderr.txt",
+      "raw_output_line": 4,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 4,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c:4:12: note: previous declaration of 'a' with type 'int(void)'"
+        },
+        {
+          "line": 5,
+          "text": "    4 | extern int a(void);     // external linkage (6.2.2p4)"
+        },
+        {
+          "line": 6,
+          "text": "      |            ^"
+        },
+        {
+          "line": 7,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c: In function 'x':"
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "gcc:8",
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "severity": "error",
+      "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c",
+      "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c",
+      "line": 39,
+      "column": 28,
+      "coordinate_kind": "display-column",
+      "byte_offset": 954,
+      "coordinate_status": "EXACT",
+      "raw_message": "function previously declared 'static' redeclared 'extern'",
+      "normalized_message": "function previously declared 'static' redeclared 'extern'",
+      "diagnostic_category": "unknown",
+      "raw_output_reference": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/reproduction/gcc-111708/source_native/gcc15/1/stderr.txt",
+      "raw_output_line": 8,
+      "parse_status": "LOCATED",
+      "category_rule_version": "gcc15.1-clang22.1-category-v1",
+      "raw_lines": [
+        {
+          "line": 8,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/gcc/gcc-111708/trigger.c:39:28: error: function previously declared 'static' redeclared 'extern'"
+        },
+        {
+          "line": 9,
+          "text": "   39 |                 extern int j(void);     /* { dg-error \"function previously declared 'static' redeclared 'extern'\" } */"
+        },
+        {
+          "line": 10,
+          "text": "      |                            ^"
+        }
+      ]
+    }
+  ],
+  "historical_only": true,
+  "new_defect": false,
+  "production_reward_eligible": false
+}
