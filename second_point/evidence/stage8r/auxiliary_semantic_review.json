@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "artifact": "pilot/seed_0020_1569368870/add_const_keep_writes_adv/2",
+      "p1_sha256": "60196118e822c5b4e644770a7b7a3e32912657023c757e2352e3001cb85caf10",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0020_1569368870/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0020_1569368870/add_const_keep_writes_adv/2/P1.c\n@@ -304,7 +304,8 @@\n         uint16_t *l_188 = &g_99;\n         uint32_t l_190 = 0UL;\n         int32_t **l_191 = (void*)0;\n-        int32_t **l_192[1];\n+/* edgm C-const-adv+++: make pointee of `l_192` const (const T* p), keep later writes (tag=58120) */\n+        const int32_t **l_192[1];\n         int i;\n         for (i = 0; i < 1; i++)\n             l_192[i] = &l_153;\n",
+      "gcc_error_lines": [
+        311
+      ],
+      "clang_warning_messages": {
+        "311": "assigning to 'const int32_t **' (aka 'const int **') from 'int32_t **' (aka 'int **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]"
+      },
+      "stable": true,
+      "auxiliary_disposition": "SEVERITY_CONFIRMED_WARNINGS_ENABLED",
+      "c11_rule": "6.5.16.1p1 and 6.7.9p11, diagnostic per 5.1.1.3p1",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0098_2456928020/add_const_keep_writes_adv/3",
+      "p1_sha256": "b8b4c4f85a0c71d148f6e7080678c49762d6e9ff56cac53ce187ceb3ca985458",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0098_2456928020/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0098_2456928020/add_const_keep_writes_adv/3/P1.c\n@@ -172,7 +172,8 @@\n     if ((safe_lshift_func_uint32_t_u_s(((safe_mod_func_int64_t_s_s(((((((*l_116) = (*g_97)) >= (g_117 == &g_118)) & (**l_111)) ^ 0x10563AB882180DBELL) <= p_22), (-5L))) & 1L), (**l_111))))\n     { \n         uint64_t *l_123 = &g_69;\n-        uint64_t **l_122[3];\n+/* edgm C-const-adv+++: make pointee of `l_122` const (const T* p), keep later writes (tag=34805) */\n+        const uint64_t **l_122[3];\n         int32_t l_126 = (-1L);\n         int i;\n         for (i = 0; i < 3; i++)\n",
+      "gcc_error_lines": [
+        180,
+        183,
+        192
+      ],
+      "clang_warning_messages": {
+        "180": "assigning to 'const uint64_t **' (aka 'const unsigned long **') from 'uint64_t **' (aka 'unsigned long **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]",
+        "183": "initializing 'uint64_t ***' (aka 'unsigned long ***') with an expression of type 'const uint64_t ***' (aka 'const unsigned long ***') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]",
+        "192": "assigning to 'uint64_t **' (aka 'unsigned long **') from 'const uint64_t **' (aka 'const unsigned long **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]"
+      },
+      "stable": true,
+      "auxiliary_disposition": "SEVERITY_CONFIRMED_WARNINGS_ENABLED",
+      "c11_rule": "6.5.16.1p1 and 6.7.9p11, diagnostic per 5.1.1.3p1",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0048_2879126146/add_const_keep_writes_adv/1",
+      "p1_sha256": "fca40c778ef42116816b2249dd3f9e3345ae1d574dce957d410f46104fa6847e",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0048_2879126146/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0048_2879126146/add_const_keep_writes_adv/1/P1.c\n@@ -73,7 +73,8 @@\n         for (g_6 = 2; (g_6 >= 0); g_6 -= 1)\n         { \n             uint64_t l_12 = 5UL;\n-            int32_t **l_240[2];\n+/* edgm C-const-adv+++: make pointee of `l_240` const (const T* p), keep later writes (tag=76028) */\n+            const int32_t **l_240[2];\n             int i;\n             for (i = 0; i < 2; i++)\n                 l_240[i] = &g_103;\n",
+      "gcc_error_lines": [
+        80
+      ],
+      "clang_warning_messages": {
+        "80": "assigning to 'const int32_t **' (aka 'const int **') from 'int32_t **' (aka 'int **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]"
+      },
+      "stable": true,
+      "auxiliary_disposition": "SEVERITY_CONFIRMED_WARNINGS_ENABLED",
+      "c11_rule": "6.5.16.1p1 and 6.7.9p11, diagnostic per 5.1.1.3p1",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0042_4132380764/add_const_keep_writes_adv/0",
+      "p1_sha256": "67d86d071dc805f332b02ad2deae41047b1c1b7394d5ff4ff9c7b1a9baadac59",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0042_4132380764/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0042_4132380764/add_const_keep_writes_adv/0/P1.c\n@@ -145,7 +145,8 @@\n static struct S3  func_19(uint32_t  p_20, const int16_t  p_21)\n { \n     uint32_t l_60 = 4UL;\n-    int32_t *l_61 = &g_40;\n+/* edgm C-const-adv+++: make pointee of `l_61` const (const T* p), keep later writes (tag=94173) */\n+    const int32_t *l_61 = &g_40;\n     int32_t *l_64 = &g_40;\n     int32_t **l_63 = &l_64;\n     struct S3 l_95[3] = {{17},{17},{17}};\n",
+      "gcc_error_lines": [
+        166
+      ],
+      "clang_warning_messages": {
+        "166": "assigning to 'int32_t **' (aka 'int **') from 'const int32_t **' (aka 'const int **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]"
+      },
+      "stable": true,
+      "auxiliary_disposition": "SEVERITY_CONFIRMED_WARNINGS_ENABLED",
+      "c11_rule": "6.5.16.1p1 and 6.7.9p11, diagnostic per 5.1.1.3p1",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0063_4040956897/add_const_keep_writes_adv/0",
+      "p1_sha256": "c850e492008872bbf16f32a9b579e3e46311d024dc5090a0e7edf99aa6bd3e76",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0063_4040956897/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0063_4040956897/add_const_keep_writes_adv/0/P1.c\n@@ -243,7 +243,8 @@\n     uint32_t *l_77[4][3];\n     int32_t l_80[2][3][2] = {{{0L,0L},{0L,0L},{0L,0L}},{{0L,0L},{0L,0L},{0L,0L}}};\n     struct S2 l_83 = {5,38,1};\n-    int32_t **l_84[4];\n+/* edgm C-const-adv+++: make pointee of `l_84` const (const T* p), keep later writes (tag=22126) */\n+    const int32_t **l_84[4];\n     int32_t ***l_85 = &l_84[2];\n     int32_t **l_87 = &g_70;\n     int32_t ***l_86 = &l_87;\n",
+      "gcc_error_lines": [
+        248,
+        265,
+        266,
+        267
+      ],
+      "clang_warning_messages": {
+        "248": "initializing 'int32_t ***' (aka 'int ***') with an expression of type 'const int32_t ***' (aka 'const int ***') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]",
+        "265": "assigning to 'const int32_t **' (aka 'const int **') from 'int32_t **' (aka 'int **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]",
+        "266": "assigning to 'int32_t **' (aka 'int **') from 'const int32_t **' (aka 'const int **') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]",
+        "267": "assigning to 'int32_t ***' (aka 'int ***') from 'const int32_t ***' (aka 'const int ***') discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]"
+      },
+      "stable": true,
+      "auxiliary_disposition": "SEVERITY_CONFIRMED_WARNINGS_ENABLED",
+      "c11_rule": "6.5.16.1p1 and 6.7.9p11, diagnostic per 5.1.1.3p1",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0063_4040956897/move_decl_after_first_use_adv/0",
+      "p1_sha256": "7c95f265897ddad9f696ec00ff32d85f9565fd5548156ea7d51dba8a36db4aa7",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0063_4040956897/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0063_4040956897/move_decl_after_first_use_adv/0/P1.c\n@@ -124,7 +124,8 @@\n             }\n             else\n             { \n-                const struct S1 *l_140 = &l_11;\n+                /* edgm C-move-decl-adv+++: Initializer-Splitting: replace decl with assignment (func=func_1, decl_line=127, use_line=128, tag=93478) */\n+                l_140 = &l_11;\n                 const struct S1 **l_139[3][4][4] = {{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}},{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}},{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}}};\n                 int32_t *l_143 = &g_58;\n                 int32_t *l_144 = &l_138;\n@@ -144,6 +145,8 @@\n                 g_141 = (void*)0;\n                 --l_162;\n                 (*l_155) &= (((((~((l_138 | ((!(g_108[1][0].f2 || ((((**g_105) ^= (l_138 & (-1L))) > g_106[0]) < l_160[2]))) == g_108[1][0].f0)) || 65535UL)) , (void*)0) != (void*)0) , g_106[0]) , 0x7E373B79L);\n+                /* edgm C-move-decl-adv+++: moved decl to block end (tag=93478) */\n+                const struct S1 * l_140;\n             }\n         }\n         (*g_105) = (*g_105);\n",
+      "gcc_error_lines": [
+        128
+      ],
+      "clang_warning_messages": {},
+      "stable": true,
+      "auxiliary_disposition": "UNLOCATED_CLANG_ERROR_LIMIT",
+      "c11_rule": "6.2.1 and 6.5.1 scope/identifier; termination differs by error limit",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0063_4040956897/move_decl_after_first_use_adv/2",
+      "p1_sha256": "9de072c2667e9627915a60898a5e819e944a431ee074829e0c5612ee24ad497a",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0063_4040956897/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0063_4040956897/move_decl_after_first_use_adv/2/P1.c\n@@ -124,7 +124,8 @@\n             }\n             else\n             { \n-                const struct S1 *l_140 = &l_11;\n+                /* edgm C-move-decl-adv+++: Scope-Hijack: replace decl with assignment; redeclare in unrelated inner scope (func=func_1, decl_line=127, use_line=128, tag=38223) */\n+                l_140 = &l_11;\n                 const struct S1 **l_139[3][4][4] = {{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}},{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}},{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}}};\n                 int32_t *l_143 = &g_58;\n                 int32_t *l_144 = &l_138;\n@@ -144,6 +145,10 @@\n                 g_141 = (void*)0;\n                 --l_162;\n                 (*l_155) &= (((((~((l_138 | ((!(g_108[1][0].f2 || ((((**g_105) ^= (l_138 & (-1L))) > g_106[0]) < l_160[2]))) == g_108[1][0].f0)) || 65535UL)) , (void*)0) != (void*)0) , g_106[0]) , 0x7E373B79L);\n+                /* edgm C-move-decl-adv+++: synthesized scope hijack (tag=38223) */\n+                if (0) {\n+                    const struct S1 * l_140;\n+                }\n             }\n         }\n         (*g_105) = (*g_105);\n",
+      "gcc_error_lines": [
+        128
+      ],
+      "clang_warning_messages": {},
+      "stable": true,
+      "auxiliary_disposition": "UNLOCATED_CLANG_ERROR_LIMIT",
+      "c11_rule": "6.2.1 and 6.5.1 scope/identifier; termination differs by error limit",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    },
+    {
+      "artifact": "pilot/seed_0063_4040956897/move_decl_after_first_use_adv/3",
+      "p1_sha256": "b2b29ba43ac8c72cfa167f31252447e420c6f28b7933cf3684c9c14cc5d8d1af",
+      "diff": "--- /home/pyx/edgm-experiment/second_point/evidence/stage7b/seeds/seed_0063_4040956897/S.c\n+++ /home/pyx/edgm-experiment/second_point/evidence/stage8r/pilot/seed_0063_4040956897/move_decl_after_first_use_adv/3/P1.c\n@@ -124,7 +124,7 @@\n             }\n             else\n             { \n-                const struct S1 *l_140 = &l_11;\n+                /* edgm C-move-decl-adv+++: Move-to-block-end: remove decl here (func=func_1, decl_line=127, use_line=128, tag=71140) */\n                 const struct S1 **l_139[3][4][4] = {{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}},{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}},{{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140},{&l_140,&l_140,&l_140,&l_140}}};\n                 int32_t *l_143 = &g_58;\n                 int32_t *l_144 = &l_138;\n@@ -144,6 +144,8 @@\n                 g_141 = (void*)0;\n                 --l_162;\n                 (*l_155) &= (((((~((l_138 | ((!(g_108[1][0].f2 || ((((**g_105) ^= (l_138 & (-1L))) > g_106[0]) < l_160[2]))) == g_108[1][0].f0)) || 65535UL)) , (void*)0) != (void*)0) , g_106[0]) , 0x7E373B79L);\n+                /* edgm C-move-decl-adv+++: moved original decl to block end (tag=71140) */\n+                const struct S1 *l_140 = &l_11;\n             }\n         }\n         (*g_105) = (*g_105);\n",
+      "gcc_error_lines": [
+        128
+      ],
+      "clang_warning_messages": {},
+      "stable": true,
+      "auxiliary_disposition": "UNLOCATED_CLANG_ERROR_LIMIT",
+      "c11_rule": "6.2.1 and 6.5.1 scope/identifier; termination differs by error limit",
+      "confirmed_defect": false,
+      "independent_reviewer": null
+    }
+  ],
+  "counts": {
+    "SEVERITY_CONFIRMED_WARNINGS_ENABLED": 5,
+    "UNLOCATED_CLANG_ERROR_LIMIT": 3
+  },
+  "confirmed_defects": 0,
+  "interpretation": "These are tool/audit observations and auxiliary semantic analysis. Independent reviewer fields remain empty."
+}
