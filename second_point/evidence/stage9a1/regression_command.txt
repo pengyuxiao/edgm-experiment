@@ -1,0 +1,12 @@
+PYTHONPATH=second_point/src:src python3 - <<'PY' > second_point/evidence/stage9a1/regression.log 2>&1
+import unittest
+suite = unittest.defaultTestLoader.discover('second_point/tests')
+def historical(s):
+    for item in s:
+        if isinstance(item, unittest.TestSuite):
+            yield from historical(item)
+        elif item.__class__.__module__ not in {'test_mr05_v2', 'test_native_array_analysis'}:
+            yield item
+result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(historical(suite)))
+raise SystemExit(not result.wasSuccessful() or result.testsRun != 340)
+PY
