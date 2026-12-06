@@ -3,10 +3,12 @@ from pathlib import Path
 import hashlib
 
 
-def parse_translation_unit(path, runtime, detailed_processing=False):
+def parse_translation_unit(path, runtime, detailed_processing=False, *, source_bytes=None):
     """Shared P0 parser; callers must check diagnostics before using the tree."""
     from clang import cindex
-    return cindex.Index.create().parse(str(Path(path).resolve()),
+    resolved = str(Path(path).resolve())
+    return cindex.Index.create().parse(resolved,
+        unsaved_files=None if source_bytes is None else [(resolved, source_bytes)],
         args=['-x', 'c', '-std=c11', '-w', '-I', str(runtime)],
         options=(cindex.TranslationUnit.PARSE_DETAILED_PROCESSING_RECORD if detailed_processing else 0))
 

@@ -2,9 +2,12 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from edgm_second.environment import load_config, inspect_environment, run_process
-from edgm_second.native_array_analysis import analyze_file
+from edgm_second import native_array_analysis
+from edgm_second.native_array_analysis import analyze_file, validate_cached_source
+from edgm_second.source_edit import digest
 
 
 FIXTURES = {
@@ -41,6 +44,24 @@ int caller(void) {
     int matrix[2][3] = {{0}};
     struct S s = {{0}};
     return use(matrix) + s.values[0] + (int)sizeof(Row);
+}
+""",
+    'layered_qualifiers': """
+typedef int *Ptr;
+typedef Ptr Row[3];
+static const volatile Row table[2];
+static const int *points[3];
+void dimensions(int a[static /* modifier */ restrict sizeof(const int)][3],
+                int b[sizeof(const int)][3]) {
+    (void)a[0][0];
+    (void)b[0][0];
+}
+""",
+    'row_decay': """
+void rows(void) {
+    int matrix[2][3] = {{0}};
+    int *row = matrix[0];
+    row[0] = 1;
 }
 """,
     'unknown': """
@@ -139,6 +160,9 @@ class NativeArrayAnalysisTests(unittest.TestCase):
         self.assertNotEqual(redeclaration['source'], redeclaration['target'])
         self.assertEqual(graph['declarations'][redeclaration['source']]['identity']['usr'],
                          graph['declarations'][redeclaration['target']]['identity']['usr'])
+        later = graph['declarations'][redeclaration['source']]['identity']
+        self.assertEqual(later['canonical_node'], redeclaration['target'])
+        self.assertNotEqual(later['declaration_offset'], later['offset'])
         indirect, = [e for e in graph['edges'] if e['kind'] == 'ARGUMENT_TO_PARAMETER']
         self.assertIsNone(indirect['parameter'])
         self.assertIsNone(indirect['callee'])
@@ -158,3 +182,67 @@ class NativeArrayAnalysisTests(unittest.TestCase):
         self.assertTrue(any(e['depth'] == 2 for e in graph['edges'] if e['kind'] == 'SUBSCRIPT_RESULT_TYPE'))
         size, = [e for e in graph['edges'] if e['kind'] == 'SIZEOF_OPERAND']
         self.assertEqual(size['type']['levels'][0]['bound'], 3)
+
+
+    def test_effective_array_qualifiers_stop_at_pointer(self):
+        graph = self.graph('layered_qualifiers')
+        by_name = {d['name']: d['type']['levels'] for d in graph['declarations'].values()}
+        layers = by_name['table']
+        self.assertEqual([x['kind'] for x in layers], ['CONSTANTARRAY', 'CONSTANTARRAY', 'POINTER', 'INT'])
+        self.assertEqual([x['const'] for x in layers], [False, False, True, False])
+        self.assertEqual([x['volatile'] for x in layers], [False, False, True, False])
+        self.assertEqual([x['const'] for x in by_name['points']], [False, False, True])
+        self.assertTrue(any(x['reported_qualifiers']['const'] for x in layers))
+
+    def test_parameter_bound_tokens_do_not_qualify_the_pointer(self):
+        graph = self.graph('layered_qualifiers')
+        first, second = [e for e in graph['edges'] if e['kind'] == 'PARAMETER_TYPE_ADJUSTMENT']
+        self.assertTrue(first['declarator']['static_minimum'])
+        self.assertEqual(first['declarator']['pointer_qualifiers'], ['restrict'])
+        self.assertEqual(second['declarator']['pointer_qualifiers'], [])
+        for adjustment in (first, second):
+            self.assertFalse(adjustment['adjusted']['levels'][0]['restrict'])
+            self.assertEqual(adjustment['adjusted']['levels'][1]['bound'], 3)
+            self.assertEqual(adjustment['written']['rank'], 2)
+        self.assertTrue(first['parameter_object_levels'][0]['restrict'])
+        self.assertFalse(second['parameter_object_levels'][0]['const'])
+
+    def test_row_decay_binding_is_direct_syntax_only(self):
+        graph = self.graph('row_decay')
+        edge, = [e for e in graph['edges'] if e['kind'] == 'POINTER_INITIALIZATION']
+        obj = graph['declarations'][edge['binding']['node']]
+        self.assertEqual(obj['name'], 'matrix')
+        self.assertEqual(edge['binding']['lexical_scope'], obj['lexical_parent'])
+        self.assertEqual(edge['binding']['semantic_scope'], obj['semantic_parent'])
+        self.assertEqual(graph['use_analysis']['runtime_effect_closure'], 'NOT_COMPUTED')
+        # The later subscript binds to a pointer declaration. There is no
+        # claim in the graph that its runtime target is the original array.
+        final_base = [e for e in graph['edges'] if e['kind'] == 'SUBSCRIPT_BASE'][-1]
+        self.assertNotEqual(final_base['binding']['node'], edge['binding']['node'])
+
+    def test_cache_hash_matches_exact_main_file_parse_snapshot(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'snapshot.c'
+            before = b'static int before[2];\n'
+            after = b'static int after[3];\n'
+            path.write_bytes(before)
+            original_parse = native_array_analysis.parse_translation_unit
+
+            def changed_after_read(*args, **kwargs):
+                path.write_bytes(after)
+                return original_parse(*args, **kwargs)
+
+            with patch.object(native_array_analysis, 'parse_translation_unit', changed_after_read):
+                report = analyze_file(path, self.env['runtime']['path'])
+            self.assertEqual(report['sha256'], digest(before))
+            self.assertEqual([x['name'] for x in report['declarations'].values()], ['before'])
+            with self.assertRaisesRegex(ValueError, 'source or schema mismatch'):
+                validate_cached_source(report, path)
+            path.write_bytes(before)
+            validate_cached_source(report, path)
+            with self.assertRaises(ValueError):
+                validate_cached_source(dict(report, schema='native-array-analysis-v1'), path)
+            other = Path(tmp) / 'other.c'
+            other.write_bytes(before)
+            with self.assertRaises(ValueError):
+                validate_cached_source(report, other)

@@ -1,5 +1,6 @@
 """Read-only array facts from the main-file C AST, with explicit limits."""
 from collections import defaultdict
+from copy import deepcopy
 from pathlib import Path
 
 from clang import cindex as c
@@ -12,30 +13,36 @@ K, T = c.CursorKind, c.TypeKind
 DECLS = {K.VAR_DECL, K.PARM_DECL, K.FIELD_DECL, K.TYPEDEF_DECL, K.FUNCTION_DECL}
 REFS = {K.DECL_REF_EXPR, K.MEMBER_REF_EXPR, K.TYPE_REF}
 WRAPPERS = {K.PAREN_EXPR, K.UNEXPOSED_EXPR}
+SCHEMA = 'native-array-analysis-v2'
+QUALIFIERS = ('const', 'volatile', 'restrict')
 
 
 def type_fact(typ):
     """Ordered canonical derived-type levels, preserving pointer/array order."""
     canonical = typ.get_canonical()
     levels = []
-    inherited = {key: False for key in ('const', 'volatile', 'restrict')}
+    inherited = dict.fromkeys(QUALIFIERS, False)
     current = canonical
     while True:
+        reported = dict(const=current.is_const_qualified(),
+                        volatile=current.is_volatile_qualified(),
+                        restrict=current.is_restrict_qualified())
+        effective = {key: reported[key] or inherited[key] for key in QUALIFIERS}
         level = dict(kind=current.kind.name, spelling=current.spelling,
-                     const=current.is_const_qualified(), volatile=current.is_volatile_qualified(),
-                     restrict=current.is_restrict_qualified())
-        for key, qualified in inherited.items():
-            level[key] |= qualified
+                     reported_qualifiers=reported)
         levels.append(level)
         if current.kind in ARRAYS:
-            # libclang can expose element qualifiers on the array level.
-            # In C11 they qualify its element, including through array typedefs.
-            inherited = {key: level[key] for key in inherited}
+            # C11 §6.7.3p9 assigns array typedef qualifiers to the element.
+            # Preserve libclang's raw flags but normalize their semantic layer.
+            inherited = effective
+            level.update(dict.fromkeys(QUALIFIERS, False))
             level.update(bound=current.get_array_size() if current.kind == T.CONSTANTARRAY else None,
                          next='ARRAY_ELEMENT_TYPE')
             current = current.get_array_element_type().get_canonical()
-        elif current.kind == T.POINTER:
-            inherited = dict.fromkeys(inherited, False)
+            continue
+        level.update(effective)
+        if current.kind == T.POINTER:
+            inherited = dict.fromkeys(QUALIFIERS, False)
             level['next'] = 'POINTER_POINTEE_TYPE'
             current = current.get_pointee().get_canonical()
         else:
@@ -65,19 +72,16 @@ class ArrayAnalysis:
     def __init__(self, path, runtime):
         self.path = Path(path).resolve()
         self.data = self.path.read_bytes()
-        self.tu = parse_translation_unit(self.path, runtime, detailed_processing=True)
+        self.tu = parse_translation_unit(self.path, runtime, detailed_processing=True, source_bytes=self.data)
         self.diagnostics = [dict(severity=d.severity, text=str(d)) for d in self.tu.diagnostics]
         pairs = list(main_file_nodes(self.tu, self.path))
         self.nodes = [node for node, _ in pairs]
         self.index = CursorIndex(self.nodes)
         self.parents = [self.index.get(parent) for _, parent in pairs]
         self.children = defaultdict(list)
-        self.peers = defaultdict(list)
         self.macros = []
         for i, node in enumerate(self.nodes):
             self.children[self.parents[i]].append(i)
-            if node.kind in DECLS and node.get_usr():
-                self.peers[node.get_usr()].append(i)
             if node.kind == K.MACRO_INSTANTIATION:
                 self.macros.append(self.extent(i))
 
@@ -100,7 +104,8 @@ class ArrayAnalysis:
 
     def above(self, i):
         parent = self.parents[i]
-        while parent is not None and self.nodes[parent].kind in WRAPPERS:
+        while (parent is not None and self.nodes[parent].kind in WRAPPERS
+               and len(self.children[parent]) == 1):
             i, parent = parent, self.parents[parent]
         return i, parent
 
@@ -109,9 +114,15 @@ class ArrayAnalysis:
             return None
         canonical = target.canonical
         location = canonical.location
-        return dict(usr=canonical.get_usr() or None, node=self.index.get(target),
+        index = self.index.get(target)
+        declaration = target.location
+        return dict(usr=canonical.get_usr() or None, node=index,
                     canonical_node=self.index.get(canonical), kind=target.kind.name,
-                    file=location.file.name if location.file else None, offset=location.offset)
+                    file=location.file.name if location.file else None, offset=location.offset,
+                    declaration_file=declaration.file.name if declaration.file else None,
+                    declaration_offset=declaration.offset,
+                    lexical_scope=self.parents[index] if index is not None else None,
+                    semantic_scope=self.index.get(target.semantic_parent))
 
     def base_operands(self, i):
         children = self.children[i]
@@ -180,7 +191,7 @@ class ArrayAnalysis:
         node = self.nodes[i]
         if self.location(i)['macro']:
             return dict(status='UNKNOWN_MACRO')
-        tokens = list(node.get_tokens())
+        tokens = [t for t in node.get_tokens() if t.kind != c.TokenKind.COMMENT]
         name = next((j for j, token in enumerate(tokens) if token.location.offset == node.location.offset), None)
         if name is None or name + 1 >= len(tokens) or tokens[name + 1].spelling != '[':
             return dict(status='UNKNOWN_NO_DIRECT_OUTER_BRACKETS')
@@ -190,9 +201,14 @@ class ArrayAnalysis:
             outer.append(token.spelling)
             depth += (token.spelling == '[') - (token.spelling == ']')
             if not depth:
+                modifiers = set()
+                for spelling in outer[1:]:
+                    if spelling not in (*QUALIFIERS, 'static'):
+                        break
+                    modifiers.add(spelling)
                 return dict(status='WRITTEN', tokens=outer,
-                            static_minimum='static' in outer,
-                            pointer_qualifiers=[q for q in ('const', 'volatile', 'restrict') if q in outer])
+                            static_minimum='static' in modifiers,
+                            pointer_qualifiers=[q for q in QUALIFIERS if q in modifiers])
         return dict(status='UNKNOWN_BRACKET_EXTENT')
 
     def call_target(self, i, callee):
@@ -212,7 +228,9 @@ class ArrayAnalysis:
         return 'UNKNOWN_INDIRECT_TARGET', None
 
     def run(self):
-        report = dict(schema='native-array-analysis-v1', source=str(self.path), sha256=digest(self.data),
+        report = dict(schema=SCHEMA, source=str(self.path), sha256=digest(self.data),
+                      use_analysis=dict(scope='MAIN_FILE_DIRECT_SYNTAX',
+                                        runtime_effect_closure='NOT_COMPUTED'),
                       diagnostics=self.diagnostics, declarations={}, sites={}, edges=[], limitations=[])
         if any(d['severity'] >= c.Diagnostic.Error for d in self.diagnostics):
             return dict(report, status='AST_ERROR')
@@ -240,8 +258,9 @@ class ArrayAnalysis:
             report['declarations'][i] = dict(name=node.spelling, identity=self.binding(node),
                 lexical_parent=scope, semantic_parent=owner, linkage=node.linkage.name, type=fact)
             edge('DECLARES_TYPE', i, type=fact)
-            if scope is not None:
-                report['sites'].setdefault(scope, self.location(scope))
+            for parent in (scope, owner):
+                if parent is not None:
+                    report['sites'].setdefault(parent, self.location(parent))
             if node.kind == K.FUNCTION_DECL:
                 continue
             if node.linkage == c.LinkageKind.EXTERNAL:
@@ -256,9 +275,9 @@ class ArrayAnalysis:
                 limit(i, 'NONCONSTANT_OR_UNKNOWN_BOUND')
             if fact['rank'] == 0 and fact['array_related']:
                 limit(i, 'POINTER_VALUE_PROVENANCE_UNKNOWN')
-            peers = self.peers[node.get_usr()] if node.get_usr() else []
-            if len(peers) > 1 and i != peers[0]:
-                edge('REDECLARATION_OF', i, peers[0], evidence='shared canonical USR')
+            canonical = self.index.get(node.canonical)
+            if canonical is not None and canonical != i:
+                edge('REDECLARATION_OF', i, canonical, evidence='canonical declaration cursor')
 
         for i, node in enumerate(self.nodes):
             kind = node.kind
@@ -273,8 +292,17 @@ class ArrayAnalysis:
                     edge('FUNCTION_PARAMETER', i, p, position=position)
                     if facts[p]['rank']:
                         after = type_fact(signature[position]) if position < len(signature) else None
+                        declarator = self.parameter_declarator(p)
+                        parameter_object = None
+                        if (after is not None and after['levels'][0]['kind'] == 'POINTER'
+                                and declarator['status'] == 'WRITTEN'):
+                            parameter_object = deepcopy(after['levels'])
+                            for qualifier in QUALIFIERS:
+                                parameter_object[0][qualifier] = qualifier in declarator['pointer_qualifiers']
+                            parameter_object[0]['reported_qualifiers'] = None
+                            parameter_object[0]['spelling'] = None
                         edge('PARAMETER_TYPE_ADJUSTMENT', p, i, written=facts[p], adjusted=after,
-                             declarator=self.parameter_declarator(p),
+                             declarator=declarator, parameter_object_levels=parameter_object,
                              evidence='ParmDecl and canonical FunctionProto argument type',
                              rule='6.7.6.3p7,p15')
             elif kind in REFS and node.referenced:
@@ -321,8 +349,9 @@ class ArrayAnalysis:
                          consumer=self.nodes[parent].kind.name if parent is not None else None)
                     relation, destination = self.pointer_destination(i)
                     if relation:
+                        origin = self.origin(before)
                         edge(relation, i, destination,
-                             binding=self.binding(self.nodes[self.peel(before)].referenced))
+                             binding=self.binding(self.nodes[origin].referenced) if origin is not None else None)
             elif kind in {K.UNARY_OPERATOR, K.CXX_UNARY_EXPR} and len(self.children[i]) == 1:
                 operand = self.children[i][0]
                 bare = self.peel(operand)
@@ -384,3 +413,15 @@ class ArrayAnalysis:
 def analyze_file(path, runtime):
     """Return a per-translation-unit graph. Node IDs are local to this graph."""
     return ArrayAnalysis(path, runtime).run()
+
+
+
+def validate_cached_source(report, path):
+    """Reject results for other source bytes or graph versions.
+
+    Header and toolchain provenance remain the caller's responsibility.
+    """
+    resolved = Path(path).resolve()
+    if (report.get('schema') != SCHEMA or report.get('source') != str(resolved)
+            or report.get('sha256') != digest(resolved.read_bytes())):
+        raise ValueError('Cached array analysis source or schema mismatch')
