@@ -1,0 +1,644 @@
+{
+  "archive_screen": {
+    "contains_local_account_path": 1325
+  },
+  "baseline": "1da00a7a646d3922f59232f3e4201fa4d45049c5",
+  "files_by_extension": {
+    ".c": 1084,
+    ".gz": 1,
+    ".json": 2139,
+    ".py": 4
+  },
+  "protection": {
+    "deletions": [
+      "D\tres",
+      "D\ttest_asan_clang",
+      "D\ttest_asan_gcc",
+      "D\ttest_asan_heap_clang",
+      "D\ttest_asan_heap_gcc",
+      "D\ttest_clang",
+      "D\ttest_gcc"
+    ],
+    "existing_tracked_diff_sha256": "52815eeb765f40ba33064e0f71d9488a2adeb9ac3c135c28799bd5591b21bea5",
+    "untracked_paths_and_bytes_sha256": "2776aa03f7f18ab0ea40f8df482a6ad745969934a0ccf0a63ccd0f07fa0677a3"
+  },
+  "readonly_checks": {
+    "A_array_rank_2": 128,
+    "A_array_rank_3": 110,
+    "A_ast_reference_sites": 576,
+    "A_ast_subscript_levels": 1429,
+    "A_closure_9a1_empty": 238,
+    "A_edit_inside_initializer": 1408,
+    "A_edit_regions": 1646,
+    "A_nested_target_actions": 0,
+    "A_targets": 576,
+    "B_array_rank_2": 15,
+    "B_array_rank_3": 18,
+    "B_targets": 33,
+    "Enriched": 33,
+    "Native": 238,
+    "clang_anchor_argument": 33,
+    "clang_anchor_subscript_operator": 576,
+    "clang_matched_incompatible_array_argument": 33,
+    "clang_matched_invalid_subscript": 576,
+    "compiler_receipts_P0.c_clang": 271,
+    "compiler_receipts_P0.c_gcc": 271,
+    "compiler_receipts_P1.c_clang": 271,
+    "compiler_receipts_P1.c_gcc": 271,
+    "compiler_receipts_aux_clang": 33,
+    "compiler_receipts_aux_gcc": 33,
+    "compiler_receipts_control_clang": 509,
+    "compiler_receipts_control_gcc": 509,
+    "control_discarded_outer_bound": 33,
+    "control_larger_outer_array": 238,
+    "control_same_type_alias": 238,
+    "correctness_core_signatures": 32,
+    "correctness_seeds": 29,
+    "explore_core_signatures": 247,
+    "explore_seeds": 72,
+    "gcc_anchor_argument": 33,
+    "gcc_anchor_subscript_operator": 576,
+    "gcc_matched_incompatible_array_argument": 33,
+    "gcc_matched_invalid_subscript": 576,
+    "records": 271
+  },
+  "source_inventory": [
+    {
+      "definitions": [
+        {
+          "kind": "FunctionDef",
+          "line": 27,
+          "name": "load"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 31,
+          "name": "save"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "frozen"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 46,
+          "name": "environment"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 54,
+          "name": "scan_seed"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 107,
+          "name": "plan"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 155,
+          "name": "compile_source"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 161,
+          "name": "accepted"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 165,
+          "name": "examine"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 181,
+          "name": "execute"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 263,
+          "name": "run"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 284,
+          "name": "protect"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "from collections import Counter, defaultdict, deque",
+        "from concurrent.futures import ProcessPoolExecutor",
+        "import gzip",
+        "import json",
+        "from pathlib import Path",
+        "import re",
+        "import subprocess",
+        "import time",
+        "from clang.cindex import CursorKind as K",
+        "from edgm_second import diagnostic_comparison, diagnostic_parser",
+        "from edgm_second.environment import PROJECT, inspect_environment, load_config, run_process",
+        "from edgm_second.mr05_v2 import (VERSION, ArrayGraph, build_oracle, check_control, enhancement, need,\n                                 parameter_plan, render, replay, subscript_plan)",
+        "from edgm_second.mr05_v2_ast import ARRAYS, identity, span",
+        "from edgm_second.source_edit import digest"
+      ],
+      "path": "second_point/scripts/run_stage9a.py",
+      "physical_lines": 319
+    },
+    {
+      "definitions": [
+        {
+          "kind": "FunctionDef",
+          "line": 15,
+          "name": "edit"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 19,
+          "name": "render"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 23,
+          "name": "need"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 28,
+          "name": "array_shape"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 35,
+          "name": "binding_uses"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 49,
+          "name": "declarator"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 74,
+          "name": "initializer_edits"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 108,
+          "name": "constraint_context"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 116,
+          "name": "alias_control"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 121,
+          "name": "array_leaf_spec"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 129,
+          "name": "subscript_plan"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 171,
+          "name": "call_sites"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 201,
+          "name": "parameter_plan"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 249,
+          "name": "fresh"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 256,
+          "name": "enhancement"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 273,
+          "name": "plan_at"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 280,
+          "name": "map_byte"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 288,
+          "name": "build_oracle"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 316,
+          "name": "replay"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 321,
+          "name": "check_control"
+        }
+      ],
+      "imports": [
+        "import json",
+        "from math import prod",
+        "from pathlib import Path",
+        "from clang.cindex import CursorKind as K, LinkageKind",
+        "from .active_enrichment import apply_edits",
+        "from .mr05_v2_ast import ArrayGraph, INTEGERS, adjusted, identity, peel, shape, span, type_tree",
+        "from .source_edit import anchor, digest"
+      ],
+      "path": "second_point/src/edgm_second/mr05_v2.py",
+      "physical_lines": 340
+    },
+    {
+      "definitions": [
+        {
+          "kind": "FunctionDef",
+          "line": 16,
+          "name": "identity"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 20,
+          "name": "span"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 24,
+          "name": "type_tree"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "shape"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 48,
+          "name": "contains_array"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 55,
+          "name": "peel"
+        },
+        {
+          "kind": "ClassDef",
+          "line": 64,
+          "members": [
+            {
+              "kind": "FunctionDef",
+              "line": 65,
+              "name": "__init__"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 88,
+              "name": "tokens"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 91,
+              "name": "physical"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 100,
+              "name": "private"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 103,
+              "name": "above"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 109,
+              "name": "subscript"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 122,
+              "name": "use"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 148,
+              "name": "bound_tokens"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 171,
+              "name": "inventory"
+            }
+          ],
+          "name": "ArrayGraph"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 217,
+          "name": "adjusted"
+        }
+      ],
+      "imports": [
+        "from collections import defaultdict",
+        "from pathlib import Path",
+        "from clang.cindex import CursorKind as K, LinkageKind, TypeKind as T",
+        "from .ast_extract import main_file_nodes, parse_translation_unit"
+      ],
+      "path": "second_point/src/edgm_second/mr05_v2_ast.py",
+      "physical_lines": 222
+    },
+    {
+      "definitions": [
+        {
+          "kind": "ClassDef",
+          "line": 14,
+          "members": [
+            {
+              "kind": "FunctionDef",
+              "line": 15,
+              "name": "setUp"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 22,
+              "name": "build"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 30,
+              "name": "test_real_multilevel_subscripts_and_initializer_padding"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 40,
+              "name": "test_shadowed_names_keep_separate_ast_bindings"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 49,
+              "name": "test_typedef_propagation_with_unmodified_shared_alias"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 56,
+              "name": "test_adjustment_and_multiple_direct_calls"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 67,
+              "name": "test_unclosed_partial_use_and_address_rejected"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 73,
+              "name": "test_macro_and_external_rejected"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 82,
+              "name": "test_unknown_bound_vla_and_redeclaration"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 90,
+              "name": "verify_controls"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 99,
+              "name": "test_alias_and_larger_array_neighbors"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 104,
+              "name": "test_enrichment_preserves_real_array_and_uses_it_at_call"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 118,
+              "name": "test_independent_replay_without_p1_ast_or_process"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 140,
+              "name": "test_transport_and_strict_column"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 154,
+              "name": "test_v1_registry_and_recipe_unchanged"
+            }
+          ],
+          "name": "NativeArrayMRTests"
+        }
+      ],
+      "imports": [
+        "import json",
+        "from pathlib import Path",
+        "from tempfile import TemporaryDirectory",
+        "import unittest",
+        "from unittest.mock import patch",
+        "from edgm_second.diagnostic_comparison import compare",
+        "from edgm_second.mr05_v2 import ArrayGraph, K, build_oracle, check_control, enhancement, render, replay",
+        "from edgm_second.mr05_v2_ast import identity",
+        "from edgm_second.unified_contract import MRRegistry",
+        "from edgm_second.stage7_recipes import RECIPES"
+      ],
+      "path": "second_point/tests/test_mr05_v2.py",
+      "physical_lines": 156
+    },
+    {
+      "definitions": [
+        {
+          "kind": "FunctionDef",
+          "line": 17,
+          "name": "type_fact"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 53,
+          "name": "operator"
+        },
+        {
+          "kind": "ClassDef",
+          "line": 64,
+          "members": [
+            {
+              "kind": "FunctionDef",
+              "line": 65,
+              "name": "__init__"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 84,
+              "name": "extent"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 88,
+              "name": "location"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 96,
+              "name": "peel"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 101,
+              "name": "above"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 107,
+              "name": "binding"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 116,
+              "name": "base_operands"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 125,
+              "name": "origin"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 134,
+              "name": "access"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 162,
+              "name": "pointer_destination"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 179,
+              "name": "parameter_declarator"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 198,
+              "name": "call_target"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 214,
+              "name": "run"
+            }
+          ],
+          "name": "ArrayAnalysis"
+        },
+        {
+          "kind": "FunctionDef",
+          "line": 384,
+          "name": "analyze_file"
+        }
+      ],
+      "imports": [
+        "from collections import defaultdict",
+        "from pathlib import Path",
+        "from clang import cindex as c",
+        "from .ast_extract import main_file_nodes, parse_translation_unit",
+        "from .semantic_profile import ARRAYS, ASSIGNS, INTS, CursorIndex",
+        "from .source_edit import digest"
+      ],
+      "path": "second_point/src/edgm_second/native_array_analysis.py",
+      "physical_lines": 386
+    },
+    {
+      "definitions": [
+        {
+          "kind": "ClassDef",
+          "line": 59,
+          "members": [
+            {
+              "kind": "FunctionDef",
+              "line": 61,
+              "name": "setUpClass"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 64,
+              "name": "graph"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 72,
+              "name": "test_fixtures_legal_in_both_compilers"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 82,
+              "name": "test_array_kind_bounds_order_and_typedefs"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 99,
+              "name": "test_shadowing_and_subscript_access"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 112,
+              "name": "test_decay_sizeof_and_pointer_uses"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 123,
+              "name": "test_parameter_adjustment_and_actual_binding"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 134,
+              "name": "test_redeclaration_macro_and_indirect_call_limits"
+            },
+            {
+              "kind": "FunctionDef",
+              "line": 148,
+              "name": "test_array_field_and_static_parameter_qualifier"
+            }
+          ],
+          "name": "NativeArrayAnalysisTests"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path",
+        "from tempfile import TemporaryDirectory",
+        "import unittest",
+        "from edgm_second.environment import load_config, inspect_environment, run_process",
+        "from edgm_second.native_array_analysis import analyze_file"
+      ],
+      "path": "second_point/tests/test_native_array_analysis.py",
+      "physical_lines": 160
+    }
+  ],
+  "supplemental_byte_checks": {
+    "A_distinct_core_signatures": 220,
+    "A_distinct_original_declarations": 238,
+    "A_distinct_seeds": 72,
+    "A_verified_bound_and_initializer_edit_only": 238,
+    "B_distinct_core_signatures": 27,
+    "B_distinct_original_declarations": 33,
+    "B_distinct_seeds": 30,
+    "B_verified_pointer_to_array_bound_change_only": 33,
+    "clang_raw_coordinates_byte_verified": 609,
+    "gcc_raw_coordinates_byte_verified": 609,
+    "shared_A_B_declarations": 33,
+    "unique_p0": 105
+  }
+}
