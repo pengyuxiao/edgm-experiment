@@ -455,7 +455,8 @@ class ArrayQueries:
     """Look up direct syntax using declaration IDs from a fresh full graph."""
 
     def __init__(self, path, runtime):
-        self.graph = ArrayAnalysis(path, runtime).run(include_all=True)
+        self.analysis = ArrayAnalysis(path, runtime)
+        self.graph = self.analysis.run(include_all=True)
         self._source_edges = defaultdict(dict)
         for edge in self.graph['edges']:
             self._source_edges[edge['source']][edge['kind']] = edge

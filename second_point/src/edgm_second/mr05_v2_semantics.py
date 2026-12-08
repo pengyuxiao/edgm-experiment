@@ -20,8 +20,8 @@ class MR05StaticAnalysis:
     def __init__(self, path, runtime):
         self.queries = ArrayQueries(path, runtime)
 
-    def mode_a(self, declaration_id):
-        """Evaluate only the legacy merge of the two innermost fixed dimensions."""
+    def mode_a(self, declaration_id, *, axis=None):
+        """Evaluate a merge of adjacent fixed dimensions, innermost by default."""
         graph = self.queries.graph
         declaration = self.queries.declaration(declaration_id)
         result = dict(rule=MR05_CLAUSE, declaration=declaration, paths=[],
@@ -47,12 +47,15 @@ class MR05StaticAnalysis:
                 or base_type(before)['kind'] not in INTEGER_KINDS - {'ENUM'}
                 or 'volatile' in qualifiers(base_type(before))):
             return dict(result, status='NOT_APPLICABLE', reason='LEGACY_ARRAY_SHAPE_RESTRICTION')
-        levels = before['levels']
-        derived = [dict(level, spelling=None, reported_qualifiers=None) for level in levels[:-2]]
-        derived[-1]['bound'] = bounds[-2]['value'] * bounds[-1]['value']
+        axis = len(bounds)-2 if axis is None else axis
+        if not 0 <= axis < len(bounds)-1:
+            return dict(result, status='NOT_APPLICABLE', reason='MERGE_AXIS_OUT_OF_RANGE')
+        derived = [dict(level, spelling=None, reported_qualifiers=None)
+                   for level in before['levels']]
+        derived[axis]['bound'] *= derived.pop(axis+1)['bound']
         after = dict(before, written=None, canonical=None, rank=before['rank']-1,
-                     levels=[*derived, levels[-1]])
-        result.update(before=before, hypothetical=after)
+                     levels=derived)
+        result.update(before=before, hypothetical=after, axis=axis)
 
         refs = direct.get('REFERENCES_DECLARATION', [])
         if not refs:

@@ -1,0 +1,271 @@
+{
+  "barrier_sha256": "31e80fb57332834f9fcfba3e4e37fd71c6b612cf3d9953d9bb19c0f8e5ef7b2b",
+  "comparisons": {
+    "clang": {
+      "ambiguity": [],
+      "anomaly_types": [],
+      "edges": [
+        {
+          "compatible_targets": [
+            "MR05:0"
+          ],
+          "diagnostic_id": "clang:1",
+          "location_targets": [
+            "MR05:0"
+          ]
+        }
+      ],
+      "execution_valid": true,
+      "expected_target_count": 1,
+      "matches": [
+        {
+          "diagnostic_id": "clang:1",
+          "target_id": "MR05:0"
+        }
+      ],
+      "missing_targets": [],
+      "observed_error_count": 1,
+      "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11",
+      "relations": [
+        {
+          "diagnostic_id": "clang:1",
+          "relations": [
+            {
+              "anchor_roles": [
+                "subscript_operator"
+              ],
+              "byte_delta": 0,
+              "expected_roles": [
+                "subscript_operator",
+                "base_start"
+              ],
+              "file_relation": "same_source",
+              "line_relation": "same",
+              "target_id": "MR05:0",
+              "within_target_expression": true
+            }
+          ]
+        }
+      ],
+      "schema_version": "comparison-v1",
+      "status": "NORMAL",
+      "unknown_categories": 0
+    },
+    "gcc": {
+      "ambiguity": [],
+      "anomaly_types": [],
+      "edges": [
+        {
+          "compatible_targets": [
+            "MR05:0"
+          ],
+          "diagnostic_id": "gcc:2",
+          "location_targets": [
+            "MR05:0"
+          ]
+        }
+      ],
+      "execution_valid": true,
+      "expected_target_count": 1,
+      "matches": [
+        {
+          "diagnostic_id": "gcc:2",
+          "target_id": "MR05:0"
+        }
+      ],
+      "missing_targets": [],
+      "observed_error_count": 1,
+      "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11",
+      "relations": [
+        {
+          "diagnostic_id": "gcc:2",
+          "relations": [
+            {
+              "anchor_roles": [
+                "subscript_operator"
+              ],
+              "byte_delta": 0,
+              "expected_roles": [
+                "subscript_operator",
+                "base_start"
+              ],
+              "file_relation": "same_source",
+              "line_relation": "same",
+              "target_id": "MR05:0",
+              "within_target_expression": true
+            }
+          ]
+        }
+      ],
+      "schema_version": "comparison-v1",
+      "status": "NORMAL",
+      "unknown_categories": 0
+    }
+  },
+  "processes": {
+    "clang": {
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c"
+      ],
+      "elapsed_seconds": 0.03626963001443073,
+      "exception": null,
+      "returncode": 1,
+      "status": "nonzero",
+      "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c:211:24: error: subscripted value is not an array, pointer, or vector\n  211 |             l_276[1][0][1] ^= (6L < (safe_sub_func_uint16_t_u_u((5L >= (((safe_sub_func_int64_t_s_s((l_223[g_102] != l_274), 0xDA7329BD33FC0249LL)) , l_275) <= p_12)), g_2[1][1][1])));\n      |             ~~~~~~~~~~~^~\n1 error generated.\n",
+      "stdout": ""
+    },
+    "gcc": {
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c"
+      ],
+      "elapsed_seconds": 0.026625322992913425,
+      "exception": null,
+      "returncode": 1,
+      "status": "nonzero",
+      "stderr": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c: In function 'func_11':\n/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c:211:24: error: subscripted value is neither array nor pointer nor vector\n  211 |             l_276[1][0][1] ^= (6L < (safe_sub_func_uint16_t_u_u((5L >= (((safe_sub_func_int64_t_s_s((l_223[g_102] != l_274), 0xDA7329BD33FC0249LL)) , l_275) <= p_12)), g_2[1][1][1])));\n      |                        ^\n",
+      "stdout": ""
+    }
+  },
+  "repeats": [],
+  "result": {
+    "anomaly": false,
+    "exit_codes": {
+      "clang": 1,
+      "gcc": 1
+    },
+    "id": "b8df246b735acc693c79",
+    "reasons": {
+      "clang": [],
+      "gcc": []
+    },
+    "root_count": 1,
+    "seed": "seed_0018_555464644",
+    "stable": false,
+    "statuses": {
+      "clang": "NORMAL",
+      "gcc": "NORMAL"
+    },
+    "target_count": 1
+  },
+  "views": {
+    "clang": {
+      "compiler_id": "clang",
+      "compiler_version": "22.1.0",
+      "coordinate_kind": "utf8-byte-column",
+      "diagnostics": [
+        {
+          "byte_offset": 8407,
+          "category_rule_version": "stage7a-c11-category-v3",
+          "column": 24,
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "coordinate_kind": "utf8-byte-column",
+          "coordinate_status": "EXACT",
+          "diagnostic_category": "invalid_subscript",
+          "diagnostic_id": "clang:1",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c",
+          "line": 211,
+          "normalized_message": "subscripted value is not an array, pointer, or vector",
+          "parse_status": "LOCATED",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c:211:24: error: subscripted value is not an array, pointer, or vector"
+            },
+            {
+              "line": 2,
+              "text": "  211 |             l_276[1][0][1] ^= (6L < (safe_sub_func_uint16_t_u_u((5L >= (((safe_sub_func_int64_t_s_s((l_223[g_102] != l_274), 0xDA7329BD33FC0249LL)) , l_275) <= p_12)), g_2[1][1][1])));"
+            },
+            {
+              "line": 3,
+              "text": "      |             ~~~~~~~~~~~^~"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ],
+          "raw_message": "subscripted value is not an array, pointer, or vector",
+          "raw_output_line": 1,
+          "raw_output_reference": "receipts.json",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c",
+          "severity": "error"
+        }
+      ],
+      "driver_ice": false,
+      "extension_rule_version": "stage7a-c11-category-v3",
+      "preamble": [],
+      "process_status": "nonzero",
+      "raw_output_reference": "receipts.json",
+      "returncode": 1,
+      "rule_version": "gcc15.1-clang22.1-category-v1",
+      "schema_version": "diagnostics-v1"
+    },
+    "gcc": {
+      "compiler_id": "gcc",
+      "compiler_version": "15.1.0",
+      "coordinate_kind": "display-column",
+      "diagnostics": [
+        {
+          "byte_offset": 8407,
+          "category_rule_version": "stage7a-c11-category-v3",
+          "column": 24,
+          "compiler_id": "gcc",
+          "compiler_version": "15.1.0",
+          "coordinate_kind": "display-column",
+          "coordinate_status": "EXACT",
+          "diagnostic_category": "invalid_subscript",
+          "diagnostic_id": "gcc:2",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c",
+          "line": 211,
+          "normalized_message": "subscripted value is neither array nor pointer nor vector",
+          "parse_status": "LOCATED",
+          "raw_lines": [
+            {
+              "line": 2,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c:211:24: error: subscripted value is neither array nor pointer nor vector"
+            },
+            {
+              "line": 3,
+              "text": "  211 |             l_276[1][0][1] ^= (6L < (safe_sub_func_uint16_t_u_u((5L >= (((safe_sub_func_int64_t_s_s((l_223[g_102] != l_274), 0xDA7329BD33FC0249LL)) , l_275) <= p_12)), g_2[1][1][1])));"
+            },
+            {
+              "line": 4,
+              "text": "      |                        ^"
+            }
+          ],
+          "raw_message": "subscripted value is neither array nor pointer nor vector",
+          "raw_output_line": 2,
+          "raw_output_reference": "receipts.json",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c",
+          "severity": "error"
+        }
+      ],
+      "driver_ice": false,
+      "extension_rule_version": "stage7a-c11-category-v3",
+      "preamble": [
+        {
+          "line": 1,
+          "text": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/b8df246b735acc693c79/P1.c: In function 'func_11':"
+        }
+      ],
+      "process_status": "nonzero",
+      "raw_output_reference": "receipts.json",
+      "returncode": 1,
+      "rule_version": "gcc15.1-clang22.1-category-v1",
+      "schema_version": "diagnostics-v1"
+    }
+  }
+}
