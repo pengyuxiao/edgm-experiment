@@ -270,7 +270,8 @@ class ArrayAnalysis:
             scope = self.parents[i]
             owner = self.index.get(node.semantic_parent)
             report['declarations'][i] = dict(name=node.spelling, identity=self.binding(node),
-                lexical_parent=scope, semantic_parent=owner, linkage=node.linkage.name, type=fact)
+                lexical_parent=scope, semantic_parent=owner, linkage=node.linkage.name,
+                storage_class=node.storage_class.name if node.kind == K.VAR_DECL else None, type=fact)
             edge('DECLARES_TYPE', i, type=fact)
             for parent in (scope, owner):
                 if parent is not None:
@@ -348,7 +349,12 @@ class ArrayAnalysis:
                     depth += 1
                     current = self.peel(inner_base)
                 result = self.fact(node.type)
+                _, consumer = self.above(i)
+                context = self.nodes[consumer].kind.name if consumer is not None else None
+                if consumer is not None and self.nodes[consumer].kind == K.UNARY_OPERATOR:
+                    context += ':' + operator(self.nodes[consumer], 'Unary')
                 edge('SUBSCRIPT_BASE', i, base, operand=self.children[i].index(base),
+                     operand_root=self.peel(base), consumer_context=context,
                      before=self.fact(self.nodes[self.peel(base)].type),
                      converted=self.fact(self.nodes[base].type),
                      binding=self.binding(self.nodes[origin].referenced) if origin is not None else None)
@@ -456,14 +462,21 @@ class ArrayQueries:
 
     def subscript(self, node_id):
         """Infer a subscript from recorded operand types in source order."""
+        operands = self.subscript_operands(node_id)
+        if operands is None:
+            return dict(status='UNKNOWN', reason='NO_SUBSCRIPT_OPERAND_FACTS', result=None)
+        return subscript_type(*operands)
+
+    def subscript_operands(self, node_id):
+        """Return the two recorded type facts in source order, or None."""
         edges = self._source_edges.get(node_id, {})
         if 'SUBSCRIPT_BASE' not in edges or 'SUBSCRIPT_INDEX' not in edges:
-            return dict(status='UNKNOWN', reason='NO_SUBSCRIPT_OPERAND_FACTS', result=None)
+            return None
         base = edges['SUBSCRIPT_BASE']
         operands = [base['before'], edges['SUBSCRIPT_INDEX']['type']]
         if base['operand'] == 1:
             operands.reverse()
-        return subscript_type(*operands)
+        return tuple(operands)
 
     def parameter(self, node_id):
         """Infer parameter-object and signature types from a declaration ID."""
