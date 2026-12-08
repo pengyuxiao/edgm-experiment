@@ -5,6 +5,7 @@ from pathlib import Path
 
 from clang import cindex as c
 
+from .c11_type_queries import QUALIFIERS, parameter_types, subscript_type
 from .ast_extract import main_file_nodes, parse_translation_unit
 from .semantic_profile import ARRAYS, ASSIGNS, INTS, CursorIndex
 from .source_edit import digest
@@ -14,7 +15,7 @@ DECLS = {K.VAR_DECL, K.PARM_DECL, K.FIELD_DECL, K.TYPEDEF_DECL, K.FUNCTION_DECL}
 REFS = {K.DECL_REF_EXPR, K.MEMBER_REF_EXPR, K.TYPE_REF}
 WRAPPERS = {K.PAREN_EXPR, K.UNEXPOSED_EXPR}
 SCHEMA = 'native-array-analysis-v2'
-QUALIFIERS = ('const', 'volatile', 'restrict')
+TAG_DECLS = {K.STRUCT_DECL, K.UNION_DECL, K.ENUM_DECL}
 
 
 def type_fact(typ):
@@ -46,7 +47,15 @@ def type_fact(typ):
             level['next'] = 'POINTER_POINTEE_TYPE'
             current = current.get_pointee().get_canonical()
         else:
-            level['declaration_usr'] = current.get_declaration().get_usr() or None
+            declaration = current.get_declaration()
+            level['declaration_usr'] = declaration.get_usr() or None
+            if current.kind in {T.RECORD, T.ENUM} and declaration.kind in TAG_DECLS:
+                canonical_decl = declaration.canonical
+                location = canonical_decl.location
+                level['declaration_identity'] = dict(
+                    kind=canonical_decl.kind.name, usr=canonical_decl.get_usr() or None,
+                    file=location.file.name if location.file else None, offset=location.offset,
+                )
             break
     outer_rank = 0
     for level in levels:
@@ -72,6 +81,7 @@ class ArrayAnalysis:
     def __init__(self, path, runtime):
         self.path = Path(path).resolve()
         self.data = self.path.read_bytes()
+        self.source_sha256 = digest(self.data)
         self.tu = parse_translation_unit(self.path, runtime, detailed_processing=True, source_bytes=self.data)
         self.diagnostics = [dict(severity=d.severity, text=str(d)) for d in self.tu.diagnostics]
         pairs = list(main_file_nodes(self.tu, self.path))
@@ -227,8 +237,12 @@ class ArrayAnalysis:
             return 'resolved_function_designator', target
         return 'UNKNOWN_INDIRECT_TARGET', None
 
-    def run(self):
-        report = dict(schema=SCHEMA, source=str(self.path), sha256=digest(self.data),
+    def fact(self, typ):
+        return dict(type_fact(typ), translation_unit=[str(self.path), self.source_sha256])
+
+    def run(self, *, include_all=False):
+        report = dict(schema=SCHEMA, source=str(self.path), sha256=self.source_sha256,
+                      ast_cache=dict(reuse='DISABLED', reason='DEPENDENCY_IDENTITY_NOT_BOUND'),
                       use_analysis=dict(scope='MAIN_FILE_DIRECT_SYNTAX',
                                         runtime_effect_closure='NOT_COMPUTED'),
                       diagnostics=self.diagnostics, declarations={}, sites={}, edges=[], limitations=[])
@@ -247,11 +261,11 @@ class ArrayAnalysis:
 
         facts = {}
         for i, node in enumerate(self.nodes):
-            if node.kind not in DECLS:
+            if node.kind not in DECLS and not (include_all and node.kind in TAG_DECLS):
                 continue
             typ = node.underlying_typedef_type if node.kind == K.TYPEDEF_DECL else node.type
-            fact = facts[i] = type_fact(typ)
-            if not fact['array_related'] and node.kind != K.FUNCTION_DECL:
+            fact = facts[i] = self.fact(typ)
+            if not include_all and not fact['array_related'] and node.kind != K.FUNCTION_DECL:
                 continue
             scope = self.parents[i]
             owner = self.index.get(node.semantic_parent)
@@ -287,11 +301,11 @@ class ArrayAnalysis:
                 signature = list(node.type.get_canonical().argument_types())
                 for position, param in enumerate(node.get_arguments()):
                     p = self.index.get(param)
-                    if p is None or not facts[p]['array_related']:
+                    if p is None or (not include_all and not facts[p]['array_related']):
                         continue
                     edge('FUNCTION_PARAMETER', i, p, position=position)
                     if facts[p]['rank']:
-                        after = type_fact(signature[position]) if position < len(signature) else None
+                        after = self.fact(signature[position]) if position < len(signature) else None
                         declarator = self.parameter_declarator(p)
                         parameter_object = None
                         if (after is not None and after['levels'][0]['kind'] == 'POINTER'
@@ -310,9 +324,12 @@ class ArrayAnalysis:
                 target = binding['node']
                 typ = (node.referenced.underlying_typedef_type if node.referenced.kind == K.TYPEDEF_DECL
                        else node.referenced.type)
-                if type_fact(typ)['array_related']:
-                    edge('TYPEDEF_REFERS_TO' if kind == K.TYPE_REF else 'REFERENCES_DECLARATION',
-                         i, target, binding=binding, parent=self.parents[i])
+                if include_all or self.fact(typ)['array_related']:
+                    relation = 'REFERENCES_DECLARATION'
+                    if kind == K.TYPE_REF:
+                        relation = ('TYPEDEF_REFERS_TO' if node.referenced.kind == K.TYPEDEF_DECL
+                                    else 'TYPE_REFERS_TO')
+                    edge(relation, i, target, binding=binding, parent=self.parents[i])
                     if target is None:
                         limit(i, 'DECLARATION_OUTSIDE_MAIN_FILE')
                     if self.location(i)['macro']:
@@ -330,11 +347,12 @@ class ArrayAnalysis:
                         break
                     depth += 1
                     current = self.peel(inner_base)
-                result = type_fact(node.type)
-                edge('SUBSCRIPT_BASE', i, base, before=type_fact(self.nodes[self.peel(base)].type),
-                     converted=type_fact(self.nodes[base].type),
+                result = self.fact(node.type)
+                edge('SUBSCRIPT_BASE', i, base, operand=self.children[i].index(base),
+                     before=self.fact(self.nodes[self.peel(base)].type),
+                     converted=self.fact(self.nodes[base].type),
                      binding=self.binding(self.nodes[origin].referenced) if origin is not None else None)
-                edge('SUBSCRIPT_INDEX', i, index, type=type_fact(self.nodes[index].type))
+                edge('SUBSCRIPT_INDEX', i, index, type=self.fact(self.nodes[index].type))
                 edge('SUBSCRIPT_RESULT_TYPE', i, type=result, depth=depth, access=self.access(i))
             elif kind == K.UNEXPOSED_EXPR and len(self.children[i]) == 1:
                 before = self.children[i][0]
@@ -344,8 +362,8 @@ class ArrayAnalysis:
                     if after_type.get_pointee().get_canonical() != before_type.get_array_element_type().get_canonical():
                         continue
                     expr, parent = self.above(i)
-                    edge('ARRAY_TO_POINTER_CONVERSION', self.peel(before), i, before=type_fact(before_type),
-                         after=type_fact(after_type), rule='6.3.2.1p3',
+                    edge('ARRAY_TO_POINTER_CONVERSION', self.peel(before), i, before=self.fact(before_type),
+                         after=self.fact(after_type), rule='6.3.2.1p3',
                          consumer=self.nodes[parent].kind.name if parent is not None else None)
                     relation, destination = self.pointer_destination(i)
                     if relation:
@@ -359,7 +377,7 @@ class ArrayAnalysis:
                 bare_node = self.nodes[bare]
                 typedef = bare_node.referenced if bare_node.kind == K.TYPE_REF else None
                 typ = typedef.underlying_typedef_type if typedef and typedef.kind == K.TYPEDEF_DECL else bare_node.type
-                if not (type_fact(typ)['array_related'] or bare_node.kind == K.ARRAY_SUBSCRIPT_EXPR):
+                if not (self.fact(typ)['array_related'] or bare_node.kind == K.ARRAY_SUBSCRIPT_EXPR):
                     continue
                 if kind == K.UNARY_OPERATOR and operator(node, 'Unary') == '&':
                     relation = 'ADDRESS_OF'
@@ -373,7 +391,7 @@ class ArrayAnalysis:
                 else:
                     continue
                 binding = self.binding(self.nodes[origin].referenced) if origin is not None else None
-                edge(relation, i, operand, type=type_fact(typ), binding=binding)
+                edge(relation, i, operand, type=self.fact(typ), binding=binding)
                 if relation == 'ADDRESS_OF':
                     flow, destination = self.pointer_destination(i)
                     if flow:
@@ -386,12 +404,12 @@ class ArrayAnalysis:
                     if a is None:
                         continue
                     original = self.peel(a)
-                    before = type_fact(self.nodes[original].type)
-                    after = type_fact(actual.type)
+                    before = self.fact(self.nodes[original].type)
+                    after = self.fact(actual.type)
                     formal = formals[position] if position < len(formals) else None
                     p = self.index.get(formal)
-                    written = type_fact(formal.type) if formal else None
-                    if not (before['array_related'] or after['array_related']
+                    written = self.fact(formal.type) if formal else None
+                    if not include_all and not (before['array_related'] or after['array_related']
                             or (written and written['array_related'])):
                         continue
                     signature = target.type if target else self.nodes[self.children[i][0]].type
@@ -401,7 +419,7 @@ class ArrayAnalysis:
                     types = list(signature.argument_types()) if signature.kind == T.FUNCTIONPROTO else []
                     edge('ARGUMENT_TO_PARAMETER', a, p, call=i, resolution=resolution, position=position,
                          callee=self.binding(target), parameter=self.binding(formal), written=written,
-                         adjusted=type_fact(types[position]) if position < len(types) else None,
+                         adjusted=self.fact(types[position]) if position < len(types) else None,
                          parameter_type_evidence='resolved_declaration' if target else 'callee_prototype_only',
                          before=before, after=after, binding=self.binding(self.nodes[original].referenced))
                     report['sites'].setdefault(i, self.location(i))
@@ -425,3 +443,64 @@ def validate_cached_source(report, path):
     if (report.get('schema') != SCHEMA or report.get('source') != str(resolved)
             or report.get('sha256') != digest(resolved.read_bytes())):
         raise ValueError('Cached array analysis source or schema mismatch')
+
+
+class ArrayQueries:
+    """Look up direct syntax using declaration IDs from a fresh full graph."""
+
+    def __init__(self, path, runtime):
+        self.graph = ArrayAnalysis(path, runtime).run(include_all=True)
+        self._source_edges = defaultdict(dict)
+        for edge in self.graph['edges']:
+            self._source_edges[edge['source']][edge['kind']] = edge
+
+    def subscript(self, node_id):
+        """Infer a subscript from recorded operand types in source order."""
+        edges = self._source_edges.get(node_id, {})
+        if 'SUBSCRIPT_BASE' not in edges or 'SUBSCRIPT_INDEX' not in edges:
+            return dict(status='UNKNOWN', reason='NO_SUBSCRIPT_OPERAND_FACTS', result=None)
+        base = edges['SUBSCRIPT_BASE']
+        operands = [base['before'], edges['SUBSCRIPT_INDEX']['type']]
+        if base['operand'] == 1:
+            operands.reverse()
+        return subscript_type(*operands)
+
+    def parameter(self, node_id):
+        """Infer parameter-object and signature types from a declaration ID."""
+        declaration = self.declaration(node_id)
+        if declaration is None or declaration['identity']['kind'] != 'PARM_DECL':
+            return dict(status='UNKNOWN', reason='NO_PARAMETER_DECLARATION', signature=None)
+        fact = declaration['type']
+        edge = self._source_edges.get(node_id, {}).get('PARAMETER_TYPE_ADJUSTMENT')
+        if not fact['rank']:
+            return parameter_types(fact)
+        info = edge['declarator'] if edge else {}
+        if info.get('status') != 'WRITTEN':
+            return parameter_types(fact, bracket_qualifiers=None, static_minimum=None)
+        return parameter_types(fact, bracket_qualifiers=info['pointer_qualifiers'],
+                               static_minimum=info['static_minimum'])
+
+    def declaration(self, node_id):
+        return self.graph['declarations'].get(node_id)
+
+    def canonical_declaration(self, node_id):
+        declaration = self.declaration(node_id)
+        return self.declaration(declaration['identity']['canonical_node']) if declaration else None
+
+    def direct_uses(self, node_id):
+        """An external canonical identity may exist without a local graph node."""
+        declaration = self.declaration(node_id)
+        if declaration is None:
+            raise KeyError(node_id)
+        identity = declaration['identity']
+        key = tuple(identity[field] for field in ('kind', 'usr', 'file', 'offset'))
+        relations = defaultdict(list)
+        for edge in self.graph['edges']:
+            if edge['kind'] == 'DECLARES_TYPE':
+                continue
+            bindings = (edge.get(name) for name in ('binding', 'parameter', 'callee'))
+            bound = any(bind and tuple(bind[field] for field in ('kind', 'usr', 'file', 'offset')) == key
+                        for bind in bindings)
+            if bound or node_id in (edge['source'], edge['target'], edge.get('parent')):
+                relations[edge['kind']].append(dict(edge=edge, site=self.graph['sites'][edge['source']]))
+        return dict(scope=self.graph['use_analysis'], declaration=declaration, relations=dict(relations))
