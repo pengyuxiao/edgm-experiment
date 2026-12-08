@@ -1,0 +1,602 @@
+{
+  "MR01": {
+    "A_standard_rule": "6.5.3.2p1、6.7.2.1p4 字段位域属性到一元取址",
+    "B_independent_proof": "基类型宽度、被取址成员与字段绑定，且变更后位域声明本身合法",
+    "C_implementation_restrictions": "显式 int/unsigned/_Bool 单一声明器；内联复合字面量形状，或受限自动对象路径",
+    "D_missing_evidence": "字段地址/布局逃逸、宏、头文件及未分类使用",
+    "E_assumption_for_review": "作用域及每条引用必须是取址是闭合策略；C11 对禁取位域地址没有该作用域要求",
+    "implementation": "mr_member_bitfield_addressability.py:21,40,112",
+    "historical_dependency": "Native scanner follows FieldDecl/reference/address edges with uses closure; full legal width; public exposure restrictions",
+    "historical_oracle": "bounded rule/impact with shape restrictions"
+  },
+  "MR02": {
+    "A_standard_rule": "6.5.2.2p2 函数指针原型与记录实参转换",
+    "B_independent_proof": "原型、成员函数指针和实参侧真实记录/typedef 身份可解析",
+    "C_implementation_restrictions": "一个非变参实参，成员函数指针，至少两级别名，简单可见记录和局部对象",
+    "D_missing_evidence": "其余使用、宏、别名逃逸及间接目标",
+    "E_assumption_for_review": "两级 typedef 和精确 token 形状只适用于现有局部实现",
+    "implementation": "mr_typedef_indirect_struct_arg.py:124",
+    "historical_dependency": "AST declaration-identity scan of explicitly bounded typedef and function pointer shape; record-signature redirection",
+    "historical_oracle": "bounded rule/impact with shape restrictions"
+  },
+  "MR03": {
+    "A_standard_rule": "6.3.2.1p1、6.5.16p2 递归 const 与可修改左值",
+    "B_independent_proof": "同记录整体赋值、可修改左侧、由递归 const 成员锁定根因",
+    "C_implementation_restrictions": "函数内聚合、单标量叶、至多一层受支持记录包含、两个私有对象及固定初始化/复制前缀",
+    "D_missing_evidence": "跨过程别名、外部使用、宏、字段其他写入和布局逃逸",
+    "E_assumption_for_review": "要求函数内定义只是闭合证明方式，文件作用域同样服从可修改性规则",
+    "implementation": "mr_member_const_aggregate_write.py:24",
+    "historical_dependency": "AST record and nested-member scan with assignments and bounded alias/escape closure; adds const to one member",
+    "historical_oracle": "bounded rule/impact with shape restrictions"
+  },
+  "MR04": {
+    "A_standard_rule": "6.5.3.2p2 逐次解引用需要指针",
+    "B_independent_proof": "同一 typedef 链，sizeof 内操作数仍须满足约束",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：unevaluated_type_to_value",
+    "D_missing_evidence": "复杂指针表达式和运行期解引用",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "unevaluated_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR05": {
+    "A_standard_rule": "6.5.2.1p1；V2 B 另据 6.7.6.3p7/p15、6.7.6.2p6、6.5.2.2p2、6.5.16.1p1 逐级下标从数组或指针取得元素",
+    "B_independent_proof": "真实声明和逐级下标，独立计算每一步操作数及元素类型；编辑资格另判",
+    "C_implementation_restrictions": "邻接维度合并；可定位十进制界和受限初始化；9A-5 选例产生三维外侧合并",
+    "D_missing_evidence": "宏、共享声明、指针来源、外部用途和复杂 VLA",
+    "E_assumption_for_review": "实际样本集中于三维外侧来自资格与选样，语言不要求三维",
+    "implementation": "mr05_v2_semantics.py:23,82; mr05_edit_validation.py:52,84,112",
+    "historical_dependency": "unevaluated_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR06": {
+    "A_standard_rule": "6.5.2.2p2 原型固定参数数量与省略号",
+    "B_independent_proof": "原型可见且确定，比较形参与实参个数",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：unevaluated_type_to_value",
+    "D_missing_evidence": "无原型、可变参数、未知调用目标",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "unevaluated_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR07": {
+    "A_standard_rule": "6.5.2.2p2 形参调整与按赋值转换传参",
+    "B_independent_proof": "直接原型，形参及原实参的记录身份，按值转换；其他语义保持合法",
+    "C_implementation_restrictions": "双具名同布局记录、形参 typedef 和固定直接调用配方",
+    "D_missing_evidence": "跨 TU、间接目标、重声明影响以及编辑性",
+    "E_assumption_for_review": "同布局是控制设计；C11 兼容依据是声明与规则，异标签同布局不会成为兼容证明",
+    "implementation": "stage7_recipes.py:50; function_call_analysis.py:65",
+    "historical_dependency": "runtime_call_identity",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR08": {
+    "A_standard_rule": "6.5.16.1p1、6.8.6.4p3 返回表达式到返回类型的赋值转换",
+    "B_independent_proof": "验证内层返回构造合法，外层函数目标类型固定",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：runtime_call_identity",
+    "D_missing_evidence": "复杂 ABI、聚合返回兼容及未知签名",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "runtime_call_identity",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR09": {
+    "A_standard_rule": "6.5.2.3p1 指定记录身份的成员查找",
+    "B_independent_proof": "记录完整，旧字段在原类型中存在，替代记录缺该字段",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "匿名字段提升和跨单元标签",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR10": {
+    "A_standard_rule": "6.5.15p3 条件两分支的聚合类型约束",
+    "B_independent_proof": "控制表达式为标量，保留两操作数，只改变一侧标签",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "指针或复合类型条件规则",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR11": {
+    "A_standard_rule": "6.5.16.1p1 赋值转换与左侧可修改性分别成立",
+    "B_independent_proof": "仅源类型改为结构；排除目的左值及初始值本身错误",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "完整转换矩阵和复杂左值",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR12": {
+    "A_standard_rule": "6.5.6p2 加法要求算术类型或指向完整对象的指针与整数",
+    "B_independent_proof": "替代结构本身可初始化，单独判断加法约束",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "指针算术和向量扩展",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR13": {
+    "A_standard_rule": "6.8.6.1p1 VM 声明作用域与跳转入口",
+    "B_independent_proof": "目标标签对应且位于 VM 标识符作用域，goto 在外",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：scope_type_to_value",
+    "D_missing_evidence": "宏生成跳转、computed goto、复杂流图",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "scope_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR14": {
+    "A_standard_rule": "6.8.4.2p2 switch 与 case/default 必须满足 VM 作用域约束",
+    "B_independent_proof": "case 属于此 switch；VM 标识符作用域未包含整个 switch",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：scope_type_to_value",
+    "D_missing_evidence": "复杂嵌套 switch 与扩展标签",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "scope_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR15": {
+    "A_standard_rule": "6.8.4.2p3 case 值转为提升后控制类型再查重",
+    "B_independent_proof": "以转换后的常量值判断相等，确认属于同一 switch",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：control_case_forward",
+    "D_missing_evidence": "未建模的实现定义整数宽度和扩展范围标签",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "control_case_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR16": {
+    "A_standard_rule": "6.5.3.4p1 在 sizeof 使用点判断类型是否完整",
+    "B_independent_proof": "计算点前记录已定义；延后定义后同标签变不完整",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "跨单元定义和 VLA sizeof",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR17": {
+    "A_standard_rule": "6.7.2.1p3 记录成员完整性与允许的指针递归",
+    "B_independent_proof": "字段在记录完成前只能用受支持的间接形态；确认标签身份",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "柔性数组规则和匿名复合记录",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR18": {
+    "A_standard_rule": "6.7.9p4、6.6p7 静态初始化允许的常量类型范围",
+    "B_independent_proof": "改为对象读取后确认不属于允许的静态初始化常量表达式",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_zero_dependency",
+    "D_missing_evidence": "地址常量、复合初始化和扩展常量折叠",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_zero_dependency",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR19": {
+    "A_standard_rule": "6.2.7p2、6.7.6.2p6；同作用域另核 §6.7p4 同一实体数组类型兼容与复合类型",
+    "B_independent_proof": "确认同一对象，比较元素类型与编译期常量界；不同常量界不能兼容",
+    "C_implementation_restrictions": "先不完整 extern，再固定界重声明，随后固定界定义的配方",
+    "D_missing_evidence": "链接、跨 TU、依赖界限与确认同实体完整声明集合",
+    "E_assumption_for_review": "三声明序列是回归配方，兼容性不要求三次声明",
+    "implementation": "stage7_recipes.py:89; c11_type_queries.py:187",
+    "historical_dependency": "private_zero_dependency",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR20": {
+    "A_standard_rule": "6.7.9p6 指示项所选子对象与初始化约束",
+    "B_independent_proof": "核对索引及目标聚合，区分静态越界和运行期下标",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "记录字段或嵌套指定器一般化",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR21": {
+    "A_standard_rule": "6.5.1.1p2 关联类型必须两两不兼容",
+    "B_independent_proof": "两关联在 P0 为不同兼容类，改变一项后两项同类",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_value_forward",
+    "D_missing_evidence": "扩展泛型形式和复杂兼容性",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR22": {
+    "A_standard_rule": "6.5.1.1p2 控制类型至多匹配一项，无匹配需默认项",
+    "B_independent_proof": "控制类型可确定，改变后无任何匹配且无 default",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_value_forward",
+    "D_missing_evidence": "值类别争议及未经验证的控制转换",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR23": {
+    "A_standard_rule": "6.5.1.1p2 关联名必须指定完整对象类型",
+    "B_independent_proof": "对照 C11 条款和实际语言模式；未选关联也受该 C11 约束",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_value_forward",
+    "D_missing_evidence": "后续标准与实现扩展的等同解释",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR24": {
+    "A_standard_rule": "6.5.1.1p2 关联名不得指定 VM 类型",
+    "B_independent_proof": "明确 VM 类型包含指向 VLA 的指针；区分指针本身与指向类型",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_value_forward",
+    "D_missing_evidence": "复杂 VM 构造、未知 VLA 界",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR25": {
+    "A_standard_rule": "6.5.2.2p1 选中结果必须满足被调用表达式约束",
+    "B_independent_proof": "记录选中分支及实际被调类型；固定实参形态",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：runtime_generic_call",
+    "D_missing_evidence": "多个间接调用和扩展调用约定",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "runtime_generic_call",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR26": {
+    "A_standard_rule": "6.5.16p2、6.5.1.1p4 泛型结果保留所选表达式值类别",
+    "B_independent_proof": "由选中分支确定值类别，确认原写入为合法",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_assignment_forward",
+    "D_missing_evidence": "复杂左值别名与聚合限定",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_assignment_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR27": {
+    "A_standard_rule": "6.5.2.3p1、6.5.1.1p4 选中结果决定成员访问基础类型",
+    "B_independent_proof": "固定成员名和记录身份；变换改变被选基类型",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_value_forward",
+    "D_missing_evidence": "指针成员访问及匿名字段路径",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR28": {
+    "A_standard_rule": "6.5.6p2、6.5.1.1 未选分支仍受表达式约束",
+    "B_independent_proof": "区分约束检查与求值；辅助对象本身合法初始化",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_value_forward",
+    "D_missing_evidence": "依赖扩展解析策略的关联",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR29": {
+    "A_standard_rule": "6.7.10p2 尺寸派生到静态断言常量值",
+    "B_independent_proof": "按类型实际尺寸验证断言真假并保持常量性",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "目标 ABI 不同且未核定的尺寸",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR30": {
+    "A_standard_rule": "6.7.10p2 对齐值派生到静态断言",
+    "B_independent_proof": "以目标 ABI 确定对齐，避免假定所有平台相同",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "未知 target、扩展对齐布局",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR31": {
+    "A_standard_rule": "6.7.10p2、6.6p6 静态断言表达式必须是 ICE",
+    "B_independent_proof": "变换后即使值同为 1，读取对象也不属于本例 ICE",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_zero_dependency",
+    "D_missing_evidence": "编译器扩展接受的常量表达式",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_zero_dependency",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR32": {
+    "A_standard_rule": "6.8.4.2p3、6.6p6 case 标签值必须是 ICE",
+    "B_independent_proof": "只改变常量来源，保持 switch 及 case 本身的唯一性",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：control_case_forward",
+    "D_missing_evidence": "范围 case 与复杂常量折叠",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "control_case_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR33": {
+    "A_standard_rule": "6.7.6.2p1 常量数组界必须大于零",
+    "B_independent_proof": "证明变换后确为负的 ICE，而非运行期长度",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "运行期 VLA 边界和零长数组扩展",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR34": {
+    "A_standard_rule": "6.7.2.2p2 枚举值 ICE 且可由 int 表示",
+    "B_independent_proof": "按目标 int 范围核对，区分整数常量本身可表示与枚举约束",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_zero_dependency",
+    "D_missing_evidence": "C23 固定底层类型和警告升级",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_zero_dependency",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR35": {
+    "A_standard_rule": "6.7.2.1p4 位宽不得超过基础类型允许的宽度",
+    "B_independent_proof": "先证明宽度是 ICE，再独立证明超过目标基础类型允许位宽",
+    "C_implementation_restrictions": "unsigned int 的 sizeof ABI 前提，宽度 2→33、合法对照 32",
+    "D_missing_evidence": "目标 CHAR_BIT、填充、宽度模型与扩展位域基类型",
+    "E_assumption_for_review": "sizeof 等于 4 自身不足以证明 32 位；须另外绑定目标整数证据",
+    "implementation": "stage7_recipes.py:138; bitfield_queries.py:16",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR36": {
+    "A_standard_rule": "6.7.2.1p4 位宽须为非负 ICE",
+    "B_independent_proof": "比较同数值但不同 ICE 资格，确定宽度引用哪一个声明",
+    "C_implementation_restrictions": "枚举常量替换为固定静态 int 对象，使用受控字段",
+    "D_missing_evidence": "复合 ICE、宏与引用重绑定",
+    "E_assumption_for_review": "简单对象与枚举对照为固定配方；可计算数值不能代替 ICE 规则",
+    "implementation": "stage7_recipes.py:141; bitfield_queries.py:8",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR37": {
+    "A_standard_rule": "6.5.3.4p1 sizeof 不接受指定位域的表达式",
+    "B_independent_proof": "通过真实字段身份确认 sizeof 操作数指定该字段，并独立证明新位域声明合法",
+    "C_implementation_restrictions": "32 位宽的 unsigned int 字段，sizeof 作为数组界",
+    "D_missing_evidence": "目标宽度、复杂操作数及编辑源区间",
+    "E_assumption_for_review": "数组界不是 sizeof 位域限制的必要条件，固定宽度对目标敏感",
+    "implementation": "stage7_recipes.py:144; bitfield_queries.py:43",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR38": {
+    "A_standard_rule": "6.7.5p2 _Alignas 的常量或类型名参数合法",
+    "B_independent_proof": "按实现允许的对齐集合核对，不能只依赖通用常量折叠",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "不同 ABI 的扩展对齐集合",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR39": {
+    "A_standard_rule": "6.7.5p4 指定对齐不能减弱原有对齐",
+    "B_independent_proof": "以目标核实自然对齐高于显式对齐，保持声明其余属性",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "未知或扩展结构布局",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR40": {
+    "A_standard_rule": "6.7.5p2 对齐说明符限定的声明种类",
+    "B_independent_proof": "只改变为 register，确认目标是对象声明上的对齐约束",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "字段、形参和 GNU 属性语法",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR41": {
+    "A_standard_rule": "6.5.3.2p1 register 对象不可直接取址",
+    "B_independent_proof": "取址计算指向该对象，确认 register 是声明属性",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "数组 register 衰变、间接地址路径",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR42": {
+    "A_standard_rule": "6.7.6.2p2 VM 标识符不能拥有链接",
+    "B_independent_proof": "区分指针类型仍可为 VM；确认该声明具有链接",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "跨翻译单元及复杂 VM 链",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR43": {
+    "A_standard_rule": "6.7.6.2p2 VM 声明须在块或函数原型作用域",
+    "B_independent_proof": "改为非 ICE 后确认 VM 声明处于不允许的作用域",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "函数原型作用域中的替代规则",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR44": {
+    "A_standard_rule": "6.7.6.2p2 VLA 对象不得静态或线程存储",
+    "B_independent_proof": "确认对象本身是 VLA；避免混同静态的指向 VLA 指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "线程存储、复杂指针派生",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR45": {
+    "A_standard_rule": "6.7.9p3 VLA 类型不能用初始化器",
+    "B_independent_proof": "保持初始化器，仅使对象成为 VLA",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "GNU 初始化扩展和复杂指定器",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR46": {
+    "A_standard_rule": "6.7.2.1p9 字段不能有 VM 类型",
+    "B_independent_proof": "确定成员类型为 VM，记录 GNU 扩展接受的模式差异",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "GNU 扩展计作 C11 错误的解释",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR47": {
+    "A_standard_rule": "6.5.2.5p1、6.7.9p3 复合字面量类型名不得为 VLA",
+    "B_independent_proof": "证明复合字面量指定 VM 类型，和后续下标错误分开",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "扩展复合字面量及对象生存期泛化",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR48": {
+    "A_standard_rule": "6.7.6.2p1 数组元素不得为不完整类型",
+    "B_independent_proof": "数组声明点记录尚不完整，保持元素身份",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "柔性数组与跨单元定义",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR49": {
+    "A_standard_rule": "6.7.6.2p1 数组元素不得为函数类型",
+    "B_independent_proof": "替代元素确为函数类型，区分指向函数的指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "未知对象完整性与复杂声明器",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR50": {
+    "A_standard_rule": "6.7.6.3p1 函数不允许返回数组",
+    "B_independent_proof": "改变实际返回类型为数组，区分返回指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：unevaluated_type_to_value",
+    "D_missing_evidence": "复杂 ABI 和未解析调用",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "unevaluated_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR51": {
+    "A_standard_rule": "6.7.6.3p1 函数不允许返回函数类型",
+    "B_independent_proof": "改变返回类型为函数而非函数指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：unevaluated_type_to_value",
+    "D_missing_evidence": "未知原型及跨单元函数兼容",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "unevaluated_type_to_value",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR52": {
+    "A_standard_rule": "6.7.2.4p3 原子类型说明符不能应用到原子或限定的类型名",
+    "B_independent_proof": "验证输入在变换后已是原子类型，区分限定符形式",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "原子运行期语义与内存顺序",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR53": {
+    "A_standard_rule": "6.7.2.4p3 原子类型说明符的类型名不能是数组",
+    "B_independent_proof": "确认输入为数组本身，不是指向数组的指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "任意原子指针和限定数组扩展",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR54": {
+    "A_standard_rule": "6.7.2.4p3 原子类型说明符的类型名不能是函数",
+    "B_independent_proof": "确认输入为函数本身，不是函数指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：type_bound_value_carrier",
+    "D_missing_evidence": "扩展原子对象和运行期原子操作",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "type_bound_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR55": {
+    "A_standard_rule": "6.7.3p2 restrict 限定层必须是符合要求的指针",
+    "B_independent_proof": "替换为非指针标量；独立区分合法 restrict 指针",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "运行期 restrict 别名约定",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR56": {
+    "A_standard_rule": "6.7.3p2 restrict 所限指针的被指类型不能是函数",
+    "B_independent_proof": "确认限定的指针改为指向函数，保持限定位置",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_value_carrier",
+    "D_missing_evidence": "多层限定及运行期别名",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_value_carrier",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR57": {
+    "A_standard_rule": "6.5.2.5p1 复合字面量需对象类型且满足完整性规则",
+    "B_independent_proof": "在构造点独立检查完整类型；后续成员错误单列",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：compound_value_forward",
+    "D_missing_evidence": "匿名记录和复杂初始化",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "compound_value_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR58": {
+    "A_standard_rule": "6.7.1p3 线程存储说明必须在同一对象各声明一致",
+    "B_independent_proof": "核实同一对象的各声明的线程存储说明一致性",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：private_static_forward",
+    "D_missing_evidence": "跨单元储存属性和扩展拼写",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "private_static_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR59": {
+    "A_standard_rule": "6.5.3.2p1、6.5.3.4p1 同字段位域属性分别进入取址与 sizeof",
+    "B_independent_proof": "同字段身份分别绑定 & 与 sizeof，分别证明两个独立约束及位域声明合法",
+    "C_implementation_restrictions": "同局部对象和单字段记录、两个固定目标，full-width unsigned",
+    "D_missing_evidence": "两类 use 的身份及上下文、宏、外部布局和影响集合",
+    "E_assumption_for_review": "共享根因可有两个目标；C11 不要求分别产生两条诊断",
+    "implementation": "stage7_recipes.py:201; bitfield_queries.py:30,43",
+    "historical_dependency": "combined_type_value_path",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  },
+  "MR60": {
+    "A_standard_rule": "6.7.10p2、6.6p6、6.5.1.1p4 泛型选支与静态断言 ICE、真值分别判定",
+    "B_independent_proof": "核对选中表达式的常量性和静态断言约束；数组界需另分析",
+    "C_implementation_restrictions": "精确回归配方与 AST/锚点重放；依赖模式：generic_type_bound_forward",
+    "D_missing_evidence": "对所有泛型与 VM 组合的一般化",
+    "E_assumption_for_review": "历史验证只覆盖受控形态；未证明配方语法本身为标准必要条件",
+    "implementation": "stage7_recipes.py:35；stage7_mr.py:60,233",
+    "historical_dependency": "generic_type_bound_forward",
+    "historical_oracle": "approved exact recipe and graph/anchor replay"
+  }
+}
