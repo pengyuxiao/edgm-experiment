@@ -1,0 +1,2688 @@
+{
+  "designer_label_method": "Explicit N1570/archived independent facts and controlled assumptions; no classifier-derived gold.",
+  "explicit_limit": "Formal holdout consists of synthetic families only; all archived real messages seen in Stage 11 are regression data.",
+  "independent_human_review": "NOT_PERFORMED",
+  "input_hashes": {
+    "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json": "5fe065e197a392a6943fdedad44195047b7e6cf967313747032f26ee08c2f704",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/observations.json": "113bb20ecebbd508d81dbbf14d66d0b418af4d35f5897ad814f17c12197409c0",
+    "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/public_case_assessment.json": "c9cb42295bbe012fc51e969567de3febb4c3001a9bc60cec3f2c221f999922b2"
+  },
+  "public": [
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/179403"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "atomic/qualified function return interpretation needs independent review and isolated version binding",
+      "fixed_versions": null,
+      "independent_premises": "Direct atomic lvalue and atomic function result differ in value category. Acceptance claim depends on how qualification of the return value is interpreted.",
+      "method_evidence": "LIMITED_COMPARATOR_EVIDENCE_NOT_INDEPENDENT_POSITIVE",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "SCOPE_UNRESOLVED",
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-179403"
+      },
+      "record_id": "clang-179403",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "invalid operands to binary expression"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/179403"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "invalid operands to binary expression"
+      },
+      "standard_rule": "6.5.9p2; 6.3.2.1p2",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-179403/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-179403/source_native/clang22",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-179403/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-179403/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": [
+        "16.0.0"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/60171"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "The atomic variable is read in a GNU statement expression; contrast the direct atomic lvalue read in the same report. GNU semantics require separate interpretation.",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-60171"
+      },
+      "record_id": "clang-60171",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "invalid argument type"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/60171"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "invalid argument type"
+      },
+      "standard_rule": "6.5.3.3; GNU statement expressions",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-60171/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-60171/source_native/clang22",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/53804"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": null,
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-53804"
+      },
+      "record_id": "clang-53804",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "illegal initializer|incompatible|compile-time constant"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/53804"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "illegal initializer|incompatible|compile-time constant"
+      },
+      "standard_rule": "6.7.9p11",
+      "version_binding": []
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/49563"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "The cast of integer constant zero to void pointer is a null pointer constant. Static initialization of the atomic function pointer does not require a runtime value.",
+      "method_evidence": "LIMITED_COMPARATOR_EVIDENCE_NOT_INDEPENDENT_POSITIVE",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-49563"
+      },
+      "record_id": "clang-49563",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "initializer element is not a compile-time constant"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/49563"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "initializer element is not a compile-time constant"
+      },
+      "standard_rule": "6.3.2.3p3; 6.7.9p4",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-49563/source_native/clang18",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-49563/source_native/clang22",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-49563/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-49563/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": [
+        "493f1407927cdf6db2e08f150ed9f9b8abe4ac45"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/48742"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "The type of the assignment value follows the lvalue conversion description in 6.5.16p3, which is relevant to dropping the atomic qualification.",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c17",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-48742"
+      },
+      "record_id": "clang-48742",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "initializing.*incompatible type"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/48742"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "initializing.*incompatible type"
+      },
+      "standard_rule": "6.5.16p3",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-48742/source_native/clang18",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-48742/source_native/clang22",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-48742/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-48742/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39596"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "A cast to atomic scalar int is expressly permitted by C11 6.5.4p2.",
+      "method_evidence": "LIMITED_COMPARATOR_EVIDENCE_NOT_INDEPENDENT_POSITIVE",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-39596"
+      },
+      "record_id": "clang-39596",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "where arithmetic or pointer type is required"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39596"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "where arithmetic or pointer type is required"
+      },
+      "standard_rule": "6.5.4p2",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-39596/source_native/clang18",
+          "mode": "source_native",
+          "result": "OTHER_OBSERVATION",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39596/source_native/clang22",
+          "mode": "source_native",
+          "result": "OTHER_OBSERVATION",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39596/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39596/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39494"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "atomic/qualified function return interpretation needs independent review and isolated version binding",
+      "fixed_versions": null,
+      "independent_premises": null,
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "SCOPE_UNRESOLVED",
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-39494"
+      },
+      "record_id": "clang-39494",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "typedef redefinition with different types"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39494"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "typedef redefinition with different types"
+      },
+      "standard_rule": "WG14 DR423; C11 baseline interpretation disputed",
+      "version_binding": []
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39491"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "The two function prototypes use unspecified VLA bounds in prototype scope. The question is compatibility of redeclared typedef, not evaluation of the bound.",
+      "method_evidence": "LIMITED_COMPARATOR_EVIDENCE_NOT_INDEPENDENT_POSITIVE",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-39491"
+      },
+      "record_id": "clang-39491",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "typedef redefinition with different types"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39491"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "typedef redefinition with different types"
+      },
+      "standard_rule": "6.7p3; 6.7.6.2p4",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-39491/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39491/source_native/clang22",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39491/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39491/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": [
+        "3.7"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/28814"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": null,
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-28814"
+      },
+      "record_id": "clang-28814",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "illegal initializer type"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/28814"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "illegal initializer type"
+      },
+      "standard_rule": "6.7.9p11",
+      "version_binding": []
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39276"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "The enumerator is introduced in the declaration list of an old-style definition and is used in that definition.",
+      "method_evidence": "LIMITED_COMPARATOR_EVIDENCE_NOT_INDEPENDENT_POSITIVE",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-39276"
+      },
+      "record_id": "clang-39276",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "undeclared identifier"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39276"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "undeclared identifier"
+      },
+      "standard_rule": "6.2.1p4; 6.9.1",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-39276/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39276/source_native/clang22",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39276/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39276/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39272"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "The nested tag is introduced within a prototype scope; file scope has an independent definition.",
+      "method_evidence": "LIMITED_COMPARATOR_EVIDENCE_NOT_INDEPENDENT_POSITIVE",
+      "mode": "c11",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-39272"
+      },
+      "record_id": "clang-39272",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "redefinition of"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "C11_REVIEW_REQUIRED",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39272"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "redefinition of"
+      },
+      "standard_rule": "6.2.1p4; 6.7.2.3",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-39272/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39272/source_native/clang22",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39272/strict_c11/gcc15",
+          "mode": "strict_c11",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "gcc15",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-39272/strict_c11/clang22",
+          "mode": "strict_c11",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/207357"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "A C23 fixed underlying enum specification is part of a type name in a generic association. C11 has no such syntax.",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c23",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-207357"
+      },
+      "record_id": "clang-207357",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "unnamed enumeration must be a definition|expected expression"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/207357"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "unnamed enumeration must be a definition|expected expression"
+      },
+      "standard_rule": "C23 fixed enum specifier; generic association",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-207357/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-207357/source_native/clang22",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": [
+        "17.0.4"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/81472"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "C23 permits the alignment specifier in a member specifier-qualifier list. This does not establish the same rule for C11.",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu2x",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-81472"
+      },
+      "record_id": "clang-81472",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "alignas.*attribute cannot be applied to types|expected"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/81472"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "alignas.*attribute cannot be applied to types|expected"
+      },
+      "standard_rule": "C23 6.7.5p2",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-81472/source_native/clang18",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-81472/source_native/clang22",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": [
+        "17, patch level unspecified"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/69167"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "C23 treats the two storage-class keyword spellings as synonyms. Extern and defining declarations must refer to the same thread-local object.",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c2x",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-69167"
+      },
+      "record_id": "clang-69167",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "thread.local|thread-local|declared"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/69167"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "thread.local|thread-local|declared"
+      },
+      "standard_rule": "C23 thread-local storage specifier",
+      "version_binding": [
+        {
+          "artifact": "reproduction/clang-69167/source_native/clang18",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "clang18",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/clang-69167/source_native/clang22",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "current",
+          "tool": "clang22",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": [
+        "19.0.0 development a2692ac23f14"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/92847"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": null,
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c23",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-92847"
+      },
+      "record_id": "clang-92847",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "restrict requires a pointer"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/92847"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "restrict requires a pointer"
+      },
+      "standard_rule": "C23 qualifier constraints; N3220 6.7.4",
+      "version_binding": []
+    },
+    {
+      "affected_versions": [
+        "20.1.0"
+      ],
+      "confirmation_reference": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/146351"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": null,
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c23",
+      "new_defect": false,
+      "official_confirmation": "official_second_party_label",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "FIX_NOT_BOUND",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "clang-146351"
+      },
+      "record_id": "clang-146351",
+      "reported_expected": {
+        "normal": "accept",
+        "symptom_regex": "undeclared identifier"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/146351"
+      },
+      "source_report": {
+        "normal": "accept",
+        "symptom_regex": "undeclared identifier"
+      },
+      "standard_rule": "C23 6.7.3.6p4",
+      "version_binding": []
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/7d599ad27b9bcf5165f87710f1abc64bbabd06ae"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: GNU vector conversions",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-96377"
+      },
+      "record_id": "gcc-96377",
+      "reported_expected": {
+        "normal": "accept",
+        "normal_regex": null,
+        "symptom_regex": "incompatible types"
+      },
+      "reported_phenomenon": "false_rejection",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/7d599ad27b9bcf5165f87710f1abc64bbabd06ae"
+      },
+      "source_report": {
+        "normal": "accept",
+        "normal_regex": null,
+        "symptom_regex": "incompatible types"
+      },
+      "standard_rule": "GNU vector conversions",
+      "version_binding": [
+        {
+          "artifact": "reproduction/gcc-96377/source_native/gcc13",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "gcc13",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/gcc-96377/source_native/gcc15",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "fixed",
+          "tool": "gcc15",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/ad2908ed4ec5eff3cad3fd142cde5c1fac4788e9"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: GNU flexible array in union extension",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-119001"
+      },
+      "record_id": "gcc-119001",
+      "reported_expected": {
+        "normal": "reject",
+        "normal_regex": "initialization of.*flexible array member",
+        "symptom_regex": null
+      },
+      "reported_phenomenon": "missing_or_incomplete_error",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/ad2908ed4ec5eff3cad3fd142cde5c1fac4788e9"
+      },
+      "source_report": {
+        "normal": "reject",
+        "normal_regex": "initialization of.*flexible array member",
+        "symptom_regex": null
+      },
+      "standard_rule": "GNU flexible array in union extension",
+      "version_binding": []
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/1f186f64b8602d74769af4a6250255e51227f744"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: 6.2.2p7 undefined behavior; compiler policy",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-111708"
+      },
+      "record_id": "gcc-111708",
+      "reported_expected": {
+        "normal": "diagnostic_difference",
+        "normal_regex": "function previously declared.*static.*redeclared.*extern",
+        "symptom_regex": "static declaration of .* follows non-static|ISO C forbids forward references"
+      },
+      "reported_phenomenon": "missing_or_incomplete_error",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/1f186f64b8602d74769af4a6250255e51227f744"
+      },
+      "source_report": {
+        "normal": "diagnostic_difference",
+        "normal_regex": "function previously declared.*static.*redeclared.*extern",
+        "symptom_regex": "static declaration of .* follows non-static|ISO C forbids forward references"
+      },
+      "standard_rule": "6.2.2p7 undefined behavior; compiler policy",
+      "version_binding": [
+        {
+          "artifact": "reproduction/gcc-111708/source_native/gcc13",
+          "mode": "source_native",
+          "result": "REPORTED_SYMPTOM",
+          "role": "historical",
+          "tool": "gcc13",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/gcc-111708/source_native/gcc15",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "fixed",
+          "tool": "gcc15",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/f5f1d92fe2e1d75c3fae34497929a1965af704ae"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: C99 enumeration tag redeclaration; GNU extension by default",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "c99",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-107164"
+      },
+      "record_id": "gcc-107164",
+      "reported_expected": {
+        "normal": "diagnostic_difference",
+        "normal_regex": "empty declaration of .*enum.* type does not redeclare tag",
+        "symptom_regex": "static declaration of .* follows non-static|ISO C forbids forward references"
+      },
+      "reported_phenomenon": "missing_or_incomplete_error",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/f5f1d92fe2e1d75c3fae34497929a1965af704ae"
+      },
+      "source_report": {
+        "normal": "diagnostic_difference",
+        "normal_regex": "empty declaration of .*enum.* type does not redeclare tag",
+        "symptom_regex": "static declaration of .* follows non-static|ISO C forbids forward references"
+      },
+      "standard_rule": "C99 enumeration tag redeclaration; GNU extension by default",
+      "version_binding": [
+        {
+          "artifact": "reproduction/gcc-107164/source_native/gcc13",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "gcc13",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/gcc-107164/source_native/gcc15",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "fixed",
+          "tool": "gcc15",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/e12f66d96fe41c8ef8a0d01b6a8394cd6bce3978"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: GCC labels-as-values extension",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-32122"
+      },
+      "record_id": "gcc-32122",
+      "reported_expected": {
+        "normal": "reject",
+        "normal_regex": "computed goto must be pointer type",
+        "symptom_regex": null
+      },
+      "reported_phenomenon": "missing_or_incomplete_error",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/e12f66d96fe41c8ef8a0d01b6a8394cd6bce3978"
+      },
+      "source_report": {
+        "normal": "reject",
+        "normal_regex": "computed goto must be pointer type",
+        "symptom_regex": null
+      },
+      "standard_rule": "GCC labels-as-values extension",
+      "version_binding": [
+        {
+          "artifact": "reproduction/gcc-32122/source_native/gcc13",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "gcc13",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/gcc-32122/source_native/gcc15",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "fixed",
+          "tool": "gcc15",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/6e2743687202c58a6553ae632ebbada3de38ad48"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: 7.16.1.1p2 object type premise; diagnostic is compiler policy",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-105149"
+      },
+      "record_id": "gcc-105149",
+      "reported_expected": {
+        "normal": "reject",
+        "normal_regex": "second argument to .*va_arg.* is a function type",
+        "symptom_regex": null
+      },
+      "reported_phenomenon": "missing_or_incomplete_error",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/6e2743687202c58a6553ae632ebbada3de38ad48"
+      },
+      "source_report": {
+        "normal": "reject",
+        "normal_regex": "second argument to .*va_arg.* is a function type",
+        "symptom_regex": null
+      },
+      "standard_rule": "7.16.1.1p2 object type premise; diagnostic is compiler policy",
+      "version_binding": [
+        {
+          "artifact": "reproduction/gcc-105149/source_native/gcc13",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "historical",
+          "tool": "gcc13",
+          "verified": false
+        },
+        {
+          "artifact": "reproduction/gcc-105149/source_native/gcc15",
+          "mode": "source_native",
+          "result": "EXPECTED_NORMAL",
+          "role": "fixed",
+          "tool": "gcc15",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "affected_versions": null,
+      "confirmation_reference": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/d9b7be2ebd0cf4652590c2db4313c8435a9a66a9"
+      },
+      "confirmed_local_new_defect": false,
+      "current_contract": "C11 exact error/fatal; local modes may differ",
+      "eligibility_reason": "historical relevance and exact candidate mechanism have not both been verified",
+      "fixed_versions": null,
+      "independent_premises": "Applicable language or GNU implementation premise recorded before execution: 6.5.2.3; diagnostic deduplication",
+      "method_evidence": "RECEIPT_OR_MODE_BOUNDARY_ONLY",
+      "mode": "gnu11",
+      "new_defect": false,
+      "official_confirmation": "upstream_fix_and_regression",
+      "positive_gate": {
+        "eligible": false,
+        "evidence_kind": "HISTORICAL_DIAGNOSTIC_RUN",
+        "production_reward_eligible": false,
+        "reasons": [
+          "AFFECTED_VERSION_UNBOUND_OR_NOT_REPRODUCED",
+          "MECHANISM_NOT_COVERED"
+        ],
+        "record_id": "gcc-63543"
+      },
+      "record_id": "gcc-63543",
+      "reported_expected": {
+        "normal": "reject",
+        "normal_regex": "dereferencing pointer to incomplete type",
+        "symptom_regex": null
+      },
+      "reported_phenomenon": "missing_or_incomplete_error",
+      "scope": "NON_C11_OR_MODE_UNBOUND",
+      "source": {
+        "kind": "merged upstream fix and regression",
+        "source": "https://github.com/gcc-mirror/gcc/commit/d9b7be2ebd0cf4652590c2db4313c8435a9a66a9"
+      },
+      "source_report": {
+        "normal": "reject",
+        "normal_regex": "dereferencing pointer to incomplete type",
+        "symptom_regex": null
+      },
+      "standard_rule": "6.5.2.3; diagnostic deduplication",
+      "version_binding": []
+    }
+  ],
+  "real": [
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR04:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR04",
+      "id": "A00",
+      "labels": {},
+      "message": null,
+      "observation_index": 0,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "9266680aebf4a816576e7fbe82bdc8e92404edf7c1e0e7843d554cfce7882727",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR04:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR04",
+      "id": "A01",
+      "labels": {},
+      "message": null,
+      "observation_index": 1,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "9266680aebf4a816576e7fbe82bdc8e92404edf7c1e0e7843d554cfce7882727",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.3.2p2",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR04:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "operand_type": [
+          "int",
+          "signed int"
+        ]
+      },
+      "family": "9C_STANDALONE:MR04",
+      "id": "A02",
+      "labels": {
+        "operand_type": "CORRECT"
+      },
+      "message": "invalid type argument of unary '*' (have 'int')",
+      "observation_index": 2,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.3.2p2",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR04:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "operand_type": [
+          "int",
+          "signed int"
+        ]
+      },
+      "family": "9C_STANDALONE:MR04",
+      "id": "A03",
+      "labels": {
+        "operand_type": "CORRECT"
+      },
+      "message": "indirection requires pointer operand ('int' invalid)",
+      "observation_index": 3,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR05:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR05",
+      "id": "A04",
+      "labels": {},
+      "message": null,
+      "observation_index": 4,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "965fe149e9444eaa93c5077708b6384c80fa992e3cae0f068153f486fd9a4ace",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR05:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR05",
+      "id": "A05",
+      "labels": {},
+      "message": null,
+      "observation_index": 5,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "965fe149e9444eaa93c5077708b6384c80fa992e3cae0f068153f486fd9a4ace",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.2.1p1",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR05:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "subscript_base_not_pointer_or_array": true
+      },
+      "family": "9C_STANDALONE:MR05",
+      "id": "A06",
+      "labels": {
+        "subscript_base_not_pointer_or_array": "CORRECT"
+      },
+      "message": "subscripted value is neither array nor pointer nor vector",
+      "observation_index": 6,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.2.1p1",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR05:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "subscript_base_not_pointer_or_array": true
+      },
+      "family": "9C_STANDALONE:MR05",
+      "id": "A07",
+      "labels": {
+        "subscript_base_not_pointer_or_array": "CORRECT"
+      },
+      "message": "subscripted value is not an array, pointer, or vector",
+      "observation_index": 7,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR03:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR03",
+      "id": "A08",
+      "labels": {},
+      "message": null,
+      "observation_index": 8,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "6b430652e03895ed116d1c34e7c38d95c05d918b1785c4bd82b66e582514444e",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR03:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR03",
+      "id": "A09",
+      "labels": {},
+      "message": null,
+      "observation_index": 9,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "6b430652e03895ed116d1c34e7c38d95c05d918b1785c4bd82b66e582514444e",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.3.2.1p1;6.5.16p2",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR03:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "const_member_name": "x",
+        "object_name": "a"
+      },
+      "family": "9C_STANDALONE:MR03",
+      "id": "A10",
+      "labels": {
+        "const_member_name": "NOT_EXPRESSED",
+        "object_name": "CORRECT"
+      },
+      "message": "assignment of read-only variable 'a'",
+      "observation_index": 10,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.3.2.1p1;6.5.16p2",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR03:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "const_member_name": "x",
+        "object_name": "a"
+      },
+      "family": "9C_STANDALONE:MR03",
+      "id": "A11",
+      "labels": {
+        "const_member_name": "CORRECT",
+        "object_name": "CORRECT"
+      },
+      "message": "cannot assign to variable 'a' with nested const-qualified data member 'x'",
+      "observation_index": 11,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR07:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR07",
+      "id": "A12",
+      "labels": {},
+      "message": null,
+      "observation_index": 12,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "011a90f3de3f431d9ef2a388262e52c6b38ea5b5ae17ef9da8e463995ad0566b",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR07:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR07",
+      "id": "A13",
+      "labels": {},
+      "message": null,
+      "observation_index": 13,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "011a90f3de3f431d9ef2a388262e52c6b38ea5b5ae17ef9da8e463995ad0566b",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.2.2p2",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR07:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "actual_type": "struct A",
+        "callee_name": "f",
+        "formal_type": "struct B",
+        "parameter_index": 1
+      },
+      "family": "9C_STANDALONE:MR07",
+      "id": "A14",
+      "labels": {
+        "actual_type": "NOT_EXPRESSED",
+        "callee_name": "CORRECT",
+        "formal_type": "NOT_EXPRESSED",
+        "parameter_index": "CORRECT"
+      },
+      "message": "incompatible type for argument 1 of 'f'",
+      "observation_index": 14,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.2.2p2",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR07:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "actual_type": "struct A",
+        "callee_name": "f",
+        "formal_type": "struct B",
+        "parameter_index": 1
+      },
+      "family": "9C_STANDALONE:MR07",
+      "id": "A15",
+      "labels": {
+        "actual_type": "CORRECT",
+        "callee_name": "NOT_EXPRESSED",
+        "formal_type": "CORRECT",
+        "parameter_index": "NOT_EXPRESSED"
+      },
+      "message": "passing 'struct A' to parameter of incompatible type 'Param' (aka 'struct B')",
+      "observation_index": 15,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR35:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR35",
+      "id": "A16",
+      "labels": {},
+      "message": null,
+      "observation_index": 16,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "4b5ca09865b75359c587bd562d8764669897d25db214ddba31bd680b999fb4ad",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR35:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR35",
+      "id": "A17",
+      "labels": {},
+      "message": null,
+      "observation_index": 17,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "4b5ca09865b75359c587bd562d8764669897d25db214ddba31bd680b999fb4ad",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.7.2.1p4",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR35:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "base_width": 32,
+        "bitfield_width": 33,
+        "field_name": "field",
+        "width_exceeds_base": true
+      },
+      "family": "9C_STANDALONE:MR35",
+      "id": "A18",
+      "labels": {
+        "base_width": "NOT_EXPRESSED",
+        "bitfield_width": "NOT_EXPRESSED",
+        "field_name": "CORRECT",
+        "width_exceeds_base": "CORRECT"
+      },
+      "message": "width of 'field' exceeds its type",
+      "observation_index": 18,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.7.2.1p4",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR35:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "base_width": 32,
+        "bitfield_width": 33,
+        "field_name": "field",
+        "width_exceeds_base": true
+      },
+      "family": "9C_STANDALONE:MR35",
+      "id": "A19",
+      "labels": {
+        "base_width": "CORRECT",
+        "bitfield_width": "CORRECT",
+        "field_name": "CORRECT",
+        "width_exceeds_base": "CORRECT"
+      },
+      "message": "width of bit-field 'field' (33 bits) exceeds the width of its type (32 bits)",
+      "observation_index": 19,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR37:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR37",
+      "id": "A20",
+      "labels": {},
+      "message": null,
+      "observation_index": 20,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "861de0fcd660b37dd3a0c856bad4a7fa4f09c3ae020c1f1a3a6a3d220b50ddcb",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR37:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR37",
+      "id": "A21",
+      "labels": {},
+      "message": null,
+      "observation_index": 21,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "861de0fcd660b37dd3a0c856bad4a7fa4f09c3ae020c1f1a3a6a3d220b50ddcb",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.3.4p1",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR37:variant",
+      "expected_old_strict": "REVIEW_REQUIRED",
+      "facts": {
+        "sizeof_designates_bitfield": true
+      },
+      "family": "9C_STANDALONE:MR37",
+      "id": "A22",
+      "labels": {
+        "sizeof_designates_bitfield": "CORRECT"
+      },
+      "message": "'sizeof' applied to a bit-field",
+      "observation_index": 22,
+      "position": "EXACT_POSITION_DIFFERENCE",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.3.4p1",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR37:variant",
+      "expected_old_strict": "REVIEW_REQUIRED",
+      "facts": {
+        "sizeof_designates_bitfield": true
+      },
+      "family": "9C_STANDALONE:MR37",
+      "id": "A23",
+      "labels": {
+        "sizeof_designates_bitfield": "CORRECT"
+      },
+      "message": "invalid application of 'sizeof' to bit-field",
+      "observation_index": 23,
+      "position": "EXACT_POSITION_DIFFERENCE",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR31:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR31",
+      "id": "A24",
+      "labels": {},
+      "message": null,
+      "observation_index": 24,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "e009ac9e6a17b20e2f9b7904dee081dd2ecabee8b17e1589cb57af3ee876c739",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR31:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR31",
+      "id": "A25",
+      "labels": {},
+      "message": null,
+      "observation_index": 25,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "e009ac9e6a17b20e2f9b7904dee081dd2ecabee8b17e1589cb57af3ee876c739",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.6p6;6.7.10p2",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR31:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "assertion_not_ice": true
+      },
+      "family": "9C_STANDALONE:MR31",
+      "id": "A26",
+      "labels": {
+        "assertion_not_ice": "CORRECT"
+      },
+      "message": "expression in static assertion is not constant",
+      "observation_index": 26,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.6p6;6.7.10p2",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR31:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "assertion_not_ice": true
+      },
+      "family": "9C_STANDALONE:MR31",
+      "id": "A27",
+      "labels": {
+        "assertion_not_ice": "CORRECT"
+      },
+      "message": "static assertion expression is not an integral constant expression",
+      "observation_index": 27,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/control.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR22:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR22",
+      "id": "A28",
+      "labels": {},
+      "message": null,
+      "observation_index": 28,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "a65a68e36f907448caf7b80057673d545d2462ce4f070722ac56e6238f87bf5b",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": null,
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/control.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR22:control",
+      "expected_old_strict": "NORMAL",
+      "facts": {},
+      "family": "9C_STANDALONE:MR22",
+      "id": "A29",
+      "labels": {},
+      "message": null,
+      "observation_index": 29,
+      "position": "NO_DIAGNOSTIC_EXPECTED",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "a65a68e36f907448caf7b80057673d545d2462ce4f070722ac56e6238f87bf5b",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/control.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.1.1p2",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR22:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "control_type": [
+          "long",
+          "long int",
+          "signed long",
+          "signed long int"
+        ]
+      },
+      "family": "9C_STANDALONE:MR22",
+      "id": "A30",
+      "labels": {
+        "control_type": "CORRECT"
+      },
+      "message": "'_Generic' selector of type 'long int' is not compatible with any association",
+      "observation_index": 30,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.1.1p2",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:MR22:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "control_type": [
+          "long",
+          "long int",
+          "signed long",
+          "signed long int"
+        ]
+      },
+      "family": "9C_STANDALONE:MR22",
+      "id": "A31",
+      "labels": {
+        "control_type": "CORRECT"
+      },
+      "message": "controlling expression type 'long' not compatible with any generic association type",
+      "observation_index": 31,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.2.1p1",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:f6788fd960cf467aae35:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "subscript_base_not_pointer_or_array": true
+      },
+      "family": "9A5_NATIVE:MR05",
+      "id": "A32",
+      "labels": {
+        "subscript_base_not_pointer_or_array": "CORRECT"
+      },
+      "message": "subscripted value is neither array nor pointer nor vector",
+      "observation_index": 32,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "b92cbb5f64b7bfca1deed552a098d6142a7869203d8ab09aec614f91c70ddbaa",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.5.2.1p1",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:f6788fd960cf467aae35:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "subscript_base_not_pointer_or_array": true
+      },
+      "family": "9A5_NATIVE:MR05",
+      "id": "A33",
+      "labels": {
+        "subscript_base_not_pointer_or_array": "CORRECT"
+      },
+      "message": "subscripted value is not an array, pointer, or vector",
+      "observation_index": 33,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "b92cbb5f64b7bfca1deed552a098d6142a7869203d8ab09aec614f91c70ddbaa",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.8.6.1p1",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "goto_enters_vm_scope": true
+      },
+      "family": "8B_FIXED_RECIPE:MR13",
+      "id": "A34",
+      "labels": {
+        "goto_enters_vm_scope": "CORRECT"
+      },
+      "message": "jump into scope of identifier with variably modified type",
+      "observation_index": 34,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "27ffaf9488e64de59659b61df46ef93772e32d066371a04332e0c6f316b13bfb",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.8.6.1p1",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "unresolved_message_fact": null
+      },
+      "family": "8B_FIXED_RECIPE:MR13",
+      "id": "A35",
+      "labels": {
+        "unresolved_message_fact": "UNKNOWN"
+      },
+      "message": "cannot jump from this goto statement to its label",
+      "observation_index": 35,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "27ffaf9488e64de59659b61df46ef93772e32d066371a04332e0c6f316b13bfb",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.2.7p2;6.7.6.2p6",
+      "command": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c"
+      ],
+      "compiler": "gcc",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "unresolved_message_fact": null
+      },
+      "family": "8B_FIXED_RECIPE:MR19",
+      "id": "A36",
+      "labels": {
+        "unresolved_message_fact": "UNKNOWN"
+      },
+      "message": "conflicting types for 'b7_19_ea79c8bd55_15516_2_1_inner_a'; have 'int[1]'",
+      "observation_index": 36,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "389fc75ba6503634c320f2d81ee51b9f605811033396a07ad843b64e8c6be8cb",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    },
+    {
+      "clause": "6.2.7p2;6.7.6.2p6",
+      "command": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-std=c11",
+        "-fsyntax-only",
+        "-w",
+        "-I",
+        "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+        "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c"
+      ],
+      "compiler": "clang",
+      "evidence": "/home/pyx/edgm-experiment/second_point/evidence/stage11_method_validation/frozen_evaluation.json:0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8:variant",
+      "expected_old_strict": "NORMAL",
+      "facts": {
+        "unresolved_message_fact": null
+      },
+      "family": "8B_FIXED_RECIPE:MR19",
+      "id": "A37",
+      "labels": {
+        "unresolved_message_fact": "UNKNOWN"
+      },
+      "message": "redefinition of 'b7_19_ea79c8bd55_15516_2_1_inner_a' with a different type: 'int[1]' vs 'int[2]'",
+      "observation_index": 37,
+      "position": "EXPECTED_LOCATION_OR_CONTRACT",
+      "proof_scope": "Exact archived semantic role; statement-level developer review",
+      "sha256": "389fc75ba6503634c320f2d81ee51b9f605811033396a07ad843b64e8c6be8cb",
+      "source": "/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c",
+      "split": "ARCHIVED_DEVELOPMENT_REGRESSION"
+    }
+  ],
+  "schema": "stage12-benchmark-v1",
+  "synthetic": [
+    {
+      "clause": "6.7.6.1;6.7.6.3",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "CORRECT",
+      "fact": "const int *",
+      "family": "synthetic-type",
+      "id": "correct_type",
+      "key": "operand_type",
+      "message": "operand type is 'const int *'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.7.6.1;6.7.6.3",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "INCORRECT",
+      "fact": "const int *",
+      "family": "synthetic-type",
+      "id": "wrong_type",
+      "key": "operand_type",
+      "message": "operand type is 'long *'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.7.6.1;6.7.6.3",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "INCORRECT",
+      "fact": "const int *",
+      "family": "synthetic-type",
+      "id": "pointer_qualifier",
+      "key": "operand_type",
+      "message": "operand type is 'int *const'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.7.6.1;6.7.6.3",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "CORRECT",
+      "fact": "const int *",
+      "family": "synthetic-type",
+      "id": "alias",
+      "key": "operand_type",
+      "message": "operand type is 'CP'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.7.6.1;6.7.6.3",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "INCORRECT",
+      "fact": "int *",
+      "family": "synthetic-type",
+      "id": "array_pointer",
+      "key": "operand_type",
+      "message": "operand type is 'int[2]'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.7.6.1;6.7.6.3",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "CORRECT",
+      "fact": "const int *",
+      "family": "synthetic-type",
+      "id": "alternate_english",
+      "key": "operand_type",
+      "message": "the operand has type 'const int *'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "UNKNOWN",
+      "fact": null,
+      "family": "synthetic-complex",
+      "id": "complex_wording",
+      "key": "operand_type",
+      "message": "the argument has the adjusted const-indirect type",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "INCORRECT",
+      "fact": "sample",
+      "family": "synthetic-identity",
+      "id": "wrong_decl",
+      "key": "callee_name",
+      "message": "declaration is 'other'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "CORRECT",
+      "fact": "sample",
+      "family": "synthetic-identity",
+      "id": "correct_decl",
+      "key": "callee_name",
+      "message": "declaration is 'sample'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "INCORRECT",
+      "fact": 1,
+      "family": "synthetic-identity",
+      "id": "wrong_slot",
+      "key": "parameter_index",
+      "message": "parameter position is 2",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "CORRECT",
+      "fact": 1,
+      "family": "synthetic-identity",
+      "id": "correct_slot",
+      "key": "parameter_index",
+      "message": "parameter position is 1",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "NOT_EXPRESSED",
+      "fact": 1,
+      "family": "synthetic-identity",
+      "id": "omitted_detail",
+      "key": "parameter_index",
+      "message": "declaration is 'sample'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "UNKNOWN",
+      "fact": null,
+      "family": "synthetic-scope",
+      "id": "missing_proof",
+      "key": "callee_name",
+      "message": "declaration is 'sample'",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "UNKNOWN",
+      "fact": 1,
+      "family": "synthetic-scope",
+      "id": "stale_source",
+      "key": "parameter_index",
+      "message": "parameter position is 1",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    },
+    {
+      "clause": "6.2.1;6.5.2.2",
+      "evidence": "Synthetic source below and explicit independent fixture assumptions",
+      "expected_label": "UNKNOWN",
+      "fact": 1,
+      "family": "synthetic-scope",
+      "id": "outside_binding",
+      "key": "parameter_index",
+      "message": "parameter position is 1",
+      "proof_scope": "Controlled statement comparator test only",
+      "sha256": "22d1fea33b38095027b83431f9ff7259c9adeb34dfd6bdc7b279aa5994db301a",
+      "split": "FROZEN_SYNTHETIC_TEST"
+    }
+  ],
+  "synthetic_source": "typedef const int *CP;\nint sample(CP p, int a[2]);\n"
+}
