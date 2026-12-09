@@ -1,0 +1,107 @@
+﻿id,source,sha256,source_text,compiler,command,diagnostic,question,standard_reference,label,rationale,reviewer,notes
+C001,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,"int f(void){int x=1; int p=x; return *p;}
+",clang18,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: indirection requires pointer operand ('int' invalid)
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.2p2,,,,
+C002,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,"struct A {int x;}; struct B {int x;}; typedef struct B Param;
+static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+",clang18,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: passing 'struct A' to parameter of incompatible type 'Param' (aka 'struct B')
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: passing argument to parameter 'p' here
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                    ^
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.2.2p2,,,,
+C003,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,"struct R {unsigned int m:1;};
+int f(void){struct R r={0}; return sizeof(r.m);}
+",clang18,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: invalid application of 'sizeof' to bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.4p1,,,,
+C004,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,"static int value=1;
+_Static_assert(value,""nonzero"");
+",clang18,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: static assertion expression is not an integral constant expression
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.6p6;6.7.10p2,,,,
+C005,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,"int f(void){int x=1; int p=x; return *p;}
+",clang22,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: indirection requires pointer operand ('int' invalid)
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.2p2,,,,
+C006,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,"struct A {int x;}; struct B {int x;}; typedef struct B Param;
+static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+",clang22,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: passing 'struct A' to parameter of incompatible type 'Param' (aka 'struct B')
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: passing argument to parameter 'p' here
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                    ^
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.2.2p2,,,,
+C007,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,"struct R {unsigned int m:1;};
+int f(void){struct R r={0}; return sizeof(r.m);}
+",clang22,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: invalid application of 'sizeof' to bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.4p1,,,,
+C008,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,"static int value=1;
+_Static_assert(value,""nonzero"");
+",clang22,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: static assertion expression is not an integral constant expression
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~
+1 error generated.",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.6p6;6.7.10p2,,,,
+C009,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,"int f(void){int x=1; int p=x; return *p;}
+",gcc13,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: invalid type argument of unary '*' (have 'int')
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.2p2,,,,
+C010,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,"struct A {int x;}; struct B {int x;}; typedef struct B Param;
+static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+",gcc13,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c: In function 'g':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: incompatible type for argument 1 of 'f'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+      |                                                                                            |
+      |                                                                                            struct A
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: expected 'Param' {aka 'struct B'} but argument is of type 'struct A'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |              ~~~~~~^",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.2.2p2,,,,
+C011,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,"struct R {unsigned int m:1;};
+int f(void){struct R r={0}; return sizeof(r.m);}
+",gcc13,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: 'sizeof' applied to a bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.4p1,,,,
+C012,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,"static int value=1;
+_Static_assert(value,""nonzero"");
+",gcc13,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: expression in static assertion is not constant
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.6p6;6.7.10p2,,,,
+C013,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,"int f(void){int x=1; int p=x; return *p;}
+",gcc15,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: invalid type argument of unary '*' (have 'int')
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.2p2,,,,
+C014,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,"struct A {int x;}; struct B {int x;}; typedef struct B Param;
+static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+",gcc15,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c: In function 'g':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: incompatible type for argument 1 of 'f'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+      |                                                                                            |
+      |                                                                                            struct A
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: expected 'Param' {aka 'struct B'} but argument is of type 'struct A'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |              ~~~~~~^",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.2.2p2,,,,
+C015,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,"struct R {unsigned int m:1;};
+int f(void){struct R r={0}; return sizeof(r.m);}
+",gcc15,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: 'sizeof' applied to a bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.5.3.4p1,,,,
+C016,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,"static int value=1;
+_Static_assert(value,""nonzero"");
+",gcc15,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: expression in static assertion is not constant
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~",复核消息中明确陈述的约束、类型、参数位置或声明属性；与实际定位分开。,6.6p6;6.7.10p2,,,,
