@@ -1,0 +1,478 @@
+{
+  "clang-28814": {
+    "source": "second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c",
+    "source_sha256": "e8f65a65ed60629f78897d30285c3a8def4eb2ef0ebac6a58babde465dc78f60",
+    "stage8a": {
+      "official_bug_url": "https://github.com/llvm/llvm-project/issues/28814",
+      "source_references": [
+        "https://github.com/llvm/llvm-project/issues/28814",
+        "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+      ],
+      "source_labels": [
+        "c11",
+        "clang:frontend",
+        "bugzilla",
+        "rejects-valid",
+        "confirmed"
+      ],
+      "confirmation_evidence": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/28814"
+      },
+      "original_trigger_sha256": "e8f65a65ed60629f78897d30285c3a8def4eb2ef0ebac6a58babde465dc78f60",
+      "fix_commit": null,
+      "regression_test_reference": null
+    },
+    "frozen_expectation": "6.7.9 initialization of atomic object; expected acceptance",
+    "stage8a_evaluation": {
+      "reported_actual_diagnostic": "Report describes erroneous rejection; source linked. Local classifier uses explicitly listed symptom pattern.",
+      "affected_versions": [
+        "3.7"
+      ],
+      "affected_version_reproduced": false,
+      "fixed_versions": null,
+      "fixed_version_verified": false,
+      "reproduction_status": "NOT_EXECUTED",
+      "independent_semantic_evidence": null,
+      "standard_clause": "6.7.9p11",
+      "root_cause_evidence_level": "UNESTABLISHED"
+    },
+    "tools": {
+      "clang18": {
+        "calls": 8,
+        "exit_codes": {
+          "1": 8
+        },
+        "object_files": 0,
+        "strict": {
+          "REVIEW_REQUIRED": 8
+        },
+        "error_fatal": 8,
+        "unknown_category": 8
+      },
+      "clang22": {
+        "calls": 8,
+        "exit_codes": {
+          "1": 8
+        },
+        "object_files": 0,
+        "strict": {
+          "REVIEW_REQUIRED": 8
+        },
+        "error_fatal": 8,
+        "unknown_category": 8
+      },
+      "gcc13": {
+        "calls": 8,
+        "exit_codes": {
+          "0": 8
+        },
+        "object_files": 4,
+        "strict": {
+          "NORMAL": 8
+        },
+        "error_fatal": 0,
+        "unknown_category": 0
+      },
+      "gcc15": {
+        "calls": 8,
+        "exit_codes": {
+          "0": 8
+        },
+        "object_files": 4,
+        "strict": {
+          "NORMAL": 8
+        },
+        "error_fatal": 0,
+        "unknown_category": 0
+      }
+    },
+    "diagnostic_groups": [
+      {
+        "tool": "clang18",
+        "primary": {
+          "byte_offset": 39,
+          "category_rule_version": "followup-exact-message/archive-v1",
+          "column": 40,
+          "compiler_id": "clang",
+          "compiler_version": "18.1.3",
+          "coordinate_kind": "utf8-byte-column",
+          "coordinate_status": "EXACT",
+          "diagnostic_category": "unknown",
+          "diagnostic_id": "clang:1",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c",
+          "line": 1,
+          "normalized_message": "illegal initializer type '_Atomic(unsigned long long)'",
+          "parse_status": "LOCATED",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'"
+            },
+            {
+              "line": 2,
+              "text": "    1 | static _Atomic(unsigned long long) i = {0};"
+            },
+            {
+              "line": 3,
+              "text": "      |                                        ^"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ],
+          "raw_message": "illegal initializer type '_Atomic(unsigned long long)'",
+          "raw_output_line": 1,
+          "raw_output_reference": "clang18/clang-28814",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c",
+          "severity": "error"
+        },
+        "stderr_example": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'\n    1 | static _Atomic(unsigned long long) i = {0};\n      |                                        ^\n1 error generated.\n",
+        "configs": [
+          [
+            "-O0",
+            "-fsyntax-only"
+          ],
+          [
+            "-O1",
+            "-fsyntax-only"
+          ],
+          [
+            "-O2",
+            "-fsyntax-only"
+          ],
+          [
+            "-O3",
+            "-fsyntax-only"
+          ],
+          [
+            "-O0",
+            "-c"
+          ],
+          [
+            "-O1",
+            "-c"
+          ],
+          [
+            "-O2",
+            "-c"
+          ],
+          [
+            "-O3",
+            "-c"
+          ]
+        ]
+      },
+      {
+        "tool": "clang22",
+        "primary": {
+          "byte_offset": 39,
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "column": 40,
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "coordinate_kind": "utf8-byte-column",
+          "coordinate_status": "EXACT",
+          "diagnostic_category": "unknown",
+          "diagnostic_id": "clang:1",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c",
+          "line": 1,
+          "normalized_message": "illegal initializer type '_Atomic(unsigned long long)'",
+          "parse_status": "LOCATED",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'"
+            },
+            {
+              "line": 2,
+              "text": "    1 | static _Atomic(unsigned long long) i = {0};"
+            },
+            {
+              "line": 3,
+              "text": "      |                                        ^"
+            },
+            {
+              "line": 4,
+              "text": "1 error generated."
+            }
+          ],
+          "raw_message": "illegal initializer type '_Atomic(unsigned long long)'",
+          "raw_output_line": 1,
+          "raw_output_reference": "clang22/clang-28814",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c",
+          "severity": "error"
+        },
+        "stderr_example": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'\n    1 | static _Atomic(unsigned long long) i = {0};\n      |                                        ^\n1 error generated.\n",
+        "configs": [
+          [
+            "-O0",
+            "-fsyntax-only"
+          ],
+          [
+            "-O1",
+            "-fsyntax-only"
+          ],
+          [
+            "-O2",
+            "-fsyntax-only"
+          ],
+          [
+            "-O3",
+            "-fsyntax-only"
+          ],
+          [
+            "-O0",
+            "-c"
+          ],
+          [
+            "-O1",
+            "-c"
+          ],
+          [
+            "-O2",
+            "-c"
+          ],
+          [
+            "-O3",
+            "-c"
+          ]
+        ]
+      }
+    ]
+  },
+  "clang-39272": {
+    "source": "second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+    "source_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+    "stage8a": {
+      "official_bug_url": "https://github.com/llvm/llvm-project/issues/39272",
+      "source_references": [
+        "https://github.com/llvm/llvm-project/issues/39272",
+        "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+      ],
+      "source_labels": [
+        "c",
+        "clang:frontend",
+        "bugzilla",
+        "rejects-valid",
+        "confirmed"
+      ],
+      "confirmation_evidence": {
+        "kind": "official issue confirmed label",
+        "source": "https://github.com/llvm/llvm-project/issues/39272"
+      },
+      "original_trigger_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "fix_commit": null,
+      "regression_test_reference": null
+    },
+    "frozen_expectation": "6.2.1p4 and 6.7.2.3 prototype-scope tag identity; expected acceptance",
+    "stage8a_evaluation": {
+      "reported_actual_diagnostic": "Report describes erroneous rejection; source linked. Local classifier uses explicitly listed symptom pattern.",
+      "affected_versions": null,
+      "affected_version_reproduced": false,
+      "fixed_versions": null,
+      "fixed_version_verified": false,
+      "reproduction_status": "SYMPTOM_MATCH_VERSION_UNBOUND",
+      "independent_semantic_evidence": "The nested tag is introduced within a prototype scope; file scope has an independent definition.",
+      "standard_clause": "6.2.1p4; 6.7.2.3",
+      "root_cause_evidence_level": "UNESTABLISHED"
+    },
+    "tools": {
+      "clang18": {
+        "calls": 8,
+        "exit_codes": {
+          "1": 8
+        },
+        "object_files": 0,
+        "strict": {
+          "REVIEW_REQUIRED": 8
+        },
+        "error_fatal": 8,
+        "unknown_category": 8
+      },
+      "clang22": {
+        "calls": 8,
+        "exit_codes": {
+          "1": 8
+        },
+        "object_files": 0,
+        "strict": {
+          "REVIEW_REQUIRED": 8
+        },
+        "error_fatal": 8,
+        "unknown_category": 8
+      },
+      "gcc13": {
+        "calls": 8,
+        "exit_codes": {
+          "0": 8
+        },
+        "object_files": 4,
+        "strict": {
+          "NORMAL": 8
+        },
+        "error_fatal": 0,
+        "unknown_category": 0
+      },
+      "gcc15": {
+        "calls": 8,
+        "exit_codes": {
+          "0": 8
+        },
+        "object_files": 4,
+        "strict": {
+          "NORMAL": 8
+        },
+        "error_fatal": 0,
+        "unknown_category": 0
+      }
+    },
+    "diagnostic_groups": [
+      {
+        "tool": "clang18",
+        "primary": {
+          "byte_offset": 85,
+          "category_rule_version": "followup-exact-message/archive-v1",
+          "column": 8,
+          "compiler_id": "clang",
+          "compiler_version": "18.1.3",
+          "coordinate_kind": "utf8-byte-column",
+          "coordinate_status": "EXACT",
+          "diagnostic_category": "unknown",
+          "diagnostic_id": "clang:1",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+          "line": 11,
+          "normalized_message": "redefinition of 'T'",
+          "parse_status": "LOCATED",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'"
+            },
+            {
+              "line": 2,
+              "text": "   11 | struct T {"
+            },
+            {
+              "line": 3,
+              "text": "      |        ^"
+            }
+          ],
+          "raw_message": "redefinition of 'T'",
+          "raw_output_line": 1,
+          "raw_output_reference": "clang18/clang-39272",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+          "severity": "error"
+        },
+        "stderr_example": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'\n   11 | struct T {\n      |        ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:5:12: note: previous definition is here\n    5 |     struct T {\n      |            ^\n1 error generated.\n",
+        "configs": [
+          [
+            "-O0",
+            "-fsyntax-only"
+          ],
+          [
+            "-O1",
+            "-fsyntax-only"
+          ],
+          [
+            "-O2",
+            "-fsyntax-only"
+          ],
+          [
+            "-O3",
+            "-fsyntax-only"
+          ],
+          [
+            "-O0",
+            "-c"
+          ],
+          [
+            "-O1",
+            "-c"
+          ],
+          [
+            "-O2",
+            "-c"
+          ],
+          [
+            "-O3",
+            "-c"
+          ]
+        ]
+      },
+      {
+        "tool": "clang22",
+        "primary": {
+          "byte_offset": 85,
+          "category_rule_version": "gcc15.1-clang22.1-category-v1",
+          "column": 8,
+          "compiler_id": "clang",
+          "compiler_version": "22.1.0",
+          "coordinate_kind": "utf8-byte-column",
+          "coordinate_status": "EXACT",
+          "diagnostic_category": "unknown",
+          "diagnostic_id": "clang:1",
+          "file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+          "line": 11,
+          "normalized_message": "redefinition of 'T'",
+          "parse_status": "LOCATED",
+          "raw_lines": [
+            {
+              "line": 1,
+              "text": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'"
+            },
+            {
+              "line": 2,
+              "text": "   11 | struct T {"
+            },
+            {
+              "line": 3,
+              "text": "      |        ^"
+            }
+          ],
+          "raw_message": "redefinition of 'T'",
+          "raw_output_line": 1,
+          "raw_output_reference": "clang22/clang-39272",
+          "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+          "severity": "error"
+        },
+        "stderr_example": "/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'\n   11 | struct T {\n      |        ^\n/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:5:12: note: previous definition is here\n    5 |     struct T {\n      |            ^\n1 error generated.\n",
+        "configs": [
+          [
+            "-O0",
+            "-fsyntax-only"
+          ],
+          [
+            "-O1",
+            "-fsyntax-only"
+          ],
+          [
+            "-O2",
+            "-fsyntax-only"
+          ],
+          [
+            "-O3",
+            "-fsyntax-only"
+          ],
+          [
+            "-O0",
+            "-c"
+          ],
+          [
+            "-O1",
+            "-c"
+          ],
+          [
+            "-O2",
+            "-c"
+          ],
+          [
+            "-O3",
+            "-c"
+          ]
+        ]
+      }
+    ]
+  }
+}
