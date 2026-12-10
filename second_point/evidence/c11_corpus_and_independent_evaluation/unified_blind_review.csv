@@ -1,0 +1,929 @@
+﻿object_id,observation_id,source_path,source_sha256,n1570,question,excerpt,compiler,observed_position,command_json,raw_diagnostic,category_label,independent_category,position_label,independent_line_column,content_label,rationale,reviewer,disagreement
+C001,D001,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,6.5.3.2p2,一元解引用的实际操作数及类型是什么？,1: int f(void){int x=1; int p=x; return *p;},GCC 15.1.0,1:38,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: invalid type argument of unary '*' (have 'int')
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~
+",,,,,,,,
+C001,D002,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,6.5.3.2p2,一元解引用的实际操作数及类型是什么？,1: int f(void){int x=1; int p=x; return *p;},Clang 22.1.0,1:38,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: indirection requires pointer operand ('int' invalid)
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~
+1 error generated.
+",,,,,,,,
+C001,D003,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,6.5.3.2p2,一元解引用的实际操作数及类型是什么？,1: int f(void){int x=1; int p=x; return *p;},GCC 13.3.0,1:38,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: invalid type argument of unary '*' (have 'int')
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~
+",,,,,,,,
+C001,D004,second_point/evidence/stage9c/MR04/constraint.c,a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274,6.5.3.2p2,一元解引用的实际操作数及类型是什么？,1: int f(void){int x=1; int p=x; return *p;},Clang 18.1.3,1:38,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR04/constraint.c:1:38: error: indirection requires pointer operand ('int' invalid)
+    1 | int f(void){int x=1; int p=x; return *p;}
+      |                                      ^~
+1 error generated.
+",,,,,,,,
+C002,D005,second_point/evidence/stage9c/MR05/constraint.c,93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"1: int f(void){int a[4]={1,2,3,4}; return a[0][1];}",GCC 15.1.0,1:44,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c:1:44: error: subscripted value is neither array nor pointer nor vector
+    1 | int f(void){int a[4]={1,2,3,4}; return a[0][1];}
+      |                                            ^
+",,,,,,,,
+C002,D006,second_point/evidence/stage9c/MR05/constraint.c,93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"1: int f(void){int a[4]={1,2,3,4}; return a[0][1];}",Clang 22.1.0,1:44,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c:1:44: error: subscripted value is not an array, pointer, or vector
+    1 | int f(void){int a[4]={1,2,3,4}; return a[0][1];}
+      |                                        ~~~~^~
+1 error generated.
+",,,,,,,,
+C002,D007,second_point/evidence/stage9c/MR05/constraint.c,93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"1: int f(void){int a[4]={1,2,3,4}; return a[0][1];}",GCC 13.3.0,1:44,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c:1:44: error: subscripted value is neither array nor pointer nor vector
+    1 | int f(void){int a[4]={1,2,3,4}; return a[0][1];}
+      |                                            ^
+",,,,,,,,
+C002,D008,second_point/evidence/stage9c/MR05/constraint.c,93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"1: int f(void){int a[4]={1,2,3,4}; return a[0][1];}",Clang 18.1.3,1:44,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR05/constraint.c:1:44: error: subscripted value is not an array, pointer, or vector
+    1 | int f(void){int a[4]={1,2,3,4}; return a[0][1];}
+      |                                        ~~~~^~
+1 error generated.
+",,,,,,,,
+C003,D009,second_point/evidence/stage9c/MR03/constraint.c,bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee,6.3.2.1p1;6.5.16p2,聚合赋值左侧及其递归成员具有什么限定符？,"1: struct I {const int x;}; struct R {struct I i;};
+2: int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}",GCC 15.1.0,2:41,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c:2:41: error: assignment of read-only variable 'a'
+    2 | int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}
+      |                                         ^
+",,,,,,,,
+C003,D010,second_point/evidence/stage9c/MR03/constraint.c,bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee,6.3.2.1p1;6.5.16p2,聚合赋值左侧及其递归成员具有什么限定符？,"1: struct I {const int x;}; struct R {struct I i;};
+2: int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}",Clang 22.1.0,2:41,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c:2:41: error: cannot assign to variable 'a' with nested const-qualified data member 'x'
+    2 | int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}
+      |                                        ~^
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c:1:21: note: nested data member 'x' declared const here
+    1 | struct I {const int x;}; struct R {struct I i;};
+      |           ~~~~~~~~~~^
+1 error generated.
+",,,,,,,,
+C003,D011,second_point/evidence/stage9c/MR03/constraint.c,bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee,6.3.2.1p1;6.5.16p2,聚合赋值左侧及其递归成员具有什么限定符？,"1: struct I {const int x;}; struct R {struct I i;};
+2: int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}",GCC 13.3.0,2:41,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c:2:41: error: assignment of read-only variable 'a'
+    2 | int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}
+      |                                         ^
+",,,,,,,,
+C003,D012,second_point/evidence/stage9c/MR03/constraint.c,bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee,6.3.2.1p1;6.5.16p2,聚合赋值左侧及其递归成员具有什么限定符？,"1: struct I {const int x;}; struct R {struct I i;};
+2: int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}",Clang 18.1.3,2:41,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c:2:41: error: cannot assign to variable 'a' with nested const-qualified data member 'x'
+    2 | int f(void){struct R a={{1}}, b={{2}}; a=b; return a.i.x;}
+      |                                        ~^
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR03/constraint.c:1:21: note: nested data member 'x' declared const here
+    1 | struct I {const int x;}; struct R {struct I i;};
+      |           ~~~~~~~~~~^
+1 error generated.
+",,,,,,,,
+C004,D013,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,6.5.2.2p2,被调用函数和实参、形参各绑定到什么声明或类型？,"1: struct A {int x;}; struct B {int x;}; typedef struct B Param;
+2: static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}",GCC 15.1.0,2:92,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c: In function 'g':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: incompatible type for argument 1 of 'f'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+      |                                                                                            |
+      |                                                                                            struct A
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: expected 'Param' {aka 'struct B'} but argument is of type 'struct A'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |              ~~~~~~^
+",,,,,,,,
+C004,D014,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,6.5.2.2p2,被调用函数和实参、形参各绑定到什么声明或类型？,"1: struct A {int x;}; struct B {int x;}; typedef struct B Param;
+2: static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}",Clang 22.1.0,2:92,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: passing 'struct A' to parameter of incompatible type 'Param' (aka 'struct B')
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: passing argument to parameter 'p' here
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                    ^
+1 error generated.
+",,,,,,,,
+C004,D015,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,6.5.2.2p2,被调用函数和实参、形参各绑定到什么声明或类型？,"1: struct A {int x;}; struct B {int x;}; typedef struct B Param;
+2: static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}",GCC 13.3.0,2:92,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c: In function 'g':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: incompatible type for argument 1 of 'f'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+      |                                                                                            |
+      |                                                                                            struct A
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: expected 'Param' {aka 'struct B'} but argument is of type 'struct A'
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |              ~~~~~~^
+",,,,,,,,
+C004,D016,second_point/evidence/stage9c/MR07/constraint.c,cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14,6.5.2.2p2,被调用函数和实参、形参各绑定到什么声明或类型？,"1: struct A {int x;}; struct B {int x;}; typedef struct B Param;
+2: static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}",Clang 18.1.3,2:92,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:92: error: passing 'struct A' to parameter of incompatible type 'Param' (aka 'struct B')
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                                                                                            ^
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR07/constraint.c:2:20: note: passing argument to parameter 'p' here
+    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(a)+keep.x;}
+      |                    ^
+1 error generated.
+",,,,,,,,
+C005,D017,second_point/evidence/stage9c/MR35/constraint.c,5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6,6.7.2.1p4,消息对位域宽度和声明类型的陈述是什么？,1: struct R {unsigned int field:33;};,GCC 15.1.0,1:24,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c:1:24: error: width of 'field' exceeds its type
+    1 | struct R {unsigned int field:33;};
+      |                        ^~~~~
+",,,,,,,,
+C005,D018,second_point/evidence/stage9c/MR35/constraint.c,5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6,6.7.2.1p4,消息对位域宽度和声明类型的陈述是什么？,1: struct R {unsigned int field:33;};,Clang 22.1.0,1:24,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c:1:24: error: width of bit-field 'field' (33 bits) exceeds the width of its type (32 bits)
+    1 | struct R {unsigned int field:33;};
+      |                        ^
+1 error generated.
+",,,,,,,,
+C005,D019,second_point/evidence/stage9c/MR35/constraint.c,5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6,6.7.2.1p4,消息对位域宽度和声明类型的陈述是什么？,1: struct R {unsigned int field:33;};,GCC 13.3.0,1:24,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c:1:24: error: width of 'field' exceeds its type
+    1 | struct R {unsigned int field:33;};
+      |                        ^~~~~
+",,,,,,,,
+C005,D020,second_point/evidence/stage9c/MR35/constraint.c,5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6,6.7.2.1p4,消息对位域宽度和声明类型的陈述是什么？,1: struct R {unsigned int field:33;};,Clang 18.1.3,1:24,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR35/constraint.c:1:24: error: width of bit-field 'field' (33 bits) exceeds the width of its type (32 bits)
+    1 | struct R {unsigned int field:33;};
+      |                        ^
+1 error generated.
+",,,,,,,,
+C006,D021,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,6.5.3.4p1,sizeof 的操作数绑定到哪个成员，它具有什么字段属性？,"1: struct R {unsigned int m:1;};
+2: int f(void){struct R r={0}; return sizeof(r.m);}",GCC 15.1.0,2:42,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: 'sizeof' applied to a bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^
+",,,,,,,,
+C006,D022,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,6.5.3.4p1,sizeof 的操作数绑定到哪个成员，它具有什么字段属性？,"1: struct R {unsigned int m:1;};
+2: int f(void){struct R r={0}; return sizeof(r.m);}",Clang 22.1.0,2:42,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: invalid application of 'sizeof' to bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^
+1 error generated.
+",,,,,,,,
+C006,D023,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,6.5.3.4p1,sizeof 的操作数绑定到哪个成员，它具有什么字段属性？,"1: struct R {unsigned int m:1;};
+2: int f(void){struct R r={0}; return sizeof(r.m);}",GCC 13.3.0,2:42,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: 'sizeof' applied to a bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^
+",,,,,,,,
+C006,D024,second_point/evidence/stage9c/MR37/constraint.c,75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947,6.5.3.4p1,sizeof 的操作数绑定到哪个成员，它具有什么字段属性？,"1: struct R {unsigned int m:1;};
+2: int f(void){struct R r={0}; return sizeof(r.m);}",Clang 18.1.3,2:42,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR37/constraint.c:2:42: error: invalid application of 'sizeof' to bit-field
+    2 | int f(void){struct R r={0}; return sizeof(r.m);}
+      |                                          ^
+1 error generated.
+",,,,,,,,
+C007,D025,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,6.6p6;6.7.10p2,静态断言的表达式具有什么常量表达式属性？,"1: static int value=1;
+2: _Static_assert(value,""nonzero"");",GCC 15.1.0,2:16,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: expression in static assertion is not constant
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~
+",,,,,,,,
+C007,D026,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,6.6p6;6.7.10p2,静态断言的表达式具有什么常量表达式属性？,"1: static int value=1;
+2: _Static_assert(value,""nonzero"");",Clang 22.1.0,2:16,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: static assertion expression is not an integral constant expression
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~
+1 error generated.
+",,,,,,,,
+C007,D027,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,6.6p6;6.7.10p2,静态断言的表达式具有什么常量表达式属性？,"1: static int value=1;
+2: _Static_assert(value,""nonzero"");",GCC 13.3.0,2:16,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: expression in static assertion is not constant
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~
+",,,,,,,,
+C007,D028,second_point/evidence/stage9c/MR31/constraint.c,392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d,6.6p6;6.7.10p2,静态断言的表达式具有什么常量表达式属性？,"1: static int value=1;
+2: _Static_assert(value,""nonzero"");",Clang 18.1.3,2:16,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR31/constraint.c:2:16: error: static assertion expression is not an integral constant expression
+    2 | _Static_assert(value,""nonzero"");
+      |                ^~~~~
+1 error generated.
+",,,,,,,,
+C008,D029,second_point/evidence/stage9c/MR22/constraint.c,98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399,6.5.1.1p2,控制表达式和各关联项的类型分别是什么？,"1: int f(void){return _Generic((long)0, int:1);}",GCC 15.1.0,1:29,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c:1:29: error: '_Generic' selector of type 'long int' is not compatible with any association
+    1 | int f(void){return _Generic((long)0, int:1);}
+      |                             ^
+",,,,,,,,
+C008,D030,second_point/evidence/stage9c/MR22/constraint.c,98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399,6.5.1.1p2,控制表达式和各关联项的类型分别是什么？,"1: int f(void){return _Generic((long)0, int:1);}",Clang 22.1.0,1:29,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c:1:29: error: controlling expression type 'long' not compatible with any generic association type
+    1 | int f(void){return _Generic((long)0, int:1);}
+      |                             ^~~~~~~
+1 error generated.
+",,,,,,,,
+C008,D031,second_point/evidence/stage9c/MR22/constraint.c,98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399,6.5.1.1p2,控制表达式和各关联项的类型分别是什么？,"1: int f(void){return _Generic((long)0, int:1);}",GCC 13.3.0,1:29,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c: In function 'f':
+/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c:1:29: error: '_Generic' selector of type 'long int' is not compatible with any association
+    1 | int f(void){return _Generic((long)0, int:1);}
+      |                             ^
+",,,,,,,,
+C008,D032,second_point/evidence/stage9c/MR22/constraint.c,98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399,6.5.1.1p2,控制表达式和各关联项的类型分别是什么？,"1: int f(void){return _Generic((long)0, int:1);}",Clang 18.1.3,1:29,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9c/MR22/constraint.c:1:29: error: controlling expression type 'long' not compatible with any generic association type
+    1 | int f(void){return _Generic((long)0, int:1);}
+      |                             ^~~~~~~
+1 error generated.
+",,,,,,,,
+C009,D033,second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c,b92cbb5f64b7bfca1deed552a098d6142a7869203d8ab09aec614f91c70ddbaa,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"245:             int i, j, k;
+246:             for (i = 0; i < 3; i++)
+247:                 l_167[i] = 0x3438911B318C5888LL;
+248:             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+249:             {
+250:                 uint16_t l_172 = 0x91C2L;
+251:                 struct S0 * const *l_177[1];",GCC 15.1.0,248:88,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c: In function 'func_10':
+/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c:248:88: error: subscripted value is neither array nor pointer nor vector
+  248 |             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+      |                                                                                        ^
+",,,,,,,,
+C009,D034,second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c,b92cbb5f64b7bfca1deed552a098d6142a7869203d8ab09aec614f91c70ddbaa,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"245:             int i, j, k;
+246:             for (i = 0; i < 3; i++)
+247:                 l_167[i] = 0x3438911B318C5888LL;
+248:             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+249:             {
+250:                 uint16_t l_172 = 0x91C2L;
+251:                 struct S0 * const *l_177[1];",Clang 22.1.0,248:88,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c:248:88: error: subscripted value is not an array, pointer, or vector
+  248 |             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+      |                                                                             ~~~~~~~~~~~^~
+1 error generated.
+",,,,,,,,
+C009,D035,second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c,b92cbb5f64b7bfca1deed552a098d6142a7869203d8ab09aec614f91c70ddbaa,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"245:             int i, j, k;
+246:             for (i = 0; i < 3; i++)
+247:                 l_167[i] = 0x3438911B318C5888LL;
+248:             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+249:             {
+250:                 uint16_t l_172 = 0x91C2L;
+251:                 struct S0 * const *l_177[1];",GCC 13.3.0,248:88,"[""/usr/bin/x86_64-linux-gnu-gcc-13"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c: In function 'func_10':
+/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c:248:88: error: subscripted value is neither array nor pointer nor vector
+  248 |             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+      |                                                                                        ^
+",,,,,,,,
+C009,D036,second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c,b92cbb5f64b7bfca1deed552a098d6142a7869203d8ab09aec614f91c70ddbaa,6.5.2.1p1,逐层下标的基底和索引具有什么类型，诊断指向哪一级？,"245:             int i, j, k;
+246:             for (i = 0; i < 3; i++)
+247:                 l_167[i] = 0x3438911B318C5888LL;
+248:             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+249:             {
+250:                 uint16_t l_172 = 0x91C2L;
+251:                 struct S0 * const *l_177[1];",Clang 18.1.3,248:88,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage9a5/actions/f6788fd960cf467aae35/P1.c:248:88: error: subscripted value is not an array, pointer, or vector
+  248 |             if ((safe_mod_func_uint32_t_u_u((0x8CEDA537L != (((((*l_171) = (l_169[2][2][1] = (((safe_rshift_func_uint16_t_u_u((safe_div_func_uint32_t_u_u((((safe_div_func_int16_t_s_s(((*l_168) &= (safe_lshift_func_int32_t_s_s(((safe_add_func_int32_t_s_s((g_9 == (((safe_mod_func_int32_t_s_s((safe_rshift_func_uint16_t_u_u(((safe_mul_func_int64_t_s_s((safe_lshift_func_uint32_t_u_u((safe_lshift_func_int32_t_s_u((-10L), (p_11 > g_102[1][1][1].f1))), 23)), p_12)) > 65535UL), g_102[1][1][1].f0)), l_143)) != 0x6642889293DA9AB6LL) >= l_167[1])), p_11)) < g_63), 10))), p_11)) | 0x17F8L) || g_86), g_102[1][1][1].f1)), g_37)) < 0xE942L) > 3UL))) , p_11) || 0x60D7D18F96CBEDFBLL) , 4294967295UL)), g_35)))
+      |                                                                             ~~~~~~~~~~~^~
+1 error generated.
+",,,,,,,,
+C010,D037,second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c,27ffaf9488e64de59659b61df46ef93772e32d066371a04332e0c6f316b13bfb,6.8.6.1p1,检查跳转源和目标的作用域以及声明的类型。,"444:
+445:
+446: static int b7_13_ea79c8bd55_15516_2_0_inner_core(int b7_13_ea79c8bd55_15516_2_0_inner_p){
+447: int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+448: }
+449:
+450: typedef int b7_13_ea79c8bd55_15516_2_0_inner_arg0;",GCC 15.1.0,447:9,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c: In function 'b7_13_ea79c8bd55_15516_2_0_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c:447:9: error: jump into scope of identifier with variably modified type
+  447 | int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+      |         ^~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c:447:104: note: label 'b7_13_ea79c8bd55_15516_2_0_inner_label' defined here
+  447 | int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c:447:66: note: 'b7_13_ea79c8bd55_15516_2_0_inner_A' declared here
+  447 | int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C010,D038,second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c,27ffaf9488e64de59659b61df46ef93772e32d066371a04332e0c6f316b13bfb,6.8.6.1p1,检查跳转源和目标的作用域以及声明的类型。,"444:
+445:
+446: static int b7_13_ea79c8bd55_15516_2_0_inner_core(int b7_13_ea79c8bd55_15516_2_0_inner_p){
+447: int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+448: }
+449:
+450: typedef int b7_13_ea79c8bd55_15516_2_0_inner_arg0;",Clang 22.1.0,447:9,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c:447:9: error: cannot jump from this goto statement to its label
+  447 | int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+      |         ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ff58682072d13350067f897211806047435a1385e7618caea6d71252c5682e5/P1.c:447:66: note: jump bypasses initialization of VLA typedef
+  447 | int n=2;goto b7_13_ea79c8bd55_15516_2_0_inner_label;{typedef int b7_13_ea79c8bd55_15516_2_0_inner_A[n];b7_13_ea79c8bd55_15516_2_0_inner_label: return b7_13_ea79c8bd55_15516_2_0_inner_p+(int)(sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)/sizeof(b7_13_ea79c8bd55_15516_2_0_inner_A)-1);}
+      |                                                                  ^
+1 error generated.
+",,,,,,,,
+C011,D039,second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c,389fc75ba6503634c320f2d81ee51b9f605811033396a07ad843b64e8c6be8cb,6.2.7p2;6.7.6.2p6,检查重声明的实体、类型和各层数组界限。,"442:
+443:
+444:
+445: enum {b7_19_ea79c8bd55_15516_2_1_inner_N=2};extern int b7_19_ea79c8bd55_15516_2_1_inner_a[];extern int b7_19_ea79c8bd55_15516_2_1_inner_a[b7_19_ea79c8bd55_15516_2_1_inner_N];int b7_19_ea79c8bd55_15516_2_1_inner_a[1];
+446: static int b7_19_ea79c8bd55_15516_2_1_inner_core(int b7_19_ea79c8bd55_15516_2_1_inner_p){
+447: return b7_19_ea79c8bd55_15516_2_1_inner_p+b7_19_ea79c8bd55_15516_2_1_inner_a[0];
+448: }",GCC 15.1.0,445:179,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c:445:179: error: conflicting types for 'b7_19_ea79c8bd55_15516_2_1_inner_a'; have 'int[1]'
+  445 | enum {b7_19_ea79c8bd55_15516_2_1_inner_N=2};extern int b7_19_ea79c8bd55_15516_2_1_inner_a[];extern int b7_19_ea79c8bd55_15516_2_1_inner_a[b7_19_ea79c8bd55_15516_2_1_inner_N];int b7_19_ea79c8bd55_15516_2_1_inner_a[1];
+      |                                                                                                                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c:445:104: note: previous declaration of 'b7_19_ea79c8bd55_15516_2_1_inner_a' with type 'int[2]'
+  445 | enum {b7_19_ea79c8bd55_15516_2_1_inner_N=2};extern int b7_19_ea79c8bd55_15516_2_1_inner_a[];extern int b7_19_ea79c8bd55_15516_2_1_inner_a[b7_19_ea79c8bd55_15516_2_1_inner_N];int b7_19_ea79c8bd55_15516_2_1_inner_a[1];
+      |                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C011,D040,second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c,389fc75ba6503634c320f2d81ee51b9f605811033396a07ad843b64e8c6be8cb,6.2.7p2;6.7.6.2p6,检查重声明的实体、类型和各层数组界限。,"442:
+443:
+444:
+445: enum {b7_19_ea79c8bd55_15516_2_1_inner_N=2};extern int b7_19_ea79c8bd55_15516_2_1_inner_a[];extern int b7_19_ea79c8bd55_15516_2_1_inner_a[b7_19_ea79c8bd55_15516_2_1_inner_N];int b7_19_ea79c8bd55_15516_2_1_inner_a[1];
+446: static int b7_19_ea79c8bd55_15516_2_1_inner_core(int b7_19_ea79c8bd55_15516_2_1_inner_p){
+447: return b7_19_ea79c8bd55_15516_2_1_inner_p+b7_19_ea79c8bd55_15516_2_1_inner_a[0];
+448: }",Clang 22.1.0,445:179,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c:445:179: error: redefinition of 'b7_19_ea79c8bd55_15516_2_1_inner_a' with a different type: 'int[1]' vs 'int[2]'
+  445 | enum {b7_19_ea79c8bd55_15516_2_1_inner_N=2};extern int b7_19_ea79c8bd55_15516_2_1_inner_a[];extern int b7_19_ea79c8bd55_15516_2_1_inner_a[b7_19_ea79c8bd55_15516_2_1_inner_N];int b7_19_ea79c8bd55_15516_2_1_inner_a[1];
+      |                                                                                                                                                                                   ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0930fbc2410edbbfce90108f7bebcd8e30bbb11ae7077d005530b4768c570ed8/P1.c:445:104: note: previous declaration is here
+  445 | enum {b7_19_ea79c8bd55_15516_2_1_inner_N=2};extern int b7_19_ea79c8bd55_15516_2_1_inner_a[];extern int b7_19_ea79c8bd55_15516_2_1_inner_a[b7_19_ea79c8bd55_15516_2_1_inner_N];int b7_19_ea79c8bd55_15516_2_1_inner_a[1];
+      |                                                                                                        ^
+1 error generated.
+",,,,,,,,
+C012,D041,second_point/evidence/stage13_independent_evaluation/review_sources/c126f427308ab4997e37f7544f4d0c23b56481f8546931c31a1c11423a1eb7d0.c,c126f427308ab4997e37f7544f4d0c23b56481f8546931c31a1c11423a1eb7d0,6.5.2.2p2,消息是否正确陈述调用实参数量不足？,"320:
+321: typedef int (*b7_06_062c1dd335_11608_3_0_inner_F)(int,int);
+322: static int b7_06_062c1dd335_11608_3_0_inner_core(int b7_06_062c1dd335_11608_3_0_inner_p){
+323: b7_06_062c1dd335_11608_3_0_inner_F f=0; return b7_06_062c1dd335_11608_3_0_inner_p+(int)(sizeof(f(0))-sizeof(int));
+324: }
+325:
+326: typedef int b7_06_062c1dd335_11608_3_0_inner_arg0;",GCC 15.1.0,323:96,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/ed43ea9af6c21f6267ecc276018b4f5704d351d59fe2ef54c553d916daa88cc4/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/ed43ea9af6c21f6267ecc276018b4f5704d351d59fe2ef54c553d916daa88cc4/P1.c: In function 'b7_06_062c1dd335_11608_3_0_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/ed43ea9af6c21f6267ecc276018b4f5704d351d59fe2ef54c553d916daa88cc4/P1.c:323:96: error: too few arguments to function 'f'; expected 2, have 1
+  323 | b7_06_062c1dd335_11608_3_0_inner_F f=0; return b7_06_062c1dd335_11608_3_0_inner_p+(int)(sizeof(f(0))-sizeof(int));
+      |                                                                                                ^
+",,,,,,,,
+C012,D042,second_point/evidence/stage13_independent_evaluation/review_sources/c126f427308ab4997e37f7544f4d0c23b56481f8546931c31a1c11423a1eb7d0.c,c126f427308ab4997e37f7544f4d0c23b56481f8546931c31a1c11423a1eb7d0,6.5.2.2p2,消息是否正确陈述调用实参数量不足？,"320:
+321: typedef int (*b7_06_062c1dd335_11608_3_0_inner_F)(int,int);
+322: static int b7_06_062c1dd335_11608_3_0_inner_core(int b7_06_062c1dd335_11608_3_0_inner_p){
+323: b7_06_062c1dd335_11608_3_0_inner_F f=0; return b7_06_062c1dd335_11608_3_0_inner_p+(int)(sizeof(f(0))-sizeof(int));
+324: }
+325:
+326: typedef int b7_06_062c1dd335_11608_3_0_inner_arg0;",Clang 22.1.0,323:99,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/ed43ea9af6c21f6267ecc276018b4f5704d351d59fe2ef54c553d916daa88cc4/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/ed43ea9af6c21f6267ecc276018b4f5704d351d59fe2ef54c553d916daa88cc4/P1.c:323:99: error: too few arguments to function call, expected 2, have 1
+  323 | b7_06_062c1dd335_11608_3_0_inner_F f=0; return b7_06_062c1dd335_11608_3_0_inner_p+(int)(sizeof(f(0))-sizeof(int));
+      |                                                                                                ~  ^
+1 error generated.
+",,,,,,,,
+C013,D043,second_point/evidence/stage13_independent_evaluation/review_sources/b51277c0f17d77d4bf2ae8d24985b3270069cfbeb6a9e1a2baee7f10fee49d35.c,b51277c0f17d77d4bf2ae8d24985b3270069cfbeb6a9e1a2baee7f10fee49d35,6.5.16.1p1;6.8.6.4p3,消息是否正确陈述返回表达式类型与函数返回类型不兼容？,"444:
+445: struct b7_08_ea79c8bd55_15516_3_0_inner_R {int v;}; typedef struct b7_08_ea79c8bd55_15516_3_0_inner_R b7_08_ea79c8bd55_15516_3_0_inner_T; static b7_08_ea79c8bd55_15516_3_0_inner_T b7_08_ea79c8bd55_15516_3_0_inner_leaf(int p){b7_08_ea79c8bd55_15516_3_0_inner_T a={p};return a;}
+446: static int b7_08_ea79c8bd55_15516_3_0_inner_core(int b7_08_ea79c8bd55_15516_3_0_inner_p){
+447: return b7_08_ea79c8bd55_15516_3_0_inner_leaf(b7_08_ea79c8bd55_15516_3_0_inner_p);
+448: }
+449:
+450: typedef int b7_08_ea79c8bd55_15516_3_0_inner_arg0;",GCC 15.1.0,447:8,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/802b3d07ee87b20e41f1e7bb161ad1cdad8f214a182f98827d8216b01830f753/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/802b3d07ee87b20e41f1e7bb161ad1cdad8f214a182f98827d8216b01830f753/P1.c: In function 'b7_08_ea79c8bd55_15516_3_0_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/802b3d07ee87b20e41f1e7bb161ad1cdad8f214a182f98827d8216b01830f753/P1.c:447:8: error: incompatible types when returning type 'b7_08_ea79c8bd55_15516_3_0_inner_T' {aka 'struct b7_08_ea79c8bd55_15516_3_0_inner_R'} but 'int' was expected
+  447 | return b7_08_ea79c8bd55_15516_3_0_inner_leaf(b7_08_ea79c8bd55_15516_3_0_inner_p);
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C013,D044,second_point/evidence/stage13_independent_evaluation/review_sources/b51277c0f17d77d4bf2ae8d24985b3270069cfbeb6a9e1a2baee7f10fee49d35.c,b51277c0f17d77d4bf2ae8d24985b3270069cfbeb6a9e1a2baee7f10fee49d35,6.5.16.1p1;6.8.6.4p3,消息是否正确陈述返回表达式类型与函数返回类型不兼容？,"444:
+445: struct b7_08_ea79c8bd55_15516_3_0_inner_R {int v;}; typedef struct b7_08_ea79c8bd55_15516_3_0_inner_R b7_08_ea79c8bd55_15516_3_0_inner_T; static b7_08_ea79c8bd55_15516_3_0_inner_T b7_08_ea79c8bd55_15516_3_0_inner_leaf(int p){b7_08_ea79c8bd55_15516_3_0_inner_T a={p};return a;}
+446: static int b7_08_ea79c8bd55_15516_3_0_inner_core(int b7_08_ea79c8bd55_15516_3_0_inner_p){
+447: return b7_08_ea79c8bd55_15516_3_0_inner_leaf(b7_08_ea79c8bd55_15516_3_0_inner_p);
+448: }
+449:
+450: typedef int b7_08_ea79c8bd55_15516_3_0_inner_arg0;",Clang 22.1.0,447:8,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/802b3d07ee87b20e41f1e7bb161ad1cdad8f214a182f98827d8216b01830f753/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/802b3d07ee87b20e41f1e7bb161ad1cdad8f214a182f98827d8216b01830f753/P1.c:447:8: error: returning 'b7_08_ea79c8bd55_15516_3_0_inner_T' (aka 'struct b7_08_ea79c8bd55_15516_3_0_inner_R') from a function with incompatible result type 'int'
+  447 | return b7_08_ea79c8bd55_15516_3_0_inner_leaf(b7_08_ea79c8bd55_15516_3_0_inner_p);
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C014,D045,second_point/evidence/stage13_independent_evaluation/review_sources/f20ca0b4ea3c65781488b87855483e34c9aa01a0f52f6122cf7a2c7c1565149d.c,f20ca0b4ea3c65781488b87855483e34c9aa01a0f52f6122cf7a2c7c1565149d,6.5.2.3p1,消息是否正确陈述该记录缺少所访问的成员？,"42:
+43: struct b7_09_dd01cbb015_886_1_3_inner_A {int v;};struct b7_09_dd01cbb015_886_1_3_inner_B {int other;};typedef struct b7_09_dd01cbb015_886_1_3_inner_B b7_09_dd01cbb015_886_1_3_inner_T;
+44: static int b7_09_dd01cbb015_886_1_3_inner_core(int b7_09_dd01cbb015_886_1_3_inner_p){
+45: b7_09_dd01cbb015_886_1_3_inner_T a={b7_09_dd01cbb015_886_1_3_inner_p}; return a.v;
+46: }
+47:
+48: typedef int b7_09_dd01cbb015_886_1_3_inner_arg0;",GCC 15.1.0,45:80,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/27f321ac89213767010ad239b3c1a6e9c3fb4b0eb406c694518297632766155e/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/27f321ac89213767010ad239b3c1a6e9c3fb4b0eb406c694518297632766155e/P1.c: In function 'b7_09_dd01cbb015_886_1_3_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/27f321ac89213767010ad239b3c1a6e9c3fb4b0eb406c694518297632766155e/P1.c:45:80: error: 'b7_09_dd01cbb015_886_1_3_inner_T' {aka 'struct b7_09_dd01cbb015_886_1_3_inner_B'} has no member named 'v'
+   45 | b7_09_dd01cbb015_886_1_3_inner_T a={b7_09_dd01cbb015_886_1_3_inner_p}; return a.v;
+      |                                                                                ^
+",,,,,,,,
+C014,D046,second_point/evidence/stage13_independent_evaluation/review_sources/f20ca0b4ea3c65781488b87855483e34c9aa01a0f52f6122cf7a2c7c1565149d.c,f20ca0b4ea3c65781488b87855483e34c9aa01a0f52f6122cf7a2c7c1565149d,6.5.2.3p1,消息是否正确陈述该记录缺少所访问的成员？,"42:
+43: struct b7_09_dd01cbb015_886_1_3_inner_A {int v;};struct b7_09_dd01cbb015_886_1_3_inner_B {int other;};typedef struct b7_09_dd01cbb015_886_1_3_inner_B b7_09_dd01cbb015_886_1_3_inner_T;
+44: static int b7_09_dd01cbb015_886_1_3_inner_core(int b7_09_dd01cbb015_886_1_3_inner_p){
+45: b7_09_dd01cbb015_886_1_3_inner_T a={b7_09_dd01cbb015_886_1_3_inner_p}; return a.v;
+46: }
+47:
+48: typedef int b7_09_dd01cbb015_886_1_3_inner_arg0;",Clang 22.1.0,45:81,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/27f321ac89213767010ad239b3c1a6e9c3fb4b0eb406c694518297632766155e/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/27f321ac89213767010ad239b3c1a6e9c3fb4b0eb406c694518297632766155e/P1.c:45:81: error: no member named 'v' in 'struct b7_09_dd01cbb015_886_1_3_inner_B'
+   45 | b7_09_dd01cbb015_886_1_3_inner_T a={b7_09_dd01cbb015_886_1_3_inner_p}; return a.v;
+      |                                                                               ~ ^
+1 error generated.
+",,,,,,,,
+C015,D047,second_point/evidence/stage13_independent_evaluation/review_sources/d38043546c6e162593280dea680bfc9fc4f0b45966ca0cd4c064b4c237a3a838.c,d38043546c6e162593280dea680bfc9fc4f0b45966ca0cd4c064b4c237a3a838,6.5.15p3,消息是否正确陈述条件分支类型不满足约束？,"494:
+495: struct b7_10_1988f53834_20095_3_2_inner_A {int v;};struct b7_10_1988f53834_20095_3_2_inner_B {int v;};typedef struct b7_10_1988f53834_20095_3_2_inner_B b7_10_1988f53834_20095_3_2_inner_T;
+496: static int b7_10_1988f53834_20095_3_2_inner_core(int b7_10_1988f53834_20095_3_2_inner_p){
+497: b7_10_1988f53834_20095_3_2_inner_T a={b7_10_1988f53834_20095_3_2_inner_p};struct b7_10_1988f53834_20095_3_2_inner_A b={b7_10_1988f53834_20095_3_2_inner_p};return (b7_10_1988f53834_20095_3_2_inner_p?a:b).v;
+498: }
+499:
+500: typedef int b7_10_1988f53834_20095_3_2_inner_arg0;",GCC 15.1.0,497:200,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c9b6ae26a26aa2a71bd1c3c349b69a2b4c83b4c4d01ebed3a49cd1d0f704aaf0/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c9b6ae26a26aa2a71bd1c3c349b69a2b4c83b4c4d01ebed3a49cd1d0f704aaf0/P1.c: In function 'b7_10_1988f53834_20095_3_2_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c9b6ae26a26aa2a71bd1c3c349b69a2b4c83b4c4d01ebed3a49cd1d0f704aaf0/P1.c:497:200: error: type mismatch in conditional expression
+  497 | b7_10_1988f53834_20095_3_2_inner_T a={b7_10_1988f53834_20095_3_2_inner_p};struct b7_10_1988f53834_20095_3_2_inner_A b={b7_10_1988f53834_20095_3_2_inner_p};return (b7_10_1988f53834_20095_3_2_inner_p?a:b).v;
+      |                                                                                                                                                                                                        ^
+",,,,,,,,
+C015,D048,second_point/evidence/stage13_independent_evaluation/review_sources/d38043546c6e162593280dea680bfc9fc4f0b45966ca0cd4c064b4c237a3a838.c,d38043546c6e162593280dea680bfc9fc4f0b45966ca0cd4c064b4c237a3a838,6.5.15p3,消息是否正确陈述条件分支类型不满足约束？,"494:
+495: struct b7_10_1988f53834_20095_3_2_inner_A {int v;};struct b7_10_1988f53834_20095_3_2_inner_B {int v;};typedef struct b7_10_1988f53834_20095_3_2_inner_B b7_10_1988f53834_20095_3_2_inner_T;
+496: static int b7_10_1988f53834_20095_3_2_inner_core(int b7_10_1988f53834_20095_3_2_inner_p){
+497: b7_10_1988f53834_20095_3_2_inner_T a={b7_10_1988f53834_20095_3_2_inner_p};struct b7_10_1988f53834_20095_3_2_inner_A b={b7_10_1988f53834_20095_3_2_inner_p};return (b7_10_1988f53834_20095_3_2_inner_p?a:b).v;
+498: }
+499:
+500: typedef int b7_10_1988f53834_20095_3_2_inner_arg0;",Clang 22.1.0,497:198,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c9b6ae26a26aa2a71bd1c3c349b69a2b4c83b4c4d01ebed3a49cd1d0f704aaf0/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c9b6ae26a26aa2a71bd1c3c349b69a2b4c83b4c4d01ebed3a49cd1d0f704aaf0/P1.c:497:198: error: incompatible operand types ('b7_10_1988f53834_20095_3_2_inner_T' (aka 'struct b7_10_1988f53834_20095_3_2_inner_B') and 'struct b7_10_1988f53834_20095_3_2_inner_A')
+  497 | b7_10_1988f53834_20095_3_2_inner_T a={b7_10_1988f53834_20095_3_2_inner_p};struct b7_10_1988f53834_20095_3_2_inner_A b={b7_10_1988f53834_20095_3_2_inner_p};return (b7_10_1988f53834_20095_3_2_inner_p?a:b).v;
+      |                                                                                                                                                                                                      ^~ ~
+1 error generated.
+",,,,,,,,
+C016,D049,second_point/evidence/stage13_independent_evaluation/review_sources/38e6892a9c497bae1c75634871cbd4513d9b03fe10c0179383a9a65b0311ce06.c,38e6892a9c497bae1c75634871cbd4513d9b03fe10c0179383a9a65b0311ce06,6.5.16.1p1,消息是否正确陈述赋值操作数类型不兼容？,"366:
+367: struct b7_11_92c184d78c_13710_3_2_inner_R {int v;};typedef struct b7_11_92c184d78c_13710_3_2_inner_R b7_11_92c184d78c_13710_3_2_inner_T;
+368: static int b7_11_92c184d78c_13710_3_2_inner_core(int b7_11_92c184d78c_13710_3_2_inner_p){
+369: b7_11_92c184d78c_13710_3_2_inner_T a={b7_11_92c184d78c_13710_3_2_inner_p};int out=0;out=a;return out;
+370: }
+371:
+372: typedef int b7_11_92c184d78c_13710_3_2_inner_arg0;",GCC 15.1.0,369:89,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/22a8137f8a0dca1129892185ea19e904d013560fd0fb35f763e583895bd7978f/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/22a8137f8a0dca1129892185ea19e904d013560fd0fb35f763e583895bd7978f/P1.c: In function 'b7_11_92c184d78c_13710_3_2_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/22a8137f8a0dca1129892185ea19e904d013560fd0fb35f763e583895bd7978f/P1.c:369:89: error: incompatible types when assigning to type 'int' from type 'b7_11_92c184d78c_13710_3_2_inner_T' {aka 'struct b7_11_92c184d78c_13710_3_2_inner_R'}
+  369 | b7_11_92c184d78c_13710_3_2_inner_T a={b7_11_92c184d78c_13710_3_2_inner_p};int out=0;out=a;return out;
+      |                                                                                         ^
+",,,,,,,,
+C016,D050,second_point/evidence/stage13_independent_evaluation/review_sources/38e6892a9c497bae1c75634871cbd4513d9b03fe10c0179383a9a65b0311ce06.c,38e6892a9c497bae1c75634871cbd4513d9b03fe10c0179383a9a65b0311ce06,6.5.16.1p1,消息是否正确陈述赋值操作数类型不兼容？,"366:
+367: struct b7_11_92c184d78c_13710_3_2_inner_R {int v;};typedef struct b7_11_92c184d78c_13710_3_2_inner_R b7_11_92c184d78c_13710_3_2_inner_T;
+368: static int b7_11_92c184d78c_13710_3_2_inner_core(int b7_11_92c184d78c_13710_3_2_inner_p){
+369: b7_11_92c184d78c_13710_3_2_inner_T a={b7_11_92c184d78c_13710_3_2_inner_p};int out=0;out=a;return out;
+370: }
+371:
+372: typedef int b7_11_92c184d78c_13710_3_2_inner_arg0;",Clang 22.1.0,369:88,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/22a8137f8a0dca1129892185ea19e904d013560fd0fb35f763e583895bd7978f/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/22a8137f8a0dca1129892185ea19e904d013560fd0fb35f763e583895bd7978f/P1.c:369:88: error: assigning to 'int' from incompatible type 'b7_11_92c184d78c_13710_3_2_inner_T' (aka 'struct b7_11_92c184d78c_13710_3_2_inner_R')
+  369 | b7_11_92c184d78c_13710_3_2_inner_T a={b7_11_92c184d78c_13710_3_2_inner_p};int out=0;out=a;return out;
+      |                                                                                        ^~
+1 error generated.
+",,,,,,,,
+C017,D051,second_point/evidence/stage13_independent_evaluation/review_sources/815a5e2406f7c6d63a8e07f1216439ac67a720b79f77e1e72d6ceb7bd4944efa.c,815a5e2406f7c6d63a8e07f1216439ac67a720b79f77e1e72d6ceb7bd4944efa,6.5.6p2,消息是否正确陈述二元加法操作数不符合类型约束？,"197:
+198: struct b7_12_4d1d927e15_8564_1_0_inner_R {int v;};typedef struct b7_12_4d1d927e15_8564_1_0_inner_R b7_12_4d1d927e15_8564_1_0_inner_T;
+199: static int b7_12_4d1d927e15_8564_1_0_inner_core(int b7_12_4d1d927e15_8564_1_0_inner_p){
+200: b7_12_4d1d927e15_8564_1_0_inner_T zero={0};return b7_12_4d1d927e15_8564_1_0_inner_p+zero;
+201: }
+202:
+203: typedef int b7_12_4d1d927e15_8564_1_0_inner_arg0;",GCC 15.1.0,200:84,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/f3e6b9741de812d69ade727de4eb00639ad1d284e57592157608fd63d1d595ab/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/f3e6b9741de812d69ade727de4eb00639ad1d284e57592157608fd63d1d595ab/P1.c: In function 'b7_12_4d1d927e15_8564_1_0_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/f3e6b9741de812d69ade727de4eb00639ad1d284e57592157608fd63d1d595ab/P1.c:200:84: error: invalid operands to binary + (have 'int' and 'b7_12_4d1d927e15_8564_1_0_inner_T' {aka 'struct b7_12_4d1d927e15_8564_1_0_inner_R'})
+  200 | b7_12_4d1d927e15_8564_1_0_inner_T zero={0};return b7_12_4d1d927e15_8564_1_0_inner_p+zero;
+      |                                                                                    ^
+",,,,,,,,
+C017,D052,second_point/evidence/stage13_independent_evaluation/review_sources/815a5e2406f7c6d63a8e07f1216439ac67a720b79f77e1e72d6ceb7bd4944efa.c,815a5e2406f7c6d63a8e07f1216439ac67a720b79f77e1e72d6ceb7bd4944efa,6.5.6p2,消息是否正确陈述二元加法操作数不符合类型约束？,"197:
+198: struct b7_12_4d1d927e15_8564_1_0_inner_R {int v;};typedef struct b7_12_4d1d927e15_8564_1_0_inner_R b7_12_4d1d927e15_8564_1_0_inner_T;
+199: static int b7_12_4d1d927e15_8564_1_0_inner_core(int b7_12_4d1d927e15_8564_1_0_inner_p){
+200: b7_12_4d1d927e15_8564_1_0_inner_T zero={0};return b7_12_4d1d927e15_8564_1_0_inner_p+zero;
+201: }
+202:
+203: typedef int b7_12_4d1d927e15_8564_1_0_inner_arg0;",Clang 22.1.0,200:84,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/f3e6b9741de812d69ade727de4eb00639ad1d284e57592157608fd63d1d595ab/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/f3e6b9741de812d69ade727de4eb00639ad1d284e57592157608fd63d1d595ab/P1.c:200:84: error: invalid operands to binary expression ('int' and 'b7_12_4d1d927e15_8564_1_0_inner_T' (aka 'struct b7_12_4d1d927e15_8564_1_0_inner_R'))
+  200 | b7_12_4d1d927e15_8564_1_0_inner_T zero={0};return b7_12_4d1d927e15_8564_1_0_inner_p+zero;
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+1 error generated.
+",,,,,,,,
+C018,D053,second_point/evidence/stage13_independent_evaluation/review_sources/345528c7c67c4a492b7bdcdef89cb405a3b0e9b77b7b6f5169cab8f97744d9c4.c,345528c7c67c4a492b7bdcdef89cb405a3b0e9b77b7b6f5169cab8f97744d9c4,6.8.4.2p3,消息是否正确陈述同一 switch 中的 case 值重复？,"26:
+27: enum {b7_15_0d8a26d46f_467_2_1_inner_K=0,b7_15_0d8a26d46f_467_2_1_inner_L=0};
+28: static int b7_15_0d8a26d46f_467_2_1_inner_core(int b7_15_0d8a26d46f_467_2_1_inner_p){
+29: switch(b7_15_0d8a26d46f_467_2_1_inner_p&1){case b7_15_0d8a26d46f_467_2_1_inner_K:return b7_15_0d8a26d46f_467_2_1_inner_p;case b7_15_0d8a26d46f_467_2_1_inner_L:return b7_15_0d8a26d46f_467_2_1_inner_p;}return b7_15_0d8a26d46f_467_2_1_inner_p;
+30: }
+31:
+32: typedef int b7_15_0d8a26d46f_467_2_1_inner_arg0;",GCC 15.1.0,29:122,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c: In function 'b7_15_0d8a26d46f_467_2_1_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c:29:122: error: duplicate case value
+   29 | switch(b7_15_0d8a26d46f_467_2_1_inner_p&1){case b7_15_0d8a26d46f_467_2_1_inner_K:return b7_15_0d8a26d46f_467_2_1_inner_p;case b7_15_0d8a26d46f_467_2_1_inner_L:return b7_15_0d8a26d46f_467_2_1_inner_p;}return b7_15_0d8a26d46f_467_2_1_inner_p;
+      |                                                                                                                          ^~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c:29:44: note: previously used here
+   29 | switch(b7_15_0d8a26d46f_467_2_1_inner_p&1){case b7_15_0d8a26d46f_467_2_1_inner_K:return b7_15_0d8a26d46f_467_2_1_inner_p;case b7_15_0d8a26d46f_467_2_1_inner_L:return b7_15_0d8a26d46f_467_2_1_inner_p;}return b7_15_0d8a26d46f_467_2_1_inner_p;
+      |                                            ^~~~
+",,,,,,,,
+C018,D054,second_point/evidence/stage13_independent_evaluation/review_sources/345528c7c67c4a492b7bdcdef89cb405a3b0e9b77b7b6f5169cab8f97744d9c4.c,345528c7c67c4a492b7bdcdef89cb405a3b0e9b77b7b6f5169cab8f97744d9c4,6.8.4.2p3,消息是否正确陈述同一 switch 中的 case 值重复？,"26:
+27: enum {b7_15_0d8a26d46f_467_2_1_inner_K=0,b7_15_0d8a26d46f_467_2_1_inner_L=0};
+28: static int b7_15_0d8a26d46f_467_2_1_inner_core(int b7_15_0d8a26d46f_467_2_1_inner_p){
+29: switch(b7_15_0d8a26d46f_467_2_1_inner_p&1){case b7_15_0d8a26d46f_467_2_1_inner_K:return b7_15_0d8a26d46f_467_2_1_inner_p;case b7_15_0d8a26d46f_467_2_1_inner_L:return b7_15_0d8a26d46f_467_2_1_inner_p;}return b7_15_0d8a26d46f_467_2_1_inner_p;
+30: }
+31:
+32: typedef int b7_15_0d8a26d46f_467_2_1_inner_arg0;",Clang 22.1.0,29:127,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c:29:127: error: duplicate case value: 'b7_15_0d8a26d46f_467_2_1_inner_K' and 'b7_15_0d8a26d46f_467_2_1_inner_L' both equal '0'
+   29 | switch(b7_15_0d8a26d46f_467_2_1_inner_p&1){case b7_15_0d8a26d46f_467_2_1_inner_K:return b7_15_0d8a26d46f_467_2_1_inner_p;case b7_15_0d8a26d46f_467_2_1_inner_L:return b7_15_0d8a26d46f_467_2_1_inner_p;}return b7_15_0d8a26d46f_467_2_1_inner_p;
+      |                                                                                                                               ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1e7a3de58e8e1b97dafccbf3529500f0181e7f3db96621cd813986faf52eedf1/P1.c:29:49: note: previous case defined here
+   29 | switch(b7_15_0d8a26d46f_467_2_1_inner_p&1){case b7_15_0d8a26d46f_467_2_1_inner_K:return b7_15_0d8a26d46f_467_2_1_inner_p;case b7_15_0d8a26d46f_467_2_1_inner_L:return b7_15_0d8a26d46f_467_2_1_inner_p;}return b7_15_0d8a26d46f_467_2_1_inner_p;
+      |                                                 ^
+1 error generated.
+",,,,,,,,
+C019,D055,second_point/evidence/stage13_independent_evaluation/review_sources/8ac0d1c3717f062005dc24d87134be9002cbe9fb389adbdf429c51a1f081d460.c,8ac0d1c3717f062005dc24d87134be9002cbe9fb389adbdf429c51a1f081d460,6.5.3.4p1,消息是否正确陈述 sizeof 的类型不完整？,"494:
+495: struct b7_16_b0fb9c94ce_19731_1_0_inner_R;typedef struct b7_16_b0fb9c94ce_19731_1_0_inner_R b7_16_b0fb9c94ce_19731_1_0_inner_T;
+496: static int b7_16_b0fb9c94ce_19731_1_0_inner_core(int b7_16_b0fb9c94ce_19731_1_0_inner_p){
+497: int a[sizeof(b7_16_b0fb9c94ce_19731_1_0_inner_T)]={b7_16_b0fb9c94ce_19731_1_0_inner_p};return a[0];
+498: }
+499:
+500: struct b7_16_b0fb9c94ce_19731_1_0_inner_R {int v;};typedef int b7_16_b0fb9c94ce_19731_1_0_inner_arg0;",GCC 15.1.0,497:14,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/7a7e51ee4bfd9aa8fb6bed8ee968ef6b02dfefe1c19502f212da2e6e65c732a5/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/7a7e51ee4bfd9aa8fb6bed8ee968ef6b02dfefe1c19502f212da2e6e65c732a5/P1.c: In function 'b7_16_b0fb9c94ce_19731_1_0_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/7a7e51ee4bfd9aa8fb6bed8ee968ef6b02dfefe1c19502f212da2e6e65c732a5/P1.c:497:14: error: invalid application of 'sizeof' to incomplete type 'b7_16_b0fb9c94ce_19731_1_0_inner_T' {aka 'struct b7_16_b0fb9c94ce_19731_1_0_inner_R'}
+  497 | int a[sizeof(b7_16_b0fb9c94ce_19731_1_0_inner_T)]={b7_16_b0fb9c94ce_19731_1_0_inner_p};return a[0];
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C019,D056,second_point/evidence/stage13_independent_evaluation/review_sources/8ac0d1c3717f062005dc24d87134be9002cbe9fb389adbdf429c51a1f081d460.c,8ac0d1c3717f062005dc24d87134be9002cbe9fb389adbdf429c51a1f081d460,6.5.3.4p1,消息是否正确陈述 sizeof 的类型不完整？,"494:
+495: struct b7_16_b0fb9c94ce_19731_1_0_inner_R;typedef struct b7_16_b0fb9c94ce_19731_1_0_inner_R b7_16_b0fb9c94ce_19731_1_0_inner_T;
+496: static int b7_16_b0fb9c94ce_19731_1_0_inner_core(int b7_16_b0fb9c94ce_19731_1_0_inner_p){
+497: int a[sizeof(b7_16_b0fb9c94ce_19731_1_0_inner_T)]={b7_16_b0fb9c94ce_19731_1_0_inner_p};return a[0];
+498: }
+499:
+500: struct b7_16_b0fb9c94ce_19731_1_0_inner_R {int v;};typedef int b7_16_b0fb9c94ce_19731_1_0_inner_arg0;",Clang 22.1.0,497:7,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/7a7e51ee4bfd9aa8fb6bed8ee968ef6b02dfefe1c19502f212da2e6e65c732a5/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/7a7e51ee4bfd9aa8fb6bed8ee968ef6b02dfefe1c19502f212da2e6e65c732a5/P1.c:497:7: error: invalid application of 'sizeof' to an incomplete type 'b7_16_b0fb9c94ce_19731_1_0_inner_T' (aka 'struct b7_16_b0fb9c94ce_19731_1_0_inner_R')
+  497 | int a[sizeof(b7_16_b0fb9c94ce_19731_1_0_inner_T)]={b7_16_b0fb9c94ce_19731_1_0_inner_p};return a[0];
+      |       ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/7a7e51ee4bfd9aa8fb6bed8ee968ef6b02dfefe1c19502f212da2e6e65c732a5/P1.c:495:8: note: forward declaration of 'struct b7_16_b0fb9c94ce_19731_1_0_inner_R'
+  495 | struct b7_16_b0fb9c94ce_19731_1_0_inner_R;typedef struct b7_16_b0fb9c94ce_19731_1_0_inner_R b7_16_b0fb9c94ce_19731_1_0_inner_T;
+      |        ^
+1 error generated.
+",,,,,,,,
+C020,D057,second_point/evidence/stage13_independent_evaluation/review_sources/3233a4bfa553a0d4c4c4684a1e30dc8d77d003316f9d605f966098f662148d66.c,3233a4bfa553a0d4c4c4684a1e30dc8d77d003316f9d605f966098f662148d66,6.7.2.1p3,消息是否正确陈述记录字段类型不完整？,"322:
+323:
+324:
+325: struct b7_17_8ea753e12f_11789_3_4_inner_R {struct b7_17_8ea753e12f_11789_3_4_inner_R next;int v;};
+326: static int b7_17_8ea753e12f_11789_3_4_inner_core(int b7_17_8ea753e12f_11789_3_4_inner_p){
+327: struct b7_17_8ea753e12f_11789_3_4_inner_R a={0,b7_17_8ea753e12f_11789_3_4_inner_p};return a.v;
+328: }",GCC 15.1.0,325:86,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/380a2b4cdb3c9fd6e9dff901a9bf0396ae85c2f6c322eaba25ca375dff6176ec/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/380a2b4cdb3c9fd6e9dff901a9bf0396ae85c2f6c322eaba25ca375dff6176ec/P1.c:325:86: error: field 'next' has incomplete type
+  325 | struct b7_17_8ea753e12f_11789_3_4_inner_R {struct b7_17_8ea753e12f_11789_3_4_inner_R next;int v;};
+      |                                                                                      ^~~~
+",,,,,,,,
+C020,D058,second_point/evidence/stage13_independent_evaluation/review_sources/3233a4bfa553a0d4c4c4684a1e30dc8d77d003316f9d605f966098f662148d66.c,3233a4bfa553a0d4c4c4684a1e30dc8d77d003316f9d605f966098f662148d66,6.7.2.1p3,消息是否正确陈述记录字段类型不完整？,"322:
+323:
+324:
+325: struct b7_17_8ea753e12f_11789_3_4_inner_R {struct b7_17_8ea753e12f_11789_3_4_inner_R next;int v;};
+326: static int b7_17_8ea753e12f_11789_3_4_inner_core(int b7_17_8ea753e12f_11789_3_4_inner_p){
+327: struct b7_17_8ea753e12f_11789_3_4_inner_R a={0,b7_17_8ea753e12f_11789_3_4_inner_p};return a.v;
+328: }",Clang 22.1.0,325:86,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/380a2b4cdb3c9fd6e9dff901a9bf0396ae85c2f6c322eaba25ca375dff6176ec/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/380a2b4cdb3c9fd6e9dff901a9bf0396ae85c2f6c322eaba25ca375dff6176ec/P1.c:325:86: error: field has incomplete type 'struct b7_17_8ea753e12f_11789_3_4_inner_R'
+  325 | struct b7_17_8ea753e12f_11789_3_4_inner_R {struct b7_17_8ea753e12f_11789_3_4_inner_R next;int v;};
+      |                                                                                      ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/380a2b4cdb3c9fd6e9dff901a9bf0396ae85c2f6c322eaba25ca375dff6176ec/P1.c:325:8: note: definition of 'struct b7_17_8ea753e12f_11789_3_4_inner_R' is not complete until the closing '}'
+  325 | struct b7_17_8ea753e12f_11789_3_4_inner_R {struct b7_17_8ea753e12f_11789_3_4_inner_R next;int v;};
+      |        ^
+1 error generated.
+",,,,,,,,
+C021,D059,second_point/evidence/stage13_independent_evaluation/review_sources/2d5a64f54b6218a19e3d1dc7dbcedbbed3106d13024a785300e9a1836808027b.c,2d5a64f54b6218a19e3d1dc7dbcedbbed3106d13024a785300e9a1836808027b,6.7.9p4;6.6p7,消息是否正确陈述初始化器不满足常量要求？,"280:
+281:
+282:
+283: static int b7_18_4c050ded1a_15390_2_3_inner_K=0;static int b7_18_4c050ded1a_15390_2_3_inner_x=b7_18_4c050ded1a_15390_2_3_inner_K;
+284: static int b7_18_4c050ded1a_15390_2_3_inner_core(int b7_18_4c050ded1a_15390_2_3_inner_p){
+285: return b7_18_4c050ded1a_15390_2_3_inner_p+b7_18_4c050ded1a_15390_2_3_inner_x;
+286: }",GCC 15.1.0,283:95,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/68e25565ac8530ec5c5d97442006dfe1a4754fd3d52c4a719661c1ed2926882e/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/68e25565ac8530ec5c5d97442006dfe1a4754fd3d52c4a719661c1ed2926882e/P1.c:283:95: error: initializer element is not constant
+  283 | static int b7_18_4c050ded1a_15390_2_3_inner_K=0;static int b7_18_4c050ded1a_15390_2_3_inner_x=b7_18_4c050ded1a_15390_2_3_inner_K;
+      |                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C021,D060,second_point/evidence/stage13_independent_evaluation/review_sources/2d5a64f54b6218a19e3d1dc7dbcedbbed3106d13024a785300e9a1836808027b.c,2d5a64f54b6218a19e3d1dc7dbcedbbed3106d13024a785300e9a1836808027b,6.7.9p4;6.6p7,消息是否正确陈述初始化器不满足常量要求？,"280:
+281:
+282:
+283: static int b7_18_4c050ded1a_15390_2_3_inner_K=0;static int b7_18_4c050ded1a_15390_2_3_inner_x=b7_18_4c050ded1a_15390_2_3_inner_K;
+284: static int b7_18_4c050ded1a_15390_2_3_inner_core(int b7_18_4c050ded1a_15390_2_3_inner_p){
+285: return b7_18_4c050ded1a_15390_2_3_inner_p+b7_18_4c050ded1a_15390_2_3_inner_x;
+286: }",Clang 22.1.0,283:95,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/68e25565ac8530ec5c5d97442006dfe1a4754fd3d52c4a719661c1ed2926882e/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/68e25565ac8530ec5c5d97442006dfe1a4754fd3d52c4a719661c1ed2926882e/P1.c:283:95: error: initializer element is not a compile-time constant
+  283 | static int b7_18_4c050ded1a_15390_2_3_inner_K=0;static int b7_18_4c050ded1a_15390_2_3_inner_x=b7_18_4c050ded1a_15390_2_3_inner_K;
+      |                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C022,D061,second_point/evidence/stage13_independent_evaluation/review_sources/83a44e78c3e1a83aa4a1fcf40e6dbf4a15dc4dc04fbde9944a7239e1deb1dae6.c,83a44e78c3e1a83aa4a1fcf40e6dbf4a15dc4dc04fbde9944a7239e1deb1dae6,6.7.9p6,消息是否正确陈述初始化指定下标越界？,"26:
+27: enum {b7_20_3225beb51a_454_2_3_inner_N=1};typedef int b7_20_3225beb51a_454_2_3_inner_A[b7_20_3225beb51a_454_2_3_inner_N];
+28: static int b7_20_3225beb51a_454_2_3_inner_core(int b7_20_3225beb51a_454_2_3_inner_p){
+29: b7_20_3225beb51a_454_2_3_inner_A a={[1]=b7_20_3225beb51a_454_2_3_inner_p,[0]=b7_20_3225beb51a_454_2_3_inner_p};return a[0];
+30: }
+31:
+32: typedef int b7_20_3225beb51a_454_2_3_inner_arg0;",GCC 15.1.0,29:38,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/38d4aa5eaa35dfaa1d55d631be70a668b06cec1115c7fad5749c01bbacefa611/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/38d4aa5eaa35dfaa1d55d631be70a668b06cec1115c7fad5749c01bbacefa611/P1.c: In function 'b7_20_3225beb51a_454_2_3_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/38d4aa5eaa35dfaa1d55d631be70a668b06cec1115c7fad5749c01bbacefa611/P1.c:29:38: error: array index in initializer exceeds array bounds
+   29 | b7_20_3225beb51a_454_2_3_inner_A a={[1]=b7_20_3225beb51a_454_2_3_inner_p,[0]=b7_20_3225beb51a_454_2_3_inner_p};return a[0];
+      |                                      ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/38d4aa5eaa35dfaa1d55d631be70a668b06cec1115c7fad5749c01bbacefa611/P1.c:29:38: note: (near initialization for 'a')
+",,,,,,,,
+C022,D062,second_point/evidence/stage13_independent_evaluation/review_sources/83a44e78c3e1a83aa4a1fcf40e6dbf4a15dc4dc04fbde9944a7239e1deb1dae6.c,83a44e78c3e1a83aa4a1fcf40e6dbf4a15dc4dc04fbde9944a7239e1deb1dae6,6.7.9p6,消息是否正确陈述初始化指定下标越界？,"26:
+27: enum {b7_20_3225beb51a_454_2_3_inner_N=1};typedef int b7_20_3225beb51a_454_2_3_inner_A[b7_20_3225beb51a_454_2_3_inner_N];
+28: static int b7_20_3225beb51a_454_2_3_inner_core(int b7_20_3225beb51a_454_2_3_inner_p){
+29: b7_20_3225beb51a_454_2_3_inner_A a={[1]=b7_20_3225beb51a_454_2_3_inner_p,[0]=b7_20_3225beb51a_454_2_3_inner_p};return a[0];
+30: }
+31:
+32: typedef int b7_20_3225beb51a_454_2_3_inner_arg0;",Clang 22.1.0,29:38,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/38d4aa5eaa35dfaa1d55d631be70a668b06cec1115c7fad5749c01bbacefa611/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/38d4aa5eaa35dfaa1d55d631be70a668b06cec1115c7fad5749c01bbacefa611/P1.c:29:38: error: array designator index (1) exceeds array bounds (1)
+   29 | b7_20_3225beb51a_454_2_3_inner_A a={[1]=b7_20_3225beb51a_454_2_3_inner_p,[0]=b7_20_3225beb51a_454_2_3_inner_p};return a[0];
+      |                                      ^
+1 error generated.
+",,,,,,,,
+C023,D063,second_point/evidence/stage13_independent_evaluation/review_sources/4fadec1fc9a3962bcfbf9e6bc073d8e2274fcbc7f2f6c35110ee3b663a32b22f.c,4fadec1fc9a3962bcfbf9e6bc073d8e2274fcbc7f2f6c35110ee3b663a32b22f,6.5.1.1p2,消息是否正确陈述两个泛型关联指定兼容类型？,"29:
+30: typedef int b7_21_053bdfa984_531_1_2_inner_T;
+31: static int b7_21_053bdfa984_531_1_2_inner_core(int b7_21_053bdfa984_531_1_2_inner_p){
+32: return _Generic((double)0,int:b7_21_053bdfa984_531_1_2_inner_p,b7_21_053bdfa984_531_1_2_inner_T:b7_21_053bdfa984_531_1_2_inner_p,default:b7_21_053bdfa984_531_1_2_inner_p);
+33: }
+34:
+35: typedef int b7_21_053bdfa984_531_1_2_inner_arg0;",GCC 15.1.0,32:64,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c: In function 'b7_21_053bdfa984_531_1_2_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c:32:64: error: '_Generic' specifies two compatible types
+   32 | return _Generic((double)0,int:b7_21_053bdfa984_531_1_2_inner_p,b7_21_053bdfa984_531_1_2_inner_T:b7_21_053bdfa984_531_1_2_inner_p,default:b7_21_053bdfa984_531_1_2_inner_p);
+      |                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c:32:27: note: compatible type is here
+   32 | return _Generic((double)0,int:b7_21_053bdfa984_531_1_2_inner_p,b7_21_053bdfa984_531_1_2_inner_T:b7_21_053bdfa984_531_1_2_inner_p,default:b7_21_053bdfa984_531_1_2_inner_p);
+      |                           ^~~
+",,,,,,,,
+C023,D064,second_point/evidence/stage13_independent_evaluation/review_sources/4fadec1fc9a3962bcfbf9e6bc073d8e2274fcbc7f2f6c35110ee3b663a32b22f.c,4fadec1fc9a3962bcfbf9e6bc073d8e2274fcbc7f2f6c35110ee3b663a32b22f,6.5.1.1p2,消息是否正确陈述两个泛型关联指定兼容类型？,"29:
+30: typedef int b7_21_053bdfa984_531_1_2_inner_T;
+31: static int b7_21_053bdfa984_531_1_2_inner_core(int b7_21_053bdfa984_531_1_2_inner_p){
+32: return _Generic((double)0,int:b7_21_053bdfa984_531_1_2_inner_p,b7_21_053bdfa984_531_1_2_inner_T:b7_21_053bdfa984_531_1_2_inner_p,default:b7_21_053bdfa984_531_1_2_inner_p);
+33: }
+34:
+35: typedef int b7_21_053bdfa984_531_1_2_inner_arg0;",Clang 22.1.0,32:64,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c:32:64: error: type 'b7_21_053bdfa984_531_1_2_inner_T' (aka 'int') in generic association compatible with previously specified type 'int'
+   32 | return _Generic((double)0,int:b7_21_053bdfa984_531_1_2_inner_p,b7_21_053bdfa984_531_1_2_inner_T:b7_21_053bdfa984_531_1_2_inner_p,default:b7_21_053bdfa984_531_1_2_inner_p);
+      |                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/14b07e145056260b290557b6a75530c024377f4acd3b1fddbef3d3c8b11da650/P1.c:32:27: note: compatible type 'int' specified here
+   32 | return _Generic((double)0,int:b7_21_053bdfa984_531_1_2_inner_p,b7_21_053bdfa984_531_1_2_inner_T:b7_21_053bdfa984_531_1_2_inner_p,default:b7_21_053bdfa984_531_1_2_inner_p);
+      |                           ^~~
+1 error generated.
+",,,,,,,,
+C024,D065,second_point/evidence/stage13_independent_evaluation/review_sources/84fe141aa2adaae4eb376fee9bd3a1eabd4343d374f7bec308d9badcb04bdf5b.c,84fe141aa2adaae4eb376fee9bd3a1eabd4343d374f7bec308d9badcb04bdf5b,6.5.1.1p2,消息是否正确陈述泛型关联指定变长修改类型？,"302:
+303:
+304: static int b7_24_4acdffe098_10656_2_3_inner_core(int b7_24_4acdffe098_10656_2_3_inner_p){
+305: int n=2;typedef int (*b7_24_4acdffe098_10656_2_3_inner_T)[n];return _Generic(b7_24_4acdffe098_10656_2_3_inner_p,int:b7_24_4acdffe098_10656_2_3_inner_p,b7_24_4acdffe098_10656_2_3_inner_T:b7_24_4acdffe098_10656_2_3_inner_p);
+306: }
+307:
+308: typedef int b7_24_4acdffe098_10656_2_3_inner_arg0;",GCC 15.1.0,305:152,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c0faa3f5719f030e2d55f26251b8fc5c133c5adaef2fc1eb29928bfcf24ad7d8/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c0faa3f5719f030e2d55f26251b8fc5c133c5adaef2fc1eb29928bfcf24ad7d8/P1.c: In function 'b7_24_4acdffe098_10656_2_3_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c0faa3f5719f030e2d55f26251b8fc5c133c5adaef2fc1eb29928bfcf24ad7d8/P1.c:305:152: error: '_Generic' association has variable length type
+  305 | int n=2;typedef int (*b7_24_4acdffe098_10656_2_3_inner_T)[n];return _Generic(b7_24_4acdffe098_10656_2_3_inner_p,int:b7_24_4acdffe098_10656_2_3_inner_p,b7_24_4acdffe098_10656_2_3_inner_T:b7_24_4acdffe098_10656_2_3_inner_p);
+      |                                                                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C024,D066,second_point/evidence/stage13_independent_evaluation/review_sources/84fe141aa2adaae4eb376fee9bd3a1eabd4343d374f7bec308d9badcb04bdf5b.c,84fe141aa2adaae4eb376fee9bd3a1eabd4343d374f7bec308d9badcb04bdf5b,6.5.1.1p2,消息是否正确陈述泛型关联指定变长修改类型？,"302:
+303:
+304: static int b7_24_4acdffe098_10656_2_3_inner_core(int b7_24_4acdffe098_10656_2_3_inner_p){
+305: int n=2;typedef int (*b7_24_4acdffe098_10656_2_3_inner_T)[n];return _Generic(b7_24_4acdffe098_10656_2_3_inner_p,int:b7_24_4acdffe098_10656_2_3_inner_p,b7_24_4acdffe098_10656_2_3_inner_T:b7_24_4acdffe098_10656_2_3_inner_p);
+306: }
+307:
+308: typedef int b7_24_4acdffe098_10656_2_3_inner_arg0;",Clang 22.1.0,305:152,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c0faa3f5719f030e2d55f26251b8fc5c133c5adaef2fc1eb29928bfcf24ad7d8/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c0faa3f5719f030e2d55f26251b8fc5c133c5adaef2fc1eb29928bfcf24ad7d8/P1.c:305:152: error: type 'b7_24_4acdffe098_10656_2_3_inner_T' (aka 'int (*)[n]') in generic association is a variably modified type
+  305 | int n=2;typedef int (*b7_24_4acdffe098_10656_2_3_inner_T)[n];return _Generic(b7_24_4acdffe098_10656_2_3_inner_p,int:b7_24_4acdffe098_10656_2_3_inner_p,b7_24_4acdffe098_10656_2_3_inner_T:b7_24_4acdffe098_10656_2_3_inner_p);
+      |                                                                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C025,D067,second_point/evidence/stage13_independent_evaluation/review_sources/0ba9215648c6b5f6a48fc8498a314495286788fd9483f4d39c4a9a0a5883f3bd.c,0ba9215648c6b5f6a48fc8498a314495286788fd9483f4d39c4a9a0a5883f3bd,6.5.2.2p1,消息是否正确陈述调用操作数无法作为函数调用？,"288:
+289: typedef long b7_25_b8f2c2697c_10810_1_2_inner_S;static int b7_25_b8f2c2697c_10810_1_2_inner_leaf(int p){return p;}
+290: static int b7_25_b8f2c2697c_10810_1_2_inner_core(int b7_25_b8f2c2697c_10810_1_2_inner_p){
+291: return _Generic((b7_25_b8f2c2697c_10810_1_2_inner_S)0,int:b7_25_b8f2c2697c_10810_1_2_inner_leaf,default:0)(b7_25_b8f2c2697c_10810_1_2_inner_p);
+292: }
+293:
+294: typedef int b7_25_b8f2c2697c_10810_1_2_inner_arg0;",GCC 15.1.0,291:8,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/50f8a55c110efc138ff4fd480f614a43b900be3f8bb84828041e5424cd4806b8/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/50f8a55c110efc138ff4fd480f614a43b900be3f8bb84828041e5424cd4806b8/P1.c: In function 'b7_25_b8f2c2697c_10810_1_2_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/50f8a55c110efc138ff4fd480f614a43b900be3f8bb84828041e5424cd4806b8/P1.c:291:8: error: called object is not a function or function pointer
+  291 | return _Generic((b7_25_b8f2c2697c_10810_1_2_inner_S)0,int:b7_25_b8f2c2697c_10810_1_2_inner_leaf,default:0)(b7_25_b8f2c2697c_10810_1_2_inner_p);
+      |        ^~~~~~~~
+",,,,,,,,
+C025,D068,second_point/evidence/stage13_independent_evaluation/review_sources/0ba9215648c6b5f6a48fc8498a314495286788fd9483f4d39c4a9a0a5883f3bd.c,0ba9215648c6b5f6a48fc8498a314495286788fd9483f4d39c4a9a0a5883f3bd,6.5.2.2p1,消息是否正确陈述调用操作数无法作为函数调用？,"288:
+289: typedef long b7_25_b8f2c2697c_10810_1_2_inner_S;static int b7_25_b8f2c2697c_10810_1_2_inner_leaf(int p){return p;}
+290: static int b7_25_b8f2c2697c_10810_1_2_inner_core(int b7_25_b8f2c2697c_10810_1_2_inner_p){
+291: return _Generic((b7_25_b8f2c2697c_10810_1_2_inner_S)0,int:b7_25_b8f2c2697c_10810_1_2_inner_leaf,default:0)(b7_25_b8f2c2697c_10810_1_2_inner_p);
+292: }
+293:
+294: typedef int b7_25_b8f2c2697c_10810_1_2_inner_arg0;",Clang 22.1.0,291:107,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/50f8a55c110efc138ff4fd480f614a43b900be3f8bb84828041e5424cd4806b8/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/50f8a55c110efc138ff4fd480f614a43b900be3f8bb84828041e5424cd4806b8/P1.c:291:107: error: called object type 'int' is not a function or function pointer
+  291 | return _Generic((b7_25_b8f2c2697c_10810_1_2_inner_S)0,int:b7_25_b8f2c2697c_10810_1_2_inner_leaf,default:0)(b7_25_b8f2c2697c_10810_1_2_inner_p);
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+1 error generated.
+",,,,,,,,
+C026,D069,second_point/evidence/stage13_independent_evaluation/review_sources/e97aa3ab99b17c91a6f5d2f22f9899feb401c576940ce1deee8e9174670b0b96.c,e97aa3ab99b17c91a6f5d2f22f9899feb401c576940ce1deee8e9174670b0b96,6.5.2.3p1;6.5.1.1p4,消息是否正确陈述成员访问基底类型不为结构体或联合体？,"568:
+569: typedef long b7_27_437d78709d_24099_1_2_inner_S;struct b7_27_437d78709d_24099_1_2_inner_R{int v;};
+570: static int b7_27_437d78709d_24099_1_2_inner_core(int b7_27_437d78709d_24099_1_2_inner_p){
+571: struct b7_27_437d78709d_24099_1_2_inner_R a={b7_27_437d78709d_24099_1_2_inner_p};return _Generic((b7_27_437d78709d_24099_1_2_inner_S)0,int:a,default:0).v;
+572: }
+573:
+574: typedef int b7_27_437d78709d_24099_1_2_inner_arg0;",GCC 15.1.0,571:152,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c31d047ee7c7b6d96305bfcfa5fcc74ab9cfd5e791a31d8720adc34e57129fb3/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c31d047ee7c7b6d96305bfcfa5fcc74ab9cfd5e791a31d8720adc34e57129fb3/P1.c: In function 'b7_27_437d78709d_24099_1_2_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c31d047ee7c7b6d96305bfcfa5fcc74ab9cfd5e791a31d8720adc34e57129fb3/P1.c:571:152: error: request for member 'v' in something not a structure or union
+  571 | struct b7_27_437d78709d_24099_1_2_inner_R a={b7_27_437d78709d_24099_1_2_inner_p};return _Generic((b7_27_437d78709d_24099_1_2_inner_S)0,int:a,default:0).v;
+      |                                                                                                                                                        ^
+",,,,,,,,
+C026,D070,second_point/evidence/stage13_independent_evaluation/review_sources/e97aa3ab99b17c91a6f5d2f22f9899feb401c576940ce1deee8e9174670b0b96.c,e97aa3ab99b17c91a6f5d2f22f9899feb401c576940ce1deee8e9174670b0b96,6.5.2.3p1;6.5.1.1p4,消息是否正确陈述成员访问基底类型不为结构体或联合体？,"568:
+569: typedef long b7_27_437d78709d_24099_1_2_inner_S;struct b7_27_437d78709d_24099_1_2_inner_R{int v;};
+570: static int b7_27_437d78709d_24099_1_2_inner_core(int b7_27_437d78709d_24099_1_2_inner_p){
+571: struct b7_27_437d78709d_24099_1_2_inner_R a={b7_27_437d78709d_24099_1_2_inner_p};return _Generic((b7_27_437d78709d_24099_1_2_inner_S)0,int:a,default:0).v;
+572: }
+573:
+574: typedef int b7_27_437d78709d_24099_1_2_inner_arg0;",Clang 22.1.0,571:152,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c31d047ee7c7b6d96305bfcfa5fcc74ab9cfd5e791a31d8720adc34e57129fb3/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/c31d047ee7c7b6d96305bfcfa5fcc74ab9cfd5e791a31d8720adc34e57129fb3/P1.c:571:152: error: member reference base type 'int' is not a structure or union
+  571 | struct b7_27_437d78709d_24099_1_2_inner_R a={b7_27_437d78709d_24099_1_2_inner_p};return _Generic((b7_27_437d78709d_24099_1_2_inner_S)0,int:a,default:0).v;
+      |                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+1 error generated.
+",,,,,,,,
+C027,D071,second_point/evidence/stage13_independent_evaluation/review_sources/5e9773e7a872015d64ddc723a1008cdd3998ad98e10596fe5857f0ed36ed0dc9.c,5e9773e7a872015d64ddc723a1008cdd3998ad98e10596fe5857f0ed36ed0dc9,6.7.10p2,消息是否正确陈述该断言的数组大小条件不成立？,"24:
+25:
+26:
+27: enum {b7_29_52224b0e4c_451_1_2_inner_N=3};typedef int b7_29_52224b0e4c_451_1_2_inner_A[b7_29_52224b0e4c_451_1_2_inner_N][2];_Static_assert(sizeof(b7_29_52224b0e4c_451_1_2_inner_A)==4*sizeof(int),""array size"");
+28: static int b7_29_52224b0e4c_451_1_2_inner_core(int b7_29_52224b0e4c_451_1_2_inner_p){
+29: b7_29_52224b0e4c_451_1_2_inner_A a={{b7_29_52224b0e4c_451_1_2_inner_p}};return a[0][0];
+30: }",GCC 15.1.0,27:125,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/37e209de662d697c6405a3db7774480a197565f5b00eed247020941d46738813/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/37e209de662d697c6405a3db7774480a197565f5b00eed247020941d46738813/P1.c:27:125: error: static assertion failed: ""array size""
+   27 | enum {b7_29_52224b0e4c_451_1_2_inner_N=3};typedef int b7_29_52224b0e4c_451_1_2_inner_A[b7_29_52224b0e4c_451_1_2_inner_N][2];_Static_assert(sizeof(b7_29_52224b0e4c_451_1_2_inner_A)==4*sizeof(int),""array size"");
+      |                                                                                                                             ^~~~~~~~~~~~~~
+",,,,,,,,
+C027,D072,second_point/evidence/stage13_independent_evaluation/review_sources/5e9773e7a872015d64ddc723a1008cdd3998ad98e10596fe5857f0ed36ed0dc9.c,5e9773e7a872015d64ddc723a1008cdd3998ad98e10596fe5857f0ed36ed0dc9,6.7.10p2,消息是否正确陈述该断言的数组大小条件不成立？,"24:
+25:
+26:
+27: enum {b7_29_52224b0e4c_451_1_2_inner_N=3};typedef int b7_29_52224b0e4c_451_1_2_inner_A[b7_29_52224b0e4c_451_1_2_inner_N][2];_Static_assert(sizeof(b7_29_52224b0e4c_451_1_2_inner_A)==4*sizeof(int),""array size"");
+28: static int b7_29_52224b0e4c_451_1_2_inner_core(int b7_29_52224b0e4c_451_1_2_inner_p){
+29: b7_29_52224b0e4c_451_1_2_inner_A a={{b7_29_52224b0e4c_451_1_2_inner_p}};return a[0][0];
+30: }",Clang 22.1.0,27:140,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/37e209de662d697c6405a3db7774480a197565f5b00eed247020941d46738813/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/37e209de662d697c6405a3db7774480a197565f5b00eed247020941d46738813/P1.c:27:140: error: static assertion failed due to requirement 'sizeof(int[3][2]) == 4 * sizeof(int)': array size
+   27 | enum {b7_29_52224b0e4c_451_1_2_inner_N=3};typedef int b7_29_52224b0e4c_451_1_2_inner_A[b7_29_52224b0e4c_451_1_2_inner_N][2];_Static_assert(sizeof(b7_29_52224b0e4c_451_1_2_inner_A)==4*sizeof(int),""array size"");
+      |                                                                                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/37e209de662d697c6405a3db7774480a197565f5b00eed247020941d46738813/P1.c:27:180: note: expression evaluates to '24 == 16'
+   27 | enum {b7_29_52224b0e4c_451_1_2_inner_N=3};typedef int b7_29_52224b0e4c_451_1_2_inner_A[b7_29_52224b0e4c_451_1_2_inner_N][2];_Static_assert(sizeof(b7_29_52224b0e4c_451_1_2_inner_A)==4*sizeof(int),""array size"");
+      |                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C028,D073,second_point/evidence/stage13_independent_evaluation/review_sources/ce10207990fc77f0bfbcabac35784620c715b747d980cd8efd6949542edcfedd.c,ce10207990fc77f0bfbcabac35784620c715b747d980cd8efd6949542edcfedd,6.8.4.2p3;6.6p6,消息是否正确陈述 case 标签表达式不属于 ICE？,"394:
+395: static int b7_32_b8448b2065_17157_2_3_inner_K=0;
+396: static int b7_32_b8448b2065_17157_2_3_inner_core(int b7_32_b8448b2065_17157_2_3_inner_p){
+397: switch(0){case b7_32_b8448b2065_17157_2_3_inner_K:return b7_32_b8448b2065_17157_2_3_inner_p;default:return b7_32_b8448b2065_17157_2_3_inner_p;}
+398: }
+399:
+400: typedef int b7_32_b8448b2065_17157_2_3_inner_arg0;",GCC 15.1.0,397:11,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/2b48a136972a766bfb780460397da59a95a52699405c5361cbf025de82cc71f2/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/2b48a136972a766bfb780460397da59a95a52699405c5361cbf025de82cc71f2/P1.c: In function 'b7_32_b8448b2065_17157_2_3_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/2b48a136972a766bfb780460397da59a95a52699405c5361cbf025de82cc71f2/P1.c:397:11: error: case label does not reduce to an integer constant
+  397 | switch(0){case b7_32_b8448b2065_17157_2_3_inner_K:return b7_32_b8448b2065_17157_2_3_inner_p;default:return b7_32_b8448b2065_17157_2_3_inner_p;}
+      |           ^~~~
+",,,,,,,,
+C028,D074,second_point/evidence/stage13_independent_evaluation/review_sources/ce10207990fc77f0bfbcabac35784620c715b747d980cd8efd6949542edcfedd.c,ce10207990fc77f0bfbcabac35784620c715b747d980cd8efd6949542edcfedd,6.8.4.2p3;6.6p6,消息是否正确陈述 case 标签表达式不属于 ICE？,"394:
+395: static int b7_32_b8448b2065_17157_2_3_inner_K=0;
+396: static int b7_32_b8448b2065_17157_2_3_inner_core(int b7_32_b8448b2065_17157_2_3_inner_p){
+397: switch(0){case b7_32_b8448b2065_17157_2_3_inner_K:return b7_32_b8448b2065_17157_2_3_inner_p;default:return b7_32_b8448b2065_17157_2_3_inner_p;}
+398: }
+399:
+400: typedef int b7_32_b8448b2065_17157_2_3_inner_arg0;",Clang 22.1.0,397:16,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/2b48a136972a766bfb780460397da59a95a52699405c5361cbf025de82cc71f2/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/2b48a136972a766bfb780460397da59a95a52699405c5361cbf025de82cc71f2/P1.c:397:16: error: expression is not an integer constant expression
+  397 | switch(0){case b7_32_b8448b2065_17157_2_3_inner_K:return b7_32_b8448b2065_17157_2_3_inner_p;default:return b7_32_b8448b2065_17157_2_3_inner_p;}
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C029,D075,second_point/evidence/stage13_independent_evaluation/review_sources/0d3f30d89d71a3d9e77650779fa152854e2c50527f2f7d52466b8798020a7fc0.c,0d3f30d89d71a3d9e77650779fa152854e2c50527f2f7d52466b8798020a7fc0,6.7.6.2p1,消息是否正确陈述数组长度为负？,"372:
+373:
+374:
+375: enum {b7_33_87ebf96859_15130_2_3_inner_N=-1};typedef int b7_33_87ebf96859_15130_2_3_inner_A[b7_33_87ebf96859_15130_2_3_inner_N];
+376: static int b7_33_87ebf96859_15130_2_3_inner_core(int b7_33_87ebf96859_15130_2_3_inner_p){
+377: int a[sizeof(b7_33_87ebf96859_15130_2_3_inner_A)]={b7_33_87ebf96859_15130_2_3_inner_p};return a[0];
+378: }",GCC 15.1.0,375:58,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b3af447b26c82afbe5edd3ab5e513e06ed6cb030cfa53fe7385ba63e7f8beda3/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b3af447b26c82afbe5edd3ab5e513e06ed6cb030cfa53fe7385ba63e7f8beda3/P1.c:375:58: error: size of array 'b7_33_87ebf96859_15130_2_3_inner_A' is negative
+  375 | enum {b7_33_87ebf96859_15130_2_3_inner_N=-1};typedef int b7_33_87ebf96859_15130_2_3_inner_A[b7_33_87ebf96859_15130_2_3_inner_N];
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C029,D076,second_point/evidence/stage13_independent_evaluation/review_sources/0d3f30d89d71a3d9e77650779fa152854e2c50527f2f7d52466b8798020a7fc0.c,0d3f30d89d71a3d9e77650779fa152854e2c50527f2f7d52466b8798020a7fc0,6.7.6.2p1,消息是否正确陈述数组长度为负？,"372:
+373:
+374:
+375: enum {b7_33_87ebf96859_15130_2_3_inner_N=-1};typedef int b7_33_87ebf96859_15130_2_3_inner_A[b7_33_87ebf96859_15130_2_3_inner_N];
+376: static int b7_33_87ebf96859_15130_2_3_inner_core(int b7_33_87ebf96859_15130_2_3_inner_p){
+377: int a[sizeof(b7_33_87ebf96859_15130_2_3_inner_A)]={b7_33_87ebf96859_15130_2_3_inner_p};return a[0];
+378: }",Clang 22.1.0,375:93,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b3af447b26c82afbe5edd3ab5e513e06ed6cb030cfa53fe7385ba63e7f8beda3/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b3af447b26c82afbe5edd3ab5e513e06ed6cb030cfa53fe7385ba63e7f8beda3/P1.c:375:93: error: 'b7_33_87ebf96859_15130_2_3_inner_A' declared as an array with a negative size
+  375 | enum {b7_33_87ebf96859_15130_2_3_inner_N=-1};typedef int b7_33_87ebf96859_15130_2_3_inner_A[b7_33_87ebf96859_15130_2_3_inner_N];
+      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C030,D077,second_point/evidence/stage13_independent_evaluation/review_sources/e23c3747168b8af80aa65446f447d7d60c7c64b843d811b0fc48cbdcab29cce6.c,e23c3747168b8af80aa65446f447d7d60c7c64b843d811b0fc48cbdcab29cce6,6.7.2.1p4,消息是否正确陈述位域宽度不是 ICE？,"24:
+25:
+26:
+27: static int b7_36_828271d79f_459_2_3_inner_W=2;struct b7_36_828271d79f_459_2_3_inner_R{unsigned int b:b7_36_828271d79f_459_2_3_inner_W;int value;};
+28: static int b7_36_828271d79f_459_2_3_inner_core(int b7_36_828271d79f_459_2_3_inner_p){
+29: struct b7_36_828271d79f_459_2_3_inner_R a={0,b7_36_828271d79f_459_2_3_inner_p};return a.value;
+30: }",GCC 15.1.0,27:100,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1368a5a42f495f4586e275ae5619ae5b2d9c4793e9d4ef370b701911f8334f38/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1368a5a42f495f4586e275ae5619ae5b2d9c4793e9d4ef370b701911f8334f38/P1.c:27:100: error: bit-field 'b' width not an integer constant
+   27 | static int b7_36_828271d79f_459_2_3_inner_W=2;struct b7_36_828271d79f_459_2_3_inner_R{unsigned int b:b7_36_828271d79f_459_2_3_inner_W;int value;};
+      |                                                                                                    ^
+",,,,,,,,
+C030,D078,second_point/evidence/stage13_independent_evaluation/review_sources/e23c3747168b8af80aa65446f447d7d60c7c64b843d811b0fc48cbdcab29cce6.c,e23c3747168b8af80aa65446f447d7d60c7c64b843d811b0fc48cbdcab29cce6,6.7.2.1p4,消息是否正确陈述位域宽度不是 ICE？,"24:
+25:
+26:
+27: static int b7_36_828271d79f_459_2_3_inner_W=2;struct b7_36_828271d79f_459_2_3_inner_R{unsigned int b:b7_36_828271d79f_459_2_3_inner_W;int value;};
+28: static int b7_36_828271d79f_459_2_3_inner_core(int b7_36_828271d79f_459_2_3_inner_p){
+29: struct b7_36_828271d79f_459_2_3_inner_R a={0,b7_36_828271d79f_459_2_3_inner_p};return a.value;
+30: }",Clang 22.1.0,27:102,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1368a5a42f495f4586e275ae5619ae5b2d9c4793e9d4ef370b701911f8334f38/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/1368a5a42f495f4586e275ae5619ae5b2d9c4793e9d4ef370b701911f8334f38/P1.c:27:102: error: expression is not an integer constant expression
+   27 | static int b7_36_828271d79f_459_2_3_inner_W=2;struct b7_36_828271d79f_459_2_3_inner_R{unsigned int b:b7_36_828271d79f_459_2_3_inner_W;int value;};
+      |                                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C031,D079,second_point/evidence/stage13_independent_evaluation/review_sources/6dd2974a5ae49adc41146800e84940c0b1ebc90979ad0c803b52381f990b8e67.c,6dd2974a5ae49adc41146800e84940c0b1ebc90979ad0c803b52381f990b8e67,6.7.5p2,消息是否正确陈述这个显式对齐值不受支持？,"210:
+211: enum {b7_38_fb882ee931_10219_2_3_inner_A=24};
+212: static int b7_38_fb882ee931_10219_2_3_inner_core(int b7_38_fb882ee931_10219_2_3_inner_p){
+213: _Alignas(b7_38_fb882ee931_10219_2_3_inner_A) int value=b7_38_fb882ee931_10219_2_3_inner_p;return value;
+214: }
+215:
+216: typedef int b7_38_fb882ee931_10219_2_3_inner_arg0;",GCC 15.1.0,213:1,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/dc4c79ea8075483bafcb7118bf63a25f27fa0c4ab7836dfc403b63df6d921a13/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/dc4c79ea8075483bafcb7118bf63a25f27fa0c4ab7836dfc403b63df6d921a13/P1.c: In function 'b7_38_fb882ee931_10219_2_3_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/dc4c79ea8075483bafcb7118bf63a25f27fa0c4ab7836dfc403b63df6d921a13/P1.c:213:1: error: requested alignment '24' is not a positive power of 2
+  213 | _Alignas(b7_38_fb882ee931_10219_2_3_inner_A) int value=b7_38_fb882ee931_10219_2_3_inner_p;return value;
+      | ^~~~~~~~
+",,,,,,,,
+C031,D080,second_point/evidence/stage13_independent_evaluation/review_sources/6dd2974a5ae49adc41146800e84940c0b1ebc90979ad0c803b52381f990b8e67.c,6dd2974a5ae49adc41146800e84940c0b1ebc90979ad0c803b52381f990b8e67,6.7.5p2,消息是否正确陈述这个显式对齐值不受支持？,"210:
+211: enum {b7_38_fb882ee931_10219_2_3_inner_A=24};
+212: static int b7_38_fb882ee931_10219_2_3_inner_core(int b7_38_fb882ee931_10219_2_3_inner_p){
+213: _Alignas(b7_38_fb882ee931_10219_2_3_inner_A) int value=b7_38_fb882ee931_10219_2_3_inner_p;return value;
+214: }
+215:
+216: typedef int b7_38_fb882ee931_10219_2_3_inner_arg0;",Clang 22.1.0,213:1,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/dc4c79ea8075483bafcb7118bf63a25f27fa0c4ab7836dfc403b63df6d921a13/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/dc4c79ea8075483bafcb7118bf63a25f27fa0c4ab7836dfc403b63df6d921a13/P1.c:213:1: error: requested alignment is not a power of 2
+  213 | _Alignas(b7_38_fb882ee931_10219_2_3_inner_A) int value=b7_38_fb882ee931_10219_2_3_inner_p;return value;
+      | ^        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+",,,,,,,,
+C032,D081,second_point/evidence/stage13_independent_evaluation/review_sources/d81061e1d05800bff2209f77523502859c144c408423fe5f650b3f22a23c489f.c,d81061e1d05800bff2209f77523502859c144c408423fe5f650b3f22a23c489f,6.7.5p2,消息是否正确陈述对齐说明符用于 register 对象？,"382:
+383:
+384: static int b7_40_6ecc3c1bae_13908_3_4_inner_core(int b7_40_6ecc3c1bae_13908_3_4_inner_p){
+385: register _Alignas(16) int value=b7_40_6ecc3c1bae_13908_3_4_inner_p;return value;
+386: }
+387:
+388: typedef int b7_40_6ecc3c1bae_13908_3_4_inner_arg0;",GCC 15.1.0,385:27,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b569387958392900dfaf758481f28427e883c87373942d97d924d2d08eb08925/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b569387958392900dfaf758481f28427e883c87373942d97d924d2d08eb08925/P1.c: In function 'b7_40_6ecc3c1bae_13908_3_4_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b569387958392900dfaf758481f28427e883c87373942d97d924d2d08eb08925/P1.c:385:27: error: alignment specified for 'register' object 'value'
+  385 | register _Alignas(16) int value=b7_40_6ecc3c1bae_13908_3_4_inner_p;return value;
+      |                           ^~~~~
+",,,,,,,,
+C032,D082,second_point/evidence/stage13_independent_evaluation/review_sources/d81061e1d05800bff2209f77523502859c144c408423fe5f650b3f22a23c489f.c,d81061e1d05800bff2209f77523502859c144c408423fe5f650b3f22a23c489f,6.7.5p2,消息是否正确陈述对齐说明符用于 register 对象？,"382:
+383:
+384: static int b7_40_6ecc3c1bae_13908_3_4_inner_core(int b7_40_6ecc3c1bae_13908_3_4_inner_p){
+385: register _Alignas(16) int value=b7_40_6ecc3c1bae_13908_3_4_inner_p;return value;
+386: }
+387:
+388: typedef int b7_40_6ecc3c1bae_13908_3_4_inner_arg0;",Clang 22.1.0,385:10,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b569387958392900dfaf758481f28427e883c87373942d97d924d2d08eb08925/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/b569387958392900dfaf758481f28427e883c87373942d97d924d2d08eb08925/P1.c:385:10: error: '_Alignas' attribute cannot be applied to a variable with 'register' storage class
+  385 | register _Alignas(16) int value=b7_40_6ecc3c1bae_13908_3_4_inner_p;return value;
+      |          ^
+1 error generated.
+",,,,,,,,
+C033,D083,second_point/evidence/stage13_independent_evaluation/review_sources/2be246e8c23fabf36c1c1a442159f325d70f08e9612afa6bb12d3de2826476b9.c,2be246e8c23fabf36c1c1a442159f325d70f08e9612afa6bb12d3de2826476b9,6.7.6.2p2,消息是否正确陈述变长修改类型声明的链接不受许可？,"97:
+98:
+99: static int b7_42_3877fa25bc_4279_2_3_inner_core(int b7_42_3877fa25bc_4279_2_3_inner_p){
+100: int n=2;typedef int b7_42_3877fa25bc_4279_2_3_inner_A[n];extern b7_42_3877fa25bc_4279_2_3_inner_A *ptr;b7_42_3877fa25bc_4279_2_3_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_3877fa25bc_4279_2_3_inner_p;return a[0];
+101: }
+102:
+103: typedef int b7_42_3877fa25bc_4279_2_3_inner_arg0;",GCC 15.1.0,100:100,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3ca4567844811f98bb755d05fa30860efb27012b809216648f651b003843c541/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3ca4567844811f98bb755d05fa30860efb27012b809216648f651b003843c541/P1.c: In function 'b7_42_3877fa25bc_4279_2_3_inner_core':
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3ca4567844811f98bb755d05fa30860efb27012b809216648f651b003843c541/P1.c:100:100: error: object with variably modified type must have no linkage
+  100 | int n=2;typedef int b7_42_3877fa25bc_4279_2_3_inner_A[n];extern b7_42_3877fa25bc_4279_2_3_inner_A *ptr;b7_42_3877fa25bc_4279_2_3_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_3877fa25bc_4279_2_3_inner_p;return a[0];
+      |                                                                                                    ^~~
+",,,,,,,,
+C033,D084,second_point/evidence/stage13_independent_evaluation/review_sources/2be246e8c23fabf36c1c1a442159f325d70f08e9612afa6bb12d3de2826476b9.c,2be246e8c23fabf36c1c1a442159f325d70f08e9612afa6bb12d3de2826476b9,6.7.6.2p2,消息是否正确陈述变长修改类型声明的链接不受许可？,"97:
+98:
+99: static int b7_42_3877fa25bc_4279_2_3_inner_core(int b7_42_3877fa25bc_4279_2_3_inner_p){
+100: int n=2;typedef int b7_42_3877fa25bc_4279_2_3_inner_A[n];extern b7_42_3877fa25bc_4279_2_3_inner_A *ptr;b7_42_3877fa25bc_4279_2_3_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_3877fa25bc_4279_2_3_inner_p;return a[0];
+101: }
+102:
+103: typedef int b7_42_3877fa25bc_4279_2_3_inner_arg0;",Clang 22.1.0,100:100,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3ca4567844811f98bb755d05fa30860efb27012b809216648f651b003843c541/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3ca4567844811f98bb755d05fa30860efb27012b809216648f651b003843c541/P1.c:100:100: error: variably modified type declaration cannot have 'extern' linkage
+  100 | int n=2;typedef int b7_42_3877fa25bc_4279_2_3_inner_A[n];extern b7_42_3877fa25bc_4279_2_3_inner_A *ptr;b7_42_3877fa25bc_4279_2_3_inner_A a;a[sizeof(ptr)/sizeof(ptr)-1]=b7_42_3877fa25bc_4279_2_3_inner_p;return a[0];
+      |                                                                                                    ^
+1 error generated.
+",,,,,,,,
+C034,D085,second_point/evidence/stage13_independent_evaluation/review_sources/8ba68286ca2dd041e31f2b49c6bdec6e6926fa5b65c6db1e3dd160a076d38f47.c,8ba68286ca2dd041e31f2b49c6bdec6e6926fa5b65c6db1e3dd160a076d38f47,6.7.6.2p2,消息是否正确陈述文件作用域的变长修改类型不受许可？,"407:
+408:
+409:
+410: static int b7_43_e1e070b042_16833_1_2_inner_n=2;typedef int b7_43_e1e070b042_16833_1_2_inner_A[b7_43_e1e070b042_16833_1_2_inner_n];
+411: static int b7_43_e1e070b042_16833_1_2_inner_core(int b7_43_e1e070b042_16833_1_2_inner_p){
+412: b7_43_e1e070b042_16833_1_2_inner_A a;a[0]=b7_43_e1e070b042_16833_1_2_inner_p;return a[0];
+413: }",GCC 15.1.0,410:61,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ea5737cad0e7d796a2ebea452fde12c0f9fb0c1aa32b3ef260a0ece10194cd0/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ea5737cad0e7d796a2ebea452fde12c0f9fb0c1aa32b3ef260a0ece10194cd0/P1.c:410:61: error: variably modified 'b7_43_e1e070b042_16833_1_2_inner_A' at file scope
+  410 | static int b7_43_e1e070b042_16833_1_2_inner_n=2;typedef int b7_43_e1e070b042_16833_1_2_inner_A[b7_43_e1e070b042_16833_1_2_inner_n];
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C034,D086,second_point/evidence/stage13_independent_evaluation/review_sources/8ba68286ca2dd041e31f2b49c6bdec6e6926fa5b65c6db1e3dd160a076d38f47.c,8ba68286ca2dd041e31f2b49c6bdec6e6926fa5b65c6db1e3dd160a076d38f47,6.7.6.2p2,消息是否正确陈述文件作用域的变长修改类型不受许可？,"407:
+408:
+409:
+410: static int b7_43_e1e070b042_16833_1_2_inner_n=2;typedef int b7_43_e1e070b042_16833_1_2_inner_A[b7_43_e1e070b042_16833_1_2_inner_n];
+411: static int b7_43_e1e070b042_16833_1_2_inner_core(int b7_43_e1e070b042_16833_1_2_inner_p){
+412: b7_43_e1e070b042_16833_1_2_inner_A a;a[0]=b7_43_e1e070b042_16833_1_2_inner_p;return a[0];
+413: }",Clang 22.1.0,410:61,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ea5737cad0e7d796a2ebea452fde12c0f9fb0c1aa32b3ef260a0ece10194cd0/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/8ea5737cad0e7d796a2ebea452fde12c0f9fb0c1aa32b3ef260a0ece10194cd0/P1.c:410:61: error: variable length array declaration not allowed at file scope
+  410 | static int b7_43_e1e070b042_16833_1_2_inner_n=2;typedef int b7_43_e1e070b042_16833_1_2_inner_A[b7_43_e1e070b042_16833_1_2_inner_n];
+      |                                                             ^
+1 error generated.
+",,,,,,,,
+C035,D087,second_point/evidence/stage13_independent_evaluation/review_sources/1d3c44537fd6731f2e3ad0b091b7db8d12f2b0f9c6176c9ef6e9a0b909823eaa.c,1d3c44537fd6731f2e3ad0b091b7db8d12f2b0f9c6176c9ef6e9a0b909823eaa,6.7.6.2p1,消息是否正确陈述数组元素类型不完整？,"332:
+333:
+334:
+335: struct b7_48_f19de18ccb_12846_2_1_inner_R;typedef struct b7_48_f19de18ccb_12846_2_1_inner_R b7_48_f19de18ccb_12846_2_1_inner_A[1];struct b7_48_f19de18ccb_12846_2_1_inner_R {int v;};
+336:
+337: static int b7_48_f19de18ccb_12846_2_1_inner_core(int b7_48_f19de18ccb_12846_2_1_inner_p){
+338: int a[sizeof(b7_48_f19de18ccb_12846_2_1_inner_A)]={b7_48_f19de18ccb_12846_2_1_inner_p};return a[0];",GCC 15.1.0,335:93,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/340e3b5868752886fd85f5e62edce26bdf7a55c370083ee7ee2ddef8a931b252/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/340e3b5868752886fd85f5e62edce26bdf7a55c370083ee7ee2ddef8a931b252/P1.c:335:93: error: array type has incomplete element type 'struct b7_48_f19de18ccb_12846_2_1_inner_R'
+  335 | struct b7_48_f19de18ccb_12846_2_1_inner_R;typedef struct b7_48_f19de18ccb_12846_2_1_inner_R b7_48_f19de18ccb_12846_2_1_inner_A[1];struct b7_48_f19de18ccb_12846_2_1_inner_R {int v;};
+      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C035,D088,second_point/evidence/stage13_independent_evaluation/review_sources/1d3c44537fd6731f2e3ad0b091b7db8d12f2b0f9c6176c9ef6e9a0b909823eaa.c,1d3c44537fd6731f2e3ad0b091b7db8d12f2b0f9c6176c9ef6e9a0b909823eaa,6.7.6.2p1,消息是否正确陈述数组元素类型不完整？,"332:
+333:
+334:
+335: struct b7_48_f19de18ccb_12846_2_1_inner_R;typedef struct b7_48_f19de18ccb_12846_2_1_inner_R b7_48_f19de18ccb_12846_2_1_inner_A[1];struct b7_48_f19de18ccb_12846_2_1_inner_R {int v;};
+336:
+337: static int b7_48_f19de18ccb_12846_2_1_inner_core(int b7_48_f19de18ccb_12846_2_1_inner_p){
+338: int a[sizeof(b7_48_f19de18ccb_12846_2_1_inner_A)]={b7_48_f19de18ccb_12846_2_1_inner_p};return a[0];",Clang 22.1.0,335:127,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/340e3b5868752886fd85f5e62edce26bdf7a55c370083ee7ee2ddef8a931b252/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/340e3b5868752886fd85f5e62edce26bdf7a55c370083ee7ee2ddef8a931b252/P1.c:335:127: error: array has incomplete element type 'struct b7_48_f19de18ccb_12846_2_1_inner_R'
+  335 | struct b7_48_f19de18ccb_12846_2_1_inner_R;typedef struct b7_48_f19de18ccb_12846_2_1_inner_R b7_48_f19de18ccb_12846_2_1_inner_A[1];struct b7_48_f19de18ccb_12846_2_1_inner_R {int v;};
+      |                                                                                                                               ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/340e3b5868752886fd85f5e62edce26bdf7a55c370083ee7ee2ddef8a931b252/P1.c:335:8: note: forward declaration of 'struct b7_48_f19de18ccb_12846_2_1_inner_R'
+  335 | struct b7_48_f19de18ccb_12846_2_1_inner_R;typedef struct b7_48_f19de18ccb_12846_2_1_inner_R b7_48_f19de18ccb_12846_2_1_inner_A[1];struct b7_48_f19de18ccb_12846_2_1_inner_R {int v;};
+      |        ^
+1 error generated.
+",,,,,,,,
+C036,D089,second_point/evidence/stage13_independent_evaluation/review_sources/662dff915cddacc619c49394e70e6c2b9367778ef00a22780c5ad6670e0fd31a.c,662dff915cddacc619c49394e70e6c2b9367778ef00a22780c5ad6670e0fd31a,6.7.6.2p1,消息是否正确陈述数组元素是函数类型？,"278:
+279:
+280:
+281: typedef int b7_49_1e5b35106b_9796_1_0_inner_T(void);typedef b7_49_1e5b35106b_9796_1_0_inner_T b7_49_1e5b35106b_9796_1_0_inner_A[1];
+282: static int b7_49_1e5b35106b_9796_1_0_inner_core(int b7_49_1e5b35106b_9796_1_0_inner_p){
+283: int a[sizeof(b7_49_1e5b35106b_9796_1_0_inner_A)]={b7_49_1e5b35106b_9796_1_0_inner_p};return a[0];
+284: }",GCC 15.1.0,281:95,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0af7fa13615af2c6ab0e119c59e4db64240e799614b05b07d80d094ffc5fc480/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0af7fa13615af2c6ab0e119c59e4db64240e799614b05b07d80d094ffc5fc480/P1.c:281:95: error: declaration of 'b7_49_1e5b35106b_9796_1_0_inner_A' as array of functions
+  281 | typedef int b7_49_1e5b35106b_9796_1_0_inner_T(void);typedef b7_49_1e5b35106b_9796_1_0_inner_T b7_49_1e5b35106b_9796_1_0_inner_A[1];
+      |                                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C036,D090,second_point/evidence/stage13_independent_evaluation/review_sources/662dff915cddacc619c49394e70e6c2b9367778ef00a22780c5ad6670e0fd31a.c,662dff915cddacc619c49394e70e6c2b9367778ef00a22780c5ad6670e0fd31a,6.7.6.2p1,消息是否正确陈述数组元素是函数类型？,"278:
+279:
+280:
+281: typedef int b7_49_1e5b35106b_9796_1_0_inner_T(void);typedef b7_49_1e5b35106b_9796_1_0_inner_T b7_49_1e5b35106b_9796_1_0_inner_A[1];
+282: static int b7_49_1e5b35106b_9796_1_0_inner_core(int b7_49_1e5b35106b_9796_1_0_inner_p){
+283: int a[sizeof(b7_49_1e5b35106b_9796_1_0_inner_A)]={b7_49_1e5b35106b_9796_1_0_inner_p};return a[0];
+284: }",Clang 22.1.0,281:128,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0af7fa13615af2c6ab0e119c59e4db64240e799614b05b07d80d094ffc5fc480/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/0af7fa13615af2c6ab0e119c59e4db64240e799614b05b07d80d094ffc5fc480/P1.c:281:128: error: 'b7_49_1e5b35106b_9796_1_0_inner_A' declared as array of functions of type 'b7_49_1e5b35106b_9796_1_0_inner_T' (aka 'int (void)')
+  281 | typedef int b7_49_1e5b35106b_9796_1_0_inner_T(void);typedef b7_49_1e5b35106b_9796_1_0_inner_T b7_49_1e5b35106b_9796_1_0_inner_A[1];
+      |                                                                                                                                ^
+1 error generated.
+",,,,,,,,
+C037,D091,second_point/evidence/stage13_independent_evaluation/review_sources/bb3a1ff9d1e9182fca68c5cd96afb2716e55bc491589bd489248f86b9547b5df.c,bb3a1ff9d1e9182fca68c5cd96afb2716e55bc491589bd489248f86b9547b5df,6.7.1p3,消息是否正确陈述同一对象的线程存储类别重声明不一致？,"396:
+397:
+398:
+399: static _Thread_local int b7_58_36c9167720_15157_1_1_inner_x;static int b7_58_36c9167720_15157_1_1_inner_x;
+400: static int b7_58_36c9167720_15157_1_1_inner_core(int b7_58_36c9167720_15157_1_1_inner_p){
+401: b7_58_36c9167720_15157_1_1_inner_x=b7_58_36c9167720_15157_1_1_inner_p;return b7_58_36c9167720_15157_1_1_inner_x;
+402: }",GCC 15.1.0,399:72,"[""/opt/gcc-15.1.0/bin/gcc"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3581dec84ede8976dc1c115c2ca4669fb46b57830904c2e8d8a47078b1f804e9/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3581dec84ede8976dc1c115c2ca4669fb46b57830904c2e8d8a47078b1f804e9/P1.c:399:72: error: non-thread-local declaration of 'b7_58_36c9167720_15157_1_1_inner_x' follows thread-local declaration
+  399 | static _Thread_local int b7_58_36c9167720_15157_1_1_inner_x;static int b7_58_36c9167720_15157_1_1_inner_x;
+      |                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3581dec84ede8976dc1c115c2ca4669fb46b57830904c2e8d8a47078b1f804e9/P1.c:399:26: note: previous declaration of 'b7_58_36c9167720_15157_1_1_inner_x' with type 'int'
+  399 | static _Thread_local int b7_58_36c9167720_15157_1_1_inner_x;static int b7_58_36c9167720_15157_1_1_inner_x;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+",,,,,,,,
+C037,D092,second_point/evidence/stage13_independent_evaluation/review_sources/bb3a1ff9d1e9182fca68c5cd96afb2716e55bc491589bd489248f86b9547b5df.c,bb3a1ff9d1e9182fca68c5cd96afb2716e55bc491589bd489248f86b9547b5df,6.7.1p3,消息是否正确陈述同一对象的线程存储类别重声明不一致？,"396:
+397:
+398:
+399: static _Thread_local int b7_58_36c9167720_15157_1_1_inner_x;static int b7_58_36c9167720_15157_1_1_inner_x;
+400: static int b7_58_36c9167720_15157_1_1_inner_core(int b7_58_36c9167720_15157_1_1_inner_p){
+401: b7_58_36c9167720_15157_1_1_inner_x=b7_58_36c9167720_15157_1_1_inner_p;return b7_58_36c9167720_15157_1_1_inner_x;
+402: }",Clang 22.1.0,399:72,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-fsyntax-only"", ""-w"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3581dec84ede8976dc1c115c2ca4669fb46b57830904c2e8d8a47078b1f804e9/P1.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3581dec84ede8976dc1c115c2ca4669fb46b57830904c2e8d8a47078b1f804e9/P1.c:399:72: error: non-thread-local declaration of 'b7_58_36c9167720_15157_1_1_inner_x' follows thread-local declaration
+  399 | static _Thread_local int b7_58_36c9167720_15157_1_1_inner_x;static int b7_58_36c9167720_15157_1_1_inner_x;
+      |                                                                        ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8b/execution/3581dec84ede8976dc1c115c2ca4669fb46b57830904c2e8d8a47078b1f804e9/P1.c:399:26: note: previous definition is here
+  399 | static _Thread_local int b7_58_36c9167720_15157_1_1_inner_x;static int b7_58_36c9167720_15157_1_1_inner_x;
+      |                          ^
+1 error generated.
+",,,,,,,,
+C038,D093,second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c,e8f65a65ed60629f78897d30285c3a8def4eb2ef0ebac6a58babde465dc78f60,6.2.5; 6.7.2.4; 6.7.9; 7.17.2.1,显式初始化形式与其原子声明类型分别适用哪些规则？,1: static _Atomic(unsigned long long) i = {0};,Clang 18.1.3,1:40,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'
+    1 | static _Atomic(unsigned long long) i = {0};
+      |                                        ^
+1 error generated.
+",,,,,,,,
+C038,D094,second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c,e8f65a65ed60629f78897d30285c3a8def4eb2ef0ebac6a58babde465dc78f60,6.2.5; 6.7.2.4; 6.7.9; 7.17.2.1,显式初始化形式与其原子声明类型分别适用哪些规则？,1: static _Atomic(unsigned long long) i = {0};,Clang 22.1.0,1:40,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'
+    1 | static _Atomic(unsigned long long) i = {0};
+      |                                        ^
+1 error generated.
+",,,,,,,,
+C039,D095,second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c,e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab,6.2.1; 6.7.2.3,诊断及附注引用的标签分别出现在哪些作用域？,"8:   }
+9: );
+10:
+11: struct T {
+12:   int c;
+13: };
+14:",Clang 18.1.3,11:8,"[""/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'
+   11 | struct T {
+      |        ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:5:12: note: previous definition is here
+    5 |     struct T {
+      |            ^
+1 error generated.
+",,,,,,,,
+C039,D096,second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c,e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab,6.2.1; 6.7.2.3,诊断及附注引用的标签分别出现在哪些作用域？,"8:   }
+9: );
+10:
+11: struct T {
+12:   int c;
+13: };
+14:",Clang 22.1.0,11:8,"[""/opt/llvm-22.1.0/bin/clang-22"", ""-std=c11"", ""-w"", ""-fsyntax-only"", ""-O0"", ""-I"", ""/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"", ""/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c""]","/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:11:8: error: redefinition of 'T'
+   11 | struct T {
+      |        ^
+/home/pyx/edgm-experiment/second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c:5:12: note: previous definition is here
+    5 |     struct T {
+      |            ^
+1 error generated.
+",,,,,,,,

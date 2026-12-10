@@ -1,0 +1,406 @@
+{
+  "admission_settings": {
+    "compilers": {
+      "clang22": "22.1.0",
+      "gcc15": "15.1.0"
+    },
+    "flags": [
+      "-std=c11",
+      "-pedantic-errors",
+      "-w",
+      "-fsyntax-only"
+    ],
+    "runtime": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"
+  },
+  "analysis": {
+    "admission": "Require both exits 0, AST OK and source hash distinct from previous archives and current batch.",
+    "denominators": "All preregistered outcomes retained; coverage on admitted distinct sources; comparisons paired on admitted seeds.",
+    "feature_scope": "Profile counters except block_depth_max; presence is a structural proxy, not independent mechanisms.",
+    "metrics": "Size distribution, per-seed node/type/relationship counts, feature prevalence, within-arm presence Jaccard, paired occurrence gains/losses.",
+    "profile": "Existing main_file_nodes and type_fact, with a single-pass corpus counter; libclang error-free AST required.",
+    "scope": "Generated original programs and positive standard controls only. Syntax and constraints; no linking, execution or diagnostic mutation.",
+    "timeout_seconds_admission": 30,
+    "timeout_seconds_generator": 90,
+    "workers": 4
+  },
+  "arms": {
+    "default": [],
+    "restricted": [
+      "--concise",
+      "--no-packed-struct",
+      "--max-block-depth",
+      "3",
+      "--max-block-size",
+      "3",
+      "--max-expr-complexity",
+      "5",
+      "--max-funcs",
+      "6",
+      "--max-array-len-per-dim",
+      "4",
+      "--max-struct-fields",
+      "5",
+      "--no-int8",
+      "--no-uint8"
+    ],
+    "size": [
+      "--concise",
+      "--no-packed-struct",
+      "--max-block-depth",
+      "5",
+      "--max-block-size",
+      "4",
+      "--max-expr-complexity",
+      "8",
+      "--max-funcs",
+      "10",
+      "--max-array-len-per-dim",
+      "4",
+      "--max-struct-fields",
+      "5",
+      "--no-int8",
+      "--no-uint8"
+    ],
+    "types": [
+      "--concise",
+      "--no-packed-struct",
+      "--max-block-depth",
+      "3",
+      "--max-block-size",
+      "3",
+      "--max-expr-complexity",
+      "5",
+      "--max-funcs",
+      "6",
+      "--max-array-len-per-dim",
+      "4",
+      "--max-struct-fields",
+      "5",
+      "--no-int8",
+      "--no-uint8",
+      "--max-array-dim",
+      "4",
+      "--max-pointer-depth",
+      "3",
+      "--max-union-fields",
+      "8"
+    ]
+  },
+  "controls": {
+    "alignment_thread": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.2.4",
+        "6.7.1",
+        "6.7.5"
+      ],
+      "sha256": "8e375fae81d418e2fc5e364e7e8d1de0d6d49d474285804dbd76902e3c859558",
+      "source": "second_point/c11_standard_controls/alignment_thread.c"
+    },
+    "anonymous_designated": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.7.2.1",
+        "6.7.9"
+      ],
+      "sha256": "ef7ae53a8345bc2f20757a718427f5a971359a7057216c938ecf201369dd03d7",
+      "source": "second_point/c11_standard_controls/anonymous_designated.c"
+    },
+    "atomic": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.7.2.4",
+        "7.17.2.1",
+        "7.17.7"
+      ],
+      "sha256": "ca5036b4c24060b093d8ed533f2cda973c8c960aadfb7db32dd78bfacd3a3ea7",
+      "source": "second_point/c11_standard_controls/atomic.c"
+    },
+    "complex": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.2.5",
+        "6.3.1.7"
+      ],
+      "sha256": "03bb73a94c0be9195bb3c49fe5be88ae2d6a45663bc0ec0fb47129a70cc2bc55",
+      "source": "second_point/c11_standard_controls/complex.c"
+    },
+    "compound": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.5.2.5",
+        "6.7.9"
+      ],
+      "sha256": "1233ebe3c27c7e2dfd21a103f6970406bb50468f0a342ae2ab87c6f612ff37c5",
+      "source": "second_point/c11_standard_controls/compound.c"
+    },
+    "flexible": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.7.2.1"
+      ],
+      "sha256": "5bf9f666e38c8fd025f07cc29a2016412a2a0409e289912a3426138cbaba25c9",
+      "source": "second_point/c11_standard_controls/flexible.c"
+    },
+    "generic": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.5.1.1",
+        "6.7.10"
+      ],
+      "sha256": "3bfb3f8a9359d4d0bf705303ddd430d7a5d462b63d4e3357a896aa5bf9867b3e",
+      "source": "second_point/c11_standard_controls/generic.c"
+    },
+    "vla": {
+      "expect": "accepted in both C11 admission drivers",
+      "n1570": [
+        "6.5.3.4",
+        "6.7.6.2"
+      ],
+      "sha256": "15e6a7fcc6a376ccf4693bfdbf79f0c48cab908bac61379779cf9779ff98707e",
+      "source": "second_point/c11_standard_controls/vla.c"
+    }
+  },
+  "generator": "/home/pyx/edgm-experiment/src/csmithedge/csmith/build/src/csmith",
+  "generator_sha256": "a519ef68a86fcf7ac99ffa1399325c985de032f5b7128f3d13d5b1760f269cdd",
+  "input_manifests": {
+    "second_point/evidence/c11_followup/corpus.json": "07ed6cc9a727aecf79447bac777e8c15e55132379114a49ffdf53e21b1ff5947",
+    "second_point/evidence/experiment_design_reassessment/corpus.json": "0caa30ba39b6f12decd0de50fa7129d219a5358af571edf04c3e314129b60983",
+    "second_point/evidence/stage7b/seed_generation_manifest.json": "30ad8e658ef8ac9ee4d6b45bbfadf011fe94df31c66f3fde08abacfb6b5ee7f1",
+    "second_point/evidence/stage7b/seed_pool_partition.json": "3100e6ddd00364221b983cf84909d2a628c0aecff766bff5eb481396ffad8f7a"
+  },
+  "libclang": {
+    "binding_path": "/home/pyx/.local/lib/python3.12/site-packages/clang/cindex.py",
+    "library_name": "libclang.so",
+    "loaded_library_paths": [
+      "/usr/lib/x86_64-linux-gnu/libclang-18.so.18"
+    ],
+    "probe_diagnostics": [],
+    "status": "ok",
+    "version": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+  },
+  "protocol_amendment": {
+    "original_plan_sha256": "12c100756a5ddc7d6056ae6f6889932e7f53ed9092df3487679658a4bcd28516",
+    "reason": "Large default units made full relationship graph construction too costly during preflight.",
+    "scope": "Same seeds, arms, controls, and compiler checks. Count direct cursor bindings and types without building the full graph."
+  },
+  "runtime_sha256": "fde8b6d94e2a9a3f39a15f71d6568700751491a2c4f3859825125841c2aead3f",
+  "sample_size_per_arm": 48,
+  "sampling": "First 32 SHA-256 bits in big endian; indices 0 through 47; paired seeds across arms.",
+  "seeds": [
+    3786007744,
+    2798641301,
+    398515042,
+    3512909268,
+    1525170987,
+    3986391684,
+    3898781376,
+    2847581009,
+    1728652056,
+    1465576414,
+    4124447299,
+    332731255,
+    235671249,
+    3727106958,
+    3917940888,
+    184926993,
+    1876663265,
+    448646994,
+    2161773460,
+    3066285107,
+    784505782,
+    3213167618,
+    3548300997,
+    2193916493,
+    3880530983,
+    2775060703,
+    179468552,
+    1294523732,
+    3015288037,
+    3114122673,
+    870189897,
+    3414701320,
+    97106409,
+    2278957386,
+    1999228357,
+    3405565863,
+    355434495,
+    1677294789,
+    1548452772,
+    1343630017,
+    3828893181,
+    1959325129,
+    1501953592,
+    2503586943,
+    3749364061,
+    1296441702,
+    3940294329,
+    4056126995
+  ],
+  "tools": {
+    "clang18": {
+      "build": {
+        "command": [
+          "/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang",
+          "-v"
+        ],
+        "elapsed_seconds": 0.04050101898610592,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /tmp/stage8a-debs/root/usr/lib/llvm-18/bin\nFound candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/13\nSelected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/13\nCandidate multilib: .;@m64\nSelected multilib: .;@m64\n",
+        "stdout": ""
+      },
+      "path": "/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang",
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+      "status": "ok",
+      "target": {
+        "command": [
+          "/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang",
+          "-dumpmachine"
+        ],
+        "elapsed_seconds": 0.017675406066700816,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "x86_64-pc-linux-gnu\n"
+      },
+      "version": {
+        "command": [
+          "/tmp/stage8a-debs/root/usr/lib/llvm-18/bin/clang",
+          "--version"
+        ],
+        "elapsed_seconds": 0.07585558900609612,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /tmp/stage8a-debs/root/usr/lib/llvm-18/bin\n"
+      }
+    },
+    "clang22": {
+      "build": {
+        "command": [
+          "/opt/llvm-22.1.0/bin/clang-22",
+          "-v"
+        ],
+        "elapsed_seconds": 0.026907669031061232,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "clang version 22.1.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/llvm-22.1.0/bin\nFound candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/13\nSelected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/13\nCandidate multilib: .;@m64\nSelected multilib: .;@m64\n",
+        "stdout": ""
+      },
+      "path": "/opt/llvm-22.1.0/bin/clang-22",
+      "sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+      "status": "ok",
+      "target": {
+        "command": [
+          "/opt/llvm-22.1.0/bin/clang-22",
+          "-dumpmachine"
+        ],
+        "elapsed_seconds": 0.007213710923679173,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "x86_64-unknown-linux-gnu\n"
+      },
+      "version": {
+        "command": [
+          "/opt/llvm-22.1.0/bin/clang-22",
+          "--version"
+        ],
+        "elapsed_seconds": 0.007538971025496721,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "clang version 22.1.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/llvm-22.1.0/bin\n"
+      }
+    },
+    "gcc13": {
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "-v"
+        ],
+        "elapsed_seconds": 0.0010236600646749139,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "Using built-in specs.\nCOLLECT_GCC=/usr/bin/x86_64-linux-gnu-gcc-13\nCOLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper\nOFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa\nOFFLOAD_TARGET_DEFAULT=1\nTarget: x86_64-linux-gnu\nConfigured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04.1' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c,ada,c++,go,d,fortran,objc,obj-c++,m2 --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --program-prefix=x86_64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-vtable-verify --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --disable-werror --enable-cet --with-arch-32=i686 --with-abi=m64 --with-multilib-list=m32,m64,mx32 --enable-multilib --with-tune=generic --enable-offload-targets=nvptx-none=/build/gcc-13-EldibY/gcc-13-13.3.0/debian/tmp-nvptx/usr,amdgcn-amdhsa=/build/gcc-13-EldibY/gcc-13-13.3.0/debian/tmp-gcn/usr --enable-offload-defaulted --without-cuda-driver --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=2\nThread model: posix\nSupported LTO compression algorithms: zlib zstd\ngcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) \n",
+        "stdout": ""
+      },
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "status": "ok",
+      "target": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "-dumpmachine"
+        ],
+        "elapsed_seconds": 0.0008764690719544888,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "x86_64-linux-gnu\n"
+      },
+      "version": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "--version"
+        ],
+        "elapsed_seconds": 0.0012471070513129234,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      }
+    },
+    "gcc15": {
+      "build": {
+        "command": [
+          "/opt/gcc-15.1.0/bin/gcc",
+          "-v"
+        ],
+        "elapsed_seconds": 0.0014022260438650846,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "Using built-in specs.\nCOLLECT_GCC=/opt/gcc-15.1.0/bin/gcc\nCOLLECT_LTO_WRAPPER=/opt/gcc-15.1.0/libexec/gcc/x86_64-pc-linux-gnu/15.1.0/lto-wrapper\nTarget: x86_64-pc-linux-gnu\nConfigured with: ../../src/gcc-15.1.0/configure --prefix=/opt/gcc-15.1.0 --disable-multilib --enable-languages=c,c++\nThread model: posix\nSupported LTO compression algorithms: zlib zstd\ngcc version 15.1.0 (GCC) \n",
+        "stdout": ""
+      },
+      "path": "/opt/gcc-15.1.0/bin/gcc",
+      "sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+      "status": "ok",
+      "target": {
+        "command": [
+          "/opt/gcc-15.1.0/bin/gcc",
+          "-dumpmachine"
+        ],
+        "elapsed_seconds": 0.0014955890364944935,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "x86_64-pc-linux-gnu\n"
+      },
+      "version": {
+        "command": [
+          "/opt/gcc-15.1.0/bin/gcc",
+          "--version"
+        ],
+        "elapsed_seconds": 0.0018473450327292085,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "gcc (GCC) 15.1.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      }
+    }
+  }
+}
