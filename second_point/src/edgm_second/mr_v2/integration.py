@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ..diagnostic_comparison import compare
 from ..diagnostic_content_v2 import review_bound
+from ..diagnostic_evaluation import evaluate
 from ..diagnostic_parser import VERSIONS, parse
 from ..mr05_edit_validation import QualifiedSource
 from ..source_edit import digest
@@ -143,3 +144,10 @@ def inspect_observation(plan, runtime, variant, process, compiler, driver, *, ta
     return {"observation": observation, "comparison": comparison,
             "content": content,
             "defect_confirmation": "NOT_REVIEWED", "reward_eligible": False}
+
+
+def evaluate_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
+    """Replay once, then automatically classify a new or archived MR V2 receipt."""
+    inspected = inspect_observation(plan, runtime, variant, process, compiler, driver, target=target)
+    return {"action_id": plan["action_id"], "compiler": compiler,
+            **evaluate(plan["view"], inspected["observation"], inspected["content"])}

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 
+from ..diagnostic_evaluation import SCHEMA as AUTOMATIC_SCHEMA
 from .registry import LOCAL_RULES
 
 VERSION = "mr-v2-per-action-eligibility-v1"
@@ -124,3 +125,19 @@ def assess_phases(evidence, *, purpose, impact_scope_verified=False):
             "formal_entry_ready": not blockers, "entry_blockers": blockers,
             "learning_feedback_ready": not feedback_blockers, "feedback_blockers": feedback_blockers,
             "positive_feedback_ready": not feedback_blockers and evidence.substantive_feedback_confirmed is True}
+
+
+def assess_automatic(evidence, *, purpose, impact_scope_verified=False, result=None):
+    """Use pre-run safeguards only for entry; record post-run triage without a signature."""
+    if result is not None:
+        if (evidence.rule_id not in LOCAL_RULES or not evidence.action_id
+                or result.get("schema") != AUTOMATIC_SCHEMA or result.get("action_id") != evidence.action_id):
+            raise ValueError("AUTOMATIC_DIAGNOSTIC_ACTION_UNBOUND")
+        return {"action_id": evidence.action_id, "entry_ready": False, "entry_blockers": [],
+                "automatic_disposition": result["triage"], "positive_feedback_ready": False}
+    phases = assess_phases(evidence, purpose=purpose, impact_scope_verified=impact_scope_verified)
+    return {
+        "action_id": evidence.action_id,
+        "entry_ready": phases["formal_entry_ready"], "entry_blockers": phases["entry_blockers"],
+        "automatic_disposition": None, "positive_feedback_ready": False,
+    }

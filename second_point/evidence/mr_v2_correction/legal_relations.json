@@ -1,0 +1,105 @@
+{
+  "end_to_end_strategy_implementations_added": 0,
+  "new_compiler_invocations": 0,
+  "new_p1_sources": 0,
+  "rows": [
+    {
+      "ast_facts": {
+        "canonical_usr": "c:@samples",
+        "decisions": [
+          {
+            "reason": "SAME_BASIC_TYPE",
+            "status": "COMPATIBLE"
+          },
+          {
+            "reason": "CONSTANT_BOUND_MISMATCH",
+            "status": "INCOMPATIBLE"
+          }
+        ],
+        "declarations": [
+          11,
+          34
+        ],
+        "descriptor_only_change": "second complete constant bound 3 to 4",
+        "legal_bounds": [
+          [
+            {
+              "kind": "CONSTANTARRAY",
+              "value": 3
+            }
+          ],
+          [
+            {
+              "kind": "CONSTANTARRAY",
+              "value": 3
+            }
+          ]
+        ],
+        "reference": 70
+      },
+      "clause": "6.7p4;6.2.7p2;6.7.6.2p6",
+      "mr": "V2-11",
+      "scope": "LEGAL_TEACHING_SOURCE_AND_ABSTRACT_COUNTERFACTUAL",
+      "sha256": "414b452ff4ca107313f4ff8df14779707075acaaed022eecfc3f56ec96a60e48",
+      "source": "extern int samples[3];\nextern int samples[3];\nint read(void) { return samples[1]; }\n"
+    },
+    {
+      "ast_facts": {
+        "descriptor_only_case_values": [
+          1,
+          1
+        ],
+        "same_switch_collision": true,
+        "same_value_across_distinct_switches": true,
+        "switch_groups": {
+          "15": [
+            {
+              "label_value_converted_to_int": 1,
+              "offset": 28
+            },
+            {
+              "label_value_converted_to_int": 2,
+              "offset": 46
+            }
+          ],
+          "101": [
+            {
+              "label_value_converted_to_int": 1,
+              "offset": 114
+            }
+          ]
+        }
+      },
+      "clause": "6.8.4.2p3,p5",
+      "mr": "V2-14",
+      "scope": "LEGAL_TEACHING_SOURCE_AND_ABSTRACT_COUNTERFACTUAL",
+      "sha256": "9492d4b4bc5cf93b1bcfb0bf572ddf39582809056d3ad81ad5c25cb9946e2e27",
+      "source": "int f(int x) { switch (x) { case 1: return 1; case 2: return 2; default: return 0; }}\nint g(int x) { switch (x) { case 1: return 3; default: return 0; }}\n"
+    },
+    {
+      "ast_facts": {
+        "canonical_usr": "c:@counter",
+        "constraint_satisfied": true,
+        "declarations": [
+          25,
+          52
+        ],
+        "descriptor_constraint_satisfied": false,
+        "descriptor_only_specifiers": [
+          true,
+          false
+        ],
+        "reference": 85,
+        "written_specifiers": [
+          true,
+          true
+        ]
+      },
+      "clause": "6.7.1p3",
+      "mr": "V2-22",
+      "scope": "LEGAL_TEACHING_SOURCE_AND_ABSTRACT_COUNTERFACTUAL",
+      "sha256": "fd28e64aa5279d23f291750e1c0a4ede030d08031d604a4420caf06e95a9b0a3",
+      "source": "extern _Thread_local int counter;\n_Thread_local int counter;\nint read(void) { return counter; }\n"
+    }
+  ]
+}
