@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from edgm_second.mr05_edit_validation import QualifiedSource
-from edgm_second.mr_v2.array_use_impact import analyze
+from edgm_second.mr_v2.array_use_impact import analyze, parent_dependency
 
 
 class ArrayUseImpactTests(unittest.TestCase):
@@ -27,6 +27,17 @@ class ArrayUseImpactTests(unittest.TestCase):
         self.assertEqual((right["operator"], right["operand_side"], right["status"]),
                          (",", "right", "TYPE_DEPENDENT"))
         self.assertEqual(impact["runtime_or_abi_closure"], "UNKNOWN")
+        self.assertEqual(parent_dependency(left)["normal_result_type"], "OTHER_OPERAND_TYPE")
+        self.assertEqual(parent_dependency(left)["operand_obligation"],
+                         "DISCARDED_VALUE_STILL_REQUIRES_VALID_EXPRESSION")
+        self.assertEqual(parent_dependency(right)["normal_result_type"], "RIGHT_OPERAND_TYPE")
+
+    def test_fixed_result_type_does_not_discharge_operand_constraint(self):
+        relation = parent_dependency({"status": "TYPE_DEPENDENT", "role": "BINARY_OPERATOR",
+                                      "operator": "==", "operand_side": "right"})
+        self.assertEqual(relation["normal_result_type"], "FIXED_INT")
+        self.assertEqual(relation["operand_obligation"], "TYPE_OR_CONVERSION_RULE")
+        self.assertEqual(relation["separate_violation_after_invalid_child"], "UNKNOWN")
 
 
 if __name__ == "__main__":

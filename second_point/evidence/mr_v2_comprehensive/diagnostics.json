@@ -1,0 +1,319 @@
+{
+  "fixtures": [
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": "CORRECT",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": null
+      },
+      "id": "S01",
+      "oracle_id": "24049ee12138f5765c48b903ea870e16ab42d54e6191b4061a0b5d1a3a91fae2",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0001_2674696963-P1.c:373:16: error: expression in static assertion is not constant\n",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      },
+      "scenario": "normal"
+    },
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": "UNKNOWN",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": "TARGET_CATEGORY_MISMATCH"
+      },
+      "id": "S02",
+      "oracle_id": "24049ee12138f5765c48b903ea870e16ab42d54e6191b4061a0b5d1a3a91fae2",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0001_2674696963-P1.c:373:16: error: 'sizeof' applied to a bit-field\n",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "category_unresolved": 0,
+        "content": [
+          "UNKNOWN"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "REVIEW_REQUIRED"
+      },
+      "scenario": "category"
+    },
+    {
+      "compiler_format": "clang",
+      "expected": {
+        "content": "CORRECT",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": "TARGET_LOCATION_MISMATCH"
+      },
+      "id": "S03",
+      "oracle_id": "24049ee12138f5765c48b903ea870e16ab42d54e6191b4061a0b5d1a3a91fae2",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0001_2674696963-P1.c:373:17: error: static assertion expression is not an integral constant expression\n",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 0,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "REVIEW_REQUIRED"
+      },
+      "scenario": "position"
+    },
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": "INCORRECT",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": null
+      },
+      "id": "S04",
+      "oracle_id": "5c2eba072f2dda071c945e4ee4267cf093dc6ddbdb6b13b5ca4a9a954fcc9666",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_integration/V2-03.c:2:92: error: incompatible type for argument 1 of 'different_function'\n",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "INCORRECT"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      },
+      "scenario": "content"
+    },
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": null,
+        "normative_diagnostic_observation": "UNKNOWN",
+        "project_anomaly": "MISSING_TARGET_DIAGNOSTIC"
+      },
+      "id": "S05",
+      "oracle_id": "24049ee12138f5765c48b903ea870e16ab42d54e6191b4061a0b5d1a3a91fae2",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC"
+        ],
+        "category_unresolved": 0,
+        "content": [],
+        "exact_location_edges": 0,
+        "normative_diagnostic_observation": "UNKNOWN",
+        "strict": "REVIEW_REQUIRED"
+      },
+      "scenario": "missing"
+    },
+    {
+      "compiler_format": "clang",
+      "expected": {
+        "content": "UNKNOWN",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": "TARGET_CATEGORY_MISMATCH"
+      },
+      "id": "S06",
+      "oracle_id": "24049ee12138f5765c48b903ea870e16ab42d54e6191b4061a0b5d1a3a91fae2",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0001_2674696963-P1.c:373:16: error: non-calibrated diagnostic wording\n",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_CATEGORY_MISMATCH"
+        ],
+        "category_unresolved": 1,
+        "content": [
+          "UNKNOWN"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "REVIEW_REQUIRED"
+      },
+      "scenario": "unknown_wording"
+    },
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": "UNKNOWN",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": "UNPARSED_DIAGNOSTIC"
+      },
+      "id": "S07",
+      "oracle_id": "24049ee12138f5765c48b903ea870e16ab42d54e6191b4061a0b5d1a3a91fae2",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "error: expression in static assertion is not constant",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH",
+          "UNPARSED_DIAGNOSTIC"
+        ],
+        "category_unresolved": 0,
+        "content": [
+          "UNKNOWN"
+        ],
+        "exact_location_edges": 0,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "REVIEW_REQUIRED"
+      },
+      "scenario": "unbound_coordinate"
+    },
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": "UNKNOWN",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": null
+      },
+      "id": "S08",
+      "oracle_id": "72a2030cae97b488b6d6693c4a984c5534b8342e3b5435a7e4b451bde3c917bd",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_integration/V2-08.c:1:29: error: '_Generic' selector of type 'long int' is not compatible with any association\n",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "UNKNOWN"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      },
+      "scenario": "equivalent_type_spelling"
+    },
+    {
+      "compiler_format": "gcc",
+      "expected": {
+        "content": "UNKNOWN",
+        "normative_diagnostic_observation": "OBSERVED",
+        "project_anomaly": null
+      },
+      "id": "S09",
+      "oracle_id": "72a2030cae97b488b6d6693c4a984c5534b8342e3b5435a7e4b451bde3c917bd",
+      "origin": "RESEARCHER_AUTHORED_TEXT_FIXTURE",
+      "raw_text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_integration/V2-08.c:1:29: error: '_Generic' selector of type 'int' is not compatible with any association\n",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "UNKNOWN"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      },
+      "scenario": "wrong_type_inside_unclosed_spelling_model"
+    }
+  ],
+  "historic_real_receipts": [
+    {
+      "compiler": "clang",
+      "mr": "V2-03",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      }
+    },
+    {
+      "compiler": "gcc",
+      "mr": "V2-03",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      }
+    },
+    {
+      "compiler": "clang",
+      "mr": "V2-06",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 0,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "compiler": "gcc",
+      "mr": "V2-06",
+      "result": {
+        "anomaly_types": [
+          "MISSING_TARGET_DIAGNOSTIC",
+          "TARGET_LOCATION_MISMATCH"
+        ],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 0,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "compiler": "clang",
+      "mr": "V2-08",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "CORRECT"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      }
+    },
+    {
+      "compiler": "gcc",
+      "mr": "V2-08",
+      "result": {
+        "anomaly_types": [],
+        "category_unresolved": 0,
+        "content": [
+          "UNKNOWN"
+        ],
+        "exact_location_edges": 1,
+        "normative_diagnostic_observation": "OBSERVED",
+        "strict": "NORMAL"
+      }
+    }
+  ],
+  "historic_sha256": "6032e9fad97fddc570793b030372a8123d07da077084ed70638ba212ebf5559a",
+  "new_compiler_calls": 0,
+  "real_pilot_independent_human_labels": 0
+}

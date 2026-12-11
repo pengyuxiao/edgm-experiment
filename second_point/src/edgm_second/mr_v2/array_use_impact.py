@@ -13,6 +13,37 @@ BINARY_TYPES = {
     "&&": "6.5.13p2", "||": "6.5.14p2", "=": "6.5.16p2;6.5.16.1p1",
 }
 UNARY_TYPES = {"+": "6.5.3.3p1", "-": "6.5.3.3p1", "~": "6.5.3.3p1", "!": "6.5.3.3p1"}
+FIXED_INT_RESULT = frozenset(("<", ">", "<=", ">=", "==", "!=", "&&", "||"))
+
+
+def parent_dependency(fact):
+    """Describe the legal parent's rule and normal result-type dependency separately."""
+    state = fact["status"]
+    role, op, side = (fact.get(key) for key in ("role", "operator", "operand_side"))
+    result = "UNKNOWN"
+    obligation = "UNKNOWN"
+    if state == "VALUE_DISCARDED":
+        result, obligation = "OTHER_OPERAND_TYPE", "DISCARDED_VALUE_STILL_REQUIRES_VALID_EXPRESSION"
+    elif state == "TYPE_DEPENDENT":
+        obligation = "TYPE_OR_CONVERSION_RULE"
+        if role == "CALL_EXPR":
+            result = "DECLARED_FUNCTION_RETURN_TYPE"
+        elif role in {"IF_STMT", "RETURN_STMT"}:
+            result = "STATEMENT_NO_RESULT_TYPE"
+        elif ((role == "BINARY_OPERATOR" and op in FIXED_INT_RESULT)
+              or (role == "UNARY_OPERATOR" and op == "!")):
+            result = "FIXED_INT"
+        elif role == "COMPOUND_ASSIGNMENT_OPERATOR" or (role == "BINARY_OPERATOR" and op == "="):
+            result = "LEFT_OPERAND_TYPE" if side == "left" else "OTHER_OPERAND_TYPE"
+        elif op in {"<<", ">>"} and side == "right":
+            result = "OTHER_OPERAND_TYPE"
+        elif op == ",":
+            result, obligation = "RIGHT_OPERAND_TYPE", "VALID_EXPRESSION_USED_FOR_RESULT"
+        elif role in {"UNARY_OPERATOR", "BINARY_OPERATOR"}:
+            result = "OPERAND_TYPE_CAN_CONTRIBUTE"
+    return {"normal_result_type": result, "operand_obligation": obligation,
+            "separate_violation_after_invalid_child": "UNKNOWN",
+            "post_edit_runtime_effect": "UNKNOWN"}
 
 
 def consumer_fact(ast, terminal):
