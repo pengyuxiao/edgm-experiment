@@ -1,0 +1,412 @@
+{
+  "fixture_pairs": 8,
+  "replayed_observations": 32,
+  "comparison_counts": {
+    "control:NORMAL": 16,
+    "variant:NORMAL": 14,
+    "variant:REVIEW_REQUIRED": 2
+  },
+  "new_compiler_calls": 0,
+  "formal_execution_eligible": 0,
+  "verified_independent_scope": "LOCAL_FACTS",
+  "rules": [
+    {
+      "rule_id": "V2-01",
+      "legacy_id": "MR05",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "POINTER_AND_INTEGER"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "POINTER_AND_INTEGER_REQUIRED"
+      },
+      "expected_category": "invalid_subscript",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "965fe149e9444eaa93c5077708b6384c80fa992e3cae0f068153f486fd9a4ace",
+        "variant": "93f25358debd7016867d38287fdd74e8bb89ccca2b04a9f0ca07a73a0fe16cee"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-02",
+      "legacy_id": "MR04",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "POINTER_OPERAND"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "POINTER_OPERAND_REQUIRED"
+      },
+      "expected_category": "invalid_indirection",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "9266680aebf4a816576e7fbe82bdc8e92404edf7c1e0e7843d554cfce7882727",
+        "variant": "a0f8c503cd597a8672c570bf06321e3da8cc554590acaa11f41d22927d5d8274"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-03",
+      "legacy_id": "MR07",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "TAG_DECLARATION_IDENTITY"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "TAG_DECLARATION_IDENTITY"
+      },
+      "expected_category": "incompatible_struct_argument",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "011a90f3de3f431d9ef2a388262e52c6b38ea5b5ae17ef9da8e463995ad0566b",
+        "variant": "cd89cdc73860881131bbd9e563538c437b9f0e03346f2f365dd65e5e5e932b14"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-04",
+      "legacy_id": "MR03",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "NO_CONST_SUBOBJECT"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "CONST_MEMBER"
+      },
+      "expected_category": "not_modifiable_lvalue",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "6b430652e03895ed116d1c34e7c38d95c05d918b1785c4bd82b66e582514444e",
+        "variant": "bd7c4828c3ed5ccd742b8aba18ba276f076ad56fa3c39d2290fb240546d9e0ee"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-05",
+      "legacy_id": "MR35",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "WIDTH_WITHIN_BASE_TYPE"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "WIDTH_EXCEEDS_BASE_TYPE"
+      },
+      "expected_category": "invalid_bitfield_width",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "4b5ca09865b75359c587bd562d8764669897d25db214ddba31bd680b999fb4ad",
+        "variant": "5188309c7d56672d6b8b5fdc26379bb6693c86d3b7db037ee2a4a009ec8e50a6"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-06",
+      "legacy_id": "MR37",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "COMPLETE_NON_BITFIELD_OBJECT_TYPE"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "DESIGNATES_BITFIELD"
+      },
+      "expected_category": "sizeof_bitfield",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "REVIEW_REQUIRED",
+          "reasons": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_LOCATION_MISMATCH"
+          ]
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "REVIEW_REQUIRED",
+          "reasons": [
+            "MISSING_TARGET_DIAGNOSTIC",
+            "TARGET_LOCATION_MISMATCH"
+          ]
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "861de0fcd660b37dd3a0c856bad4a7fa4f09c3ae020c1f1a3a6a3d220b50ddcb",
+        "variant": "75417f78bfd7abd7333c1807d1fece0a0325d8ab9560f1b3db8344be940df947"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-07",
+      "legacy_id": "MR31",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "NONZERO_ICE"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "ORDINARY_OBJECT_VALUE_OPERAND"
+      },
+      "expected_category": "nonconstant_static_assert",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "e009ac9e6a17b20e2f9b7904dee081dd2ecabee8b17e1589cb57af3ee876c739",
+        "variant": "392c8a0613e8da7aef55fa463c1bf4682817ad74c66454a31767a89fff92729d"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    },
+    {
+      "rule_id": "V2-08",
+      "legacy_id": "MR22",
+      "control": {
+        "status": "ALLOWED",
+        "reason": "MATCHED_ASSOCIATION"
+      },
+      "variant": {
+        "status": "DISALLOWED",
+        "reason": "NO_COMPATIBLE_ASSOCIATION_OR_DEFAULT"
+      },
+      "expected_category": "generic_no_match",
+      "execution_eligible": false,
+      "observations": [
+        {
+          "role": "control",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "control",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "gcc",
+          "version": "15.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        },
+        {
+          "role": "variant",
+          "compiler": "clang",
+          "version": "22.1.0",
+          "strict_status": "NORMAL",
+          "reasons": []
+        }
+      ],
+      "fixture_source_hashes": {
+        "control": "a65a68e36f907448caf7b80057673d545d2462ce4f070722ac56e6238f87bf5b",
+        "variant": "98512884af3212ff10f8fb168a9b7dcb2a9be9a67f264cbc4ec4f58552440399"
+      },
+      "frozen_plan_sha256": "6a1ae8d9a3ca1e2d2f6c0d8ac39322324c73908f5023796b2a553b7c72c84d80"
+    }
+  ]
+}
