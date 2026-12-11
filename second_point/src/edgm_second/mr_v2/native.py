@@ -21,6 +21,11 @@ def require(condition, reason):
         raise Unavailable(reason)
 
 
+def standalone_source(data):
+    """Conservatively exclude preprocessing tokens before loading a private snapshot."""
+    return data.isascii() and not re.search(rb"#|%:|\?\?|\\(?:\r\n|\n|\r)", data)
+
+
 @dataclass(frozen=True)
 class LocalEdit:
     edits: tuple
@@ -37,7 +42,7 @@ class LocalEdit:
 class Snapshot:
     def __init__(self, source, runtime):
         data = Path(source).read_bytes()
-        require(data.isascii() and not re.search(rb"(?m)^\s*(?:#|%:)|\?\?|\\\r?\n", data),
+        require(standalone_source(data),
                 "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED")
         self.aggregates = AggregateQueries(source, runtime)
         self.ast = self.aggregates.ast

@@ -110,6 +110,9 @@ def verify(plan, runtime, variant, *, target=None):
 def inspect_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
     """Apply the existing strict comparator to one explicitly supplied receipt."""
     require(verify(plan, runtime, variant, target=target), "ORACLE_REPLAY_MISMATCH")
+    compiled_path = Path(plan["variant"])
+    require(compiled_path.is_file() and compiled_path.read_bytes() == variant,
+            "OBSERVATION_SOURCE_BYTES_MISMATCH")
     version = driver["version"]
     require(compiler in VERSIONS and VERSIONS[compiler] == version, "UNCALIBRATED_DRIVER")
     command = process["command"]

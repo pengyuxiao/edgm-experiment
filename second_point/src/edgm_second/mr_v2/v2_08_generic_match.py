@@ -24,6 +24,9 @@ def propose(s, site):
     from .native import LocalEdit, require
 
     ast = s.ast
+    _, consumer = ast.above(site)
+    require(consumer is not None and ast.nodes[consumer].kind == K.RETURN_STMT,
+            "GENERIC_CONSUMER_CONSTRAINT_UNPROVED")
     control = ast.peel(ast.children[site][0])
     require(ast.nodes[control].kind == K.CSTYLE_CAST_EXPR, "SIMPLE_GENERIC_CAST_REQUIRED")
     supported = {("int",): "INT", ("long",): "LONG", ("unsigned", "int"): "UINT"}

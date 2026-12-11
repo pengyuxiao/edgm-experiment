@@ -36,6 +36,14 @@ def context_packet(plan):
             "evidence_state": "BOUNDED_CONFORMANCE_ONLY", "eligible_for_training": False}
 
 
+def verify_context(plan, packet):
+    """Check transported facts against an already independently verified plan."""
+    try:
+        return canonical(context_packet(plan)) == canonical(packet)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def bind_assistance(packet, proposal):
     """Record an explanation/prior as advisory data bound to named proven facts."""
     refs = proposal.get("fact_refs")
