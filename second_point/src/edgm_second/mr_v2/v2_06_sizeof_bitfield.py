@@ -15,3 +15,47 @@ def decide(facts, *, record_fields=None):
 
 
 RULE = Rule("V2-06", "MR37", "6.5.3.4p1", "sizeof_bitfield", decide)
+
+
+def propose(s, site):
+    """An ordinary field becomes a legal bit-field at its sole direct sizeof use."""
+    from ..aggregate_analysis import K
+    from .native import LocalEdit, require
+
+    ast = s.ast
+    operand = s.expressions.sizeof_expression(site)
+    require(operand is not None, "SIZEOF_EXPRESSION_REQUIRED")
+    member = ast.peel(operand)
+    require(ast.nodes[member].kind == K.MEMBER_REF_EXPR, "DIRECT_MEMBER_REQUIRED")
+    field = s.reference(member, K.FIELD_DECL)
+    owner = ast.parents[field]
+    require(ast.nodes[owner].kind == K.STRUCT_DECL and s.children(owner, K.FIELD_DECL) == [field]
+            and s.unqualified(field, "UINT") and not ast.nodes[field].is_bitfield(),
+            "PRIVATE_SINGLE_UNSIGNED_FIELD_REQUIRED")
+    receiver, = ast.children[member]
+    obj = s.reference(receiver, K.VAR_DECL)
+    block = s.block_var(obj)
+    require(s.unqualified(obj, "RECORD") and ast.nodes[block].kind == K.COMPOUND_STMT
+            and ast.children[0] == [owner, ast.parents[block]]
+            and ast.nodes[ast.parents[block]].kind == K.FUNCTION_DECL
+            and not list(ast.nodes[ast.parents[block]].get_arguments()), "PRIVATE_RECORD_SCOPE_UNPROVED")
+    require(ast.children[block] == [ast.parents[obj], ast.above(site)[1]]
+            and ast.nodes[ast.above(site)[1]].kind == K.RETURN_STMT,
+            "OTHER_BODY_EFFECTS_UNPROVED")
+    init, = s.children(obj, K.INIT_LIST_EXPR)
+    value, = ast.children[init]
+    value = ast.peel(value)
+    require(ast.nodes[value].kind == K.INTEGER_LITERAL and s.text(value) in {"0", "1"},
+            "REPRESENTABLE_BITFIELD_INITIALIZER_REQUIRED")
+    require(s.refs(field, {K.MEMBER_REF_EXPR}) == [member]
+            and s.refs(obj, {K.DECL_REF_EXPR}) == [ast.peel(receiver)], "RECEIVER_OR_FIELD_HAS_OTHER_USES")
+    words = s.lexical(field)
+    name = ast.nodes[field].spelling
+    require([t[0] for t in words] == ["unsigned", "int", name], "FIELD_DECLARATOR_UNPROVED")
+    before = {"type": ast.fact(ast.nodes[field].type), "bitfield": False, "complete": True}
+    a, _ = s.span(site)
+    return LocalEdit((s.change(*words[-1][1:], f"{name}:1"),),
+                     {"record": s.identity(owner), "field": s.identity(field), "object": s.identity(obj)},
+                     before, {**before, "bitfield": True},
+                     (("sizeof", a), ("operand", s.span(member)[0]), ("field", ast.nodes[member].location.offset)),
+                     s.span(site), content={"sizeof_designates_bitfield": True})
