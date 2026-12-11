@@ -1,0 +1,134 @@
+{
+  "comparison": {
+    "ambiguity": [],
+    "anomaly_types": [],
+    "edges": [
+      {
+        "compatible_targets": [
+          "V2-07:0"
+        ],
+        "diagnostic_id": "clang:1",
+        "location_targets": [
+          "V2-07:0"
+        ]
+      }
+    ],
+    "execution_valid": true,
+    "expected_target_count": 1,
+    "matches": [
+      {
+        "diagnostic_id": "clang:1",
+        "target_id": "V2-07:0"
+      }
+    ],
+    "missing_targets": [],
+    "observed_error_count": 1,
+    "policy": "strict experiment contract; neither exact caret nor per-violation error count is mandated by C11",
+    "relations": [
+      {
+        "diagnostic_id": "clang:1",
+        "relations": [
+          {
+            "anchor_roles": [
+              "assertion_operand"
+            ],
+            "byte_delta": 15,
+            "expected_roles": [
+              "assertion",
+              "assertion_operand"
+            ],
+            "file_relation": "same_source",
+            "line_relation": "same",
+            "target_id": "V2-07:0",
+            "within_target_expression": true
+          }
+        ]
+      }
+    ],
+    "schema_version": "comparison-v1",
+    "status": "NORMAL",
+    "unknown_categories": 0
+  },
+  "content": [
+    {
+      "claims": {
+        "assertion_not_ice": {
+          "evidence": {
+            "exhaustive": true,
+            "expected": true,
+            "proven": true,
+            "reference": "1870f9c28eee55e09c298750305e20a2b5c98b7a0f1689e44d9de3a3c96485e7"
+          },
+          "stated": true,
+          "status": "CORRECT"
+        }
+      },
+      "diagnostic_id": "clang:1",
+      "positive_production_eligible": false,
+      "reason": "EXPLICIT_BOUND_CLAIMS",
+      "schema": "diagnostic-content-v2",
+      "status": "CORRECT",
+      "target": "V2-07:0"
+    }
+  ],
+  "defect_confirmation": "NOT_REVIEWED",
+  "observation": {
+    "compiler_id": "clang",
+    "compiler_version": "22.1.0",
+    "coordinate_kind": "utf8-byte-column",
+    "diagnostics": [
+      {
+        "byte_offset": 1377,
+        "category_rule_version": "stage7a-c11-category-v3",
+        "column": 16,
+        "compiler_id": "clang",
+        "compiler_version": "22.1.0",
+        "coordinate_kind": "utf8-byte-column",
+        "coordinate_status": "EXACT",
+        "diagnostic_category": "nonconstant_static_assert",
+        "diagnostic_id": "clang:1",
+        "file": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0003_3688601189-P1.c",
+        "line": 60,
+        "normalized_message": "static assertion expression is not an integral constant expression",
+        "parse_status": "LOCATED",
+        "raw_lines": [
+          {
+            "line": 1,
+            "text": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0003_3688601189-P1.c:60:16: error: static assertion expression is not an integral constant expression"
+          },
+          {
+            "line": 2,
+            "text": "   60 | _Static_assert(edgm_bound_ice_dd01cbb01571, \"existing scalar size\");"
+          },
+          {
+            "line": 3,
+            "text": "      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~"
+          },
+          {
+            "line": 4,
+            "text": "1 error generated."
+          }
+        ],
+        "raw_message": "static assertion expression is not an integral constant expression",
+        "raw_output_line": 1,
+        "raw_output_reference": "1870f9c28eee55e09c298750305e20a2b5c98b7a0f1689e44d9de3a3c96485e7",
+        "reported_file": "/home/pyx/edgm-experiment/second_point/evidence/mr_v2_pilot/seed_0003_3688601189-P1.c",
+        "severity": "error"
+      }
+    ],
+    "driver_ice": false,
+    "extension_rule_version": "stage7a-c11-category-v3",
+    "preamble": [],
+    "process_status": "nonzero",
+    "raw_output_reference": "1870f9c28eee55e09c298750305e20a2b5c98b7a0f1689e44d9de3a3c96485e7",
+    "returncode": 1,
+    "rule_version": "gcc15.1-clang22.1-category-v1",
+    "schema_version": "diagnostics-v1"
+  },
+  "project_dimensions": {
+    "category": "MATCH",
+    "location": "MATCH"
+  },
+  "reward_eligible": false,
+  "standard_diagnostic": "OBSERVED"
+}
