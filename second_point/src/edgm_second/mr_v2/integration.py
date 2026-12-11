@@ -33,17 +33,17 @@ def _array(source, runtime, offset, output):
                                "content_facts": {"subscript_base_not_pointer_or_array": True}}
 
 
-def positions(rule_id, source, runtime):
+def positions(rule_id, source, runtime, *, runtime_header_sha256=None):
     """Enumerate AST offsets of the requested role; each still requires prepare()."""
     node_kind, role, _ = SOURCE_RULES[rule_id]
     if rule_id == "V2-01":
         ast = QualifiedSource(source, runtime).ast
     else:
-        ast = Snapshot(source, runtime).ast
+        ast = Snapshot(source, runtime, runtime_header_sha256=runtime_header_sha256).ast
     return [{"offset": n.location.offset, "role": role} for n in ast.nodes if n.kind == node_kind]
 
 
-def prepare(rule_id, source, runtime, offset, output, *, target=None):
+def prepare(rule_id, source, runtime, offset, output, *, target=None, runtime_header_sha256=None):
     """Qualify one explicit source position and derive a pre-observation Oracle."""
     if rule_id not in SOURCE_RULES:
         return {"status": "UNKNOWN", "reason": "RULE_NOT_IMPLEMENTED"}, None
@@ -55,7 +55,7 @@ def prepare(rule_id, source, runtime, offset, output, *, target=None):
         if rule_id == "V2-01":
             control, variant, details = _array(source, runtime, offset, output)
         else:
-            snapshot = Snapshot(source, runtime)
+            snapshot = Snapshot(source, runtime, runtime_header_sha256=runtime_header_sha256)
             matches = [i for i, n in enumerate(snapshot.ast.nodes)
                        if n.kind == node_kind and n.location.offset == offset]
             require(len(matches) == 1, "AST_POSITION_IDENTITY_UNPROVED")
@@ -65,6 +65,8 @@ def prepare(rule_id, source, runtime, offset, output, *, target=None):
             else:
                 local = strategy(snapshot, matches[0])
             variant, details = qualify(LOCAL_RULES[rule_id], snapshot, local, output)
+            if snapshot.preprocessing is not None:
+                details["preprocessing"] = snapshot.preprocessing
             control = snapshot.data
     except (OSError, ValueError) as exc:
         return {"status": "UNKNOWN", "reason": str(exc)}, None
@@ -101,7 +103,8 @@ def verify(plan, runtime, variant, *, target=None):
     try:
         action = plan["action"]
         rebuilt, data = prepare(action["rule_id"], action["source"], runtime, action["offset"],
-                                plan["variant"], target=target)
+                                plan["variant"], target=target,
+                                runtime_header_sha256=plan.get("preprocessing", {}).get("runtime_header_sha256"))
         return data is not None and data == variant and canonical(rebuilt) == canonical(plan)
     except (KeyError, TypeError, ValueError):
         return False

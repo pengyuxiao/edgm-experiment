@@ -26,6 +26,13 @@ def standalone_source(data):
     return data.isascii() and not re.search(rb"#|%:|\?\?|\\(?:\r\n|\n|\r)", data)
 
 
+def runtime_include_source(data):
+    """Recognize exactly one literal runtime include and no other PP syntax."""
+    directive = rb'(?m)^\#[ \t]*include[ \t]+"csmith\.h"[ \t]*\r?$'
+    neutral, count = re.subn(directive, b"", data)
+    return count == 1 and standalone_source(neutral)
+
+
 @dataclass(frozen=True)
 class LocalEdit:
     edits: tuple
@@ -40,10 +47,12 @@ class LocalEdit:
 
 
 class Snapshot:
-    def __init__(self, source, runtime):
+    def __init__(self, source, runtime, *, runtime_header_sha256=None):
         data = Path(source).read_bytes()
-        require(standalone_source(data),
+        standalone = standalone_source(data)
+        require(standalone or (runtime_header_sha256 and runtime_include_source(data)),
                 "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED")
+        self.preprocessing = None
         self.aggregates = AggregateQueries(source, runtime)
         self.ast = self.aggregates.ast
         self.expressions = ExpressionQueries(self.aggregates)
@@ -52,6 +61,20 @@ class Snapshot:
         self.runtime = runtime
         require(self.data == data, "SOURCE_CHANGED_DURING_ANALYSIS")
         require(self.aggregates.queries.graph["status"] == "OK", "LEGAL_AST_REQUIRED")
+        if not standalone:
+            self.preprocessing = self.include_evidence(runtime_header_sha256)
+
+    def include_evidence(self, header_sha256):
+        """Record the actual header graph read by this public AST snapshot."""
+        expected = (Path(self.runtime) / "csmith.h").resolve()
+        dependencies = list(self.ast.tu.get_includes())
+        main = {Path(x.include.name).resolve() for x in dependencies if x.depth == 1}
+        require(main == {expected}, "RUNTIME_INCLUDE_RESOLUTION_MISMATCH")
+        files = {str(path): digest(path.read_bytes()) for path in
+                 {Path(x.include.name).resolve() for x in dependencies}}
+        require(files[str(expected)] == header_sha256, "RUNTIME_HEADER_IDENTITY_MISMATCH")
+        return {"version": "runtime-include-v1", "runtime_header_sha256": header_sha256,
+                "dependencies": files, "scope": "LIBCLANG_READ_SET_MAIN_FILE_EDITS_ONLY"}
 
     def span(self, i):
         node = self.ast.nodes[i]
@@ -82,7 +105,9 @@ class Snapshot:
         return ident
 
     def reference(self, i, declaration_kind):
-        target = self.ast.nodes[self.ast.peel(i)].referenced
+        bare = self.ast.peel(i)
+        self.span(bare)
+        target = self.ast.nodes[bare].referenced
         require(target is not None and target.kind == declaration_kind, "REFERENCE_IDENTITY_UNPROVED")
         idx = self.ast.index.get(target.canonical)
         require(idx is not None, "REFERENCE_NOT_IN_MAIN_FILE")

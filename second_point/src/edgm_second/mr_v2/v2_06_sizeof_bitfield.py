@@ -35,12 +35,24 @@ def propose(s, site):
     receiver, = ast.children[member]
     obj = s.reference(receiver, K.VAR_DECL)
     block = s.block_var(obj)
+    function = ast.parents[block]
     require(s.unqualified(obj, "RECORD") and ast.nodes[block].kind == K.COMPOUND_STMT
-            and ast.children[0] == [owner, ast.parents[block]]
-            and ast.nodes[ast.parents[block]].kind == K.FUNCTION_DECL
-            and not list(ast.nodes[ast.parents[block]].get_arguments()), "PRIVATE_RECORD_SCOPE_UNPROVED")
-    require(ast.children[block] == [ast.parents[obj], ast.above(site)[1]]
-            and ast.nodes[ast.above(site)[1]].kind == K.RETURN_STMT,
+            and function is not None and ast.nodes[function].kind == K.FUNCTION_DECL
+            and not list(ast.nodes[function].get_arguments()), "PRIVATE_RECORD_SCOPE_UNPROVED")
+    result = ast.above(site)[1]
+    require(result is not None and ast.nodes[result].kind == K.RETURN_STMT,
+            "DIRECT_RETURN_CONTEXT_REQUIRED")
+    body = [ast.parents[obj], result]
+    if ast.children[0] != [owner, function]:
+        record_statement = ast.parents[owner]
+        require(ast.nodes[function].storage_class.name == "STATIC"
+                and record_statement is not None and ast.nodes[record_statement].kind == K.DECL_STMT
+                and ast.children[record_statement] == [owner] and ast.parents[record_statement] == block
+                and s.refs(owner, {K.TYPE_REF})
+                and all(ast.parents[i] == obj for i in s.refs(owner, {K.TYPE_REF})),
+                "BLOCK_PRIVATE_RECORD_SCOPE_UNPROVED")
+        body.insert(0, record_statement)
+    require(ast.children[block] == body,
             "OTHER_BODY_EFFECTS_UNPROVED")
     init, = s.children(obj, K.INIT_LIST_EXPR)
     value, = ast.children[init]
