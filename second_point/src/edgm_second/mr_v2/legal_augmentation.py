@@ -62,3 +62,44 @@ def augment(rule, source, runtime, expected_sha):
                                                "offset": chosen.location.offset, "kind": tag, "size": size},
                                  "proof_boundary": "Source scalar fact selects structure; appended helper is isolated",
                                  "legal_admission": "PENDING_DUAL_COMPILER_VALIDATION"})
+
+
+def augment_bound_assertion(source, runtime, expected_sha):
+    """Append an assertion whose ICE actually refers to a seed declaration."""
+    source = Path(source).resolve()
+    data = source.read_bytes()
+    require(digest(data) == expected_sha and runtime_include_source(data), "BASE_SOURCE_UNPROVED")
+    ast = parse_translation_unit(source, runtime, source_bytes=data)
+    require(not any(d.severity >= 3 for d in ast.diagnostics), "BASE_AST_INVALID")
+    nodes = list(main_file_nodes(ast, source))
+    references = {}
+    for node, _ in nodes:
+        if node.kind == K.DECL_REF_EXPR and node.referenced is not None:
+            target = node.referenced.canonical
+            if target.kind == K.VAR_DECL and target.get_usr():
+                references.setdefault(target.get_usr(), []).append(node.location.offset)
+    candidate = next((node for node, parent in nodes
+                      if parent is not None and parent.kind == K.TRANSLATION_UNIT
+                      and node.kind == K.VAR_DECL and node.canonical == node
+                      and node.storage_class.name == "STATIC" and not node.spelling.startswith("_")
+                      and node.get_usr() in references
+                      and node.type.get_canonical().kind.name in {"INT", "UINT", "LONG"}
+                      and 1 <= node.type.get_size() <= 16
+                      and re.fullmatch(r"[a-zA-Z_]\w*", node.spelling, re.ASCII)), None)
+    require(candidate is not None, "NO_BOUND_FILE_SCOPE_SCALAR")
+    identifier = f"edgm_bound_ice_{expected_sha[:12]}"
+    require(not re.search(rb"\b" + identifier.encode() + rb"\b", data), "AUGMENTATION_NAME_COLLISION")
+    suffix = (f'\n\nenum {{ {identifier} = sizeof({candidate.spelling}) }};\n'
+              f'_Static_assert({identifier}, "existing scalar size");\n').encode("ascii")
+    repaired = data + suffix
+    return Augmentation(repaired, {"schema": "mr-v2-seed-bound-augmentation-v1",
+                                   "origin": "SEED_BOUND_AUGMENTATION", "rule_id": "V2-07",
+                                   "source": str(source), "source_sha256": expected_sha,
+                                   "p0_sha256": digest(repaired), "append_range": [len(data), len(repaired)],
+                                   "new_relation_offset": len(data) + suffix.index(b"_Static_assert"),
+                                   "source_declaration": {"name": candidate.spelling,
+                                                          "offset": candidate.location.offset,
+                                                          "usr": candidate.get_usr(),
+                                                          "kind": candidate.type.get_canonical().kind.name,
+                                                          "size": candidate.type.get_size(),
+                                                          "prior_reference_offsets": references[candidate.get_usr()]}})

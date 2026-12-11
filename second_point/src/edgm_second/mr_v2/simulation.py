@@ -37,7 +37,7 @@ def pool():
 
 
 def hidden_outcomes(rows, scenario, seed):
-    if scenario not in {"context_linked", "context_neutral"}:
+    if scenario not in {"context_linked", "context_neutral", "reversed_prior", "interaction_only"}:
         raise ValueError("UNKNOWN_SIMULATION_SCENARIO")
     result = {}
     for row in rows:
@@ -46,6 +46,10 @@ def hidden_outcomes(rows, scenario, seed):
         probability = .80 if row["features"][1] else .20
         if scenario == "context_neutral":
             probability = .50
+        elif scenario == "reversed_prior":
+            probability = .20 if row["features"][1] else .80
+        elif scenario == "interaction_only":
+            probability = .80 if row["features"][1] != row["features"][2] else .20
         result[row["action_id"]] = float(draw < probability)
     return result
 

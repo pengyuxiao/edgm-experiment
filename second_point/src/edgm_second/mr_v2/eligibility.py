@@ -78,3 +78,49 @@ def assess(evidence):
             "positive_feedback_eligible": formal and evidence.online_feedback_reviewed is True
             and evidence.substantive_feedback_confirmed is True,
             "blockers": blockers}
+
+
+PHASE_VERSION = "mr-v2-per-action-phases-v2"
+
+
+class Purpose(str, Enum):
+    HISTORICAL_REPLAY = "HISTORICAL_REPLAY"
+    PROSPECTIVE = "PROSPECTIVE"
+    FIXTURE_VALIDATION = "FIXTURE_VALIDATION"
+
+
+def assess_phases(evidence, *, purpose, impact_scope_verified=False):
+    """Separate a prospective admission decision from observation and feedback.
+
+    The caller supplies audited evidence. A historical or fixture record
+    cannot become a prospective action by satisfying retrospective checks.
+    """
+    if not isinstance(purpose, Purpose):
+        raise ValueError("UNBOUND_ACTION_PURPOSE")
+    previous = assess(evidence)
+    static = all(value is True for value in (evidence.preconditions, evidence.ast_identity,
+                                              evidence.source_edit, evidence.standard_constraint))
+    bounded_impact = impact_scope_verified is True
+    entry_gates = {
+        "NONPROSPECTIVE_ACTION": purpose == Purpose.PROSPECTIVE and evidence.origin != Origin.FIXTURE,
+        "STATIC_RELATION_UNPROVED": static,
+        "BOUNDED_IMPACT_UNPROVED": bounded_impact,
+        "SEALED_ORACLE_UNPROVED": previous["oracle_replay_qualified"],
+        "LEGAL_CONTROL_NOT_ACCEPTED": evidence.legal_control_accepted,
+        "FORMAL_PROTOCOL_NOT_APPROVED": evidence.protocol_approved,
+        "PROSPECTIVE_ACTION_ALREADY_OBSERVED": evidence.diagnostics == Review.NOT_RUN,
+    }
+    blockers = [code for code, passed in entry_gates.items() if passed is not True]
+    feedback_gates = {key: val for key, val in entry_gates.items()
+                      if key != "PROSPECTIVE_ACTION_ALREADY_OBSERVED"}
+    feedback_gates.update({"INDEPENDENT_DIAGNOSTIC_REVIEW_MISSING":
+                           evidence.diagnostics == Review.INDEPENDENTLY_REVIEWED,
+                           "ONLINE_FEEDBACK_REVIEW_MISSING": evidence.online_feedback_reviewed})
+    feedback_blockers = [code for code, passed in feedback_gates.items() if passed is not True]
+    return {"version": PHASE_VERSION, "action_id": evidence.action_id, "rule_id": evidence.rule_id,
+            "origin": evidence.origin.value, "purpose": purpose.value,
+            "static_relation_verified": static, "sealed_oracle_replayed": previous["oracle_replay_qualified"],
+            "bounded_impact_verified": bounded_impact, "diagnostic_contract_state": evidence.diagnostics.value,
+            "formal_entry_ready": not blockers, "entry_blockers": blockers,
+            "learning_feedback_ready": not feedback_blockers, "feedback_blockers": feedback_blockers,
+            "positive_feedback_ready": not feedback_blockers and evidence.substantive_feedback_confirmed is True}

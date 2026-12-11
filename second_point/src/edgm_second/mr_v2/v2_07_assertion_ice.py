@@ -33,14 +33,32 @@ def propose(s, site):
     word = [t[0] for t in s.lexical(enum)]
     require(ast.parents[site] == ast.parents[enum] == 0
             and s.data[b:].lstrip().startswith(b";")
-            and word == ["enum", "{", name, "=", str(value), "}"] and value > 0,
+            and word[:4] == ["enum", "{", name, "="] and word[-1:] == ["}"] and value > 0,
             "ISOLATED_ANONYMOUS_ENUMERATOR_REQUIRED")
     require(s.text(use) == name and s.refs(enum_value, {K.DECL_REF_EXPR}) == [use],
             "DIRECT_SOLE_ASSERTION_USE_REQUIRED")
+    bindings = {"enumerator": s.identity(enum_value), "enum_range": [a, b],
+                "retained_name": name, "retained_value": value}
+    initializer = str(value)
+    if word[4:-1] != [str(value)]:
+        values = ast.children[enum_value]
+        require(len(values) == 1, "SINGLE_WIDTH_ICE_REQUIRED")
+        trait = ast.peel(values[0])
+        operand = s.expressions.sizeof_expression(trait)
+        require(operand is not None, "SCALAR_SIZEOF_VALUE_UNPROVED")
+        declaration = s.reference(operand, K.VAR_DECL)
+        operand_text = s.text(ast.peel(operand))
+        typ = ast.nodes[declaration].type.get_canonical()
+        require(ast.parents[declaration] == 0 and typ.kind.name in {"INT", "UINT", "LONG"}
+                and 1 <= value == typ.get_size() <= 16
+                and word[4:-1] == ["sizeof", "(", operand_text, ")"]
+                and ast.nodes[declaration].spelling == operand_text,
+                "SCALAR_SIZEOF_VALUE_UNPROVED")
+        bindings["sizeof_operand_declaration"] = s.identity(declaration)
+        bindings["retained_initializer_range"] = list(s.span(trait))
+        initializer = s.text(trait)
     sa, _ = s.span(site)
-    return LocalEdit((s.change(a, b, f"static int {name}={value}"),),
-                     {"enumerator": s.identity(enum_value), "enum_range": [a, b],
-                      "retained_name": name, "retained_value": value},
+    return LocalEdit((s.change(a, b, f"static int {name}={initializer}"),), bindings,
                      {"expression": {"form": "enumerator", "value": value}},
                      {"expression": {"form": "object_read", "direct_value_operand": True}},
                      (("assertion", sa), ("assertion_operand", s.span(use)[0])), s.span(site),
