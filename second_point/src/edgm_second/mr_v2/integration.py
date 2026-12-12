@@ -22,9 +22,9 @@ def canonical(value):
 
 def positions(rule_id, source, runtime, *, runtime_header_sha256=None):
     """Enumerate AST offsets of the requested role; each still requires prepare()."""
-    from .registry import SOURCE_RULES
+    from .registry import ALL_SOURCE_RULES
 
-    node_kind, role, _ = SOURCE_RULES[rule_id]
+    node_kind, role, _ = ALL_SOURCE_RULES[rule_id]
     if rule_id == "V2-01":
         ast = QualifiedSource(source, runtime).ast
     else:
@@ -34,11 +34,11 @@ def positions(rule_id, source, runtime, *, runtime_header_sha256=None):
 
 def prepare(rule_id, source, runtime, offset, output, *, target=None, runtime_header_sha256=None):
     """Qualify one explicit source position and derive a pre-observation Oracle."""
-    from .registry import LOCAL_RULES, SOURCE_RULES
+    from .registry import ALL_RULES, ALL_SOURCE_RULES
 
-    if rule_id not in SOURCE_RULES:
+    if rule_id not in ALL_SOURCE_RULES:
         return {"status": "UNKNOWN", "reason": "RULE_NOT_IMPLEMENTED"}, None
-    return prepare_rule(LOCAL_RULES[rule_id], SOURCE_RULES[rule_id], source, runtime, offset, output,
+    return prepare_rule(ALL_RULES[rule_id], ALL_SOURCE_RULES[rule_id], source, runtime, offset, output,
                         target=target, runtime_header_sha256=runtime_header_sha256)
 
 
@@ -72,12 +72,18 @@ def prepare_rule(rule, source_rule, source, runtime, offset, output, *, target=N
 
     identity = {"source_sha256": digest(control), "source": str(source), "rule_id": rule_id,
                 "offset": offset, "role": role}
-    return {"schema": VERSION, "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+    diagnostic_unknown = rule_id == "V2-10"
+    standard = {"constraint": rule.clause, "diagnostic_obligation": "N1570 5.1.1.3",
+                "translation_unit_minimum": "at least one diagnostic for a constraint violation"}
+    if diagnostic_unknown:
+        standard = {"constraint": None, "related_rules": rule.clause,
+                    "diagnostic_obligation": "UNKNOWN",
+                    "reason": details["local"]["variant"].reason}
+    return {"schema": VERSION, "status": ("SEMANTIC_TRANSITION_DIAGNOSTIC_UNKNOWN" if diagnostic_unknown
+                                           else "QUALIFIED_BOUNDED_CONFORMANCE"),
             "action": identity, "action_id": digest(canonical(identity)), "variant": str(output),
-            "variant_sha256": digest(variant), "standard": {
-                "constraint": rule.clause, "diagnostic_obligation": "N1570 5.1.1.3",
-                "translation_unit_minimum": "at least one diagnostic for a constraint violation",
-            }, "project": {"severities": ["error", "fatal error"], "exact_locations": True,
+            "variant_sha256": digest(variant), "standard": standard,
+            "project": {"severities": ["error", "fatal error"], "exact_locations": True,
                            "content": "separate", "confirmation": "independent_review_required"},
             "formal_execution_eligible": False, "reward_eligible": False, **details}, variant
 
@@ -125,8 +131,11 @@ def _bound_observation(plan, runtime, variant, process, compiler, driver, target
     if plan["action"]["rule_id"] == "V2-05":
         recorded = target["bound_identity"]["files"]
         require(str(Path(command[0]).resolve()) in recorded, "UNBOUND_WIDTH_OBSERVATION_DRIVER")
+    contexts = [{"file": plan["variant"], "role": a["role"], "exact_offsets": [a["offset"]]}
+                for t in plan["view"]["targets"] for a in t["anchors"] if a["role"] == "case_label"]
     observation = parse(process, compiler, version, plan["action_id"],
-                        sources={plan["variant"]: variant}, rule_set="stage7a-c11-v1")
+                        sources={plan["variant"]: variant}, rule_set="stage7a-c11-v1",
+                        semantic_context=contexts)
     facts = {key: {"expected": value, "proven": True,
                    "exhaustive": key not in {"actual_type", "formal_type", "control_type"},
                    "reference": plan["action_id"]}
@@ -141,7 +150,8 @@ def _bound_observation(plan, runtime, variant, process, compiler, driver, target
 def inspect_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
     """Return the legacy result shape required by frozen experiments."""
     observation, content = _bound_observation(plan, runtime, variant, process, compiler, driver, target)
-    comparison = compare(plan["view"], observation)
+    comparison = compare(plan["view"], observation,
+                         oracle_valid=plan["status"] == "QUALIFIED_BOUNDED_CONFORMANCE")
     require(not (comparison.get("unknown_categories") and comparison["status"] == "NORMAL"),
             "UNKNOWN_CANNOT_MATCH")
     return {"observation": observation, "comparison": comparison,
@@ -153,4 +163,5 @@ def evaluate_observation(plan, runtime, variant, process, compiler, driver, *, t
     """Replay once, then automatically classify a new or archived MR V2 receipt."""
     observation, content = _bound_observation(plan, runtime, variant, process, compiler, driver, target)
     return {"action_id": plan["action_id"], "compiler": compiler,
-            **evaluate(plan["view"], observation, content)}
+            **evaluate(plan["view"], observation, content,
+                       oracle_valid=plan["status"] == "QUALIFIED_BOUNDED_CONFORMANCE")}

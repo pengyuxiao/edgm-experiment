@@ -152,7 +152,10 @@ def offset_after(edits, offset):
 def qualify(rule, snapshot, local, output):
     proof = compare_facts(rule, local.before, local.after,
                           control_records=local.before_records, variant_records=local.after_records)
-    require(proof.status == "PROVED_LOCAL", f"LOCAL_PAIR_{proof.status}:{proof.variant.reason}")
+    diagnostic_unknown = (rule.rule_id == "V2-10" and proof.control.status == "ALLOWED"
+                          and proof.variant.status == "UNKNOWN")
+    require(proof.status == "PROVED_LOCAL" or diagnostic_unknown,
+            f"LOCAL_PAIR_{proof.status}:{proof.variant.reason}")
     variant, source_map = apply_edits(snapshot.data, list(local.edits))
     a, b = [offset_after(local.edits, p) for p in local.expression]
     anchors = [dict(anchor(output, variant, offset_after(local.edits, p), a, b, rule.rule_id),
@@ -162,6 +165,8 @@ def qualify(rule, snapshot, local, output):
         "target_id": f"{rule.rule_id}:0", "category": rule.category, "clause": rule.clause,
         "expression": {"start_offset": a, "end_offset": b}, "anchors": anchors,
     }]}
+    if diagnostic_unknown:
+        view = {"category": None, "targets": [], "semantic_locations": anchors}
     return variant, {"edits": list(local.edits), "mapping": source_map, "bindings": local.bindings,
                      "before": local.before, "after": local.after, "local": asdict(proof), "view": view,
                      "content_facts": local.content or {}}

@@ -66,7 +66,7 @@ def frozen_fixture(rule_id):
             "variant_sha256": oracle["variant_sha256"], "automatic": results, "new_compiler_calls": 0}
 
 
-def run_rule(rule, source_rule):
+def run_rule(rule, source_rule, *, legal_fixture=None):
     spec = specification(rule.rule_id)
     args_parser = argparse.ArgumentParser(description=f'{rule.rule_id} {spec["name"]} — N1570 {rule.clause}')
     mode = args_parser.add_mutually_exclusive_group()
@@ -95,21 +95,20 @@ def run_rule(rule, source_rule):
         return 0 if variant is not None else 1
     if args.offset is not None or args.output is not None or args.target_model or args.runtime_header_sha256:
         args_parser.error("source planning options require --source")
-    print_record(frozen_fixture(rule.rule_id) if args.fixture else spec)
+    if args.fixture and legal_fixture is not None:
+        print_record(legal_fixture_record(rule.rule_id, *legal_fixture))
+    else:
+        if legal_fixture is not None:
+            spec = {**spec, "historical_specification_status": spec["status"],
+                    "status": "PARTIALLY_SUPPORTED"}
+        print_record(frozen_fixture(rule.rule_id) if args.fixture else spec)
     return 0
 
 
-def run_spec(rule_id, legal_source, expected_kinds):
-    """A specification-only module can verify its own legal AST fixture."""
+def legal_fixture_record(rule_id, legal_source, expected_kinds):
+    """Check the independent module's original legal AST fixture."""
     from ..ast_extract import main_file_nodes, parse_translation_unit
 
-    spec = specification(rule_id)
-    parser = argparse.ArgumentParser(description=f'{rule_id} {spec["name"]} — {spec["status"]}')
-    parser.add_argument("--fixture", action="store_true", help="check the fixed legal AST only")
-    args = parser.parse_args()
-    if not args.fixture:
-        print_record({**spec, "legal_fixture": legal_source})
-        return 0
     with TemporaryDirectory(prefix="mr-v2-legal-fixture-") as directory:
         path = Path(directory) / "legal.c"
         source = legal_source.encode("ascii")
@@ -120,6 +119,5 @@ def run_spec(rule_id, legal_source, expected_kinds):
         counts = {kind: kinds.count(kind) for kind, _ in expected_kinds}
         if counts != dict(expected_kinds):
             raise ValueError(f"LEGAL_AST_ROLES_CHANGED:{counts}")
-    print_record({"rule": rule_id, "implementation": spec["status"], "fixture": "LEGAL_AST_ONLY",
-                  "expected_roles": counts, "new_compiler_calls": 0})
-    return 0
+    return {"rule": rule_id, "implementation": "PARTIALLY_SUPPORTED", "fixture": "LEGAL_AST_ONLY",
+            "expected_roles": counts, "new_compiler_calls": 0}

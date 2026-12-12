@@ -1,0 +1,5181 @@
+{
+  "cases": [
+    {
+      "P0": "int add(int a, int b) { return a + b; }\nint f(void) { return add(1, 2); }\n",
+      "P1": "int add(int a, int b) { return a + b; }\nint f(void) { return add(1); }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "76e7e3a68292e085ef1303f4fc09ed8a181f4cb66b60e03760d84e7c873d1f1e",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 66,
+                "category": "argument_count",
+                "column": 27,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "too few arguments to function call, expected 2, have 1",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_LOCATION_MISMATCH"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-09-P0.c"
+            ],
+            "elapsed_seconds": 0.05323356599546969,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c"
+            ],
+            "elapsed_seconds": 0.016410488984547555,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c:2:27: error: too few arguments to function call, expected 2, have 1\n    2 | int f(void) { return add(1); }\n      |                      ~~~  ^\n/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c:1:5: note: 'add' declared here\n    1 | int add(int a, int b) { return a + b; }\n      |     ^   ~~~~~~~~~~~~\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "76e7e3a68292e085ef1303f4fc09ed8a181f4cb66b60e03760d84e7c873d1f1e",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 61,
+                "category": "argument_count",
+                "column": 22,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c",
+                "id": "gcc:2",
+                "line": 2,
+                "message": "too few arguments to function 'add'; expected 2, have 1",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-09-P0.c"
+            ],
+            "elapsed_seconds": 0.7758632749319077,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c"
+            ],
+            "elapsed_seconds": 0.07631745201069862,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c:2:22: error: too few arguments to function 'add'; expected 2, have 1\n    2 | int f(void) { return add(1); }\n      |                      ^~~\n/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c:1:5: note: declared here\n    1 | int add(int a, int b) { return a + b; }\n      |     ^~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 61,
+          "role": "direct_prototype_arity",
+          "rule_id": "V2-09",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P0.c",
+          "source_sha256": "b6cad02447a565c23962ab257059f0d1786871af629624a0ddcfd7c9413a22e5"
+        },
+        "action_id": "76e7e3a68292e085ef1303f4fc09ed8a181f4cb66b60e03760d84e7c873d1f1e",
+        "after": {
+          "arguments": 1,
+          "fixed_prototype": true,
+          "parameters": 2
+        },
+        "before": {
+          "arguments": 2,
+          "fixed_prototype": true,
+          "parameters": 2
+        },
+        "bindings": {
+          "callee": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P0.c",
+            "declaration_offset": 4,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P0.c",
+            "kind": "FUNCTION_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 4,
+            "semantic_scope": 0,
+            "usr": "c:@F@add"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "",
+            "before": ", 2",
+            "end": 69,
+            "start": 66
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.5.2.2p2",
+          "control": [
+            "ALLOWED",
+            "FIXED_ARITY_MATCH"
+          ],
+          "execution_eligible": false,
+          "expected_category": "argument_count",
+          "rule_id": "V2-09",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "FIXED_ARITY_MISMATCH"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              66
+            ],
+            "s": [
+              0,
+              66
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              66,
+              66
+            ],
+            "s": [
+              66,
+              69
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              66,
+              71
+            ],
+            "s": [
+              69,
+              74
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.5.2.2p2",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c",
+        "variant_sha256": "31717e8219ddd0d919e792b74e14bda4bccb2eb26705b48e4d0f2d8709a2fe2f",
+        "view": {
+          "category": "argument_count",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 22,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 67,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-09-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-09",
+                  "offset": 61,
+                  "role": "expression_start",
+                  "source_text": "add(1)",
+                  "start_offset": 61
+                }
+              ],
+              "category": "argument_count",
+              "clause": "6.5.2.2p2",
+              "expression": {
+                "end_offset": 67,
+                "start_offset": 61
+              },
+              "target_id": "V2-09:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "struct A { int n; }; struct B { int n; };\nstruct A f(void){ struct A a={1}; struct B b={2}; return a; }\n",
+      "P1": "struct A { int n; }; struct B { int n; };\nstruct A f(void){ struct A a={1}; struct B b={2}; return b; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "e21ab37413b6a2b01f53c91fd22c143118c41b3be9e458fab768cdb0f73c6d97",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 99,
+                "category": "incompatible_return",
+                "column": 58,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "returning 'struct B' from a function with incompatible result type 'struct A'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "INVALID_EXECUTION_OR_ORACLE",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "UNKNOWN",
+            "status": "UNKNOWN",
+            "strict_reasons": [
+              "ORACLE_INVALID"
+            ],
+            "strict_status": "ORACLE_INVALID",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c"
+            ],
+            "elapsed_seconds": 0.00966397998854518,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c"
+            ],
+            "elapsed_seconds": 1.2907732960302383,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c:2:58: error: returning 'struct B' from a function with incompatible result type 'struct A'\n    2 | struct A f(void){ struct A a={1}; struct B b={2}; return b; }\n      |                                                          ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "e21ab37413b6a2b01f53c91fd22c143118c41b3be9e458fab768cdb0f73c6d97",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 99,
+                "category": "incompatible_return",
+                "column": 58,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c",
+                "id": "gcc:2",
+                "line": 2,
+                "message": "incompatible types when returning type 'struct B' but 'struct A' was expected",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "INVALID_EXECUTION_OR_ORACLE",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "UNKNOWN",
+            "status": "UNKNOWN",
+            "strict_reasons": [
+              "ORACLE_INVALID"
+            ],
+            "strict_status": "ORACLE_INVALID",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c"
+            ],
+            "elapsed_seconds": 0.02071874402463436,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c"
+            ],
+            "elapsed_seconds": 0.008529079961590469,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c:2:58: error: incompatible types when returning type 'struct B' but 'struct A' was expected\n    2 | struct A f(void){ struct A a={1}; struct B b={2}; return b; }\n      |                                                          ^\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 92,
+          "role": "record_return_expression",
+          "rule_id": "V2-10",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+          "source_sha256": "a65f62f8de2683d98951f42bce9b479d3797aa2a50eab8c8da0d2298dca1c40c"
+        },
+        "action_id": "e21ab37413b6a2b01f53c91fd22c143118c41b3be9e458fab768cdb0f73c6d97",
+        "after": {
+          "actual": {
+            "array_related": false,
+            "canonical": "struct B",
+            "levels": [
+              {
+                "const": false,
+                "declaration_identity": {
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+                  "kind": "STRUCT_DECL",
+                  "offset": 28,
+                  "usr": "c:@S@B"
+                },
+                "declaration_usr": "c:@S@B",
+                "kind": "RECORD",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "struct B",
+                "volatile": false
+              }
+            ],
+            "rank": 0,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+              "a65f62f8de2683d98951f42bce9b479d3797aa2a50eab8c8da0d2298dca1c40c"
+            ],
+            "written": "struct B"
+          },
+          "declared": {
+            "array_related": false,
+            "canonical": "struct A",
+            "levels": [
+              {
+                "const": false,
+                "declaration_identity": {
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+                  "kind": "STRUCT_DECL",
+                  "offset": 7,
+                  "usr": "c:@S@A"
+                },
+                "declaration_usr": "c:@S@A",
+                "kind": "RECORD",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "struct A",
+                "volatile": false
+              }
+            ],
+            "rank": 0,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+              "a65f62f8de2683d98951f42bce9b479d3797aa2a50eab8c8da0d2298dca1c40c"
+            ],
+            "written": "struct A"
+          }
+        },
+        "before": {
+          "actual": {
+            "array_related": false,
+            "canonical": "struct A",
+            "levels": [
+              {
+                "const": false,
+                "declaration_identity": {
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+                  "kind": "STRUCT_DECL",
+                  "offset": 7,
+                  "usr": "c:@S@A"
+                },
+                "declaration_usr": "c:@S@A",
+                "kind": "RECORD",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "struct A",
+                "volatile": false
+              }
+            ],
+            "rank": 0,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+              "a65f62f8de2683d98951f42bce9b479d3797aa2a50eab8c8da0d2298dca1c40c"
+            ],
+            "written": "struct A"
+          },
+          "declared": {
+            "array_related": false,
+            "canonical": "struct A",
+            "levels": [
+              {
+                "const": false,
+                "declaration_identity": {
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+                  "kind": "STRUCT_DECL",
+                  "offset": 7,
+                  "usr": "c:@S@A"
+                },
+                "declaration_usr": "c:@S@A",
+                "kind": "RECORD",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "struct A",
+                "volatile": false
+              }
+            ],
+            "rank": 0,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+              "a65f62f8de2683d98951f42bce9b479d3797aa2a50eab8c8da0d2298dca1c40c"
+            ],
+            "written": "struct A"
+          }
+        },
+        "bindings": {
+          "after_source": {
+            "canonical_node": 14,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+            "declaration_offset": 85,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 13,
+            "node": 14,
+            "offset": 85,
+            "semantic_scope": 5,
+            "usr": "c:V2-10-P0.c@76@F@f@b"
+          },
+          "before_source": {
+            "canonical_node": 9,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+            "declaration_offset": 69,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 8,
+            "node": 9,
+            "offset": 69,
+            "semantic_scope": 5,
+            "usr": "c:V2-10-P0.c@60@F@f@a"
+          },
+          "function": {
+            "canonical_node": 5,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+            "declaration_offset": 51,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P0.c",
+            "kind": "FUNCTION_DECL",
+            "lexical_scope": 0,
+            "node": 5,
+            "offset": 51,
+            "semantic_scope": 0,
+            "usr": "c:@F@f"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "b",
+            "before": "a",
+            "end": 100,
+            "start": 99
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.8.6.4p3;6.5.16.1p1",
+          "control": [
+            "ALLOWED",
+            "TAG_DECLARATION_IDENTITY"
+          ],
+          "execution_eligible": false,
+          "expected_category": null,
+          "rule_id": "V2-10",
+          "scope": "LOCAL_FACTS",
+          "status": "UNKNOWN",
+          "variant": [
+            "UNKNOWN",
+            "RETURN_CONVERSION_DIAGNOSTIC_DUTY_UNPROVED:TAG_DECLARATION_IDENTITY"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              99
+            ],
+            "s": [
+              0,
+              99
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              99,
+              100
+            ],
+            "s": [
+              99,
+              100
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              100,
+              104
+            ],
+            "s": [
+              100,
+              104
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": null,
+          "diagnostic_obligation": "UNKNOWN",
+          "reason": "RETURN_CONVERSION_DIAGNOSTIC_DUTY_UNPROVED:TAG_DECLARATION_IDENTITY",
+          "related_rules": "6.8.6.4p3;6.5.16.1p1"
+        },
+        "status": "SEMANTIC_TRANSITION_DIAGNOSTIC_UNKNOWN",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c",
+        "variant_sha256": "3bf48c1d065543c356e4310805eb93813cf75e88f79869dd5630fdfbb585a9ad",
+        "view": {
+          "category": null,
+          "semantic_locations": [
+            {
+              "column": 58,
+              "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+              "end_offset": 100,
+              "file": "/tmp/mr-v2-foundation-rccadoy_/V2-10-P1.c",
+              "line": 2,
+              "node_identity": "V2-10",
+              "offset": 99,
+              "role": "return_operand",
+              "source_text": "return b",
+              "start_offset": 92
+            }
+          ],
+          "targets": []
+        }
+      }
+    },
+    {
+      "P0": "extern int samples[3];\nextern int samples[3];\nint read(void) { return samples[1]; }\n",
+      "P1": "extern int samples[3];\nextern int samples[4];\nint read(void) { return samples[1]; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "dc29b3f7999f0ae1efaa402f926ab75145f933e7e34f5885010b149527fa8286",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 34,
+                "category": "unknown",
+                "column": 12,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "redeclaration of 'samples' with a different type: 'int[4]' vs 'int[3]'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "CATEGORY_COORDINATE_OR_ASSIGNMENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_CATEGORY_MISMATCH"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c"
+            ],
+            "elapsed_seconds": 0.2134625359904021,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c"
+            ],
+            "elapsed_seconds": 0.03771883901208639,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c:2:12: error: redeclaration of 'samples' with a different type: 'int[4]' vs 'int[3]'\n    2 | extern int samples[4];\n      |            ^\n/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c:1:12: note: previous declaration is here\n    1 | extern int samples[3];\n      |            ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "dc29b3f7999f0ae1efaa402f926ab75145f933e7e34f5885010b149527fa8286",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 34,
+                "category": "conflicting_array_declarations",
+                "column": 12,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c",
+                "id": "gcc:1",
+                "line": 2,
+                "message": "conflicting types for 'samples'; have 'int[4]'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c"
+            ],
+            "elapsed_seconds": 0.009332263958640397,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c"
+            ],
+            "elapsed_seconds": 0.03248438995797187,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c:2:12: error: conflicting types for 'samples'; have 'int[4]'\n    2 | extern int samples[4];\n      |            ^~~~~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c:1:12: note: previous declaration of 'samples' with type 'int[3]'\n    1 | extern int samples[3];\n      |            ^~~~~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 34,
+          "role": "constant_array_redeclaration",
+          "rule_id": "V2-11",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+          "source_sha256": "414b452ff4ca107313f4ff8df14779707075acaaed022eecfc3f56ec96a60e48"
+        },
+        "action_id": "dc29b3f7999f0ae1efaa402f926ab75145f933e7e34f5885010b149527fa8286",
+        "after": {
+          "first": {
+            "array_related": true,
+            "canonical": "int[3]",
+            "levels": [
+              {
+                "bound": 3,
+                "const": false,
+                "kind": "CONSTANTARRAY",
+                "next": "ARRAY_ELEMENT_TYPE",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int[3]",
+                "volatile": false
+              },
+              {
+                "const": false,
+                "declaration_usr": null,
+                "kind": "INT",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int",
+                "volatile": false
+              }
+            ],
+            "rank": 1,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+              "414b452ff4ca107313f4ff8df14779707075acaaed022eecfc3f56ec96a60e48"
+            ],
+            "written": "int[3]"
+          },
+          "same_scope_entity": true,
+          "second": {
+            "array_related": true,
+            "canonical": "int[3]",
+            "levels": [
+              {
+                "bound": 4,
+                "const": false,
+                "kind": "CONSTANTARRAY",
+                "next": "ARRAY_ELEMENT_TYPE",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int[3]",
+                "volatile": false
+              },
+              {
+                "const": false,
+                "declaration_usr": null,
+                "kind": "INT",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int",
+                "volatile": false
+              }
+            ],
+            "rank": 1,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+              "414b452ff4ca107313f4ff8df14779707075acaaed022eecfc3f56ec96a60e48"
+            ],
+            "written": "int[3]"
+          }
+        },
+        "before": {
+          "first": {
+            "array_related": true,
+            "canonical": "int[3]",
+            "levels": [
+              {
+                "bound": 3,
+                "const": false,
+                "kind": "CONSTANTARRAY",
+                "next": "ARRAY_ELEMENT_TYPE",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int[3]",
+                "volatile": false
+              },
+              {
+                "const": false,
+                "declaration_usr": null,
+                "kind": "INT",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int",
+                "volatile": false
+              }
+            ],
+            "rank": 1,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+              "414b452ff4ca107313f4ff8df14779707075acaaed022eecfc3f56ec96a60e48"
+            ],
+            "written": "int[3]"
+          },
+          "same_scope_entity": true,
+          "second": {
+            "array_related": true,
+            "canonical": "int[3]",
+            "levels": [
+              {
+                "bound": 3,
+                "const": false,
+                "kind": "CONSTANTARRAY",
+                "next": "ARRAY_ELEMENT_TYPE",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int[3]",
+                "volatile": false
+              },
+              {
+                "const": false,
+                "declaration_usr": null,
+                "kind": "INT",
+                "reported_qualifiers": {
+                  "const": false,
+                  "restrict": false,
+                  "volatile": false
+                },
+                "restrict": false,
+                "spelling": "int",
+                "volatile": false
+              }
+            ],
+            "rank": 1,
+            "translation_unit": [
+              "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+              "414b452ff4ca107313f4ff8df14779707075acaaed022eecfc3f56ec96a60e48"
+            ],
+            "written": "int[3]"
+          }
+        },
+        "bindings": {
+          "first": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+            "declaration_offset": 11,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 11,
+            "semantic_scope": 0,
+            "usr": "c:@samples"
+          },
+          "second": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+            "declaration_offset": 34,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 3,
+            "offset": 11,
+            "semantic_scope": 0,
+            "usr": "c:@samples"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "4",
+            "before": "3",
+            "end": 43,
+            "start": 42
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7p4;6.7.6.2p6",
+          "control": [
+            "ALLOWED",
+            "SAME_SCOPE_COMPATIBLE_TYPES"
+          ],
+          "execution_eligible": false,
+          "expected_category": "conflicting_array_declarations",
+          "rule_id": "V2-11",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "SAME_SCOPE_ARRAY_TYPES_CONFLICT"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              42
+            ],
+            "s": [
+              0,
+              42
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              42,
+              43
+            ],
+            "s": [
+              42,
+              43
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              43,
+              84
+            ],
+            "s": [
+              43,
+              84
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7p4;6.7.6.2p6",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c",
+        "variant_sha256": "4262c5312f2120fafd42e87600920c24a1b4b8afccda704e93d5c0903026c4e2",
+        "view": {
+          "category": "conflicting_array_declarations",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 12,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 44,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-11-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-11",
+                  "offset": 34,
+                  "role": "declaration",
+                  "source_text": "extern int samples[4]",
+                  "start_offset": 23
+                }
+              ],
+              "category": "conflicting_array_declarations",
+              "clause": "6.7p4;6.7.6.2p6",
+              "expression": {
+                "end_offset": 44,
+                "start_offset": 23
+              },
+              "target_id": "V2-11:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "struct R { unsigned int bits : 1; unsigned int plain; };\nunsigned int *f(struct R *p) { return &p->plain; }\n",
+      "P1": "struct R { unsigned int bits : 1; unsigned int plain:1; };\nunsigned int *f(struct R *p) { return &p->plain; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "a6fc92cc5981a1822abde44485e628da9ecf141d01dca4201e6ba602280445e8",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 97,
+                "category": "address_of_bitfield",
+                "column": 39,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "address of bit-field requested",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-12-P0.c"
+            ],
+            "elapsed_seconds": 0.03854303900152445,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c"
+            ],
+            "elapsed_seconds": 0.009867971995845437,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c:2:39: error: address of bit-field requested\n    2 | unsigned int *f(struct R *p) { return &p->plain; }\n      |                                       ^~~~~~~~~\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "a6fc92cc5981a1822abde44485e628da9ecf141d01dca4201e6ba602280445e8",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 97,
+                "category": "address_of_bitfield",
+                "column": 39,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c",
+                "id": "gcc:2",
+                "line": 2,
+                "message": "cannot take address of bit-field 'plain'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-12-P0.c"
+            ],
+            "elapsed_seconds": 0.011748204007744789,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c"
+            ],
+            "elapsed_seconds": 0.01009384694043547,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c:2:39: error: cannot take address of bit-field 'plain'\n    2 | unsigned int *f(struct R *p) { return &p->plain; }\n      |                                       ^\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 95,
+          "role": "address_of_record_member",
+          "rule_id": "V2-12",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P0.c",
+          "source_sha256": "56968c43a93a2c10b61f3fdc90a53a5724bf70693041cb18a3109489deb8b3e7"
+        },
+        "action_id": "a6fc92cc5981a1822abde44485e628da9ecf141d01dca4201e6ba602280445e8",
+        "after": {
+          "bitfield": true,
+          "category": "LVALUE",
+          "register": false
+        },
+        "before": {
+          "bitfield": false,
+          "category": "LVALUE",
+          "register": false
+        },
+        "bindings": {
+          "field": {
+            "canonical_node": 4,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P0.c",
+            "declaration_offset": 47,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P0.c",
+            "kind": "FIELD_DECL",
+            "lexical_scope": 1,
+            "node": 4,
+            "offset": 47,
+            "semantic_scope": 1,
+            "usr": "c:@S@R@FI@plain"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "plain:1",
+            "before": "plain",
+            "end": 52,
+            "start": 47
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.5.3.2p1;6.7.2.1p4",
+          "control": [
+            "ALLOWED",
+            "ADDRESSABLE_OBJECT_LVALUE"
+          ],
+          "execution_eligible": false,
+          "expected_category": "address_of_bitfield",
+          "rule_id": "V2-12",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "DESIGNATES_BITFIELD"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              47
+            ],
+            "s": [
+              0,
+              47
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              47,
+              54
+            ],
+            "s": [
+              47,
+              52
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              54,
+              110
+            ],
+            "s": [
+              52,
+              108
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.5.3.2p1;6.7.2.1p4",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c",
+        "variant_sha256": "329ccb7b2bdbdb18e7c63ab1696a40aac31c46d3bba1f753cb4d4dfeabdf9be6",
+        "view": {
+          "category": "address_of_bitfield",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 39,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 106,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-12",
+                  "offset": 97,
+                  "role": "address",
+                  "source_text": "&p->plain",
+                  "start_offset": 97
+                },
+                {
+                  "column": 43,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 106,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-12-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-12",
+                  "offset": 101,
+                  "role": "field",
+                  "source_text": "&p->plain",
+                  "start_offset": 97
+                }
+              ],
+              "category": "address_of_bitfield",
+              "clause": "6.5.3.2p1;6.7.2.1p4",
+              "expression": {
+                "end_offset": 106,
+                "start_offset": 97
+              },
+              "target_id": "V2-12:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "int f(int n) { if (n <= 0) return 0; int a[n]; goto done; done: a[0] = 0; return a[0]; }\n",
+      "P1": "int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "d60b5e5ec02ee0892ffd4b8f3d4fee567dfdbe354847d6f18b0b306232d35415",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 37,
+                "category": "goto_enters_vm_scope",
+                "column": 38,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c",
+                "id": "clang:1",
+                "line": 1,
+                "message": "cannot jump from this goto statement to its label",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-13-P0.c"
+            ],
+            "elapsed_seconds": 0.012112746946513653,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c"
+            ],
+            "elapsed_seconds": 0.014475496020168066,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c:1:38: error: cannot jump from this goto statement to its label\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                      ^\n/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c:1:53: note: jump bypasses initialization of variable length array\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                                     ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "d60b5e5ec02ee0892ffd4b8f3d4fee567dfdbe354847d6f18b0b306232d35415",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 37,
+                "category": "goto_enters_vm_scope",
+                "column": 38,
+                "coordinate_status": "EXACT",
+                "facts": {
+                  "goto_enters_vm_scope": {
+                    "evidence": {},
+                    "stated": true,
+                    "status": "UNKNOWN"
+                  }
+                },
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c",
+                "id": "gcc:2",
+                "line": 1,
+                "message": "jump into scope of identifier with variably modified type",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-13-P0.c"
+            ],
+            "elapsed_seconds": 0.0462765860138461,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c"
+            ],
+            "elapsed_seconds": 0.008933997014537454,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c:1:38: error: jump into scope of identifier with variably modified type\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                      ^~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c:1:59: note: label 'done' defined here\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                                           ^~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c:1:53: note: 'a' declared here\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                                     ^\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 47,
+          "role": "goto_vla_scope",
+          "rule_id": "V2-13",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P0.c",
+          "source_sha256": "6c3669dd9c8f1b49c4d29733928fd30a41671930b4d8e887c870a05cf4d3a1b2"
+        },
+        "action_id": "d60b5e5ec02ee0892ffd4b8f3d4fee567dfdbe354847d6f18b0b306232d35415",
+        "after": {
+          "source_outside": true,
+          "target_inside": true
+        },
+        "before": {
+          "source_outside": false,
+          "target_inside": true
+        },
+        "bindings": {
+          "declaration": {
+            "canonical_node": 12,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P0.c",
+            "declaration_offset": 41,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 11,
+            "node": 12,
+            "offset": 41,
+            "semantic_scope": 1,
+            "usr": "c:V2-13-P0.c@37@F@f@a"
+          },
+          "label": [
+            58,
+            72
+          ]
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "goto done;",
+            "before": "int a[n];",
+            "end": 46,
+            "start": 37
+          },
+          {
+            "after": "int a[n];",
+            "before": "goto done;",
+            "end": 57,
+            "start": 47
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.8.6.1p1",
+          "control": [
+            "ALLOWED",
+            "NO_ENTRY_INTO_VM_SCOPE"
+          ],
+          "execution_eligible": false,
+          "expected_category": "goto_enters_vm_scope",
+          "rule_id": "V2-13",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "GOTO_ENTERS_VM_SCOPE"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              37
+            ],
+            "s": [
+              0,
+              37
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              37,
+              47
+            ],
+            "s": [
+              37,
+              46
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              47,
+              48
+            ],
+            "s": [
+              46,
+              47
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              48,
+              57
+            ],
+            "s": [
+              47,
+              57
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              57,
+              89
+            ],
+            "s": [
+              57,
+              89
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.8.6.1p1",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c",
+        "variant_sha256": "17dd82ce6869baed52b15a3f007f920f048eb41bc0b5ac76b9b8e872121aaad1",
+        "view": {
+          "category": "goto_enters_vm_scope",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 38,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 57,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-13-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-13",
+                  "offset": 37,
+                  "role": "goto",
+                  "source_text": "goto done; int a[n];",
+                  "start_offset": 37
+                }
+              ],
+              "category": "goto_enters_vm_scope",
+              "clause": "6.8.6.1p1",
+              "expression": {
+                "end_offset": 57,
+                "start_offset": 37
+              },
+              "target_id": "V2-13:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "int f(int x) { switch (x) { case 1: return 1; case 2: return 2; default: return 0; }}\nint g(int x) { switch (x) { case 1: return 3; default: return 0; }}\n",
+      "P1": "int f(int x) { switch (x) { case 1: return 1; case 1: return 2; default: return 0; }}\nint g(int x) { switch (x) { case 1: return 3; default: return 0; }}\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "2498dbbf8228a17b0ceeba0ea18968ddedc82d6901fed31068ff82d5c835a73c",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 51,
+                "category": "duplicate_case",
+                "column": 52,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c",
+                "id": "clang:1",
+                "line": 1,
+                "message": "duplicate case value '1'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-14-P0.c"
+            ],
+            "elapsed_seconds": 0.009930396918207407,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c"
+            ],
+            "elapsed_seconds": 0.010548196965828538,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c:1:52: error: duplicate case value '1'\n    1 | int f(int x) { switch (x) { case 1: return 1; case 1: return 2; default: return 0; }}\n      |                                                    ^\n/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c:1:34: note: previous case defined here\n    1 | int f(int x) { switch (x) { case 1: return 1; case 1: return 2; default: return 0; }}\n      |                                  ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "2498dbbf8228a17b0ceeba0ea18968ddedc82d6901fed31068ff82d5c835a73c",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 46,
+                "category": "duplicate_case",
+                "column": 47,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c",
+                "id": "gcc:2",
+                "line": 1,
+                "message": "duplicate case value",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-14-P0.c"
+            ],
+            "elapsed_seconds": 0.02361806796398014,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c"
+            ],
+            "elapsed_seconds": 0.008510014042258263,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c:1:47: error: duplicate case value\n    1 | int f(int x) { switch (x) { case 1: return 1; case 1: return 2; default: return 0; }}\n      |                                               ^~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c:1:29: note: previously used here\n    1 | int f(int x) { switch (x) { case 1: return 1; case 1: return 2; default: return 0; }}\n      |                             ^~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 46,
+          "role": "case_converted_value",
+          "rule_id": "V2-14",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P0.c",
+          "source_sha256": "9492d4b4bc5cf93b1bcfb0bf572ddf39582809056d3ad81ad5c25cb9946e2e27"
+        },
+        "action_id": "2498dbbf8228a17b0ceeba0ea18968ddedc82d6901fed31068ff82d5c835a73c",
+        "after": {
+          "control_kind": "INT",
+          "converted_values": [
+            1,
+            1
+          ]
+        },
+        "before": {
+          "control_kind": "INT",
+          "converted_values": [
+            1,
+            2
+          ]
+        },
+        "bindings": {
+          "previous_case": [
+            28,
+            44
+          ],
+          "switch_range": [
+            15,
+            84
+          ]
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "1",
+            "before": "2",
+            "end": 52,
+            "start": 51
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.8.4.2p3,p5",
+          "control": [
+            "ALLOWED",
+            "DISTINCT_CONVERTED_CASES"
+          ],
+          "execution_eligible": false,
+          "expected_category": "duplicate_case",
+          "rule_id": "V2-14",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "DUPLICATE_CONVERTED_CASE"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              51
+            ],
+            "s": [
+              0,
+              51
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              51,
+              52
+            ],
+            "s": [
+              51,
+              52
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              52,
+              154
+            ],
+            "s": [
+              52,
+              154
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.8.4.2p3,p5",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c",
+        "variant_sha256": "b995a1ef193085f7c168b397edd2b8fb885a649c178c011be42d82d95ccfaffb",
+        "view": {
+          "category": "duplicate_case",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 47,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 62,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-14",
+                  "offset": 46,
+                  "role": "case",
+                  "source_text": "case 1: return 2",
+                  "start_offset": 46
+                },
+                {
+                  "column": 52,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 62,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-14-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-14",
+                  "offset": 51,
+                  "role": "case_value",
+                  "source_text": "case 1: return 2",
+                  "start_offset": 46
+                }
+              ],
+              "category": "duplicate_case",
+              "clause": "6.8.4.2p3,p5",
+              "expression": {
+                "end_offset": 62,
+                "start_offset": 46
+              },
+              "target_id": "V2-14:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "enum { choice = 1 };\nint f(int x) { switch (x) { case choice: return 1; default: return 0; } }\n",
+      "P1": "static int choice = 1;\nint f(int x) { switch (x) { case choice: return 1; default: return 0; } }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "2784d66d74e57db77f67d51eb5d40019bbc49c642d6d64db628601a4311d011c",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 56,
+                "category": "nonconstant_case",
+                "column": 34,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "expression is not an integer constant expression",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-15-P0.c"
+            ],
+            "elapsed_seconds": 0.010007072007283568,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c"
+            ],
+            "elapsed_seconds": 0.010277039022184908,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c:2:34: error: expression is not an integer constant expression\n    2 | int f(int x) { switch (x) { case choice: return 1; default: return 0; } }\n      |                                  ^~~~~~\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "2784d66d74e57db77f67d51eb5d40019bbc49c642d6d64db628601a4311d011c",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 51,
+                "category": "nonconstant_case",
+                "column": 29,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c",
+                "id": "gcc:2",
+                "line": 2,
+                "message": "case label does not reduce to an integer constant",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-15-P0.c"
+            ],
+            "elapsed_seconds": 0.009117114008404315,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c"
+            ],
+            "elapsed_seconds": 0.027018433902412653,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c:2:29: error: case label does not reduce to an integer constant\n    2 | int f(int x) { switch (x) { case choice: return 1; default: return 0; } }\n      |                             ^~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 49,
+          "role": "case_integer_constant",
+          "rule_id": "V2-15",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P0.c",
+          "source_sha256": "de17a402dc860c58e7a116be992a2d1b64bed3f33dbaebdb86f4279f4f0309ac"
+        },
+        "action_id": "2784d66d74e57db77f67d51eb5d40019bbc49c642d6d64db628601a4311d011c",
+        "after": {
+          "expression": {
+            "direct_value_operand": true,
+            "form": "object_read"
+          }
+        },
+        "before": {
+          "expression": {
+            "form": "enumerator",
+            "value": 1
+          }
+        },
+        "bindings": {
+          "enumerator": {
+            "canonical_node": 2,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P0.c",
+            "declaration_offset": 7,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P0.c",
+            "kind": "ENUM_CONSTANT_DECL",
+            "lexical_scope": 1,
+            "node": 2,
+            "offset": 7,
+            "semantic_scope": 1,
+            "usr": "c:@Ea@choice@choice"
+          },
+          "switch_range": [
+            36,
+            92
+          ]
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "static int choice = 1",
+            "before": "enum { choice = 1 }",
+            "end": 19,
+            "start": 0
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.6p6;6.8.4.2p3",
+          "control": [
+            "ALLOWED",
+            "CASE_INTEGER_CONSTANT_EXPRESSION"
+          ],
+          "execution_eligible": false,
+          "expected_category": "nonconstant_case",
+          "rule_id": "V2-15",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "CASE_REQUIRES_ICE"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              0
+            ],
+            "s": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              0,
+              21
+            ],
+            "s": [
+              0,
+              19
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              21,
+              97
+            ],
+            "s": [
+              19,
+              95
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.6p6;6.8.4.2p3",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c",
+        "variant_sha256": "6ea532728418618bcd7d3e502c1ca14acd2358bfd5438b11fbfe6b5a4a36028d",
+        "view": {
+          "category": "nonconstant_case",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 29,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 72,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-15",
+                  "offset": 51,
+                  "role": "case_label",
+                  "source_text": "case choice: return 1",
+                  "start_offset": 51
+                },
+                {
+                  "column": 34,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 72,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-15-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-15",
+                  "offset": 56,
+                  "role": "case_label",
+                  "source_text": "case choice: return 1",
+                  "start_offset": 51
+                }
+              ],
+              "category": "nonconstant_case",
+              "clause": "6.6p6;6.8.4.2p3",
+              "expression": {
+                "end_offset": 72,
+                "start_offset": 51
+              },
+              "target_id": "V2-15:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "struct R { int x; };\nstruct R entries[2];\nint f(void) { return entries[0].x; }\n",
+      "P1": "struct R;\nstruct R entries[2];\nstruct R { int x; };\nint f(void) { return entries[0].x; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "615b442d2b3710ed9d950cc3f01e994dc2d2967b882a2f6b07d121f511f908fa",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 26,
+                "category": "incomplete_array_element",
+                "column": 17,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "array has incomplete element type 'struct R'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_LOCATION_MISMATCH"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c"
+            ],
+            "elapsed_seconds": 0.010674405028112233,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c"
+            ],
+            "elapsed_seconds": 0.010029930039308965,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c:2:17: error: array has incomplete element type 'struct R'\n    2 | struct R entries[2];\n      |                 ^\n/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c:1:8: note: forward declaration of 'struct R'\n    1 | struct R;\n      |        ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "615b442d2b3710ed9d950cc3f01e994dc2d2967b882a2f6b07d121f511f908fa",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 19,
+                "category": "incomplete_array_element",
+                "column": 10,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c",
+                "id": "gcc:1",
+                "line": 2,
+                "message": "array type has incomplete element type 'struct R'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c"
+            ],
+            "elapsed_seconds": 0.008770989021286368,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c"
+            ],
+            "elapsed_seconds": 0.008331047021783888,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c:2:10: error: array type has incomplete element type 'struct R'\n    2 | struct R entries[2];\n      |          ^~~~~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 30,
+          "role": "record_array_element",
+          "rule_id": "V2-16",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c",
+          "source_sha256": "020fbc365fdb6a8e537884228ec199db4ec135ad42038225b40595a788853c91"
+        },
+        "action_id": "615b442d2b3710ed9d950cc3f01e994dc2d2967b882a2f6b07d121f511f908fa",
+        "after": {
+          "complete_at_use": false
+        },
+        "before": {
+          "complete_at_use": true
+        },
+        "bindings": {
+          "array": {
+            "canonical_node": 3,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c",
+            "declaration_offset": 30,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 3,
+            "offset": 30,
+            "semantic_scope": 0,
+            "usr": "c:@entries"
+          },
+          "record": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c",
+            "declaration_offset": 7,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P0.c",
+            "kind": "STRUCT_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 7,
+            "semantic_scope": 0,
+            "usr": "c:@S@R"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "struct R;",
+            "before": "struct R { int x; };",
+            "end": 20,
+            "start": 0
+          },
+          {
+            "after": "\nstruct R { int x; };\n",
+            "before": "\n",
+            "end": 42,
+            "start": 41
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.6.2p1",
+          "control": [
+            "ALLOWED",
+            "COMPLETE_ARRAY_ELEMENT"
+          ],
+          "execution_eligible": false,
+          "expected_category": "incomplete_array_element",
+          "rule_id": "V2-16",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "INCOMPLETE_ARRAY_ELEMENT"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              0
+            ],
+            "s": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              0,
+              9
+            ],
+            "s": [
+              0,
+              20
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              9,
+              30
+            ],
+            "s": [
+              20,
+              41
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              30,
+              52
+            ],
+            "s": [
+              41,
+              42
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              52,
+              89
+            ],
+            "s": [
+              42,
+              79
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.6.2p1",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c",
+        "variant_sha256": "a13c6cddfe2fac8c2e1a07dd13de7ce78d8378832a92e077a96af50582f9794d",
+        "view": {
+          "category": "incomplete_array_element",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 10,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 29,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-16",
+                  "offset": 19,
+                  "role": "array",
+                  "source_text": "struct R entries[2]",
+                  "start_offset": 10
+                },
+                {
+                  "column": 8,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 29,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-16-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-16",
+                  "offset": 17,
+                  "role": "element_type",
+                  "source_text": "struct R entries[2]",
+                  "start_offset": 10
+                }
+              ],
+              "category": "incomplete_array_element",
+              "clause": "6.7.6.2p1",
+              "expression": {
+                "end_offset": 29,
+                "start_offset": 10
+              },
+              "target_id": "V2-16:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "enum { start = 2 };\nstatic int number = start;\nint f(void) { return number; }\n",
+      "P1": "static int start = 2;\nstatic int number = start;\nint f(void) { return number; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "01238552505de89966cd843015016ccac9f99fa742da47778e845808ee026bfe",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 42,
+                "category": "nonconstant_static_initializer",
+                "column": 21,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "initializer element is not a compile-time constant",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c"
+            ],
+            "elapsed_seconds": 0.009708398021757603,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c"
+            ],
+            "elapsed_seconds": 0.0110482630552724,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c:2:21: error: initializer element is not a compile-time constant\n    2 | static int number = start;\n      |                     ^~~~~\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "01238552505de89966cd843015016ccac9f99fa742da47778e845808ee026bfe",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 42,
+                "category": "nonconstant_static_initializer",
+                "column": 21,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c",
+                "id": "gcc:1",
+                "line": 2,
+                "message": "initializer element is not constant",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c"
+            ],
+            "elapsed_seconds": 0.011177722015418112,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c"
+            ],
+            "elapsed_seconds": 0.008193464018404484,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c:2:21: error: initializer element is not constant\n    2 | static int number = start;\n      |                     ^~~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 31,
+          "role": "static_enum_initializer",
+          "rule_id": "V2-17",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c",
+          "source_sha256": "3666c0dd35b6b5b1996e5616d91ecc7d9b0fb38bfd3f610b719ed78e393eb113"
+        },
+        "action_id": "01238552505de89966cd843015016ccac9f99fa742da47778e845808ee026bfe",
+        "after": {
+          "expression": {
+            "direct_value_operand": true,
+            "form": "object_read"
+          }
+        },
+        "before": {
+          "expression": {
+            "form": "enumerator",
+            "value": 2
+          }
+        },
+        "bindings": {
+          "enumerator": {
+            "canonical_node": 2,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c",
+            "declaration_offset": 7,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c",
+            "kind": "ENUM_CONSTANT_DECL",
+            "lexical_scope": 1,
+            "node": 2,
+            "offset": 7,
+            "semantic_scope": 1,
+            "usr": "c:@Ea@start@start"
+          },
+          "object": {
+            "canonical_node": 4,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c",
+            "declaration_offset": 31,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 4,
+            "offset": 31,
+            "semantic_scope": 0,
+            "usr": "c:V2-17-P0.c@number"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "static int start = 2",
+            "before": "enum { start = 2 }",
+            "end": 18,
+            "start": 0
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.9p4;6.6p7–9",
+          "control": [
+            "ALLOWED",
+            "STATIC_ARITHMETIC_CONSTANT"
+          ],
+          "execution_eligible": false,
+          "expected_category": "nonconstant_static_initializer",
+          "rule_id": "V2-17",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "STATIC_OBJECT_READ_NOT_CONSTANT"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              0
+            ],
+            "s": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              0,
+              20
+            ],
+            "s": [
+              0,
+              18
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              20,
+              80
+            ],
+            "s": [
+              18,
+              78
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.9p4;6.6p7–9",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c",
+        "variant_sha256": "a8fafaedd94141a78e679339f2b69172aeb3f742dc7c32c7dc3a8ffae02342dd",
+        "view": {
+          "category": "nonconstant_static_initializer",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 21,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 47,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-17-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-17",
+                  "offset": 42,
+                  "role": "initializer",
+                  "source_text": "static int number = start",
+                  "start_offset": 22
+                }
+              ],
+              "category": "nonconstant_static_initializer",
+              "clause": "6.7.9p4;6.6p7–9",
+              "expression": {
+                "end_offset": 47,
+                "start_offset": 22
+              },
+              "target_id": "V2-17:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "enum { width = 3 };\nint values[width];\n",
+      "P1": "enum { width = 0 };\nint values[width];\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "20fc36f34a5dcd3462d98592130c8e458e2e4b12c0ada9efe4cbd007da6b16ab",
+            "compiler": "clang",
+            "content_states": [],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "UNKNOWN",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c"
+            ],
+            "elapsed_seconds": 0.010062105022370815,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-18-P1.c"
+            ],
+            "elapsed_seconds": 0.013022746075876057,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "20fc36f34a5dcd3462d98592130c8e458e2e4b12c0ada9efe4cbd007da6b16ab",
+            "compiler": "gcc",
+            "content_states": [],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "UNKNOWN",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c"
+            ],
+            "elapsed_seconds": 0.07052790303714573,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-18-P1.c"
+            ],
+            "elapsed_seconds": 0.3871708669466898,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 24,
+          "role": "constant_enum_array_bound",
+          "rule_id": "V2-18",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c",
+          "source_sha256": "1f0ee61e82a35b1ab5dcbcd12d8b2c335c87071847b6cfd02d828e6d360f1047"
+        },
+        "action_id": "20fc36f34a5dcd3462d98592130c8e458e2e4b12c0ada9efe4cbd007da6b16ab",
+        "after": {
+          "expression": {
+            "form": "enumerator",
+            "value": 0
+          }
+        },
+        "before": {
+          "expression": {
+            "form": "enumerator",
+            "value": 3
+          }
+        },
+        "bindings": {
+          "array": {
+            "canonical_node": 4,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c",
+            "declaration_offset": 24,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 4,
+            "offset": 24,
+            "semantic_scope": 0,
+            "usr": "c:@values"
+          },
+          "enumerator": {
+            "canonical_node": 2,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c",
+            "declaration_offset": 7,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P0.c",
+            "kind": "ENUM_CONSTANT_DECL",
+            "lexical_scope": 1,
+            "node": 2,
+            "offset": 7,
+            "semantic_scope": 1,
+            "usr": "c:@Ea@width@width"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "0",
+            "before": "3",
+            "end": 16,
+            "start": 15
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.6.2p1",
+          "control": [
+            "ALLOWED",
+            "POSITIVE_CONSTANT_ARRAY_BOUND"
+          ],
+          "execution_eligible": false,
+          "expected_category": "nonpositive_array_bound",
+          "rule_id": "V2-18",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "NONPOSITIVE_CONSTANT_ARRAY_BOUND"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              15
+            ],
+            "s": [
+              0,
+              15
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              15,
+              16
+            ],
+            "s": [
+              15,
+              16
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              16,
+              39
+            ],
+            "s": [
+              16,
+              39
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.6.2p1",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P1.c",
+        "variant_sha256": "9f558ca208ba6f1328c58e40efbed501b47b0520072a0c2d72ac9cc3b4d9b29e",
+        "view": {
+          "category": "nonpositive_array_bound",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 5,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 37,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-18",
+                  "offset": 24,
+                  "role": "array",
+                  "source_text": "int values[width]",
+                  "start_offset": 20
+                },
+                {
+                  "column": 12,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 37,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-18-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-18",
+                  "offset": 31,
+                  "role": "bound",
+                  "source_text": "int values[width]",
+                  "start_offset": 20
+                }
+              ],
+              "category": "nonpositive_array_bound",
+              "clause": "6.7.6.2p1",
+              "expression": {
+                "end_offset": 37,
+                "start_offset": 20
+              },
+              "target_id": "V2-18:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "int f(void){return _Generic(1L, int:2, short:3, default:4);}\n",
+      "P1": "int f(void){return _Generic(1L, int:2, signed int:3, default:4);}\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "ac60b66c77e2f358ca88e06ec156d6cf2ab6c83e7591baf6d9867b9bb2001554",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 39,
+                "category": "generic_duplicate_type",
+                "column": 40,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c",
+                "id": "clang:1",
+                "line": 1,
+                "message": "type 'int' in generic association compatible with previously specified type 'int'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-19-P0.c"
+            ],
+            "elapsed_seconds": 0.009708505007438362,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c"
+            ],
+            "elapsed_seconds": 0.010345289018005133,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c:1:40: error: type 'int' in generic association compatible with previously specified type 'int'\n    1 | int f(void){return _Generic(1L, int:2, signed int:3, default:4);}\n      |                                        ^~~~~~~~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c:1:33: note: compatible type 'int' specified here\n    1 | int f(void){return _Generic(1L, int:2, signed int:3, default:4);}\n      |                                 ^~~\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "ac60b66c77e2f358ca88e06ec156d6cf2ab6c83e7591baf6d9867b9bb2001554",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 39,
+                "category": "generic_duplicate_type",
+                "column": 40,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c",
+                "id": "gcc:2",
+                "line": 1,
+                "message": "'_Generic' specifies two compatible types",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-19-P0.c"
+            ],
+            "elapsed_seconds": 0.00782859802711755,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c"
+            ],
+            "elapsed_seconds": 0.008623331086710095,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c:1:40: error: '_Generic' specifies two compatible types\n    1 | int f(void){return _Generic(1L, int:2, signed int:3, default:4);}\n      |                                        ^~~~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c:1:33: note: compatible type is here\n    1 | int f(void){return _Generic(1L, int:2, signed int:3, default:4);}\n      |                                 ^~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 19,
+          "role": "duplicate_generic_association_type",
+          "rule_id": "V2-19",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P0.c",
+          "source_sha256": "deb5306cdfd4691ba9680d67a22c3355c365c85c8e01cc6007228b024b496db6"
+        },
+        "action_id": "ac60b66c77e2f358ca88e06ec156d6cf2ab6c83e7591baf6d9867b9bb2001554",
+        "after": {
+          "association_kinds": [
+            "INT",
+            "INT"
+          ]
+        },
+        "before": {
+          "association_kinds": [
+            "INT",
+            "SHORT"
+          ]
+        },
+        "bindings": {
+          "control_range": [
+            28,
+            30
+          ],
+          "first_association_offset": 32
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "signed int",
+            "before": "short",
+            "end": 44,
+            "start": 39
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.5.1.1p2",
+          "control": [
+            "ALLOWED",
+            "DISTINCT_GENERIC_ASSOCIATION_TYPES"
+          ],
+          "execution_eligible": false,
+          "expected_category": "generic_duplicate_type",
+          "rule_id": "V2-19",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "COMPATIBLE_GENERIC_ASSOCIATION_TYPES"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              39
+            ],
+            "s": [
+              0,
+              39
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              39,
+              49
+            ],
+            "s": [
+              39,
+              44
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              49,
+              66
+            ],
+            "s": [
+              44,
+              61
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.5.1.1p2",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c",
+        "variant_sha256": "ffcae636c90f28cb669b99ce3846dd8c5447176049d8dc96e43b332241a14af4",
+        "view": {
+          "category": "generic_duplicate_type",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 40,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 63,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-19-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-19",
+                  "offset": 39,
+                  "role": "second_association",
+                  "source_text": "_Generic(1L, int:2, signed int:3, default:4)",
+                  "start_offset": 19
+                }
+              ],
+              "category": "generic_duplicate_type",
+              "clause": "6.5.1.1p2",
+              "expression": {
+                "end_offset": 63,
+                "start_offset": 19
+              },
+              "target_id": "V2-19:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "struct R { int x; };\nvoid f(void) { (void)&(struct R){0}; }\n",
+      "P1": "struct R;\nvoid f(void) { (void)&(struct R){0}; }\nstruct R { int x; };\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "19c3251224b616fb26c2794e9aaad9f60ae30e211deca8532d3499c59a3ed50d",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 32,
+                "category": "incomplete_compound_literal",
+                "column": 23,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "variable has incomplete type 'struct R'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-20-P0.c"
+            ],
+            "elapsed_seconds": 0.011286922032013535,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c"
+            ],
+            "elapsed_seconds": 0.010128513094969094,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c:2:23: error: variable has incomplete type 'struct R'\n    2 | void f(void) { (void)&(struct R){0}; }\n      |                       ^~~~~~~~~~~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c:1:8: note: forward declaration of 'struct R'\n    1 | struct R;\n      |        ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "19c3251224b616fb26c2794e9aaad9f60ae30e211deca8532d3499c59a3ed50d",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 42,
+                "category": "incomplete_compound_literal",
+                "column": 33,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c",
+                "id": "gcc:2",
+                "line": 2,
+                "message": "invalid use of undefined type 'struct R'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_LOCATION_MISMATCH"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-20-P0.c"
+            ],
+            "elapsed_seconds": 0.030926557956263423,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c"
+            ],
+            "elapsed_seconds": 0.008718663943000138,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c:2:33: error: invalid use of undefined type 'struct R'\n    2 | void f(void) { (void)&(struct R){0}; }\n      |                                 ^\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 43,
+          "role": "record_compound_literal",
+          "rule_id": "V2-20",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P0.c",
+          "source_sha256": "15b21819139bb2b56b1619d5599172dfee41acc786f05b07840403ff9df98543"
+        },
+        "action_id": "19c3251224b616fb26c2794e9aaad9f60ae30e211deca8532d3499c59a3ed50d",
+        "after": {
+          "complete_at_use": false
+        },
+        "before": {
+          "complete_at_use": true
+        },
+        "bindings": {
+          "address_operand": [
+            42,
+            56
+          ],
+          "record": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P0.c",
+            "declaration_offset": 7,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P0.c",
+            "kind": "STRUCT_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 7,
+            "semantic_scope": 0,
+            "usr": "c:@S@R"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "struct R;",
+            "before": "struct R { int x; };",
+            "end": 20,
+            "start": 0
+          },
+          {
+            "after": "\nstruct R { int x; };\n",
+            "before": "\n",
+            "end": 60,
+            "start": 59
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.5.2.5p1",
+          "control": [
+            "ALLOWED",
+            "COMPLETE_RECORD_COMPOUND_LITERAL"
+          ],
+          "execution_eligible": false,
+          "expected_category": "incomplete_compound_literal",
+          "rule_id": "V2-20",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "INCOMPLETE_RECORD_COMPOUND_LITERAL"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              0
+            ],
+            "s": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              0,
+              9
+            ],
+            "s": [
+              0,
+              20
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              9,
+              48
+            ],
+            "s": [
+              20,
+              59
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              48,
+              70
+            ],
+            "s": [
+              59,
+              60
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              70,
+              70
+            ],
+            "s": [
+              60,
+              60
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.5.2.5p1",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c",
+        "variant_sha256": "d2a70d9010fa8c5058a67206518b79543b68e7d698f59aeeaa3b9d2625387aa5",
+        "view": {
+          "category": "incomplete_compound_literal",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 31,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 45,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-20",
+                  "offset": 40,
+                  "role": "type_name",
+                  "source_text": "(struct R){0}",
+                  "start_offset": 32
+                },
+                {
+                  "column": 23,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 45,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-20-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-20",
+                  "offset": 32,
+                  "role": "literal",
+                  "source_text": "(struct R){0}",
+                  "start_offset": 32
+                }
+              ],
+              "category": "incomplete_compound_literal",
+              "clause": "6.5.2.5p1",
+              "expression": {
+                "end_offset": 45,
+                "start_offset": 32
+              },
+              "target_id": "V2-20:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "int f(int n) { if (n <= 0) return 0; int v[n]; int a[1] = {3}; v[0] = a[0]; return v[0]; }\n",
+      "P1": "int f(int n) { if (n <= 0) return 0; int v[n]; int a[n] = {3}; v[0] = a[0]; return v[0]; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "bd45aaaa2bebe717dcb0a941b6fd1240434d083856097c487fe277733343b872",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 53,
+                "category": "vla_initialization",
+                "column": 54,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c",
+                "id": "clang:1",
+                "line": 1,
+                "message": "variable-sized object may not be initialized",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_LOCATION_MISMATCH"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c"
+            ],
+            "elapsed_seconds": 0.010510063031688333,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c"
+            ],
+            "elapsed_seconds": 0.00998757197521627,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c:1:54: error: variable-sized object may not be initialized\n    1 | int f(int n) { if (n <= 0) return 0; int v[n]; int a[n] = {3}; v[0] = a[0]; return v[0]; }\n      |                                                      ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "bd45aaaa2bebe717dcb0a941b6fd1240434d083856097c487fe277733343b872",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 58,
+                "category": "vla_initialization",
+                "column": 59,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c",
+                "id": "gcc:2",
+                "line": 1,
+                "message": "variable-sized object may not be initialized except with an empty initializer",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c"
+            ],
+            "elapsed_seconds": 0.009007696993649006,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c"
+            ],
+            "elapsed_seconds": 0.007866622065193951,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c: In function 'f':\n/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c:1:59: error: variable-sized object may not be initialized except with an empty initializer\n    1 | int f(int n) { if (n <= 0) return 0; int v[n]; int a[n] = {3}; v[0] = a[0]; return v[0]; }\n      |                                                           ^\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 51,
+          "role": "initialized_fixed_array",
+          "rule_id": "V2-21",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+          "source_sha256": "b2e70ba286ded0f1b516215d8ac1d75ab9f60fae405b601b6bd830e4b208c492"
+        },
+        "action_id": "bd45aaaa2bebe717dcb0a941b6fd1240434d083856097c487fe277733343b872",
+        "after": {
+          "initialized": true,
+          "is_vla": true
+        },
+        "before": {
+          "initialized": true,
+          "is_vla": false
+        },
+        "bindings": {
+          "array": {
+            "canonical_node": 15,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+            "declaration_offset": 51,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 14,
+            "node": 15,
+            "offset": 51,
+            "semantic_scope": 1,
+            "usr": "c:V2-21-P0.c@47@F@f@a"
+          },
+          "model_array": {
+            "canonical_node": 12,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+            "declaration_offset": 41,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 11,
+            "node": 12,
+            "offset": 41,
+            "semantic_scope": 1,
+            "usr": "c:V2-21-P0.c@37@F@f@v"
+          },
+          "parameter": {
+            "canonical_node": 2,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+            "declaration_offset": 10,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P0.c",
+            "kind": "PARM_DECL",
+            "lexical_scope": 1,
+            "node": 2,
+            "offset": 10,
+            "semantic_scope": 1,
+            "usr": "c:V2-21-P0.c@6@F@f@n"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "n",
+            "before": "1",
+            "end": 54,
+            "start": 53
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.6.2p4;6.7.9p3",
+          "control": [
+            "ALLOWED",
+            "INITIALIZER_TYPE_PERMITTED"
+          ],
+          "execution_eligible": false,
+          "expected_category": "vla_initialization",
+          "rule_id": "V2-21",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "VLA_INITIALIZER"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              53
+            ],
+            "s": [
+              0,
+              53
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              53,
+              54
+            ],
+            "s": [
+              53,
+              54
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              54,
+              91
+            ],
+            "s": [
+              54,
+              91
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.6.2p4;6.7.9p3",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c",
+        "variant_sha256": "76cfb30326290c65e301eb32fa4c134287abf1616a4bbd11bc63ca7897acff9c",
+        "view": {
+          "category": "vla_initialization",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 52,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 61,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-21",
+                  "offset": 51,
+                  "role": "array",
+                  "source_text": "int a[n] = {3}",
+                  "start_offset": 47
+                },
+                {
+                  "column": 59,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 61,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-21-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-21",
+                  "offset": 58,
+                  "role": "initializer",
+                  "source_text": "int a[n] = {3}",
+                  "start_offset": 47
+                }
+              ],
+              "category": "vla_initialization",
+              "clause": "6.7.6.2p4;6.7.9p3",
+              "expression": {
+                "end_offset": 61,
+                "start_offset": 47
+              },
+              "target_id": "V2-21:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "extern _Thread_local int counter;\n_Thread_local int counter;\nint read(void) { return counter; }\n",
+      "P1": "extern int counter;\n_Thread_local int counter;\nint read(void) { return counter; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "169286de0eed96d0fe63f2190b8d2b0243a6d829fe175142ad52e4bc25a596dc",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 38,
+                "category": "thread_local_redeclaration",
+                "column": 19,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "thread-local declaration of 'counter' follows non-thread-local declaration",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c"
+            ],
+            "elapsed_seconds": 0.010283863986842334,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c"
+            ],
+            "elapsed_seconds": 0.010908946976996958,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c:2:19: error: thread-local declaration of 'counter' follows non-thread-local declaration\n    2 | _Thread_local int counter;\n      |                   ^\n/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c:1:12: note: previous declaration is here\n    1 | extern int counter;\n      |            ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "169286de0eed96d0fe63f2190b8d2b0243a6d829fe175142ad52e4bc25a596dc",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 38,
+                "category": "thread_local_redeclaration",
+                "column": 19,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c",
+                "id": "gcc:1",
+                "line": 2,
+                "message": "thread-local declaration of 'counter' follows non-thread-local declaration",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c"
+            ],
+            "elapsed_seconds": 0.007969321915879846,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c"
+            ],
+            "elapsed_seconds": 0.008185339043848217,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c:2:19: error: thread-local declaration of 'counter' follows non-thread-local declaration\n    2 | _Thread_local int counter;\n      |                   ^~~~~~~\n/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c:1:12: note: previous declaration of 'counter' with type 'int'\n    1 | extern int counter;\n      |            ^~~~~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 52,
+          "role": "thread_local_redeclaration",
+          "rule_id": "V2-22",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c",
+          "source_sha256": "fd28e64aa5279d23f291750e1c0a4ede030d08031d604a4420caf06e95a9b0a3"
+        },
+        "action_id": "169286de0eed96d0fe63f2190b8d2b0243a6d829fe175142ad52e4bc25a596dc",
+        "after": {
+          "same_entity": true,
+          "thread_local_specifiers": [
+            false,
+            true
+          ]
+        },
+        "before": {
+          "same_entity": true,
+          "thread_local_specifiers": [
+            true,
+            true
+          ]
+        },
+        "bindings": {
+          "first": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c",
+            "declaration_offset": 25,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 25,
+            "semantic_scope": 0,
+            "usr": "c:@counter"
+          },
+          "second": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c",
+            "declaration_offset": 52,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 2,
+            "offset": 25,
+            "semantic_scope": 0,
+            "usr": "c:@counter"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "",
+            "before": "_Thread_local ",
+            "end": 21,
+            "start": 7
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.1p3",
+          "control": [
+            "ALLOWED",
+            "THREAD_SPECIFIERS_CONSISTENT"
+          ],
+          "execution_eligible": false,
+          "expected_category": "thread_local_redeclaration",
+          "rule_id": "V2-22",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "THREAD_SPECIFIERS_CONFLICT"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              7
+            ],
+            "s": [
+              0,
+              7
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              7,
+              7
+            ],
+            "s": [
+              7,
+              21
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              7,
+              82
+            ],
+            "s": [
+              21,
+              96
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.1p3",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c",
+        "variant_sha256": "887b38ab0c7b7e88753756bd0eda80472034cbda27b8a1eff5c260ef169a3f9f",
+        "view": {
+          "category": "thread_local_redeclaration",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 19,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 45,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-22",
+                  "offset": 38,
+                  "role": "declaration",
+                  "source_text": "_Thread_local int counter",
+                  "start_offset": 20
+                },
+                {
+                  "column": 1,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 45,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-22-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-22",
+                  "offset": 20,
+                  "role": "thread_specifier",
+                  "source_text": "_Thread_local int counter",
+                  "start_offset": 20
+                }
+              ],
+              "category": "thread_local_redeclaration",
+              "clause": "6.7.1p3",
+              "expression": {
+                "end_offset": 45,
+                "start_offset": 20
+              },
+              "target_id": "V2-22:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "typedef int Fn(void);\nint f(int * restrict p) { return p != 0; }\n",
+      "P1": "typedef int Fn(void);\nint f(Fn * restrict p) { return p != 0; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "85505a480bda76e71116e8f3c6cabd51a13cf2dee0f842fbbbb2f5f3bfe1a04d",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 31,
+                "category": "invalid_restrict_type",
+                "column": 10,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+                "id": "clang:1",
+                "line": 2,
+                "message": "pointer to function type 'Fn' (aka 'int (void)') may not be 'restrict' qualified",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_LOCATION_MISMATCH"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c"
+            ],
+            "elapsed_seconds": 0.010942855034954846,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c"
+            ],
+            "elapsed_seconds": 0.011009588954038918,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c:2:10: error: pointer to function type 'Fn' (aka 'int (void)') may not be 'restrict' qualified\n    2 | int f(Fn * restrict p) { return p != 0; }\n      |          ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "85505a480bda76e71116e8f3c6cabd51a13cf2dee0f842fbbbb2f5f3bfe1a04d",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 22,
+                "category": "invalid_restrict_type",
+                "column": 1,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+                "id": "gcc:1",
+                "line": 2,
+                "message": "invalid use of 'restrict'",
+                "severity": "error"
+              },
+              {
+                "byte_offset": 22,
+                "category": "invalid_restrict_type",
+                "column": 1,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+                "id": "gcc:4",
+                "line": 2,
+                "message": "invalid use of 'restrict'",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "STRICT_CONTRACT_DIFFERS",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "MISMATCH",
+            "strict_reasons": [
+              "MISSING_TARGET_DIAGNOSTIC",
+              "TARGET_LOCATION_MISMATCH",
+              "UNEXPECTED_ERROR"
+            ],
+            "strict_status": "REVIEW_REQUIRED",
+            "triage": "SUSPECT_ONLY"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c"
+            ],
+            "elapsed_seconds": 0.023193401051685214,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c"
+            ],
+            "elapsed_seconds": 0.008711296948604286,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c:2:1: error: invalid use of 'restrict'\n    2 | int f(Fn * restrict p) { return p != 0; }\n      | ^~~\n/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c:2:1: error: invalid use of 'restrict'\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 43,
+          "role": "restrict_pointer_type",
+          "rule_id": "V2-23",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c",
+          "source_sha256": "39b09fadf79a26cff2eca50238f04d7342511de658daf59fa9960a6be94a5d9a"
+        },
+        "action_id": "85505a480bda76e71116e8f3c6cabd51a13cf2dee0f842fbbbb2f5f3bfe1a04d",
+        "after": {
+          "qualified_target": "FUNCTIONPROTO",
+          "restrict_pointer": true
+        },
+        "before": {
+          "qualified_target": "INT",
+          "restrict_pointer": true
+        },
+        "bindings": {
+          "function_typedef": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c",
+            "declaration_offset": 12,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c",
+            "kind": "TYPEDEF_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 12,
+            "semantic_scope": 0,
+            "usr": "c:V2-23-P0.c@T@Fn"
+          },
+          "parameter": {
+            "canonical_node": 3,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c",
+            "declaration_offset": 43,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P0.c",
+            "kind": "PARM_DECL",
+            "lexical_scope": 2,
+            "node": 3,
+            "offset": 43,
+            "semantic_scope": 2,
+            "usr": "c:V2-23-P0.c@28@F@f@p"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "Fn",
+            "before": "int",
+            "end": 31,
+            "start": 28
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.3p2",
+          "control": [
+            "ALLOWED",
+            "RESTRICT_OBJECT_POINTER"
+          ],
+          "execution_eligible": false,
+          "expected_category": "invalid_restrict_type",
+          "rule_id": "V2-23",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "RESTRICT_FUNCTION_POINTER"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              28
+            ],
+            "s": [
+              0,
+              28
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              28,
+              30
+            ],
+            "s": [
+              28,
+              31
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              30,
+              64
+            ],
+            "s": [
+              31,
+              65
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.3p2",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+        "variant_sha256": "26ab67d31e2b6d4dd787359e582e5ee6eb611dc8129a27d34d0e661576e599cd",
+        "view": {
+          "category": "invalid_restrict_type",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 7,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 43,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-23",
+                  "offset": 28,
+                  "role": "type",
+                  "source_text": "Fn * restrict p",
+                  "start_offset": 28
+                },
+                {
+                  "column": 12,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 43,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-23",
+                  "offset": 33,
+                  "role": "restrict",
+                  "source_text": "Fn * restrict p",
+                  "start_offset": 28
+                },
+                {
+                  "column": 21,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 43,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-23-P1.c",
+                  "line": 2,
+                  "node_identity": "V2-23",
+                  "offset": 42,
+                  "role": "name",
+                  "source_text": "Fn * restrict p",
+                  "start_offset": 28
+                }
+              ],
+              "category": "invalid_restrict_type",
+              "clause": "6.7.3p2",
+              "expression": {
+                "end_offset": 43,
+                "start_offset": 28
+              },
+              "target_id": "V2-23:0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "P0": "static _Atomic(int) value;\nint f(void) { return 0; }\n",
+      "P1": "static _Atomic(const int) value;\nint f(void) { return 0; }\n",
+      "observations": {
+        "clang": {
+          "evaluation": {
+            "action_id": "1bf9c598df5e09fc7374dc56ced99bc570fd1662cf5d83ece57405b94956bc0f",
+            "compiler": "clang",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 7,
+                "category": "invalid_atomic_type",
+                "column": 8,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c",
+                "id": "clang:1",
+                "line": 1,
+                "message": "_Atomic cannot be applied to qualified type 'const int' ",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-24-P0.c"
+            ],
+            "elapsed_seconds": 0.010004687937907875,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/llvm-22.1.0/bin/clang-22",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c"
+            ],
+            "elapsed_seconds": 0.009557381039485335,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c:1:8: error: _Atomic cannot be applied to qualified type 'const int' \n    1 | static _Atomic(const int) value;\n      |        ^\n1 error generated.\n",
+            "stdout": ""
+          }
+        },
+        "gcc": {
+          "evaluation": {
+            "action_id": "1bf9c598df5e09fc7374dc56ced99bc570fd1662cf5d83ece57405b94956bc0f",
+            "compiler": "gcc",
+            "content_states": [
+              "UNKNOWN"
+            ],
+            "defect_confirmation": "NOT_EVALUATED",
+            "diagnostics": [
+              {
+                "byte_offset": 7,
+                "category": "invalid_atomic_type",
+                "column": 8,
+                "coordinate_status": "EXACT",
+                "facts": {},
+                "file": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c",
+                "id": "gcc:1",
+                "line": 1,
+                "message": "'_Atomic' applied to a qualified type",
+                "severity": "error"
+              }
+            ],
+            "manual_review_required_for_result": false,
+            "positive_feedback_eligible": false,
+            "reason": "EXPLICIT_CONTENT_UNRESOLVED",
+            "schema": "c11-automatic-diagnostic-evaluation-v1",
+            "standard_diagnostic_obligation": "MINIMUM_DIAGNOSTIC_OBSERVED",
+            "status": "UNKNOWN",
+            "strict_reasons": [],
+            "strict_status": "NORMAL",
+            "triage": "RECORD_UNRESOLVED"
+          },
+          "legal": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-24-P0.c"
+            ],
+            "elapsed_seconds": 0.007669131038710475,
+            "exception": null,
+            "returncode": 0,
+            "status": "ok",
+            "stderr": "",
+            "stdout": ""
+          },
+          "variant": {
+            "command": [
+              "/opt/gcc-15.1.0/bin/gcc",
+              "-std=c11",
+              "-fsyntax-only",
+              "-w",
+              "-I",
+              "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+              "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c"
+            ],
+            "elapsed_seconds": 0.008333864039741457,
+            "exception": null,
+            "returncode": 1,
+            "status": "nonzero",
+            "stderr": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c:1:8: error: '_Atomic' applied to a qualified type\n    1 | static _Atomic(const int) value;\n      |        ^~~~~~~\n",
+            "stdout": ""
+          }
+        }
+      },
+      "oracle": {
+        "action": {
+          "offset": 20,
+          "role": "atomic_type_specifier",
+          "rule_id": "V2-24",
+          "source": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P0.c",
+          "source_sha256": "2ef35a5387d443b3c8b86390a85764f08ccd807bbff40dcea4ec97c8cf4b5142"
+        },
+        "action_id": "1bf9c598df5e09fc7374dc56ced99bc570fd1662cf5d83ece57405b94956bc0f",
+        "after": {
+          "qualified_operand": true
+        },
+        "before": {
+          "qualified_operand": false
+        },
+        "bindings": {
+          "declaration": {
+            "canonical_node": 1,
+            "declaration_file": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P0.c",
+            "declaration_offset": 20,
+            "file": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P0.c",
+            "kind": "VAR_DECL",
+            "lexical_scope": 0,
+            "node": 1,
+            "offset": 20,
+            "semantic_scope": 0,
+            "usr": "c:V2-24-P0.c@value"
+          }
+        },
+        "content_facts": {},
+        "edits": [
+          {
+            "after": "const int",
+            "before": "int",
+            "end": 18,
+            "start": 15
+          }
+        ],
+        "formal_execution_eligible": false,
+        "local": {
+          "clause": "6.7.2.4p3",
+          "control": [
+            "ALLOWED",
+            "UNQUALIFIED_ATOMIC_TYPE_OPERAND"
+          ],
+          "execution_eligible": false,
+          "expected_category": "invalid_atomic_type",
+          "rule_id": "V2-24",
+          "scope": "LOCAL_FACTS",
+          "status": "PROVED_LOCAL",
+          "variant": [
+            "DISALLOWED",
+            "QUALIFIED_ATOMIC_TYPE_OPERAND"
+          ]
+        },
+        "mapping": [
+          {
+            "kind": "identity",
+            "p0": [
+              0,
+              15
+            ],
+            "s": [
+              0,
+              15
+            ]
+          },
+          {
+            "kind": "replacement",
+            "p0": [
+              15,
+              24
+            ],
+            "s": [
+              15,
+              18
+            ]
+          },
+          {
+            "kind": "identity",
+            "p0": [
+              24,
+              59
+            ],
+            "s": [
+              18,
+              53
+            ]
+          }
+        ],
+        "project": {
+          "confirmation": "independent_review_required",
+          "content": "separate",
+          "exact_locations": true,
+          "severities": [
+            "error",
+            "fatal error"
+          ]
+        },
+        "reward_eligible": false,
+        "schema": "c11-mr-v2-conformance-v1",
+        "standard": {
+          "constraint": "6.7.2.4p3",
+          "diagnostic_obligation": "N1570 5.1.1.3",
+          "translation_unit_minimum": "at least one diagnostic for a constraint violation"
+        },
+        "status": "QUALIFIED_BOUNDED_CONFORMANCE",
+        "variant": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c",
+        "variant_sha256": "442faf6df91610e767a5fa768a4738d9f2fd7da3faca3c9eaf70ed5f3723cfb8",
+        "view": {
+          "category": "invalid_atomic_type",
+          "targets": [
+            {
+              "anchors": [
+                {
+                  "column": 8,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 31,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-24",
+                  "offset": 7,
+                  "role": "atomic",
+                  "source_text": "static _Atomic(const int) value",
+                  "start_offset": 0
+                },
+                {
+                  "column": 16,
+                  "coordinate_system": "physical byte columns, 1-based; byte offsets, 0-based",
+                  "end_offset": 31,
+                  "file": "/tmp/mr-v2-foundation-rccadoy_/V2-24-P1.c",
+                  "line": 1,
+                  "node_identity": "V2-24",
+                  "offset": 15,
+                  "role": "type_name",
+                  "source_text": "static _Atomic(const int) value",
+                  "start_offset": 0
+                }
+              ],
+              "category": "invalid_atomic_type",
+              "clause": "6.7.2.4p3",
+              "expression": {
+                "end_offset": 31,
+                "start_offset": 0
+              },
+              "target_id": "V2-24:0"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "confirmed_defects": 0,
+  "drivers": {
+    "clang": {
+      "path": "/opt/llvm-22.1.0/bin/clang-22",
+      "sha256": "6109191c00dc744eb8278c5a06e641fd7e3ad6fcba3441517a5e3d201a3eea64",
+      "version": "22.1.0",
+      "version_receipt": {
+        "command": [
+          "/opt/llvm-22.1.0/bin/clang-22",
+          "--version"
+        ],
+        "elapsed_seconds": 0.009398106019943953,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "clang version 22.1.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/llvm-22.1.0/bin\n"
+      }
+    },
+    "gcc": {
+      "path": "/opt/gcc-15.1.0/bin/gcc",
+      "sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+      "version": "15.1.0",
+      "version_receipt": {
+        "command": [
+          "/opt/gcc-15.1.0/bin/gcc",
+          "--version"
+        ],
+        "elapsed_seconds": 0.0016985139809548855,
+        "exception": null,
+        "returncode": 0,
+        "status": "ok",
+        "stderr": "",
+        "stdout": "gcc (GCC) 15.1.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      }
+    }
+  },
+  "flags": [
+    "-std=c11",
+    "-fsyntax-only",
+    "-w"
+  ],
+  "negative_evaluation_statuses": {
+    "MISMATCH": 8,
+    "UNKNOWN": 24
+  },
+  "precompile_sha256": "00639e1cb9b853ae71f18df2adbba7d0a65d5b77216f15aba09dd3049bdc0768",
+  "production_feedback_events": 0,
+  "schema": "mr-v2-foundation-fixed-v1",
+  "total_compiler_calls": 64
+}
