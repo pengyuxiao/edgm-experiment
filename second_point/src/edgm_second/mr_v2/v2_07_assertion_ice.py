@@ -1,4 +1,6 @@
 """Loss of the integer constant expression property in a static assertion."""
+from clang.cindex import CursorKind
+
 from ..c11_type_queries import Decision
 from ..semantic_adaptation import integer_expression
 from .base import Rule
@@ -63,3 +65,12 @@ def propose(s, site):
                      {"expression": {"form": "object_read", "direct_value_operand": True}},
                      (("assertion", sa), ("assertion_operand", s.span(use)[0])), s.span(site),
                      content={"assertion_not_ice": True})
+
+
+SOURCE = (CursorKind.STATIC_ASSERT, "static_assert_operand", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))

@@ -1,4 +1,6 @@
 """Positive ICE width versus an independently established target limit."""
+from clang.cindex import CursorKind
+
 from ..bitfield_queries import width_constraint
 from ..c11_type_queries import Decision
 from ..semantic_adaptation import integer_expression
@@ -51,3 +53,12 @@ def propose(s, site, target):
                      (("field", word[2][1]), ("width", word[4][1])), s.span(site),
                      content={"field_name": field.spelling, "base_width": maximum,
                               "bitfield_width": maximum + 1, "width_exceeds_base": True})
+
+
+SOURCE = (CursorKind.FIELD_DECL, "bitfield_width", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))

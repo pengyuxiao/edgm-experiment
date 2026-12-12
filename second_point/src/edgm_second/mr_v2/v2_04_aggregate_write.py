@@ -1,4 +1,6 @@
 """Whole-record assignment and recursive const subobject."""
+from clang.cindex import CursorKind
+
 from ..aggregate_analysis import modifiability
 from ..c11_type_queries import Decision, kind
 from .base import Rule
@@ -99,3 +101,12 @@ def propose(s, site):
                      (("assignment", assign[1]), ("left", s.span(lhs)[0])), s.span(site),
                      before_records=fields, after_records=qualified,
                      content={"object_name": ast.nodes[left].spelling, "const_member_name": ast.nodes[leaf].spelling})
+
+
+SOURCE = (CursorKind.BINARY_OPERATOR, "aggregate_assignment", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))

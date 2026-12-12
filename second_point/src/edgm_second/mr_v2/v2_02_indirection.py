@@ -1,4 +1,6 @@
 """Explicit unary indirection after value conversion."""
+from clang.cindex import CursorKind
+
 from ..c11_type_queries import ARITHMETIC_KINDS, Decision, array_conversion, kind
 from .base import Rule
 
@@ -59,3 +61,12 @@ def propose(s, site):
                      {"pointer": s.identity(pointer), "value_source": s.identity(scalar)},
                      {"operand": control}, {"operand": after}, (("unary_star", a),), s.span(site),
                      content={"operand_type": ["int", "signed int"]})
+
+
+SOURCE = (CursorKind.UNARY_OPERATOR, "indirection", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))

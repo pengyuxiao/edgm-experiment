@@ -9,7 +9,7 @@ from ..diagnostic_parser import VERSIONS, parse
 from ..mr05_edit_validation import QualifiedSource
 from ..source_edit import digest
 from .native import Snapshot, qualify, require
-from .registry import LOCAL_RULES, SOURCE_RULES
+from .v2_01_subscript import array_witness as _array
 
 VERSION = "c11-mr-v2-conformance-v1"
 FLAGS = ("-std=c11", "-fsyntax-only", "-w")
@@ -20,22 +20,10 @@ def canonical(value):
                       allow_nan=False).encode()
 
 
-def _array(source, runtime, offset, output):
-    old = QualifiedSource(source, runtime)
-    candidates = [i for i, node in enumerate(old.ast.nodes)
-                  if node.kind == SOURCE_RULES["V2-01"][0] and node.location.offset == offset]
-    require(len(candidates) == 1, "ARRAY_DECLARATION_IDENTITY_UNPROVED")
-    proof, variant = old.witness(candidates[0], 0, output)
-    view = {"category": proof["category"], "targets": proof["targets"]}
-    return old.data, variant, {"edits": proof["edits"], "mapping": proof["mapping"],
-                               "bindings": proof["root"], "before": proof["proof"]["before"],
-                               "after": proof["proof"]["hypothetical"], "local": proof["proof"],
-                               "view": view, "legal_neighbors": proof["controls"],
-                               "content_facts": {"subscript_base_not_pointer_or_array": True}}
-
-
 def positions(rule_id, source, runtime, *, runtime_header_sha256=None):
     """Enumerate AST offsets of the requested role; each still requires prepare()."""
+    from .registry import SOURCE_RULES
+
     node_kind, role, _ = SOURCE_RULES[rule_id]
     if rule_id == "V2-01":
         ast = QualifiedSource(source, runtime).ast
@@ -46,12 +34,22 @@ def positions(rule_id, source, runtime, *, runtime_header_sha256=None):
 
 def prepare(rule_id, source, runtime, offset, output, *, target=None, runtime_header_sha256=None):
     """Qualify one explicit source position and derive a pre-observation Oracle."""
+    from .registry import LOCAL_RULES, SOURCE_RULES
+
     if rule_id not in SOURCE_RULES:
         return {"status": "UNKNOWN", "reason": "RULE_NOT_IMPLEMENTED"}, None
+    return prepare_rule(LOCAL_RULES[rule_id], SOURCE_RULES[rule_id], source, runtime, offset, output,
+                        target=target, runtime_header_sha256=runtime_header_sha256)
+
+
+def prepare_rule(rule, source_rule, source, runtime, offset, output, *, target=None,
+                 runtime_header_sha256=None):
+    """Plan one explicitly chosen node using a rule module's own source entry."""
+    rule_id = rule.rule_id
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output:
         return {"status": "UNKNOWN", "reason": "OUTPUT_MUST_BE_SEPARATE"}, None
-    node_kind, role, strategy = SOURCE_RULES[rule_id]
+    node_kind, role, strategy = source_rule
     try:
         if rule_id == "V2-01":
             control, variant, details = _array(source, runtime, offset, output)
@@ -65,14 +63,13 @@ def prepare(rule_id, source, runtime, offset, output, *, target=None, runtime_he
                 local = strategy(snapshot, matches[0], target)
             else:
                 local = strategy(snapshot, matches[0])
-            variant, details = qualify(LOCAL_RULES[rule_id], snapshot, local, output)
+            variant, details = qualify(rule, snapshot, local, output)
             if snapshot.preprocessing is not None:
                 details["preprocessing"] = snapshot.preprocessing
             control = snapshot.data
     except (OSError, ValueError) as exc:
         return {"status": "UNKNOWN", "reason": str(exc)}, None
 
-    rule = LOCAL_RULES[rule_id]
     identity = {"source_sha256": digest(control), "source": str(source), "rule_id": rule_id,
                 "offset": offset, "role": role}
     return {"schema": VERSION, "status": "QUALIFIED_BOUNDED_CONFORMANCE",
@@ -111,8 +108,8 @@ def verify(plan, runtime, variant, *, target=None):
         return False
 
 
-def inspect_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
-    """Apply the existing strict comparator to one explicitly supplied receipt."""
+def _bound_observation(plan, runtime, variant, process, compiler, driver, target):
+    """Validate and parse a single supplied receipt, then attribute its claims."""
     require(verify(plan, runtime, variant, target=target), "ORACLE_REPLAY_MISMATCH")
     compiled_path = Path(plan["variant"])
     require(compiled_path.is_file() and compiled_path.read_bytes() == variant,
@@ -130,9 +127,6 @@ def inspect_observation(plan, runtime, variant, process, compiler, driver, *, ta
         require(str(Path(command[0]).resolve()) in recorded, "UNBOUND_WIDTH_OBSERVATION_DRIVER")
     observation = parse(process, compiler, version, plan["action_id"],
                         sources={plan["variant"]: variant}, rule_set="stage7a-c11-v1")
-    comparison = compare(plan["view"], observation)
-    require(not (comparison.get("unknown_categories") and comparison["status"] == "NORMAL"),
-            "UNKNOWN_CANNOT_MATCH")
     facts = {key: {"expected": value, "proven": True,
                    "exhaustive": key not in {"actual_type", "formal_type", "control_type"},
                    "reference": plan["action_id"]}
@@ -141,6 +135,15 @@ def inspect_observation(plan, runtime, variant, process, compiler, driver, *, ta
                      "targets": plan["view"]["targets"], "facts": facts}
     content = [{"diagnostic_id": d["diagnostic_id"], **review_bound(d, content_input, variant)}
                for d in observation["diagnostics"] if d["severity"] in {"error", "fatal error"}]
+    return observation, content
+
+
+def inspect_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
+    """Return the legacy result shape required by frozen experiments."""
+    observation, content = _bound_observation(plan, runtime, variant, process, compiler, driver, target)
+    comparison = compare(plan["view"], observation)
+    require(not (comparison.get("unknown_categories") and comparison["status"] == "NORMAL"),
+            "UNKNOWN_CANNOT_MATCH")
     return {"observation": observation, "comparison": comparison,
             "content": content,
             "defect_confirmation": "NOT_REVIEWED", "reward_eligible": False}
@@ -148,6 +151,6 @@ def inspect_observation(plan, runtime, variant, process, compiler, driver, *, ta
 
 def evaluate_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
     """Replay once, then automatically classify a new or archived MR V2 receipt."""
-    inspected = inspect_observation(plan, runtime, variant, process, compiler, driver, target=target)
+    observation, content = _bound_observation(plan, runtime, variant, process, compiler, driver, target)
     return {"action_id": plan["action_id"], "compiler": compiler,
-            **evaluate(plan["view"], inspected["observation"], inspected["content"])}
+            **evaluate(plan["view"], observation, content)}

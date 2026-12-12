@@ -1,4 +1,6 @@
 """Loss of compatible association in a generic selection without a default."""
+from clang.cindex import CursorKind
+
 from ..c11_type_queries import Decision
 from ..semantic_adaptation import generic_selection
 from .base import Rule
@@ -68,3 +70,12 @@ def propose(s, site):
                       "association_kinds": [kind(item["type"]) for item in items]},
                      before, after, (("generic", start), ("cast", cast[0][1]), ("type_name", a)),
                      s.span(site), content={"control_type": " ".join(spelling)})
+
+
+SOURCE = (CursorKind.GENERIC_SELECTION_EXPR, "generic_control", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))

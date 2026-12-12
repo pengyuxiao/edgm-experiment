@@ -1,4 +1,6 @@
 """Record-valued fixed argument at an already resolved direct prototype."""
+from clang.cindex import CursorKind
+
 from ..c11_type_queries import Decision, kind
 from ..function_call_analysis import fixed_argument_conversion
 from .base import Rule
@@ -75,3 +77,12 @@ def propose(s, site):
                      content={"parameter_index": 1, "callee_name": callee.spelling,
                               "actual_type": after["actual"]["canonical"],
                               "formal_type": after["formal"]["canonical"]})
+
+
+SOURCE = (CursorKind.CALL_EXPR, "fixed_record_argument", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))

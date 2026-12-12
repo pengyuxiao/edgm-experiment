@@ -7,14 +7,16 @@ from audit_mr_v2_native_eligibility import RUNTIME
 from validate_mr_v2_method import save
 
 from edgm_second.c11_type_queries import array_bounds, compatibility
+from edgm_second.mr_v2.v2_11_array_redeclaration import LEGAL_SOURCE as ARRAY_CONTROL
+from edgm_second.mr_v2.v2_14_case_collision import LEGAL_SOURCE as SWITCH_CONTROL
+from edgm_second.mr_v2.v2_22_thread_storage import LEGAL_SOURCE as THREAD_CONTROL
 from edgm_second.native_array_analysis import ArrayAnalysis, K
 from edgm_second.source_edit import digest
 
 FIXTURES = {
-    "V2-11": "extern int samples[3];\nextern int samples[3];\nint read(void) { return samples[1]; }\n",
-    "V2-14": ("int f(int x) { switch (x) { case 1: return 1; case 2: return 2; default: return 0; }}\n"
-              "int g(int x) { switch (x) { case 1: return 3; default: return 0; }}\n"),
-    "V2-22": "extern _Thread_local int counter;\n_Thread_local int counter;\nint read(void) { return counter; }\n",
+    "V2-11": ARRAY_CONTROL,
+    "V2-14": SWITCH_CONTROL,
+    "V2-22": THREAD_CONTROL,
 }
 
 

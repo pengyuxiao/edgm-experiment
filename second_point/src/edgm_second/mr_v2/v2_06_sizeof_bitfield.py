@@ -1,4 +1,6 @@
 """sizeof expression that designates an actual field whose bit-field status changes."""
+from clang.cindex import CursorKind
+
 from ..bitfield_queries import sizeof_constraint
 from ..c11_type_queries import Decision
 from .base import Rule
@@ -71,3 +73,12 @@ def propose(s, site):
                      before, {**before, "bitfield": True},
                      (("sizeof", a), ("operand", s.span(member)[0]), ("field", ast.nodes[member].location.offset)),
                      s.span(site), content={"sizeof_designates_bitfield": True})
+
+
+SOURCE = (CursorKind.CXX_UNARY_EXPR, "sizeof_field", propose)
+
+
+if __name__ == "__main__":
+    from .rule_cli import run_rule
+
+    raise SystemExit(run_rule(RULE, SOURCE))
