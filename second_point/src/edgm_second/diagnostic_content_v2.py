@@ -44,12 +44,15 @@ def canonical_type(text, aliases):
     return levels
 
 
-def review_bound(diagnostic, evidence, source):
+def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False):
     """Require one matching target range, exact source identity, and scoped facts."""
     result = dict(schema='diagnostic-content-v2', status='UNKNOWN', claims={},
                   positive_production_eligible=False)
     if digest(source) != evidence.get('source_sha256'):
         return dict(result, reason='SOURCE_HASH_MISMATCH')
+    facts = evidence.get('facts', {})
+    if distinguish_unmodeled and not facts:
+        return dict(result, status='NOT_MODELED', reason='NO_PREOBSERVATION_CONTENT_FACTS')
     offset = diagnostic.get('byte_offset')
     filename = diagnostic.get('file')
     path = evidence.get('path')
@@ -68,7 +71,17 @@ def review_bound(diagnostic, evidence, source):
         return dict(result, reason='TARGET_IDENTITY_UNPROVED')
     message = diagnostic['raw_message'].strip()
     claims = {}
-    if message in EXACT_RULES:
+    if distinguish_unmodeled and (match := re.fullmatch(
+            r"too (few|many) arguments to (?:function call|function '[^']+')"
+            r"(?:[,;] expected (\d+), have (\d+))?", message)):
+        claims = {'argument_count_relation': match[1]}
+        if match[2] is not None:
+            claims.update(required_parameter_count=int(match[2]), supplied_argument_count=int(match[3]))
+    elif distinguish_unmodeled and (match := re.fullmatch(r"duplicate case value(?: '(-?\d+)')?", message)):
+        claims = {'duplicate_case_value': True}
+        if match[1] is not None:
+            claims['repeated_case_value'] = int(match[1])
+    elif message in EXACT_RULES:
         claims[EXACT_RULES[message]]=True
     elif match := re.fullmatch(r"(?:operand type is|the operand has type) '([^']+)'",message):
         claims['operand_type']=match[1]
@@ -79,7 +92,6 @@ def review_bound(diagnostic, evidence, source):
     else:
         prior=review_content(message,evidence,source)
         return dict(prior, schema=result['schema'], target=targets[0])
-    facts=evidence.get('facts', {})
     details={}
     for key in sorted(claims.keys()|facts.keys()):
         fact=facts.get(key,{})
@@ -95,7 +107,9 @@ def review_bound(diagnostic, evidence, source):
             verdict=('UNKNOWN' if left is None or right is None else
                      'CORRECT' if left==right else 'INCORRECT')
         else:
-            verdict='CORRECT' if stated==fact['expected'] else 'INCORRECT'
+            verdict=('CORRECT' if stated==fact['expected'] else
+                     'UNKNOWN' if distinguish_unmodeled and not fact.get('exhaustive', True)
+                     else 'INCORRECT')
         details[key]=dict(status=verdict,stated=stated,evidence=fact)
     states={d['status'] for d in details.values()}
     status=next((s for s in ('INCORRECT','UNKNOWN','CORRECT') if s in states),'NOT_EXPRESSED')

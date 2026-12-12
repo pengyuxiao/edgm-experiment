@@ -1,4 +1,5 @@
 """Deterministic bounded V2 planning, replay and diagnostics for conformance tests."""
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -114,7 +115,7 @@ def verify(plan, runtime, variant, *, target=None):
         return False
 
 
-def _bound_observation(plan, runtime, variant, process, compiler, driver, target):
+def _bound_observation(plan, runtime, variant, process, compiler, driver, target, *, current=False):
     """Validate and parse a single supplied receipt, then attribute its claims."""
     require(verify(plan, runtime, variant, target=target), "ORACLE_REPLAY_MISMATCH")
     compiled_path = Path(plan["variant"])
@@ -131,20 +132,58 @@ def _bound_observation(plan, runtime, variant, process, compiler, driver, target
     if plan["action"]["rule_id"] == "V2-05":
         recorded = target["bound_identity"]["files"]
         require(str(Path(command[0]).resolve()) in recorded, "UNBOUND_WIDTH_OBSERVATION_DRIVER")
+    return parse_receipt(plan, variant, process, compiler, version, current=current)
+
+
+def parse_receipt(plan, variant, process, compiler, version, *, current=True):
+    """Interpret a source-bound receipt after the caller verifies its provenance."""
+    require(digest(variant) == plan["variant_sha256"], "OBSERVATION_SOURCE_BYTES_MISMATCH")
     contexts = [{"file": plan["variant"], "role": a["role"], "exact_offsets": [a["offset"]]}
                 for t in plan["view"]["targets"] for a in t["anchors"] if a["role"] == "case_label"]
     observation = parse(process, compiler, version, plan["action_id"],
-                        sources={plan["variant"]: variant}, rule_set="stage7a-c11-v1",
+                        sources={plan["variant"]: variant},
+                        rule_set="c11-diagnostic-quality-v2" if current else "stage7a-c11-v1",
                         semantic_context=contexts)
+    content_input = content_evidence(plan, current=current)
+    content = [{"diagnostic_id": d["diagnostic_id"],
+                **review_bound(d, content_input, variant, distinguish_unmodeled=current)}
+               for d in observation["diagnostics"] if d["severity"] in {"error", "fatal error"}]
+    return observation, content
+
+
+def content_evidence(plan, *, current=True):
+    """Derive optional content facts from sealed source evidence, without message keywords."""
     facts = {key: {"expected": value, "proven": True,
                    "exhaustive": key not in {"actual_type", "formal_type", "control_type"},
                    "reference": plan["action_id"]}
              for key, value in plan["content_facts"].items()}
-    content_input = {"path": plan["variant"], "source_sha256": plan["variant_sha256"],
-                     "targets": plan["view"]["targets"], "facts": facts}
-    content = [{"diagnostic_id": d["diagnostic_id"], **review_bound(d, content_input, variant)}
-               for d in observation["diagnostics"] if d["severity"] in {"error", "fatal error"}]
-    return observation, content
+    if current and plan["status"] == "QUALIFIED_BOUNDED_CONFORMANCE":
+        clause = plan["standard"]["constraint"]
+        proof = f'{plan["action_id"]} / {clause} / after'
+        for key, value in _derived_content_facts(plan, clause).items():
+            facts[key] = {"expected": value, "proven": True, "reference": proof}
+    return {"path": plan["variant"], "source_sha256": plan["variant_sha256"],
+            "targets": plan["view"]["targets"], "facts": facts}
+
+
+def _derived_content_facts(plan, clause):
+    rule_id = plan["action"]["rule_id"]
+    if rule_id not in {"V2-09", "V2-14"}:
+        return {}
+    reason = plan["local"]["variant"][1]
+    after = plan["after"]
+    if (rule_id, clause, reason) == ("V2-09", "6.5.2.2p2", "FIXED_ARITY_MISMATCH"):
+        required, supplied = after["parameters"], after["arguments"]
+        if after["fixed_prototype"] is True and type(required) is int and type(supplied) is int and 0 <= supplied < required:
+            return {"required_parameter_count": required, "supplied_argument_count": supplied,
+                    "argument_count_relation": "few"}
+    if (rule_id, clause, reason) == ("V2-14", "6.8.4.2p3,p5", "DUPLICATE_CONVERTED_CASE"):
+        values = after["converted_values"]
+        if after["control_kind"] == "INT" and all(type(value) is int for value in values):
+            duplicated = {value for value, count in Counter(values).items() if count > 1}
+            if len(duplicated) == 1:
+                return {"duplicate_case_value": True, "repeated_case_value": duplicated.pop()}
+    return {}
 
 
 def inspect_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
@@ -161,7 +200,7 @@ def inspect_observation(plan, runtime, variant, process, compiler, driver, *, ta
 
 def evaluate_observation(plan, runtime, variant, process, compiler, driver, *, target=None):
     """Replay once, then automatically classify a new or archived MR V2 receipt."""
-    observation, content = _bound_observation(plan, runtime, variant, process, compiler, driver, target)
+    observation, content = _bound_observation(plan, runtime, variant, process, compiler, driver, target, current=True)
     return {"action_id": plan["action_id"], "compiler": compiler,
             **evaluate(plan["view"], observation, content,
                        oracle_valid=plan["status"] == "QUALIFIED_BOUNDED_CONFORMANCE")}

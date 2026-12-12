@@ -52,9 +52,11 @@ def byte_location(source,line,column,kind):
 
 def parse(process,compiler,version,reference,sources=None,identifiers=None,cwd=None,rule_set=None,semantic_context=None):
     if rule_set is not None:
-        if rule_set!='stage7a-c11-v1':raise ValueError('UNKNOWN_DIAGNOSTIC_RULE_SET')
+        if rule_set not in {'stage7a-c11-v1', 'c11-diagnostic-quality-v2'}:
+            raise ValueError('UNKNOWN_DIAGNOSTIC_RULE_SET')
         from .stage7_diagnostics import extend
-        return extend(parse(process,compiler,version,reference,sources,identifiers,cwd),semantic_context)
+        return extend(parse(process,compiler,version,reference,sources,identifiers,cwd),semantic_context,
+                      quality_v2=rule_set=='c11-diagnostic-quality-v2')
     sources=sources or {};cwd=Path(cwd or Path.cwd());kind='display-column' if compiler=='gcc' else 'utf8-byte-column'
     diagnostics=[];preamble=[];supported=version==VERSIONS.get(compiler)
     # Legacy EDGM also saved GCC's native JSON diagnostics in *.stderr.txt.

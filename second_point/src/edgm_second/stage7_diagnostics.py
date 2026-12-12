@@ -5,6 +5,7 @@ Old stage3 rules and their version remain unchanged outside this rule set.
 """
 import re
 VERSION='stage7a-c11-category-v3'
+QUALITY_VERSION='c11-diagnostic-quality-category-v1'
 RULES=[
  (r'cannot take address of bit-field|address of bit-field requested','address_of_bitfield'),
  (r'sizeof.*bit.field|bit.field.*sizeof','sizeof_bitfield'),
@@ -60,12 +61,17 @@ RULES=[
 ]
 
 
-def extend(observation,semantic_context=None):
+def extend(observation,semantic_context=None, *, quality_v2=False):
     for d in observation['diagnostics']:
         if d['severity'] not in ('error','fatal error'):continue
         for expression,category in RULES:
             if re.search(expression,d['raw_message'],re.I):
                 d['diagnostic_category']=category;d['category_rule_version']=VERSION;break
+        if quality_v2 and d['diagnostic_category']=='unknown' and re.fullmatch(
+                r"redeclaration of '[^']+' with a different type: '[^']+\[\d+\]' vs '[^']+\[\d+\]'",
+                d['raw_message']):
+            d['diagnostic_category']='conflicting_array_declarations'
+            d['category_rule_version']=QUALITY_VERSION
         if d['diagnostic_category']=='non_integer_constant_expression':
             # This role comes only from transported P0 FieldDecl width tokens,
             # not the MR id, expected category, or a guessed diagnostic answer.
@@ -73,5 +79,5 @@ def extend(observation,semantic_context=None):
                 if ctx['role'] in ('bitfield_width','case_label') and d['file']==ctx['file'] and d['byte_offset'] in ctx['exact_offsets']:
                     d['diagnostic_category']={'bitfield_width':'nonconstant_bitfield_width','case_label':'nonconstant_case'}[ctx['role']]
                     d['classification_basis']='generic ICE message + exact precompile AST role '+ctx['role'];break
-    observation['extension_rule_version']=VERSION
+    observation['extension_rule_version']=QUALITY_VERSION if quality_v2 else VERSION
     return observation
