@@ -5,6 +5,7 @@ from ..diagnostic_evaluation import ERRORS
 from ..source_edit import anchor, digest
 
 SCHEMA = "mr-v2-exact-attribution-v1"
+EXTENDED_SCHEMA = "mr-v3-exact-attribution-v1"
 PARSED = {"LOCATED", "MISSING_COLUMN", "MISSING_LOCATION"}
 
 # Rules bind concrete syntax inside a previously proved semantic target.
@@ -113,7 +114,7 @@ def _attested_empty_capture(capture, observation):
 
 def evaluate_attribution(model, variant, observation, content=(), *, complete_capture=None):
     """Evaluate independent outcomes. Absence counts only with a proven complete capture."""
-    if model["schema"] != SCHEMA or model["source_sha256"] != digest(variant):
+    if model["schema"] not in {SCHEMA, EXTENDED_SCHEMA} or model["source_sha256"] != digest(variant):
         raise ValueError("UNBOUND_ATTRIBUTION_MODEL")
     diagnostics = observation["diagnostics"]
     complete_run = (observation["process_status"] in {"ok", "nonzero"}
@@ -186,7 +187,7 @@ def evaluate_attribution(model, variant, observation, content=(), *, complete_ca
     if "UNKNOWN" in {standard, semantic, position} or "UNKNOWN" in states:
         findings.append("INSUFFICIENT_EVIDENCE")
     return {
-        "schema": SCHEMA, "diagnostic_locations": positions, "position_outcome": position,
+        "schema": model["schema"], "diagnostic_locations": positions, "position_outcome": position,
         "standard_outcome": standard, "standard_capture_reference": (complete_capture or {}).get("reference"),
         "semantic_outcome": semantic, "quality_expectation_differences": quality, "findings": findings,
         "defect_confirmation": "NOT_EVALUATED",

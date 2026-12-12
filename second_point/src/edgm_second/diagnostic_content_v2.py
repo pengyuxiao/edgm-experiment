@@ -44,7 +44,30 @@ def canonical_type(text, aliases):
     return levels
 
 
-def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False):
+def _explicit_claims(message, distinguish_unmodeled):
+    claims = {}
+    if distinguish_unmodeled and (match := re.fullmatch(
+            r"too (few|many) arguments to (?:function call|function '[^']+')"
+            r"(?:[,;] expected (\d+), have (\d+))?", message)):
+        claims = {'argument_count_relation': match[1]}
+        if match[2] is not None:
+            claims.update(required_parameter_count=int(match[2]), supplied_argument_count=int(match[3]))
+    elif distinguish_unmodeled and (match := re.fullmatch(r"duplicate case value(?: '(-?\d+)')?", message)):
+        claims = {'duplicate_case_value': True}
+        if match[1] is not None:
+            claims['repeated_case_value'] = int(match[1])
+    elif message in EXACT_RULES:
+        claims[EXACT_RULES[message]]=True
+    elif match := re.fullmatch(r"(?:operand type is|the operand has type) '([^']+)'",message):
+        claims['operand_type']=match[1]
+    elif match := re.fullmatch(r"declaration is '([^']+)'",message):
+        claims['callee_name']=match[1]
+    elif match := re.fullmatch(r"parameter position is (\d+)",message):
+        claims['parameter_index']=int(match[1])
+    return claims
+
+
+def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False, claim_reader=None):
     """Require one matching target range, exact source identity, and scoped facts."""
     result = dict(schema='diagnostic-content-v2', status='UNKNOWN', claims={},
                   positive_production_eligible=False)
@@ -70,27 +93,11 @@ def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False):
     if len(targets)!=1:
         return dict(result, reason='TARGET_IDENTITY_UNPROVED')
     message = diagnostic['raw_message'].strip()
-    claims = {}
-    if distinguish_unmodeled and (match := re.fullmatch(
-            r"too (few|many) arguments to (?:function call|function '[^']+')"
-            r"(?:[,;] expected (\d+), have (\d+))?", message)):
-        claims = {'argument_count_relation': match[1]}
-        if match[2] is not None:
-            claims.update(required_parameter_count=int(match[2]), supplied_argument_count=int(match[3]))
-    elif distinguish_unmodeled and (match := re.fullmatch(r"duplicate case value(?: '(-?\d+)')?", message)):
-        claims = {'duplicate_case_value': True}
-        if match[1] is not None:
-            claims['repeated_case_value'] = int(match[1])
-    elif message in EXACT_RULES:
-        claims[EXACT_RULES[message]]=True
-    elif match := re.fullmatch(r"(?:operand type is|the operand has type) '([^']+)'",message):
-        claims['operand_type']=match[1]
-    elif match := re.fullmatch(r"declaration is '([^']+)'",message):
-        claims['callee_name']=match[1]
-    elif match := re.fullmatch(r"parameter position is (\d+)",message):
-        claims['parameter_index']=int(match[1])
-    else:
-        prior=review_content(message,evidence,source)
+    claims = claim_reader(message) if claim_reader else {}
+    if not claims:
+        claims = _explicit_claims(message, distinguish_unmodeled)
+    if not claims:
+        prior = review_content(message, evidence, source)
         return dict(prior, schema=result['schema'], target=targets[0])
     details={}
     for key in sorted(claims.keys()|facts.keys()):
@@ -100,7 +107,7 @@ def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False):
             verdict='NOT_EXPRESSED'
         elif fact.get('proven') is not True or not fact.get('reference'):
             verdict='UNKNOWN'
-        elif key=='operand_type':
+        elif key=='operand_type' or (claim_reader and key in {'current_typedef_type', 'previous_typedef_type'}):
             aliases=evidence.get('aliases',{})
             left=canonical_type(stated,aliases)
             right=canonical_type(fact['expected'],aliases) if isinstance(fact['expected'],str) else None
