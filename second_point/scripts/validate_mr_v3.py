@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from edgm_second.environment import run_process
 from edgm_second.mr_v2.integration import FLAGS
-from edgm_second.mr_v3.quality import judge, prepare_quality
+from edgm_second.mr_v3.quality import archived_claims, judge, prepare_quality
 from edgm_second.source_edit import digest
 from mr_v2.test_mr_v3 import FIXTURES, RUNTIME, one_plan
 
@@ -82,7 +82,7 @@ def historical():
 
     def run(rule, compiler, version, receipt):
         plan, _, p1 = inputs[rule]
-        result = judge(plan, policies[rule], p1, receipt, compiler, version)
+        result = judge(plan, policies[rule], p1, receipt, compiler, version, claim_reader=archived_claims)
         before = frozen_old.pop((rule, compiler))
         rows.append({"rule": rule, "compiler": compiler, "version": version, "evaluation": result,
                      "previous_dimensions": before["dimensions"], "previous_scope": before["scope"],
@@ -148,7 +148,7 @@ def fixed_pairs(work, fixtures=FIXTURES):
                 variant = run_process(cmd + [str(p1)], 20)
                 compile_calls += 1
                 row.update(variant=variant, evaluation=judge(plan, case["policy"], p1.read_bytes(), variant,
-                                                             compiler, driver["version"]))
+                                                             compiler, driver["version"], claim_reader=archived_claims))
             rows.append(row)
     valid = [r for r in rows if "evaluation" in r]
     return {"precompile_sha256": digest(sealed), "frozen": freeze, "new_compiler_calls": compile_calls,
@@ -171,7 +171,7 @@ def replay_fixed(saved):
         if row["variant"]["command"][-1] != plan["variant"]:
             raise ValueError("FIXED_RECEIPT_SOURCE_CHANGED")
         rows.append({**row, "evaluation": judge(plan, case["policy"], p1,
-                                                row["variant"], row["compiler"], row["version"])})
+                                                row["variant"], row["compiler"], row["version"], claim_reader=archived_claims)})
     return {**saved, "rows": rows,
             "summary": counts([row for row in rows if "evaluation" in row],
                               [case["policy"] for case in frozen["cases"].values()])}

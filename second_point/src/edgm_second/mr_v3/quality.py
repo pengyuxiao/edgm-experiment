@@ -8,7 +8,7 @@ from ..mr_v2.integration import content_evidence, parse_receipt
 from ..mr_v2.position_evaluation import EXTENDED_SCHEMA, evaluate_attribution, prepare_position_oracle
 from ..source_edit import anchor
 
-from .additional_claims import extract as extract_additional_claims, infer as infer_additional_facts
+from .additional_claims import extract as extract_additional_claims, extract_current, infer as infer_additional_facts
 from .attribution_policies import ROLE_POLICIES
 
 LABEL = r"(?:label '([^']+)' (?:used but not defined|referenced but not defined)|use of undeclared label '([^']+)')"
@@ -19,7 +19,7 @@ ARRAY_TYPES = r"redeclaration of '[^']+' with a different type: 'int\[(\d+)\]' v
 ADDRESS = r"address of bit-field requested(?: for '[^']+')?|cannot take address of bit-field(?: '[^']+')?"
 
 # These extractors interpret explicit claims; they never supply expected facts.
-def extract_claims(message):
+def extract_claims(message, *, archived=False):
     if match := re.fullmatch(LABEL, message):
         return {"missing_function_label": True, "label_name": match[1] or match[2]}
     if match := re.fullmatch(ALIGNMENT, message):
@@ -37,7 +37,11 @@ def extract_claims(message):
         return {"redeclared_name": match[1], "current_typedef_type": match[2]}
     if re.fullmatch(ADDRESS, message):
         return {"address_applies_to_bitfield": True}
-    return extract_additional_claims(message)
+    return extract_additional_claims(message) if archived else extract_current(message)
+
+
+def archived_claims(message):
+    return extract_claims(message, archived=True)
 
 
 def _additional_facts(plan):
@@ -145,7 +149,7 @@ def _normalize_categories(observation, p1, evidence):
         diagnostic.update(diagnostic_category=category, category_rule_version=EXTENDED_SCHEMA)
 
 
-def judge(plan, quality, p1, receipt, compiler, version):
+def judge(plan, quality, p1, receipt, compiler, version, *, claim_reader=extract_claims):
     """Read a receipt only after the versioned position/content contract is frozen."""
     if (quality["positions"]["action_id"] != plan["action_id"]
             or quality["content"]["source_sha256"] != plan["variant_sha256"]
@@ -155,7 +159,7 @@ def judge(plan, quality, p1, receipt, compiler, version):
     _normalize_categories(observation, p1, quality["positions"])
     errors = [d for d in observation["diagnostics"] if d["severity"] in ERRORS]
     reviews = [{"diagnostic_id": d["diagnostic_id"], **review_bound(
-        d, quality["content"], p1, distinguish_unmodeled=True, claim_reader=extract_claims)} for d in errors]
+        d, quality["content"], p1, distinguish_unmodeled=True, claim_reader=claim_reader)} for d in errors]
     old = evaluate(plan["view"], observation, reviews,
                    oracle_valid=quality["positions"]["mandatory_diagnostic_proved"])
     result = evaluate_attribution(quality["positions"], p1, observation, reviews)

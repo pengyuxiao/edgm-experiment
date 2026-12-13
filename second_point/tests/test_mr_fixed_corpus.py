@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from edgm_second.mr_v3.integration import discover_positions, prepare
-from second_point.scripts.prepare_legal_corpus import stage_relation_control
+from mr_v2.legal_fragment import stage_relation_control
 
 
 PROJECT = Path(__file__).resolve().parents[1]

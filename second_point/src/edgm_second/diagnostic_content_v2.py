@@ -110,14 +110,15 @@ def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False, c
             verdict='NOT_EXPRESSED'
         elif fact.get('proven') is not True or not fact.get('reference'):
             verdict='UNKNOWN'
-        elif key=='operand_type' or (claim_reader and key in {'current_typedef_type', 'previous_typedef_type'}):
+        elif key=='operand_type' or (claim_reader and key in {'current_typedef_type', 'previous_typedef_type', 'control_type'}):
             aliases=evidence.get('aliases',{})
-            unordered = bool(claim_reader and key in {'current_typedef_type', 'previous_typedef_type'})
+            unordered = bool(claim_reader and key in {'current_typedef_type', 'previous_typedef_type', 'control_type'})
             left=canonical_type(stated,aliases,unordered_specifiers=unordered)
             right=(canonical_type(fact['expected'],aliases,unordered_specifiers=unordered)
                    if isinstance(fact['expected'],str) else None)
             verdict=('UNKNOWN' if left is None or right is None else
-                     'CORRECT' if left==right else 'INCORRECT')
+                     'CORRECT' if left==right else
+                     'UNKNOWN' if not fact.get('exhaustive', True) else 'INCORRECT')
         else:
             verdict=('CORRECT' if stated==fact['expected'] else
                      'UNKNOWN' if distinguish_unmodeled and not fact.get('exhaustive', True)

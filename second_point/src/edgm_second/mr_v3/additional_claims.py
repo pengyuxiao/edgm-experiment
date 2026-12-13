@@ -67,6 +67,41 @@ def extract(message):
     return {}
 
 
+_CURRENT_EXPLICIT = (
+    (r"array (?:type )?has (incomplete|complete) element type(?: '[^']+')?",
+     "array_element_complete", "complete"),
+    (r"'?_Generic'? specifies two (compatible|incompatible) types",
+     "generic_association_types_compatible", "compatible"),
+)
+_CURRENT_TRUE = (
+    (r"type '[^']+' in generic association compatible with previously specified type '[^']+'",
+     "generic_association_types_compatible"),
+    (r"variable-sized object may not be initialized(?: except with an empty initializer)?",
+     "initialized_variable_length_array"),
+    (r"pointer to function type '[^']+'(?: \(aka '[^']+'\))? may not be 'restrict' qualified",
+     "restricted_pointee_is_function"),
+    (r"'_Atomic' applied to a qualified type", "atomic_operand_is_qualified"),
+    (r"'_Alignas' attribute cannot be applied to a variable with 'register' storage class",
+     "register_alignment_conflict"),
+)
+_GENERIC_CONTROL = re.compile(
+    r"'_Generic' selector of type '([^']+)' is not compatible with any association|"
+    r"controlling expression type '([^']+)' not compatible with any generic association type")
+
+
+def extract_current(message):
+    """Recognize explicit propositions while keeping contextual inference out of prose decoding."""
+    for pattern, key, positive in _CURRENT_EXPLICIT:
+        if match := re.fullmatch(pattern, message):
+            return {key: match[1] == positive}
+    for pattern, key in _CURRENT_TRUE:
+        if re.fullmatch(pattern, message):
+            return {key: True}
+    if match := _GENERIC_CONTROL.fullmatch(message):
+        return {"control_type": match[1] or match[2]}
+    return extract(message)
+
+
 def infer(rule, verdict, after):
     proposition = PROPOSITIONS.get(rule)
     if proposition and verdict == ("DISALLOWED", proposition[0]):

@@ -10,12 +10,10 @@ from clang.cindex import CursorKind as K, Diagnostic
 
 from edgm_second.ast_extract import main_file_nodes, parse_translation_unit
 from edgm_second.environment import EDGM, inspect_environment, load_config, run_process
-from edgm_second.mr_v3.source_analysis import source_policy
-from edgm_second.native_array_analysis import ArrayAnalysis
+from edgm_second.legal_source_preservation import IMPLEMENTATION, validate_diversification
 from edgm_second.source_edit import digest
 
 DIVERSIFIER = EDGM / "scripts/00_mutate_diversify_syntax.py"
-IMPLEMENTATION = EDGM / "src/edgm/mutators/diversify_syntax.py"
 FEATURES = {getattr(K, kind): name for kind, name in (
     ("UNION_DECL", "union"), ("TYPEDEF_DECL", "typedef"), ("GOTO_STMT", "goto"),
     ("LABEL_STMT", "label"), ("ENUM_DECL", "enum"), ("ENUM_CONSTANT_DECL", "enumerator"),
@@ -65,56 +63,6 @@ def admission(path, environment, strict):
             for name, driver in environment["compilers"].items()}
 
 
-def seed_prefix_facts(path, runtime, limit, *, fragment_start=None):
-    """Bind the preserved prefix to source-level AST and declaration identities."""
-    ast = ArrayAnalysis(path, runtime)
-    if any(d["severity"] >= Diagnostic.Error for d in ast.diagnostics):
-        raise ValueError(f"LEGAL_AST_REQUIRED:{path.name}:{ast.diagnostics}")
-    bindings = []
-    for node in ast.nodes[1:]:
-        if node.location.offset >= limit:
-            if fragment_start is not None and node.location.offset >= fragment_start and node.referenced is not None:
-                canonical = node.referenced.canonical.location
-                if canonical.file and canonical.file.name == str(ast.path) and canonical.offset < limit:
-                    raise ValueError("RELATION_CONTROL_BINDS_TO_SEED_PREFIX")
-            continue
-        target = node.referenced
-        identity = ast.binding(target) if target is not None else None
-        declaration = None if identity is None else (
-            identity["kind"], identity["declaration_offset"], identity["offset"],
-            identity["file"] if identity["file"] != str(ast.path) else "<main-file>",
-            identity["declaration_file"] if identity["declaration_file"] != str(ast.path) else "<main-file>",
-        )
-        bindings.append((node.kind.name, node.location.offset, node.extent.end.offset,
-                         node.spelling, node.type.get_canonical().spelling, declaration))
-    return bindings
-
-
-def stage_relation_control(source, output, fragment, runtime, *, prefix_facts=None):
-    """Append one fixed, directive-free legal control to a private C11 P0 staging file."""
-    original = source.read_bytes()
-    if not source_policy(fragment)[0]:
-        raise ValueError("RELATION_CONTROL_MUST_BE_DIRECTIVE_FREE")
-    if prefix_facts is None:
-        prefix_facts = seed_prefix_facts(source, runtime, len(original))
-    separator = b"\n\n"
-    data = original + separator + fragment
-    with output.open("xb") as stream:
-        stream.write(data)
-    try:
-        replayed = seed_prefix_facts(output, runtime, len(original), fragment_start=len(original) + len(separator))
-        if source.read_bytes() != original or output.read_bytes() != data or replayed != prefix_facts:
-            raise ValueError("LEGAL_SEED_PREFIX_OR_BINDINGS_CHANGED")
-    except Exception:
-        # This function owns the newly created staging file.
-        output.unlink()
-        raise
-    return {"kind": "fixed_legal_relation_control", "base_sha256": digest(original),
-            "fragment_sha256": digest(fragment), "P0_sha256": digest(data),
-            "fragment_start": len(original) + len(separator), "prefix_facts_checked": len(replayed),
-            "legality": "AST_VALID_ADMISSION_PENDING"}
-
-
 def prepare(source, output, seed, *, strict=False, environment=None):
     """Publish only after dual acceptance, parsed AST, and a real byte change."""
     source, output = source.resolve(), output.resolve()
@@ -157,6 +105,11 @@ def prepare(source, output, seed, *, strict=False, environment=None):
                    if after.get(feature, 0) - before.get(feature, 0) < minimum]
         if missing:
             return {**record, "status": "PARTIAL_STRUCTURE", "missing_growth": missing}
+        try:
+            record["preservation"] = validate_diversification(
+                source, candidate, runtime, seed, record["implementation_sha256"])
+        except ValueError as exc:
+            return {**record, "status": "PRESERVATION_UNPROVED", "reason": str(exc)}
         if source.read_bytes() != original or candidate.read_bytes() != data:
             return {**record, "status": "SOURCE_CHANGED"}
         with output.open("xb") as stream:

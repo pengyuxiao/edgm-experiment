@@ -10,11 +10,12 @@ from tempfile import TemporaryDirectory
 from edgm_second.environment import inspect_environment, load_config, run_process
 from edgm_second.mr_v2.integration import FLAGS, verify_target_identity
 from edgm_second.mr_v3.integration import adapter, prepare, verify
-from edgm_second.mr_v3.quality import judge, prepare_quality
+from edgm_second.mr_v3.quality import archived_claims, extract_claims, judge, prepare_quality
 from edgm_second.source_edit import digest
 from mr_v2.test_mr_v3_strict_review import historical_plans
 from audit_mr_v3_native_applicability import ProfileSnapshot, structure
-from prepare_legal_corpus import admission, admission_flags, prepare as diversify, seed_prefix_facts, stage_relation_control
+from prepare_legal_corpus import admission, admission_flags, prepare as diversify
+from mr_v2.legal_fragment import seed_prefix_facts, stage_relation_control
 from validate_mr_v3 import BASE, RUNTIME, encode, load
 
 PAIR = "pair_0001"
@@ -57,10 +58,10 @@ def load_toolchains():
     return env, drivers, width
 
 
-def seed(work, env):
+def seed(work, env, pair_id=PAIR):
     paired = BASE / "paired_legal_corpus"
     stored = load(paired / "plan.json")
-    pair, = [item for item in load(paired / "pairs.json") if item["id"] == PAIR]
+    pair, = [item for item in load(paired / "pairs.json") if item["id"] == pair_id]
     runtime_hash = digest((RUNTIME / "csmith.h").read_bytes())
     expected_archive = load(BASE / "mr_corpus_engineering.json")["archive_sha256"]
     require(runtime_hash == stored["runtime_sha256"], "FROZEN_RUNTIME_CHANGED")
@@ -86,7 +87,7 @@ def seed(work, env):
                       "generation": generation, "diversification": growth}
 
 
-def plan_cases(work, parent, parent_record, width):
+def plan_cases(work, parent, parent_record, width, *, rules=RULES, arms=("standalone", "augmented")):
     base = parent.read_bytes()
     base_facts = seed_prefix_facts(parent, RUNTIME, len(base))
     _, _, before = structure(ProfileSnapshot(parent))
@@ -94,7 +95,9 @@ def plan_cases(work, parent, parent_record, width):
     for original, control, expected in archive_inputs():
         action = original["action"]
         rid = action["rule_id"]
-        for arm in ("standalone", "augmented"):
+        if rid not in rules:
+            continue
+        for arm in arms:
             key = f"{rid}-{arm}"
             p0, p1 = (work / f"{key}-{name}.c" for name in ("P0", "P1"))
             relation = None
@@ -164,8 +167,12 @@ def execute(work):
     env, drivers, width = load_toolchains()
     parent, origin = seed(work, env)
     cases = plan_cases(work, parent, origin, width)
+    return observe_cases(work, cases, origin, env, drivers)
+
+
+def observe_cases(work, cases, origin, env, drivers):
     frozen = dict(drivers=drivers, cases=cases, P1_flags=[*FLAGS, "-I", str(RUNTIME)],
-                  P0_flags=admission_flags(RUNTIME, True), origin=origin)
+                  P0_flags=admission_flags(RUNTIME, True), origin=origin, content_reader="current")
     sealed = encode(frozen)
     path = work / "precompiler.json"
     path.write_bytes(sealed)
@@ -185,11 +192,11 @@ def execute(work):
                 summary=summarize(cases, rows), independent_accuracy=None, confirmed_new_defects=0)
 
 
-def replay(saved):
+def replay(saved, *, rules=RULES, arms=("standalone", "augmented")):
     frozen = saved["frozen"]
     require(digest(encode(frozen)) == saved["precompiler_sha256"], "PRECOMPILER_ORACLE_CHANGED")
     cases = frozen["cases"]
-    require(set(cases) == {f"{rule}-{arm}" for rule in RULES for arm in ("standalone", "augmented")},
+    require(set(cases) == {f"{rule}-{arm}" for rule in rules for arm in arms},
             "FIXED_RULE_DENOMINATOR_CHANGED")
     keys = [(row["case"], row["compiler"]) for row in saved["receipts"]]
     require(len(keys) == len(set(keys)) and set(keys) == {(case, name) for case in cases for name in frozen["drivers"]},
@@ -209,7 +216,8 @@ def replay(saved):
         require(row["P0"]["status"] == "ok"
                 and row["P1"]["command"] == [driver["path"], *frozen["P1_flags"], plan["variant"]],
                 "UNBOUND_VARIANT_RECEIPT")
-        actual = judge(plan, case["policy"], p1, row["P1"], row["compiler"], driver["version"])
+        reader = {"current": extract_claims, "archived": archived_claims}[frozen.get("content_reader", "archived")]
+        actual = judge(plan, case["policy"], p1, row["P1"], row["compiler"], driver["version"], claim_reader=reader)
         require(actual == row["evaluation"], "DIAGNOSTIC_REPLAY_DRIFT")
     require(summarize(cases, saved["receipts"]) == saved["summary"], "SUMMARY_REPLAY_DRIFT")
     return saved["summary"]
