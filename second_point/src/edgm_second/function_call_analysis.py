@@ -44,8 +44,8 @@ def typedef_references(typ, analysis):
 class DirectCallQueries:
     """Call IDs and declaration IDs are scoped to one fresh main-file AST graph."""
 
-    def __init__(self, path, runtime):
-        self.queries = ArrayQueries(path, runtime)
+    def __init__(self, path, runtime, *, queries=None):
+        self.queries = ArrayQueries(path, runtime) if queries is None else queries
         self.analysis = self.queries.analysis
         self.arguments = defaultdict(list)
         self.declarations = defaultdict(list)
@@ -79,8 +79,7 @@ class DirectCallQueries:
         identity = analysis.binding(target)
         result = dict(unknown, site=site, target=identity, resolution=resolution)
         if resolution != 'direct':
-            return dict(result, reason=('NON_DIRECT_FUNCTION_DESIGNATOR' if target is not None
-                                        else 'UNKNOWN_INDIRECT_TARGET'))
+            return dict(result, reason='NON_DIRECT_FUNCTION_DESIGNATOR' if target is not None else resolution)
         callee = analysis.nodes[analysis.peel(children[0])]
         prototype = callee.type.get_canonical()
         result['declarations'] = self.declarations.get(self.identity_key(identity), [])

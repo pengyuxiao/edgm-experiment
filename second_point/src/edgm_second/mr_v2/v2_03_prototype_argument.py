@@ -25,10 +25,8 @@ def propose(s, site):
     from .native import LocalEdit, require
 
     ast = s.ast
-    # Reuse the existing public direct-call/prototype/parameter resolver.
-    call_queries = DirectCallQueries(ast.path, s.runtime)
-    require(call_queries.analysis.source_sha256 == ast.source_sha256
-            and call_queries.analysis.location(site) == ast.location(site), "PROTOTYPE_SNAPSHOT_MISMATCH")
+    # Consume the same AST as the edit planner; cursor indices are snapshot-local.
+    call_queries = DirectCallQueries(ast.path, s.runtime, queries=s.aggregates.queries)
     call = call_queries.call(site)
     require(call["status"] == "KNOWN" and not call["prototype"]["variadic"]
             and len(call["arguments"]) == 1, "SINGLE_FIXED_DIRECT_ARGUMENT_REQUIRED")

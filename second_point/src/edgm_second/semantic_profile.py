@@ -115,7 +115,7 @@ class Profiler:
         self.path = Path(path).resolve()
         self.data = self.path.read_bytes()
         self.sha = digest(self.data)
-        self.tu = parse_translation_unit(self.path, runtime)
+        self.tu = parse_translation_unit(self.path, runtime, source_bytes=self.data)
         self.diagnostics = [dict(severity=d.severity, text=str(d)) for d in self.tu.diagnostics]
         if any(d['severity'] >= c.Diagnostic.Error for d in self.diagnostics):
             raise ProfileParseError(self.diagnostics)

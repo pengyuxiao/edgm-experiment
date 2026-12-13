@@ -179,10 +179,11 @@ def structure(snapshot):
         elif k == K.GENERIC_SELECTION_EXPR and children:
             relations["V2-08"][i] += 1
             relations["V2-19"][i] += len(children) - 1
-        elif k == K.CALL_EXPR:
-            callee = node.referenced
-            if (callee and callee.kind == K.FUNCTION_DECL and ast.index.get(callee.canonical) is not None
-                    and callee.type.get_canonical().kind.name == "FUNCTIONPROTO"):
+        elif k == K.CALL_EXPR and children:
+            resolution, callee = ast.call_target(i, children[0])
+            visible_type = ast.nodes[ast.peel(children[0])].type.get_canonical()
+            if (resolution == "direct" and ast.index.get(callee.canonical) is not None
+                    and visible_type.kind.name == "FUNCTIONPROTO"):
                 relations["V2-09"][i] += 1
         elif k == K.RETURN_STMT and len(children) == 1 and type_kind(ast.nodes[children[0]]) == "RECORD":
             function = ancestors(snapshot, i, K.FUNCTION_DECL)

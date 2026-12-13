@@ -12,11 +12,9 @@ def propose(s, site):
     require(children, "DIRECT_FUNCTION_DECLARATION_REQUIRED")
     designator = ast.peel(children[0])
     node = ast.nodes[designator]
-    callee = node.referenced
-    require(node.kind == K.DECL_REF_EXPR and callee is not None and callee.kind == K.FUNCTION_DECL,
-            "DIRECT_FUNCTION_DECLARATION_REQUIRED")
-    require(call.referenced is None or call.referenced.canonical == callee.canonical,
-            "REFERENCE_IDENTITY_UNPROVED")
+    resolution, callee = ast.call_target(site, children[0])
+    require(resolution != "DIRECT_CALLEE_IDENTITY_UNPROVED", "REFERENCE_IDENTITY_UNPROVED")
+    require(resolution == "direct", "DIRECT_FUNCTION_DECLARATION_REQUIRED")
     callee_id = ast.index.get(callee.canonical)
     typ = node.type.get_canonical()
     require(callee_id is not None and typ.kind.name == "FUNCTIONPROTO" and not typ.is_function_variadic(),

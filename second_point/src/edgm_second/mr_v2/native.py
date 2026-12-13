@@ -91,8 +91,9 @@ class Snapshot:
         node = self.ast.nodes[i]
         site = self.ast.location(i)
         a, b = site["range"]
-        require(not site["macro"] and node.location.file is not None
-                and node.location.file.name == self.path and 0 <= a < b <= len(self.data),
+        files = (node.location.file, node.extent.start.file, node.extent.end.file)
+        require(not site["macro"] and all(file is not None and file.name == self.path for file in files)
+                and 0 <= a < b <= len(self.data),
                 "MAIN_FILE_PHYSICAL_RANGE_REQUIRED")
         return a, b
 

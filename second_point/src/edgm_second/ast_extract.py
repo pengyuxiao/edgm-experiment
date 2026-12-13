@@ -37,7 +37,7 @@ def extract_ast(path, runtime):
         from clang import cindex
         data = path.read_bytes()
         result['sha256'] = hashlib.sha256(data).hexdigest()
-        tu = parse_translation_unit(path, runtime)
+        tu = parse_translation_unit(path, runtime, source_bytes=data)
         result['diagnostics'] = [dict(severity=d.severity, spelling=d.spelling,
             text=str(d)) for d in tu.diagnostics]
         if any(d.severity >= cindex.Diagnostic.Error for d in tu.diagnostics):

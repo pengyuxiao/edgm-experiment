@@ -223,10 +223,13 @@ class ArrayAnalysis:
 
     def call_target(self, i, callee):
         node = self.nodes[i]
-        target = node.referenced
         bare = self.nodes[self.peel(callee)]
-        if target and target.kind == K.FUNCTION_DECL and bare.kind == K.DECL_REF_EXPR:
-            return 'direct', target
+        target = bare.referenced
+        if bare.kind == K.DECL_REF_EXPR and target is not None and target.kind == K.FUNCTION_DECL:
+            reported = node.referenced
+            if reported is None or reported.canonical == target.canonical:
+                return 'direct', target
+            return 'DIRECT_CALLEE_IDENTITY_UNPROVED', None
         while bare.kind == K.UNARY_OPERATOR and operator(bare, 'Unary') in {'&', '*'}:
             children = self.children[self.index[bare]]
             if len(children) != 1:
@@ -418,8 +421,7 @@ class ArrayAnalysis:
                     if not include_all and not (before['array_related'] or after['array_related']
                             or (written and written['array_related'])):
                         continue
-                    signature = target.type if target else self.nodes[self.children[i][0]].type
-                    signature = signature.get_canonical()
+                    signature = self.nodes[self.children[i][0]].type.get_canonical()
                     if signature.kind == T.POINTER:
                         signature = signature.get_pointee().get_canonical()
                     types = list(signature.argument_types()) if signature.kind == T.FUNCTIONPROTO else []

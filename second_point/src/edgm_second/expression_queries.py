@@ -1,4 +1,6 @@
 """Expression and operation facts over a single fresh public AST snapshot."""
+from clang.cindex import TokenKind
+
 from .aggregate_analysis import AggregateQueries, K
 from .c11_type_queries import ARRAY_KINDS, FUNCTION_KINDS, kind
 from .native_array_analysis import operator
@@ -14,7 +16,7 @@ class ExpressionQueries:
         ast = self.ast
         if ast.nodes[i].kind != K.CXX_UNARY_EXPR or ast.location(i)['macro']:
             return None
-        first = next(iter(ast.nodes[i].get_tokens()), None)
+        first = next((token for token in ast.nodes[i].get_tokens() if token.kind != TokenKind.COMMENT), None)
         return first.spelling if first and first.spelling in {'sizeof', '_Alignof'} else None
 
     def sizeof_expression(self, i):
@@ -25,7 +27,7 @@ class ExpressionQueries:
         children = ast.children[i]
         if len(children) != 1 or not ast.nodes[children[0]].kind.is_expression():
             return None
-        tokens = list(ast.nodes[i].get_tokens())
+        tokens = [token for token in ast.nodes[i].get_tokens() if token.kind != TokenKind.COMMENT]
         if len(tokens) > 1 and ast.extent(children[0]) == [
                 tokens[1].extent.start.offset, tokens[-1].extent.end.offset]:
             return children[0]
