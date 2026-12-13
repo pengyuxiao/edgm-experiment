@@ -112,7 +112,7 @@ class StrictReviewTests(unittest.TestCase):
 
     def test_scope_evidence_is_still_required(self):
         refusals = {
-            "V2-09": ("int f(int n) { return n; } int g(int n) { return f(n); }\n",
+            "V2-09": ("int f(int n) { return n; } int g(int n) { return f(++n); }\n",
                       "SOLE_SIMPLE_ARGUMENT_REQUIRED"),
             "V3-01": ("int f(int n) { if(n) goto end; goto end; end: ; return 0; }\n",
                       "SOLE_BOUND_GOTO_REQUIRED"),

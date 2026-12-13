@@ -1,8 +1,34 @@
 """Opt-in fixed-prototype call adapter with physical argument boundaries."""
+from ..semantic_profile import INTS
 from ..mr_v2.fixed_shapes import K, result
 from ..mr_v2.native import require
 from ..mr_v2.v2_09_call_arity import RULE, SOURCE as BASE_SOURCE
 from .source_analysis import comments_as_space
+
+
+def removal_bindings(s, index):
+    """Prove a literal or a direct read of a non-volatile integer object."""
+    ast = s.ast
+    bare = ast.peel(index)
+    node = ast.nodes[bare]
+    if node.kind == K.INTEGER_LITERAL:
+        return {}
+    if node.kind != K.DECL_REF_EXPR or node.referenced is None:
+        return None
+    target = node.referenced
+    declared = target.type.get_canonical()
+    if declared.kind not in INTS or declared.is_volatile_qualified():
+        return None
+    if target.kind not in (K.VAR_DECL, K.PARM_DECL):
+        return None
+    declaration = ast.index.get(target)
+    if declaration is None or ast.location(bare)["macro"]:
+        return None
+    has_initial_value = (target.kind == K.PARM_DECL
+                         or (ast.parents[declaration] == 0 and target.storage_class.name != "EXTERN")
+                         or target.storage_class.name == "STATIC"
+                         or ast.variable_initializer(declaration) is not None)
+    return {"removed_argument": s.identity(declaration)} if has_initial_value else None
 
 
 def propose(s, site):
@@ -27,7 +53,9 @@ def propose(s, site):
     require(args, "NO_ARGUMENT_TO_REMOVE")
     last = args[-1]
     reason = "SOLE_SIMPLE_ARGUMENT_REQUIRED" if len(args) == 1 else "LAST_SIMPLE_ARGUMENT_REQUIRED"
-    require(ast.nodes[ast.peel(last)].kind == K.INTEGER_LITERAL, reason)
+    bindings = removal_bindings(s, last)
+    require(bindings is not None, reason)
+    bindings["callee"] = s.identity(callee_id)
     start, end = s.span(last)
     if len(args) > 1:
         left_end = s.span(args[-2])[1]
@@ -37,7 +65,7 @@ def propose(s, site):
     require(lexical and lexical[-1][0] == ")" and end <= lexical[-1][1],
             "ARGUMENT_LIST_END_UNPROVED")
     original = {"fixed_prototype": True, "parameters": parameters, "arguments": len(args)}
-    return result(s, site, [s.change(start, end, "")], {"callee": s.identity(callee_id)},
+    return result(s, site, [s.change(start, end, "")], bindings,
                   original, {**original, "arguments": len(args) - 1},
                   anchors=[("callee_designator", s.span(designator)[0]), ("argument_list_end", lexical[-1][1])])
 

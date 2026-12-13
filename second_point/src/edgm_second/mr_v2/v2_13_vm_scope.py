@@ -31,8 +31,11 @@ def propose(s, site):
     require(ast.nodes[declaration_stmt].kind == K.DECL_STMT, "ADJACENT_VM_DECLARATION_REQUIRED")
     declaration, = node_children(s, declaration_stmt, 1, "SINGLE_VM_DECLARATION_REQUIRED")
     node = ast.nodes[declaration]
+    bounds = [i for i in ast.children[declaration] if ast.nodes[i].kind.is_expression()]
     require(node.kind == K.VAR_DECL and node.type.get_canonical().kind.name == "VARIABLEARRAY"
-            and len(ast.children[declaration]) == 1, "UNINITIALIZED_VLA_REQUIRED")
+            and ast.variable_initializer(declaration) is None and len(bounds) == 1
+            and all(i in bounds or ast.nodes[i].kind == K.TYPE_REF for i in ast.children[declaration]),
+            "UNINITIALIZED_VLA_REQUIRED")
     a, c = s.span(declaration_stmt)[0], s.span(site)[0]
     b, d = declaration_semicolon(s, declaration), declaration_semicolon(s, site)
     require(not s.data[b:c].strip(), "GOTO_DECLARATION_GAP_UNPROVED")

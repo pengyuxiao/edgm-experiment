@@ -58,12 +58,12 @@ class MRV3Tests(unittest.TestCase):
                     self.assertEqual(result["status"], "NOT_APPLICABLE")
                 self.assertEqual(RULES[rule].RULE.decide({}).status, "UNKNOWN")
 
-    def test_relocated_labels_and_other_storage_are_not_guessed(self):
-        alternate = "int flow(void) { goto back; { back: return 8; } }\n"
+    def test_label_outside_a_compound_statement_is_refused(self):
+        alternate = "int flow(int n) { goto back; if(n) back: return 8; return 0; }\n"
         self.path.write_text(alternate)
         offset, = positions("V3-01", self.path, RUNTIME)
         rejected, variant = prepare("V3-01", self.path, RUNTIME, offset, self.output)
-        self.assertEqual(rejected["reason"], "SAME_BLOCK_GOTO_AND_LABEL_REQUIRED")
+        self.assertEqual(rejected["reason"], "DIRECT_LABELED_STATEMENT_REQUIRED")
         self.assertIsNone(variant)
 
     def test_exact_positions_and_content_are_separate(self):

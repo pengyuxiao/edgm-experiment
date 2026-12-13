@@ -12,7 +12,7 @@ class NativeCensusTests(unittest.TestCase):
     def test_census_separates_structure_and_complete_local_preconditions(self):
         source = (
             b"int declared(int n) { return n; }\n"
-            b"int consume(int n) { return declared(4) + declared(n); }\n"
+            b"int consume(int n) { return declared(4) + declared(++n); }\n"
             b"int call_label(void) { goto ready; ready: return 4; }\n"
             b"int guarded(void){ int a[2][2]={{1,2},{3,4}}; return a[0][0]; }\n"
         )
