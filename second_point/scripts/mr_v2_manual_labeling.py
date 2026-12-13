@@ -222,13 +222,17 @@ def instructions(sheet):
 
 
 def build(output):
-    workbook_path, mapping_path = output / WORKBOOK.name, output / MAPPING.name
+    return write_workbook(output, collect())
+
+
+def write_workbook(output, samples, *, workbook_name=WORKBOOK.name, mapping_name=MAPPING.name,
+                   schema=SCHEMA, instruction_writer=instructions):
+    workbook_path, mapping_path = output / workbook_name, output / mapping_name
     if workbook_path.exists() or mapping_path.exists():
         raise FileExistsError("输出已存在，请提供新目录以保护已有标注")
-    samples = collect()
     workbook = Workbook()
     workbook.active.title = "说明"
-    instructions(workbook.active)
+    instruction_writer(workbook.active)
     label_sheet = workbook.create_sheet("标注")
     label_sheet.append(HEADERS)
     label_sheet.freeze_panes = "D2"
@@ -265,7 +269,7 @@ def build(output):
     output.mkdir(parents=True, exist_ok=True)
     workbook.save(workbook_path)
     with mapping_path.open("xb") as stream:
-        stream.write(json_bytes({"schema": SCHEMA, "samples": mapping}))
+        stream.write(json_bytes({"schema": schema, "samples": mapping}))
     return workbook_path
 
 
@@ -336,7 +340,9 @@ def axis_score(rows):
                 "tp", "tn", "fp", "fn", "unlabeled", "human_unknown", "human_not_applicable",
                 "human_not_expressed", "auto_abstain", "auto_abstain_on_error", "auto_abstain_on_correct")},
             "human_determinate": eligible, "scored_both_determinate": paired,
-            "accuracy": fraction(tp + tn, paired), "false_positive_rate": fraction(fp, fp + tn),
+            "accuracy": fraction(tp + tn, paired), "precision": fraction(tp, tp + fp),
+            "recall": fraction(tp, tp + fn), "f1": fraction(2 * tp, 2 * tp + fp + fn),
+            "false_positive_rate": fraction(fp, fp + tn),
             "false_negative_rate": fraction(fn, fn + tp),
             "abstention_rate": fraction(counts["auto_abstain"], eligible),
             "effective_coverage": fraction(paired, eligible),
@@ -344,9 +350,9 @@ def axis_score(rows):
             "auto_abstention_reasons": dict(abstentions)}
 
 
-def score(workbook_path, mapping_path):
+def score(workbook_path, mapping_path, *, schema=SCHEMA, sample_count=48):
     mapping = load(mapping_path)
-    if mapping["schema"] != SCHEMA or len(mapping["samples"]) != 48:
+    if mapping["schema"] != schema or len(mapping["samples"]) != sample_count:
         raise ValueError("映射协议或样本数不符")
     samples = mapping["samples"]
     labels = load_labels(workbook_path, samples)
@@ -368,7 +374,7 @@ def score(workbook_path, mapping_path):
             if automated["coverage"] == "COMPLETE" and all(machine is not None for _, machine in pairs):
                 all_paired += 1
                 all_agree += all(human == machine for human, machine in pairs)
-    return {"schema": SCHEMA, "sample_count": len(labels), "axes": {axis: axis_score(rows) for axis, rows in axes.items()},
+    return {"schema": schema, "sample_count": len(labels), "axes": {axis: axis_score(rows) for axis, rows in axes.items()},
             "joint": {"all_three_human_determinate": all_human, "complete_comparisons": all_paired,
                       "effective_coverage": fraction(all_paired, all_human),
                       "accuracy_all_three_agree": fraction(all_agree, all_paired)},
