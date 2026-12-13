@@ -23,14 +23,18 @@ def propose(s, site):
     require(s.refs(first, {K.TYPE_REF}) == [], "TYPEDEF_CONSUMERS_OUTSIDE_PROOF")
     tokens = s.lexical(site)
     name = node.spelling
-    require(all([token[0] for token in s.lexical(i)] == ["typedef", "int", name]
-                and ast.nodes[i].underlying_typedef_type.get_canonical().kind.name == "INT"
-                for i in aliases), "DIRECT_INT_TYPEDEFS_REQUIRED")
-    return result(s, site, [s.change(*tokens[1][1:], "long")],
+    spellings = {("int",), ("signed",), ("signed", "int"), ("int", "signed")}
+    for i in aliases:
+        words = [token[0] for token in s.lexical(i)]
+        require(words[0] == "typedef" and words[-1] == name
+                and tuple(words[1:-1]) in spellings
+                and ast.nodes[i].underlying_typedef_type.get_canonical().kind.name == "INT",
+                "DIRECT_INT_TYPEDEFS_REQUIRED")
+    return result(s, site, [s.change(tokens[1][1], tokens[-2][2], "long")],
                   {"first": s.identity(first), "second": s.identity(site)},
                   {"same_scope_typedef": True, "first_kind": "INT", "second_kind": "INT", "typedef_name": name},
                   {"same_scope_typedef": True, "first_kind": "INT", "second_kind": "LONG", "typedef_name": name},
-                  anchors=[("redeclared_name", tokens[2][1])])
+                  anchors=[("redeclared_name", tokens[-1][1])])
 
 
 RULE = Rule("V3-03", "", "6.7p3", "incompatible_typedef_redeclaration", decide)

@@ -105,7 +105,7 @@ def historical():
                          "coverage_with_v1_positions": old_coverage, "dimensions": previous["dimensions"]}}
 
 
-def fixed_pairs(work):
+def fixed_pairs(work, fixtures=FIXTURES):
     baseline_drivers = load(BASE / "mr_v2_integration/frozen_plan.json")["drivers"]
     drivers = {}
     unavailable = {}
@@ -116,7 +116,7 @@ def fixed_pairs(work):
         else:
             drivers[compiler] = driver
     cases = {}
-    for rid, (source, old, new, _) in FIXTURES.items():
+    for rid, (source, old, new, _) in fixtures.items():
         p0, p1 = (work / f"{rid}-{role}.c" for role in ("P0", "P1"))
         plan, variant = one_plan(rid, p0, p1, source)
         if variant != source.replace(old, new, 1).encode():

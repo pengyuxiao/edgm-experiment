@@ -21,7 +21,8 @@ def propose(s, site):
     require(not any(node.kind.name == "ADDR_LABEL_EXPR" for node in ast.nodes),
             "INDIRECT_LABEL_USE_UNSUPPORTED")
     body = ast.children[label]
-    require(len(body) == 1 and ast.nodes[body[0]].kind == K.RETURN_STMT, "DIRECT_LABELED_RETURN_REQUIRED")
+    require(len(body) == 1 and ast.nodes[body[0]].kind in {K.RETURN_STMT, K.NULL_STMT},
+            "DIRECT_LABELED_RETURN_OR_NULL_REQUIRED")
     name = ast.nodes[label].spelling
     tokens = s.lexical(site)
     label_tokens = s.lexical(label)
