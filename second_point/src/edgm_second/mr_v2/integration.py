@@ -3,6 +3,8 @@ from collections import Counter
 import json
 from pathlib import Path
 
+from clang.cindex import LibclangError, TranslationUnitLoadError
+
 from ..diagnostic_comparison import compare
 from ..diagnostic_content_v2 import review_bound
 from ..diagnostic_evaluation import evaluate
@@ -44,7 +46,7 @@ def prepare(rule_id, source, runtime, offset, output, *, target=None, runtime_he
 
 
 def prepare_rule(rule, source_rule, source, runtime, offset, output, *, target=None,
-                 runtime_header_sha256=None):
+                 runtime_header_sha256=None, snapshot_type=Snapshot, failure_status=None):
     """Plan one explicitly chosen node using a rule module's own source entry."""
     rule_id = rule.rule_id
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -55,9 +57,8 @@ def prepare_rule(rule, source_rule, source, runtime, offset, output, *, target=N
         if rule_id == "V2-01":
             control, variant, details = _array(source, runtime, offset, output)
         else:
-            snapshot = Snapshot(source, runtime, runtime_header_sha256=runtime_header_sha256)
-            matches = [i for i, n in enumerate(snapshot.ast.nodes)
-                       if n.kind == node_kind and n.location.offset == offset]
+            snapshot = snapshot_type(source, runtime, runtime_header_sha256=runtime_header_sha256)
+            matches = snapshot.site_matches(node_kind, offset)
             require(len(matches) == 1, "AST_POSITION_IDENTITY_UNPROVED")
             if rule_id == "V2-05":
                 verify_target_identity(target, runtime)
@@ -68,8 +69,12 @@ def prepare_rule(rule, source_rule, source, runtime, offset, output, *, target=N
             if snapshot.preprocessing is not None:
                 details["preprocessing"] = snapshot.preprocessing
             control = snapshot.data
+    except (LibclangError, TranslationUnitLoadError) as exc:
+        if failure_status is None:
+            raise
+        return {"status": "UNKNOWN", "reason": "AST_UNAVAILABLE", "detail": str(exc)}, None
     except (OSError, ValueError) as exc:
-        return {"status": "UNKNOWN", "reason": str(exc)}, None
+        return {"status": failure_status(exc) if failure_status else "UNKNOWN", "reason": str(exc)}, None
 
     identity = {"source_sha256": digest(control), "source": str(source), "rule_id": rule_id,
                 "offset": offset, "role": role}

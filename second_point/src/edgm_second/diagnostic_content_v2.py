@@ -16,7 +16,7 @@ EXACT_RULES = {
 QUALIFIERS = {'const', 'volatile', 'restrict'}
 
 
-def canonical_type(text, aliases):
+def canonical_type(text, aliases, *, unordered_specifiers=False):
     """Small scalar/pointer/one-dimensional constant-array spelling subset."""
     text = aliases.get(text, text)
     match = re.fullmatch(r'([\w\s]+?)\s*((?:\*\s*(?:\w+\s*)*)*|\[\d+\])', text.strip())
@@ -29,6 +29,9 @@ def canonical_type(text, aliases):
     builtin = {('int',):'int', ('signed',):'int', ('signed','int'):'int',
                ('long',):'long', ('long','int'):'long',
                ('signed','long'):'long', ('signed','long','int'):'long'}
+    if unordered_specifiers:
+        builtin = {tuple(sorted(k)): v for k, v in builtin.items()}
+        base = tuple(sorted(base))
     if base not in builtin:
         return None
     levels = [('base', builtin[base], sorted(QUALIFIERS.intersection(words)))]
@@ -109,8 +112,10 @@ def review_bound(diagnostic, evidence, source, *, distinguish_unmodeled=False, c
             verdict='UNKNOWN'
         elif key=='operand_type' or (claim_reader and key in {'current_typedef_type', 'previous_typedef_type'}):
             aliases=evidence.get('aliases',{})
-            left=canonical_type(stated,aliases)
-            right=canonical_type(fact['expected'],aliases) if isinstance(fact['expected'],str) else None
+            unordered = bool(claim_reader and key in {'current_typedef_type', 'previous_typedef_type'})
+            left=canonical_type(stated,aliases,unordered_specifiers=unordered)
+            right=(canonical_type(fact['expected'],aliases,unordered_specifiers=unordered)
+                   if isinstance(fact['expected'],str) else None)
             verdict=('UNKNOWN' if left is None or right is None else
                      'CORRECT' if left==right else 'INCORRECT')
         else:

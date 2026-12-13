@@ -3,6 +3,8 @@
 # All listed roles are project-exact attribution points. The standard bears on the
 # enclosing constraint only. A role outside its transported witness is rejected.
 ROLE_POLICIES = {
+    "V2-09": ("FIXED_ARITY_MISMATCH", ("callee_designator", "argument_list_end"),
+              "The bound callee and closing argument-list token identify the missing argument."),
     "V2-01": ("FINAL_SUBSCRIPT_HAS_NO_POINTER_OPERAND", ("subscript_operator", "base_start"),
               "The final subscript or its converted base identifies the failed pointer requirement."),
     "V2-03": ("TAG_DECLARATION_IDENTITY", ("argument", "callee"),

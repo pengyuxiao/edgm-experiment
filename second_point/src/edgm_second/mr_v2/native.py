@@ -47,10 +47,11 @@ class LocalEdit:
 
 
 class Snapshot:
-    def __init__(self, source, runtime, *, runtime_header_sha256=None):
+    def __init__(self, source, runtime, *, runtime_header_sha256=None, source_policy=None):
         data = Path(source).read_bytes()
-        standalone = standalone_source(data)
-        require(standalone or (runtime_header_sha256 and runtime_include_source(data)),
+        standalone, has_runtime = (source_policy(data) if source_policy else
+                                   (standalone_source(data), runtime_include_source(data)))
+        require(standalone or (runtime_header_sha256 and has_runtime),
                 "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED")
         self.preprocessing = None
         self.aggregates = AggregateQueries(source, runtime)
@@ -63,6 +64,10 @@ class Snapshot:
         require(self.aggregates.queries.graph["status"] == "OK", "LEGAL_AST_REQUIRED")
         if not standalone:
             self.preprocessing = self.include_evidence(runtime_header_sha256)
+
+    def site_matches(self, node_kind, offset):
+        return [i for i, node in enumerate(self.ast.nodes)
+                if node.kind == node_kind and node.location.offset == offset]
 
     def include_evidence(self, header_sha256):
         """Record the actual header graph read by this public AST snapshot."""
