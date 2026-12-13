@@ -17,7 +17,7 @@ def decide(facts, **_):
                               register=facts.get("register"))
 
 
-def propose(s, site):
+def propose(s, site, *, equivalent_unsigned=False):
     ast = s.ast
     member, = node_children(s, site, 1, "ADDRESS_OPERAND_REQUIRED")
     member = ast.peel(member)
@@ -28,10 +28,23 @@ def propose(s, site):
     require(ast.nodes[ast.parents[field]].kind == K.STRUCT_DECL and not node.is_bitfield()
             and s.unqualified(field, "UINT") and s.refs(field, {K.MEMBER_REF_EXPR}) == [member],
             "UNIQUE_UNSIGNED_ORDINARY_FIELD_REQUIRED")
-    require([t[0] for t in s.lexical(field)] == ["unsigned", "int", node.spelling],
-            "SIMPLE_UNSIGNED_FIELD_REQUIRED")
+    tokens = s.lexical(field)
+    words = [token[0] for token in tokens]
+    plain = words == ["unsigned", "int", node.spelling]
+    if equivalent_unsigned and not plain and words and words[-1] == node.spelling:
+        specifiers = words[:-1]
+        plain = specifiers in (["unsigned"], ["int", "unsigned"])
+        if not plain and len(specifiers) == 1:
+            aliases = s.children(field, K.TYPE_REF)
+            if len(aliases) == 1:
+                alias = ast.nodes[aliases[0]].referenced
+                written = node.type.get_declaration()
+                plain = (alias is not None and alias.kind == K.TYPEDEF_DECL
+                         and alias.canonical == written.canonical and alias.spelling == specifiers[0]
+                         and alias.underlying_typedef_type.get_canonical().kind.name == "UINT")
+    require(plain, "SIMPLE_UNSIGNED_FIELD_REQUIRED")
     declaration_semicolon(s, field)
-    name = s.lexical(field)[-1]
+    name = tokens[-1]
     before = {"bitfield": False, "category": "LVALUE", "register": False}
     return result(s, site, [s.change(*name[1:], name[0] + ":1")], {"field": s.identity(field)},
                   before, {**before, "bitfield": True},

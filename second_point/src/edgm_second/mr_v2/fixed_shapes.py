@@ -6,6 +6,8 @@ from ..c11_type_queries import Decision
 from ..semantic_adaptation import integer_expression
 from .native import LocalEdit, require
 
+SEMICOLON = re.compile(rb"[ \t\r\n\v\f]*;")
+
 
 def decision(legal, allowed, violated):
     if type(legal) is not bool:
@@ -37,8 +39,9 @@ def decimal(s, node):
 
 def declaration_semicolon(s, node):
     _, end = s.span(node)
-    require(s.data[end:end + 1] == b";", "ISOLATED_DECLARATION_REQUIRED")
-    return end + 1
+    match = SEMICOLON.match(s.data, end)
+    require(match is not None, "ISOLATED_DECLARATION_REQUIRED")
+    return match.end()
 
 
 def result(s, site, edits, bindings, before, after, *, anchors=None):

@@ -11,7 +11,7 @@ from ..mr05_edit_validation import QualifiedSource
 from ..mr_v2.integration import VERSION, canonical, prepare_rule
 from ..mr_v2.native import Unavailable
 from ..mr_v2.registry import ALL_RULES, ALL_SOURCE_RULES
-from ..mr_v2 import v2_14_case_collision
+from ..mr_v2 import v2_12_bitfield_address, v2_14_case_collision
 from . import v2_call_arity_extension, v3_01_missing_label, v3_02_register_alignment, v3_03_typedef_redeclaration
 from .source_analysis import PhysicalSnapshot
 
@@ -32,6 +32,9 @@ UNPROVED = {
 
 
 def adapter(rule_id):
+    if rule_id == "V2-12":
+        module = v2_12_bitfield_address
+        return module.RULE, (*module.SOURCE[:2], partial(module.propose, equivalent_unsigned=True))
     if rule_id == "V2-14":
         module = v2_14_case_collision
         return (replace(module.RULE, decide=partial(module.decide, control_kinds=SWITCH_CONTROL_TYPES)),

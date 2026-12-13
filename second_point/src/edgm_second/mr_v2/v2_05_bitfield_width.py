@@ -31,8 +31,9 @@ def propose(s, site, target):
     ast = s.ast
     field = ast.nodes[site]
     owner = ast.parents[site]
+    declarations = [i for i in ast.children[0] if not ast.nodes[i].kind.is_preprocessing()]
     require(owner is not None and ast.nodes[owner].kind == K.STRUCT_DECL
-            and ast.children[0] == [owner] and field.is_bitfield() and field.spelling
+            and declarations == [owner] and field.is_bitfield() and field.spelling
             and s.unqualified(site, "UINT"), "ISOLATED_UNSIGNED_BITFIELD_REQUIRED")
     require(target is not None, "BOUND_TARGET_MODEL_REQUIRED")
     status, maximum = unsigned_int_width(target["profile"], target["bound_identity"],

@@ -187,7 +187,7 @@ def describe(rows):
     return {"totals": totals, "files_with": presence}
 
 
-def audit(output, scratch, plan, pairs, workers):
+def audit(output, scratch, plan, pairs, workers, *, source_archive=None):
     target_path = EVIDENCE / "stage9c/target_profile.json"
     frozen = load(EVIDENCE / "mr_v2_integration/frozen_plan.json")
     if digest(target_path.read_bytes()) != frozen["target_profile_sha256"]:
@@ -217,20 +217,55 @@ def audit(output, scratch, plan, pairs, workers):
                     print(f"Read-only audit: {side} {i}/{len(pairs)}", flush=True)
     dump_gzip(output / "per_source.json.gz", {
         "relationship_definitions": RELATION_SCOPE, "sources": rows,
-        "source_archive_sha256": digest((output / "sources.tar.gz").read_bytes())})
+        "source_archive_sha256": digest((source_archive or output / "sources.tar.gz").read_bytes())})
     write(output / "comparison.json", {side: {
         "structure": describe(r for r in rows if r["group"] == side),
         "rules": summarize(rows, {side})} for side in ("original", "enriched")})
+
+
+def replay_archive(folder, output, scratch, workers):
+    """Audit the exact frozen pairs without regenerating or recompiling inputs."""
+    source = folder / "sources.tar.gz"
+    with gzip.open(folder / "per_source.json.gz", "rt", encoding="utf-8") as stream:
+        frozen = json.load(stream)
+    if digest(source.read_bytes()) != frozen["source_archive_sha256"]:
+        raise ValueError("Frozen source archive changed")
+    pairs = load(folder / "pairs.json")
+    expected = {row["archive_member"]: row for row in frozen["sources"]}
+    if (len(pairs) != TARGET or len({row["id"] for row in pairs}) != TARGET
+            or len(expected) != 2 * TARGET):
+        raise ValueError("Frozen pair denominator changed")
+    with tarfile.open(source) as archive:
+        for pair in pairs:
+            name = pair["id"]
+            if not re.fullmatch(r"pair_[0-9]{4}", name):
+                raise ValueError("Invalid pair identifier")
+            directory = scratch / name
+            directory.mkdir()
+            for side, filename in (("original", "S.c"), ("enriched", "P0.c")):
+                member = f"{name}/{filename}"
+                previous = expected[member]
+                data = archive.extractfile(member).read()
+                if (pair[side] != member or previous["group"] != side or previous["id"] != name
+                        or digest(data) != pair[f"{side}_sha256"]
+                        or previous["sha256"] != pair[f"{side}_sha256"]):
+                    raise ValueError(f"Frozen pair identity changed: {member}")
+                (directory / filename).write_bytes(data)
+    audit(output, scratch, load(folder / "plan.json"), pairs, workers, source_archive=source)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--replay-archive", type=Path, help="Read immutable pairs from an existing evidence directory")
     args = parser.parse_args()
     args.output.mkdir(parents=True)
     with TemporaryDirectory(prefix="edgm-paired-corpus-") as directory:
-        build(args.output.resolve(), Path(directory), args.workers)
+        if args.replay_archive is None:
+            build(args.output.resolve(), Path(directory), args.workers)
+        else:
+            replay_archive(args.replay_archive.resolve(), args.output.resolve(), Path(directory), args.workers)
 
 
 if __name__ == "__main__":
