@@ -239,7 +239,7 @@ def structure(snapshot):
     return node_counts, locations, {rule: +counts for rule, counts in relations.items()}
 
 
-def scan(seed, *, runtime_hash, width, profile=None):
+def scan(seed, *, runtime_hash, width, profile=None, rule_ids=ADAPTERS):
     path = ROOT / seed["source"]
     if digest(path.read_bytes()) != seed["sha256"]:
         raise ValueError(f"SOURCE_IDENTITY_CHANGED:{seed['id']}")
@@ -260,7 +260,7 @@ def scan(seed, *, runtime_hash, width, profile=None):
         runtime_gate = str(exc)
     results = {}
     array = ArrayProbe(snapshot)
-    for rid in ADAPTERS:
+    for rid in rule_ids:
         rule, (kind, _, propose) = adapter(rid)
         refused, qualified = Counter(), []
         sites = relations[rid]

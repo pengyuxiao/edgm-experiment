@@ -10,20 +10,25 @@ LEGAL_SOURCE = (
 EXPECTED_ROLES = (("SWITCH_STMT", 2), ("CASE_STMT", 3),)
 
 
-def decide(facts, **_):
+def decide(facts, *, control_kinds=("INT",), **_):
     values = facts.get("converted_values")
-    known = (facts.get("control_kind") == "INT" and isinstance(values, list) and len(values) >= 2
-             and all(type(value) is int for value in values))
+    known = (facts.get("control_kind") in control_kinds and isinstance(values, list) and len(values) >= 2
+             and all(type(value) is int and (facts["control_kind"] != "UINT" or value >= 0)
+                     for value in values))
     return decision(len(set(values)) == len(values) if known else None,
                     "DISTINCT_CONVERTED_CASES", "DUPLICATE_CONVERTED_CASE")
 
 
-def propose(s, site):
+def propose(s, site, *, control_kinds=("INT",)):
     ast = s.ast
     switch = ancestors(s, site, K.SWITCH_STMT)
     require(switch is not None, "ENCLOSING_SWITCH_REQUIRED")
     control = ast.children[switch][0]
-    require(ast.nodes[control].type.get_canonical().kind.name == "INT", "PROMOTED_INT_SWITCH_REQUIRED")
+    control_kind = ast.nodes[control].type.get_canonical().kind.name
+    reason = "PROMOTED_INT_SWITCH_REQUIRED" if control_kinds == ("INT",) else "SUPPORTED_PROMOTED_SWITCH_TYPE_REQUIRED"
+    require(control_kind in control_kinds, reason)
+    # decimal() requires a directly written, nonnegative int literal.
+    # In the corresponding unsigned int type, these values are preserved (C11 6.2.5p9).
     labels = [i for i, n in enumerate(ast.nodes)
               if n.kind == K.CASE_STMT and ancestors(s, i, K.SWITCH_STMT) == switch]
     index = labels.index(site)
@@ -35,8 +40,8 @@ def propose(s, site):
     changed[index] = value
     return result(s, site, [s.change(*s.span(expr), str(value))],
                   {"switch_range": s.span(switch), "previous_case": s.span(labels[index - 1])},
-                  {"control_kind": "INT", "converted_values": values},
-                  {"control_kind": "INT", "converted_values": changed},
+                  {"control_kind": control_kind, "converted_values": values},
+                  {"control_kind": control_kind, "converted_values": changed},
                   anchors=[("case", s.span(site)[0]), ("case_value", s.span(expr)[0])])
 
 

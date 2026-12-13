@@ -1,5 +1,7 @@
 """Single opt-in entry for existing bounded MR V2 and V3 source rules."""
 from collections import Counter, defaultdict
+from dataclasses import replace
+from functools import partial
 from pathlib import Path
 from types import MappingProxyType
 
@@ -9,6 +11,7 @@ from ..mr05_edit_validation import QualifiedSource
 from ..mr_v2.integration import VERSION, canonical, prepare_rule
 from ..mr_v2.native import Unavailable
 from ..mr_v2.registry import ALL_RULES, ALL_SOURCE_RULES
+from ..mr_v2 import v2_14_case_collision
 from . import v2_call_arity_extension, v3_01_missing_label, v3_02_register_alignment, v3_03_typedef_redeclaration
 from .source_analysis import PhysicalSnapshot
 
@@ -16,6 +19,7 @@ RULES = MappingProxyType({module.RULE.rule_id: module for module in (
     v3_01_missing_label, v3_02_register_alignment, v3_03_typedef_redeclaration,
 )})
 EXTENSIONS = MappingProxyType({"V2-09": v2_call_arity_extension})
+SWITCH_CONTROL_TYPES = ("INT", "UINT")
 
 UNPROVED = {
     "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED", "MAIN_FILE_PHYSICAL_RANGE_REQUIRED",
@@ -28,6 +32,10 @@ UNPROVED = {
 
 
 def adapter(rule_id):
+    if rule_id == "V2-14":
+        module = v2_14_case_collision
+        return (replace(module.RULE, decide=partial(module.decide, control_kinds=SWITCH_CONTROL_TYPES)),
+                (*module.SOURCE[:2], partial(module.propose, control_kinds=SWITCH_CONTROL_TYPES)))
     module = RULES.get(rule_id) or EXTENSIONS.get(rule_id)
     if module:
         return module.RULE, module.SOURCE
