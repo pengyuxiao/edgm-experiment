@@ -22,6 +22,7 @@ RULE = Rule("V2-06", "MR37", "6.5.3.4p1", "sizeof_bitfield", decide)
 def propose(s, site):
     """An ordinary field becomes a legal bit-field at its sole direct sizeof use."""
     from ..aggregate_analysis import K
+    from .fixed_shapes import has_closed_record_references
     from .native import LocalEdit, require
 
     ast = s.ast
@@ -45,7 +46,9 @@ def propose(s, site):
     require(result is not None and ast.nodes[result].kind == K.RETURN_STMT,
             "DIRECT_RETURN_CONTEXT_REQUIRED")
     body = [ast.parents[obj], result]
-    if ast.children[0] != [owner, function]:
+    if ast.parents[owner] == 0:
+        require(has_closed_record_references(s, owner, (obj,)), "PRIVATE_RECORD_SCOPE_UNPROVED")
+    else:
         record_statement = ast.parents[owner]
         require(ast.nodes[function].storage_class.name == "STATIC"
                 and record_statement is not None and ast.nodes[record_statement].kind == K.DECL_STMT

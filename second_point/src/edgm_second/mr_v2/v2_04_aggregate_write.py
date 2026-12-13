@@ -27,6 +27,7 @@ def propose(s, site):
     """Qualify the scalar leaf of an isolated two-record aggregate copy."""
     from ..aggregate_analysis import K, record_key
     from ..native_array_analysis import operator
+    from .fixed_shapes import has_closed_record_references
     from .native import LocalEdit, require
 
     ast = s.ast
@@ -38,9 +39,9 @@ def propose(s, site):
     block = ast.parents[site]
     require(block is not None and ast.nodes[block].kind == K.COMPOUND_STMT, "ASSIGNMENT_NOT_DIRECT")
     body = ast.children[block]
-    owners = [i for i in ast.children[0] if ast.nodes[i].kind == K.FUNCTION_DECL]
-    require(len(owners) == 1 and ast.parents[block] == owners[0]
-            and not list(ast.nodes[owners[0]].get_arguments())
+    owner = ast.parents[block]
+    require(owner is not None and ast.nodes[owner].kind == K.FUNCTION_DECL
+            and not list(ast.nodes[owner].get_arguments())
             and len(body) >= 3 and body[-2] == site and ast.nodes[body[-1]].kind == K.RETURN_STMT,
             "PRIVATE_ASSIGNMENT_BODY_UNPROVED")
     declarations = []
@@ -55,8 +56,10 @@ def propose(s, site):
     wrapper, = s.children(outer, K.FIELD_DECL)
     inner = ast.index.get(ast.nodes[wrapper].type.get_canonical().get_declaration().canonical)
     require(inner is not None and inner != outer
-            and set(ast.children[0]) == {outer, inner, owners[0]}
-            and all(ast.nodes[j].kind == K.STRUCT_DECL for j in (outer, inner)),
+            and all(ast.nodes[j].kind == K.STRUCT_DECL and ast.parents[j] == 0 for j in (outer, inner)),
+            "PRIVATE_RECORD_SCOPE_UNPROVED")
+    require(has_closed_record_references(s, outer, (left, right))
+            and has_closed_record_references(s, inner, (wrapper,)),
             "PRIVATE_RECORD_SCOPE_UNPROVED")
     leaf, = s.children(inner, K.FIELD_DECL)
     require(s.unqualified(leaf, "INT") and not ast.nodes[leaf].is_bitfield()

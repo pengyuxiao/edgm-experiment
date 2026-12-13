@@ -1,6 +1,6 @@
 """Bounded C11 rule with a fixed legal control."""
 from .base import Rule
-from .fixed_shapes import K, enum_literal, ice_decision, node_children, result
+from .fixed_shapes import K, enum_literal, ice_decision, result
 from .native import require
 
 LEGAL_SOURCE = (
@@ -21,7 +21,8 @@ def propose(s, site):
     node = ast.nodes[site]
     require(ast.parents[site] == 0 and node.storage_class.name == "STATIC"
             and s.unqualified(site, "INT"), "FILE_STATIC_INT_INITIALIZER_REQUIRED")
-    init, = node_children(s, site, 1, "SINGLE_INITIALIZER_REQUIRED")
+    init = ast.variable_initializer(site)
+    require(init is not None, "SINGLE_INITIALIZER_REQUIRED")
     atom, parent, _, name, n = enum_literal(s, init)
     require([t[0] for t in s.lexical(site)] == ["static", "int", node.spelling, "=", name],
             "DIRECT_ENUM_INITIALIZER_REQUIRED")

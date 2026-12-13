@@ -21,6 +21,20 @@ def node_children(s, node, count, reason):
     return children
 
 
+def has_closed_record_references(s, tag, consumers):
+    """Check a named, standalone definition and its exact written type consumers."""
+    ast = s.ast
+    cursor = ast.nodes[tag]
+    if not cursor.spelling or not cursor.is_definition():
+        return False
+    declaration_semicolon(s, tag)
+    declarations = [i for i, node in enumerate(ast.nodes)
+                    if node.kind == cursor.kind and node.canonical == cursor.canonical]
+    references = s.refs(tag, {K.TYPE_REF})
+    return (declarations == [tag] and
+            sorted(ast.parents[i] for i in references) == sorted(consumers))
+
+
 def ancestors(s, node, kind):
     parent = s.ast.parents[node]
     while parent is not None and s.ast.nodes[parent].kind != kind:
