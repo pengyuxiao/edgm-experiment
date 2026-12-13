@@ -58,13 +58,14 @@ def admission(path, environment, strict):
             for name, driver in environment["compilers"].items()}
 
 
-def prepare(source, output, seed, *, strict=False):
+def prepare(source, output, seed, *, strict=False, environment=None):
     """Publish only after dual acceptance, parsed AST, and a real byte change."""
     source, output = source.resolve(), output.resolve()
     if output.exists() or output == source:
         raise FileExistsError(output)
     original = source.read_bytes()
-    environment = inspect_environment(load_config())
+    if environment is None:
+        environment = inspect_environment(load_config())
     if not environment["ready"]:
         raise ValueError("Configured C11 toolchain unavailable")
     runtime = Path(environment["runtime"]["path"])

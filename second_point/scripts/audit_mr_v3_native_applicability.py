@@ -239,7 +239,7 @@ def structure(snapshot):
     return node_counts, locations, {rule: +counts for rule, counts in relations.items()}
 
 
-def scan(seed, *, runtime_hash, width):
+def scan(seed, *, runtime_hash, width, profile=None):
     path = ROOT / seed["source"]
     if digest(path.read_bytes()) != seed["sha256"]:
         raise ValueError(f"SOURCE_IDENTITY_CHANGED:{seed['id']}")
@@ -283,7 +283,10 @@ def scan(seed, *, runtime_hash, width):
                 qualified.append(offset)
         results[rid] = {"nodes": counts[kind], "relationships": sum(sites.values()), "sites": len(sites),
                         "qualified_offsets": sorted(qualified), "refusals": refused}
-    return {**seed, "parse": "OK", "standalone": is_standalone, "runtime_gate": runtime_gate, "rules": results}
+    result = {**seed, "parse": "OK", "standalone": is_standalone, "runtime_gate": runtime_gate, "rules": results}
+    if profile is not None:
+        result["structure"] = profile(snapshot)
+    return result
 
 
 def inputs():
