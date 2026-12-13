@@ -3,7 +3,7 @@ import re
 
 from clang.cindex import TokenKind
 
-from ..mr_v2.native import Snapshot, require
+from ..mr_v2.native import Snapshot, require, require_source_admission
 
 # Match complete comments and quoted tokens so directive-like text in either
 # cannot masquerade as a preprocessing token. Never pass masked bytes to Clang.
@@ -43,6 +43,11 @@ class PhysicalSnapshot(Snapshot):
     def __init__(self, source, runtime, *, runtime_header_sha256=None):
         super().__init__(source, runtime, runtime_header_sha256=runtime_header_sha256,
                          source_policy=source_policy)
+
+    def verify_admission(self, runtime_header_sha256):
+        """Apply the live entry policy to an already parsed legal snapshot."""
+        plain = require_source_admission(source_policy(self.data), runtime_header_sha256)
+        return None if plain else self.include_evidence(runtime_header_sha256)
 
     def site_matches(self, node_kind, offset):
         matches = super().site_matches(node_kind, offset)

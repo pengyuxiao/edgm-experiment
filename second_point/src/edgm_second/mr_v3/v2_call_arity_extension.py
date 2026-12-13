@@ -24,7 +24,9 @@ def propose(s, site):
     require(s.reference(designator, K.FUNCTION_DECL) == callee_id, "DIRECT_CALLEE_REQUIRED")
     args = [ast.index.get(arg) for arg in call.get_arguments()]
     parameters = len(list(typ.argument_types()))
-    require(args and None not in args and len(args) == parameters, "CONTROL_ARITY_UNPROVED")
+    require(None not in args, "ARGUMENT_IDENTITY_UNPROVED")
+    require(len(args) == parameters, "CONTROL_ARITY_UNPROVED")
+    require(args, "NO_ARGUMENT_TO_REMOVE")
     last = args[-1]
     reason = "SOLE_SIMPLE_ARGUMENT_REQUIRED" if len(args) == 1 else "LAST_SIMPLE_ARGUMENT_REQUIRED"
     require(ast.nodes[ast.peel(last)].kind == K.INTEGER_LITERAL, reason)

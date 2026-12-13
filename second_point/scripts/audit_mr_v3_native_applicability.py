@@ -18,9 +18,10 @@ from edgm_second.mr05_v2_semantics import MR05StaticAnalysis
 from edgm_second.mr_v2.base import compare_facts
 from edgm_second.mr_v2.fixed_shapes import ancestors
 from edgm_second.mr_v2.integration import verify_target_identity
-from edgm_second.mr_v2.native import Snapshot, offset_after, require, runtime_include_source, standalone_source
+from edgm_second.mr_v2.native import offset_after, require
 from edgm_second.mr_v2.registry import ALL_RULES, ALL_SOURCE_RULES
-from edgm_second.mr_v3.integration import EXTENSIONS, RULES
+from edgm_second.mr_v3.integration import RULES, adapter
+from edgm_second.mr_v3.source_analysis import PhysicalSnapshot, source_policy
 from edgm_second.native_array_analysis import operator
 from edgm_second.source_edit import digest
 
@@ -29,7 +30,6 @@ BASE = PROJECT / "evidence"
 RUNTIME = ROOT / "src/csmithedge/csmith/runtime"
 V2 = {rid: (rule, ALL_SOURCE_RULES[rid]) for rid, rule in ALL_RULES.items()}
 ADAPTERS = {**V2, **{rid: (module.RULE, module.SOURCE) for rid, module in RULES.items()}}
-PREPROCESSOR = "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED"
 RELATION_SCOPE = {
     "V2-01": "canonical array VarDecl → identity-bound declaration references",
     "V2-02": "explicit unary indirection",
@@ -65,7 +65,7 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-class ProfileSnapshot(Snapshot):
+class ProfileSnapshot(PhysicalSnapshot):
     """Keep the same AST and inherited semantic queries even for sources refused at entry."""
 
     def __init__(self, path):
@@ -252,20 +252,16 @@ def scan(seed, *, runtime_hash, width):
     if digest(snapshot.data) != seed["sha256"]:
         raise ValueError(f"AST_IDENTITY_CHANGED:{seed['id']}")
     counts, locations, relations = structure(snapshot)
-    is_standalone = standalone_source(snapshot.data)
+    is_standalone, _ = source_policy(snapshot.data)
     runtime_gate = None
-    if not is_standalone:
-        if runtime_include_source(snapshot.data):
-            try:
-                snapshot.include_evidence(runtime_hash)
-            except (OSError, ValueError) as exc:
-                runtime_gate = str(exc)
-        else:
-            runtime_gate = PREPROCESSOR
+    try:
+        snapshot.preprocessing = snapshot.verify_admission(runtime_hash)
+    except (OSError, ValueError) as exc:
+        runtime_gate = str(exc)
     results = {}
     array = ArrayProbe(snapshot)
-    for rid, (rule, source) in ADAPTERS.items():
-        kind, _, propose = source
+    for rid in ADAPTERS:
+        rule, (kind, _, propose) = adapter(rid)
         refused, qualified = Counter(), []
         sites = relations[rid]
         for site in sites:
@@ -274,15 +270,11 @@ def scan(seed, *, runtime_hash, width):
             try:
                 require(locations[kind, offset] == 1, "AST_POSITION_IDENTITY_UNPROVED")
                 if rid == "V2-01":
+                    require(not snapshot.ast.location(site)["macro"], "MAIN_FILE_PHYSICAL_RANGE_REQUIRED")
                     array.eligible(site)
                 else:
-                    if rid in RULES:
-                        require(is_standalone, "V3_STANDALONE_INPUT_REQUIRED")
-                    else:
-                        require(runtime_gate is None, runtime_gate)
-                    extended = is_standalone and rid in EXTENSIONS
-                    if extended:
-                        _, _, propose = EXTENSIONS[rid].SOURCE
+                    require(runtime_gate is None, runtime_gate)
+                    snapshot.span(site)
                     local = propose(snapshot, site, width) if rid == "V2-05" else propose(snapshot, site)
                     check_local(snapshot, rule, local)
             except ValueError as exc:
@@ -345,18 +337,43 @@ def summarize(rows, groups):
     return summary
 
 
+def check_comparability(rows, summary, baseline, runtime_hash, provenance):
+    require(baseline["runtime_sha256"] == runtime_hash and baseline["sources"] == provenance
+            and baseline["relationship_definitions"] == RELATION_SCOPE, "COMPARISON_PROTOCOL_CHANGED")
+    previous = {row["source"]: row for row in baseline["per_source"] if row["group"] != "standard_controls"}
+    require(len(rows) == len(previous) == 132, "COMPARISON_DENOMINATOR_CHANGED")
+    for current in rows:
+        old = previous[current["source"]]
+        require(all(old[key] == current[key] for key in ("id", "group", "sha256", "parse")),
+                "COMPARISON_SOURCE_CHANGED")
+        require(current["parse"] == "OK", "COMPARISON_PARSE_FAILED")
+        for rule, stats in current["rules"].items():
+            prior = old["rules"][rule]
+            require(all(prior[key] == stats[key] for key in ("nodes", "relationships", "sites")),
+                    "COMPARISON_RELATION_COUNT_CHANGED")
+            require(len(stats["qualified_offsets"]) + sum(stats["refusals"].values()) == stats["sites"],
+                    "COMPARISON_SITE_ACCOUNTING_CHANGED")
+    require(all(stats["parsed_seeds"] == 132 for stats in summary["generated_native"].values()),
+            "COMPARISON_NATIVE_DENOMINATOR_CHANGED")
+
+
 def main(output, workers):
     from mr_v3_audit_scope import CONDITIONS
 
     seeds, runtime_hash, width, provenance = inputs()
+    seeds = [seed for seed in seeds if seed["group"] != "standard_controls"]
     worker = partial(scan, runtime_hash=runtime_hash, width=width)
     with ProcessPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(worker, seeds))
     cohorts = {r["group"] for r in rows}
     summary = {key: summarize(rows, {key}) for key in sorted(cohorts)}
-    summary["generated_native"] = summarize(rows, cohorts - {"standard_controls"})
+    summary["generated_native"] = summarize(rows, cohorts)
+    baseline_path = BASE / "mr_v3_native_applicability/applicability.json.gz"
+    with gzip.open(baseline_path, "rt", encoding="utf-8") as stream:
+        baseline = json.load(stream)
+    check_comparability(rows, summary, baseline, runtime_hash, provenance)
     payload = {"sources": provenance, "runtime_sha256": runtime_hash, "libclang": probe_libclang(),
-               "archive_selection": "All 100 engineering, first 8 admitted SHA-256 in each of 4 archived arms, all 8 standard controls",
+               "archive_selection": "Same 100 engineering and 32 archived native sources as the frozen audit; standard controls excluded",
                "new_programs": 0, "new_compiler_process_calls": 0, "relationship_definitions": RELATION_SCOPE,
                "summary": summary, "per_source": rows}
     output.mkdir(parents=True, exist_ok=True)

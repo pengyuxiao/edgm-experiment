@@ -92,12 +92,20 @@ class PositionEvaluationTests(unittest.TestCase):
         self.assertEqual(result["standard_outcome"], "UNKNOWN")
         self.assertEqual(result["quality_expectation_differences"], ["EXPECTED_ERROR_FATAL_NOT_OBSERVED"])
         attestation = {"reference": "synthetic complete capture", "unsuppressed": True,
-                       "stdout": "", "stderr": "", "returncode": 0, "command": ["cc", "-std=c11", P1]}
+                       "stdout": "", "stderr": "", "returncode": 0, "command": ["cc", "-std=c11", P1],
+                       "source_sha256": digest(p1)}
         self.assertEqual(evaluate_attribution(model, p1, quiet, complete_capture=attestation)["standard_outcome"],
                          "STANDARD_DIAGNOSTIC_OBLIGATION_VIOLATION")
-        attestation["command"].append("-w")
-        self.assertEqual(evaluate_attribution(model, p1, quiet, complete_capture=attestation)["standard_outcome"],
-                         "UNKNOWN")
+        invalid_captures = (
+            {"source_sha256": None}, {"source_sha256": digest(p0)},
+            {"command": ["cc", "-std=c11", P0]}, {"command": ["cc", P1]},
+            {"command": ["cc", "-std=c11", "-std=gnu11", P1]},
+            {"command": ["cc", "-std=c11", "-w", P1]}, {"unsuppressed": False},
+        )
+        for fields in invalid_captures:
+            with self.subTest(fields=fields):
+                result = evaluate_attribution(model, p1, quiet, complete_capture={**attestation, **fields})
+                self.assertEqual(result["standard_outcome"], "UNKNOWN")
 
     def test_unproved_or_unmodeled_position_does_not_fall_back_to_edit(self):
         plan, p0, p1 = self.call_fixture()

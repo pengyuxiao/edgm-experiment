@@ -103,13 +103,20 @@ def prepare_position_oracle(plan, p0, p1):
     return result
 
 
-def _attested_empty_capture(capture, observation):
-    """Require both streams and an independent attestation of unsuppressed diagnostics."""
-    return (capture and capture.get("reference") and capture.get("unsuppressed") is True
-            and capture.get("stdout") == capture.get("stderr") == ""
+def _attested_empty_capture(capture, observation, model):
+    """Require a complete, unsuppressed C11 capture bound to this variant."""
+    if not capture or not capture.get("reference") or capture.get("unsuppressed") is not True:
+        return False
+    files = {item["witness_range"]["file"] for item in model["violation_locations"]}
+    command = capture.get("command")
+    return (capture.get("stdout") == capture.get("stderr") == ""
             and capture.get("returncode") == observation["returncode"] == 0
-            and capture.get("command")
-            and not {"-w", "-Wno-everything"}.intersection(capture["command"]))
+            and capture.get("source_sha256") == model["source_sha256"]
+            and isinstance(command, (list, tuple)) and len(command) >= 3
+            and all(isinstance(arg, str) for arg in command)
+            and files == {command[-1]}
+            and [arg for arg in command if arg.startswith("-std=")] == ["-std=c11"]
+            and not {"-w", "-Wno-everything"}.intersection(command))
 
 
 def evaluate_attribution(model, variant, observation, content=(), *, complete_capture=None):
@@ -151,7 +158,7 @@ def evaluate_attribution(model, variant, observation, content=(), *, complete_ca
     if complete_run and model["mandatory_diagnostic_proved"]:
         if any(d["severity"] in ERRORS | {"warning"} and d["parse_status"] in PARSED for d in diagnostics):
             standard = "MINIMUM_DIAGNOSTIC_OBSERVED"
-        elif not diagnostics and not observation["preamble"] and _attested_empty_capture(complete_capture, observation):
+        elif not diagnostics and not observation["preamble"] and _attested_empty_capture(complete_capture, observation, model):
             standard = "STANDARD_DIAGNOSTIC_OBLIGATION_VIOLATION"
 
     semantic = "UNKNOWN"

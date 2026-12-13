@@ -33,6 +33,13 @@ def runtime_include_source(data):
     return count == 1 and standalone_source(neutral)
 
 
+def require_source_admission(admission, runtime_header_sha256):
+    standalone, has_runtime = admission
+    require(standalone or (runtime_header_sha256 and has_runtime),
+            "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED")
+    return standalone
+
+
 @dataclass(frozen=True)
 class LocalEdit:
     edits: tuple
@@ -49,10 +56,9 @@ class LocalEdit:
 class Snapshot:
     def __init__(self, source, runtime, *, runtime_header_sha256=None, source_policy=None):
         data = Path(source).read_bytes()
-        standalone, has_runtime = (source_policy(data) if source_policy else
-                                   (standalone_source(data), runtime_include_source(data)))
-        require(standalone or (runtime_header_sha256 and has_runtime),
-                "PREPROCESSING_OR_COORDINATE_SCOPE_UNPROVED")
+        admission = (source_policy(data) if source_policy else
+                     (standalone_source(data), runtime_include_source(data)))
+        standalone = require_source_admission(admission, runtime_header_sha256)
         self.preprocessing = None
         self.aggregates = AggregateQueries(source, runtime)
         self.ast = self.aggregates.ast

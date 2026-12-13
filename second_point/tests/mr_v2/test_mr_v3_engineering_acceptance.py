@@ -94,6 +94,7 @@ class EngineeringAcceptanceTests(unittest.TestCase):
         self.assertEqual({p["offset"] for p in quality["positions"]["diagnostic_expectation"]["points"]},
                          {variant.rindex(b"take"), variant.rindex(b")")})
         for refusal, reason in (
+            ("int f(void) { return 0; } int g(void) { return f(); }", "NO_ARGUMENT_TO_REMOVE"),
             ("int f(); int g(void) { return f(2); } int f(int x) { return x; }",
              "FIXED_MAIN_FILE_PROTOTYPE_REQUIRED"),
             ("int f(int x) { return x; } int g(void) { int (*f)(int)=0; return f(2); }",
