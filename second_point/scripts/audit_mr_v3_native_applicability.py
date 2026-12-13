@@ -123,15 +123,23 @@ def check_edits(data, edits):
         cursor = b
 
 
-def check_local(snapshot, rule, local):
+def local_proof(snapshot, rule, local):
     check_edits(snapshot.data, local.edits)
-    proof = compare_facts(rule, local.before, local.after, control_records=local.before_records,
-                          variant_records=local.after_records)
-    if proof.status != "PROVED_LOCAL":
-        raise ValueError(f"LOCAL_PAIR_{proof.status}:{proof.variant.reason}")
+    return compare_facts(rule, local.before, local.after, control_records=local.before_records,
+                         variant_records=local.after_records)
+
+
+def check_location(local):
     a, b = (offset_after(local.edits, boundary) for boundary in local.expression)
     require(local.anchors and all(a <= offset_after(local.edits, offset) < b for _, offset in local.anchors),
             "EMPTY_OR_OUTSIDE_ANCHOR")
+
+
+def check_local(snapshot, rule, local):
+    proof = local_proof(snapshot, rule, local)
+    if proof.status != "PROVED_LOCAL":
+        raise ValueError(f"LOCAL_PAIR_{proof.status}:{proof.variant.reason}")
+    check_location(local)
 
 
 def structure(snapshot):
@@ -223,7 +231,8 @@ def structure(snapshot):
             if typ.kind.name == "ATOMIC":
                 relations["V2-24"][i] += 1
             if node.storage_class.name == "STATIC" and ast.parents[i] == 0:
-                if any(reference(child, K.ENUM_CONSTANT_DECL) for child in children):
+                initializer = ast.variable_initializer(i)
+                if initializer is not None and reference(initializer, K.ENUM_CONSTANT_DECL):
                     relations["V2-17"][i] += 1
             if canonical is not None and canonical != i:
                 if any(re.search(rb"\b_Thread_local\b", ast.data[slice(*ast.extent(member))])

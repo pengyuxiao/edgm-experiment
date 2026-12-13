@@ -99,6 +99,16 @@ class ArrayAnalysis:
         node = self.nodes[i]
         return [node.extent.start.offset, node.extent.end.offset]
 
+    def variable_initializer(self, i):
+        """Return the main-file initializer cursor, excluding declarator children."""
+        node = self.nodes[i]
+        if node.kind != K.VAR_DECL:
+            return None
+        getter = c.conf.lib.clang_Cursor_getVarDeclInitializer
+        getter.argtypes, getter.restype = [c.Cursor], c.Cursor
+        getter.errcheck = c.Cursor.from_cursor_result
+        return self.index.get(getter(node))
+
     def location(self, i):
         node = self.nodes[i]
         start, end = self.extent(i)

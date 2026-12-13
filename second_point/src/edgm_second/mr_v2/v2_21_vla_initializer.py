@@ -1,6 +1,6 @@
 """Bounded C11 rule with a fixed legal control."""
 from .base import Rule
-from .fixed_shapes import K, decimal, decision, node_children, result
+from .fixed_shapes import K, decimal, decision, result
 from .native import require
 
 LEGAL_SOURCE = (
@@ -22,7 +22,10 @@ def propose(s, site):
     typ = node.type.get_canonical()
     require(typ.kind.name == "CONSTANTARRAY" and typ.element_type.get_canonical().kind.name == "INT",
             "FIXED_INT_ARRAY_REQUIRED")
-    bound, init = node_children(s, site, 2, "BOUND_AND_INITIALIZER_REQUIRED")
+    init = ast.variable_initializer(site)
+    bounds = [i for i in ast.children[site] if i != init and ast.nodes[i].kind.is_expression()]
+    require(init is not None and len(bounds) == 1, "BOUND_AND_INITIALIZER_REQUIRED")
+    bound, = bounds
     value = decimal(s, bound)
     require(ast.nodes[init].kind == K.INIT_LIST_EXPR and value == typ.element_count == 1
             and len(ast.children[init]) == 1, "SINGLE_ELEMENT_INITIALIZER_REQUIRED")
