@@ -1,5 +1,6 @@
 """Build and score a blind workbook from the 114 already recorded observations."""
 import argparse
+from collections import Counter, defaultdict
 import gzip
 import json
 from pathlib import Path
@@ -7,8 +8,8 @@ import random
 import shlex
 
 from mr_v2_manual_labeling import (
-    COORDINATE, EVIDENCE, digest, edit_display, evidence_ref, instructions, json_bytes, location, score, style,
-    write_workbook,
+    AXES, COORDINATE, EVIDENCE, automated_value, axis_score, digest, edit_display, evidence_ref,
+    instructions, json_bytes, load, load_labels, location, score_labels, style, write_workbook,
 )
 
 FROZEN = EVIDENCE / "mr_fixed_corpus_acceptance.json.gz"
@@ -146,6 +147,90 @@ def review_instructions(sheet):
         sheet.row_dimensions[r].height = 35
 
 
+def semantic_groups(samples):
+    """Collapse byte-identical control fragments across carriers and compilers."""
+    frozen_ref, delivery_ref = (evidence_ref(path) for path in (FROZEN, DELIVERY))
+    trusted = {ref["path"]: (ref["sha256"], read_archive(path))
+               for ref, path in ((frozen_ref, FROZEN), (delivery_ref, DELIVERY))}
+    groups = defaultdict(list)
+    exact_pairs, receipt_keys = set(), set()
+    for sample_id, row in samples.items():
+        plan, receipt = row["plan"], row["receipt"]
+        path = receipt["path"]
+        require(path in trusted and plan["path"] == path
+                and plan["sha256"] == receipt["sha256"] == trusted[path][0],
+                "UNTRUSTED_REVIEW_ARCHIVE")
+        archive = trusted[path][1]
+        prefix = ""
+        if path == delivery_ref["path"]:
+            archive, prefix = archive["integrated"], "/integrated"
+        case_key = row["case"]
+        pointer = receipt["json_pointer"]
+        head = f"{prefix}/receipts/"
+        suffix = pointer.removeprefix(head)
+        require(pointer.startswith(head) and suffix.isascii() and suffix.isdecimal()
+                and int(suffix) < len(archive["receipts"]) and (path, pointer) not in receipt_keys,
+                "UNBOUND_OR_DUPLICATE_RECEIPT_POINTER")
+        receipt_keys.add((path, pointer))
+        captured = archive["receipts"][int(suffix)]
+        require(captured["case"] == case_key and captured["compiler"] == row["compiler"]
+                and plan["json_pointer"] == f"{prefix}/frozen/cases/{case_key}/plan",
+                "UNBOUND_REVIEW_CASE")
+        case = archive["frozen"]["cases"][case_key]
+        p0, p1 = case["P0"].encode(), case["P1"].encode()
+        pair = digest(p0), digest(p1)
+        require(tuple(row["source_hashes"][k] for k in ("P0", "P1")) == pair and row["mr_id"] == case["rule"],
+                "REVIEW_CASE_SOURCE_CHANGED")
+        exact_pairs.add(pair)
+        evidence = case["augmentation"]
+        split = evidence["fragment_start"] if evidence else 0
+        require(type(split) is int and 0 <= split < min(len(p0), len(p1)) and p0[:split] == p1[:split],
+                "UNPROVED_CARRIER_PREFIX")
+        left, right = digest(p0[split:]), digest(p1[split:])
+        if evidence:
+            require(left == evidence["fragment_sha256"], "REVIEW_FRAGMENT_CHANGED")
+        groups[(case["rule"], left, right)].append(sample_id)
+    return groups, len(exact_pairs)
+
+
+def case_statistics(groups, labels, samples):
+    axes = {}
+    for axis, index in AXES.items():
+        evidence = []
+        for members in groups.values():
+            rows = [(labels[site][index], automated_value(samples[site]["automated"], axis),
+                     samples[site]["automated"]["dimensions"][axis]) for site in members]
+            evidence.append(axis_score(rows))
+        covered = [item for item in evidence if item["scored_both_determinate"]]
+        eligible = [item for item in evidence if item["human_determinate"]]
+        axes[axis] = {
+            "cases_with_determinate_human_labels": len(eligible),
+            "cases_with_determinate_comparisons": len(covered),
+            "macro_accuracy": (sum(item["accuracy"]["value"] for item in covered) / len(covered) if covered else None),
+            "macro_abstention_rate": (sum(item["abstention_rate"]["value"] for item in eligible) / len(eligible)
+                                      if eligible else None),
+        }
+    return axes
+
+
+def score_study(workbook, mapping):
+    document = load(mapping)
+    samples = document["samples"]
+    require(document["schema"] == SCHEMA and len(samples) == COUNT, "REVIEW_PROTOCOL_CHANGED")
+    labels = load_labels(workbook, samples)
+    groups, carriers = semantic_groups(samples)
+    result = score_labels(labels, samples, SCHEMA)
+    result["denominators"] = {
+        "diagnostic_observations": len(labels), "distinct_full_source_pairs": carriers,
+        "semantic_fixture_cases": len(groups),
+        "case_sizes": dict(Counter(len(ids) for ids in groups.values())),
+        "grouping": "MR identity + exact P0/P1 fragment hashes; verified carrier prefix removed",
+        "statistical_independence_demonstrated": False,
+    }
+    result["case_axes"] = case_statistics(groups, labels, samples)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="operation", required=True)
@@ -159,7 +244,7 @@ def main():
         print(write_workbook(args.output_dir, collect(), workbook_name=BOOK, mapping_name=MAPPING,
                              schema=SCHEMA, instruction_writer=review_instructions))
     else:
-        print(json_bytes(score(args.workbook, args.mapping, schema=SCHEMA, sample_count=COUNT)).decode(), end="")
+        print(json_bytes(score_study(args.workbook, args.mapping)).decode(), end="")
 
 
 if __name__ == "__main__":

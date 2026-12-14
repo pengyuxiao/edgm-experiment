@@ -4,7 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import sys
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from clang.cindex import CursorKind as K, Diagnostic
 
@@ -28,6 +28,7 @@ FEATURES = {getattr(K, kind): name for kind, name in (
 
 FORCED_GROWTH = {"typedef": 7, "enum": 2, "switch": 1, "case": 2, "default": 1,
                  "while": 2, "do_while": 4, "break": 3, "continue": 2}
+MODES = ("force-all", "c11-relations", "combined")
 
 
 def profile(path, runtime, *, bind_headers=False):
@@ -71,9 +72,9 @@ def admission(path, environment, strict):
 
 def prepare(source, output, seed, *, strict=False, environment=None, mode="force-all"):
     """Publish only after dual acceptance, parsed AST, and a real byte change."""
-    if mode not in {"force-all", "c11-relations"}:
+    if mode not in MODES:
         raise ValueError("Unknown enrichment mode")
-    strict = strict or mode == "c11-relations"
+    strict = strict or mode != "force-all"
     source, output = source.resolve(), output.resolve()
     if output.exists() or output == source:
         raise FileExistsError(output)
@@ -82,6 +83,8 @@ def prepare(source, output, seed, *, strict=False, environment=None, mode="force
         environment = inspect_environment(load_config())
     if not environment["ready"]:
         raise ValueError("Configured C11 toolchain unavailable")
+    if mode == "combined":
+        return prepare_combined(source, output, seed, original, environment)
     runtime = Path(environment["runtime"]["path"])
     record = {"origin": "enriched", "seed": seed, "mode": mode, "strict": strict,
               "implementation_sha256": digest((IMPLEMENTATION if mode == "force-all" else C11_IMPLEMENTATION).read_bytes()),
@@ -134,24 +137,77 @@ def prepare(source, output, seed, *, strict=False, environment=None, mode="force
     return {**record, "status": "ACCEPTED", "output": str(output), "sha256": digest(data)}
 
 
+def prepare_combined(source, output, seed, original, environment):
+    """Run both existing contracts in order and publish their intersection."""
+    record = {"origin": "enriched", "mode": "combined", "strict": True, "seed": seed,
+              "stages": [], "environment": environment}
+    runtime = Path(environment["runtime"]["path"])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".edgm-combined-", dir=output.parent) as folder:
+        intermediate, complete = (Path(folder) / name for name in ("00.c", "c11.c"))
+        for mode, incoming, outgoing in (
+            ("force-all", source, intermediate), ("c11-relations", intermediate, complete),
+        ):
+            stage = prepare(incoming, outgoing, seed, strict=True, environment=environment, mode=mode)
+            stage.pop("environment", None)
+            record["stages"].append(stage)
+            if stage["status"] != "ACCEPTED":
+                return {**record, "status": "STAGE_REJECTED", "failed_stage": mode}
+        first, second = record["stages"]
+        data = complete.read_bytes()
+        if (source.read_bytes() != original or digest(original) != first["input"]["sha256"]
+                or first["sha256"] != second["input"]["sha256"] or digest(data) != second["sha256"]):
+            return {**record, "status": "SOURCE_CHANGED"}
+        # Quoted includes are resolved from the actual publication directory.
+        with NamedTemporaryFile(prefix=".edgm-final-", suffix=".c", dir=output.parent) as candidate:
+            final = Path(candidate.name)
+            final.write_bytes(data)
+            record["candidate"] = profile(final, runtime, bind_headers=True)
+            if (not record["candidate"]["ast_ok"]
+                    or record["candidate"]["header_read_set"] != first["input"]["header_read_set"]):
+                return {**record, "status": "FINAL_CONTEXT_UNPROVED"}
+            record["candidate_admission"] = admission(final, environment, strict=True)
+            if any(row["status"] != "ok" for row in record["candidate_admission"].values()):
+                return {**record, "status": "OUTPUT_REJECTED"}
+            if final.read_bytes() != data or source.read_bytes() != original:
+                return {**record, "status": "SOURCE_CHANGED"}
+            with output.open("xb") as stream:
+                stream.write(data)
+    return {**record, "status": "ACCEPTED", "input": first["input"],
+            "control_admission": first["control_admission"], "output": str(output), "sha256": digest(data)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     inspect = commands.add_parser("profile", help="Read-only main-file structure counts")
     inspect.add_argument("source", type=Path, nargs="+")
+    inspect.add_argument("--config", type=Path)
     enrich = commands.add_parser("prepare", help="Diversify and validate one authorized legal source")
     enrich.add_argument("source", type=Path)
     enrich.add_argument("output", type=Path)
     enrich.add_argument("--seed", required=True, type=int)
     enrich.add_argument("--strict", action="store_true", help="Also require -pedantic-errors")
-    enrich.add_argument("--mode", choices=["force-all", "c11-relations"], default="force-all")
+    enrich.add_argument("--mode", choices=MODES, default="force-all")
+    enrich.add_argument("--config", type=Path)
+    enrich.add_argument("--record", type=Path, help="Save the actual admission and provenance JSON")
     args = parser.parse_args()
     if args.command == "profile":
-        rows = [profile(path, load_config()["runtime"]) for path in args.source]
+        rows = [profile(path, load_config(args.config)["runtime"]) for path in args.source]
         print(json.dumps(rows, indent=2))
         return 0 if all(row["ast_ok"] for row in rows) else 1
-    result = prepare(args.source, args.output, args.seed, strict=args.strict, mode=args.mode)
-    print(json.dumps(result, indent=2))
+    if args.record:
+        if args.record.resolve() in {args.source.resolve(), args.output.resolve()} or args.record.exists():
+            raise FileExistsError(args.record)
+        if not args.record.parent.is_dir():
+            raise FileNotFoundError(args.record.parent)
+    env = inspect_environment(load_config(args.config)) if args.config else None
+    result = prepare(args.source, args.output, args.seed, strict=args.strict, mode=args.mode, environment=env)
+    payload = json.dumps(result, indent=2)
+    if args.record:
+        with args.record.open("x") as stream:
+            stream.write(payload + "\n")
+    print(payload)
     return 0 if result["status"] == "ACCEPTED" else 1
 
 

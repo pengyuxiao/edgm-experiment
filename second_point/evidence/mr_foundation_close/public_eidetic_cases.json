@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "c11": [
+        "6.5.2.1p2",
+        "6.5.6p8",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "DISCUSSION_ONLY",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "REPORT_OF_NO_MESSAGE",
+        "compiler": "Clang 14.0.0",
+        "language": "c99",
+        "summary": "报告称编译和运行未打印所期待的越界诊断。没有绑定的空流及退出码回执。"
+      },
+      "official_id": "171283",
+      "oracle_scope": "V2-01 检查下标操作数的类型约束；此处是执行期分配对象的越界问题。",
+      "paper_status": "Confirmed",
+      "public": {
+        "discussion": "https://github.com/llvm/llvm-project/issues/171283#issuecomment-3693291733",
+        "labels": [
+          "question",
+          "compiler-rt:asan",
+          "clang:diagnostics"
+        ],
+        "status": "open",
+        "tracker": "https://github.com/llvm/llvm-project/issues/171283"
+      },
+      "root": "clang-171283"
+    },
+    {
+      "c11": [
+        "6.5.16.1p1",
+        "6.7.6.1p2",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "DEVELOPER_POLICY_EXPLANATION",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "APPROXIMATE_WARNING",
+        "compiler": "Ubuntu Clang 22.0.0",
+        "language": "c11",
+        "summary": "报告给出多级指针限定符不兼容的近似警告。维护者说明兼容性策略与 pedantic-errors 的用途。"
+      },
+      "official_id": "179454",
+      "oracle_scope": "现有记录实参及聚合赋值模型不覆盖嵌套指针赋值。warning 可满足最低诊断义务。",
+      "paper_status": "Confirmed",
+      "public": {
+        "discussion": "https://github.com/llvm/llvm-project/issues/179454#issuecomment-3844439139",
+        "labels": [
+          "question",
+          "clang:diagnostics"
+        ],
+        "status": "open",
+        "tracker": "https://github.com/llvm/llvm-project/issues/179454"
+      },
+      "root": "clang-179454"
+    },
+    {
+      "c11": [
+        "6.8.4.2p3",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "UPSTREAM_CONFIRMED",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "REPORTED_PRIMARY_LOCATION",
+        "compiler": "Clang，构建未知",
+        "language": null,
+        "summary": "公开报告称主诊断选了第一个 default。跟帖确认症状，正文没有完整坐标回执或 C11 编译命令。"
+      },
+      "official_id": "180429",
+      "oracle_scope": "若按 C11 解释，default 应唯一。V2-14 只证明 case 常量值碰撞，不能决定 default 主锚点。",
+      "paper_status": "Confirmed",
+      "public": {
+        "discussion": "https://github.com/llvm/llvm-project/issues/180429#issuecomment-3868803391",
+        "labels": [
+          "clang:diagnostics",
+          "confirmed",
+          "diverges-from:gcc"
+        ],
+        "status": "open",
+        "tracker": "https://github.com/llvm/llvm-project/issues/180429"
+      },
+      "root": "clang-180429"
+    },
+    {
+      "c11": [
+        "6.5.2.2p2",
+        "6.5.16.1p1",
+        "7.21.6.3",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "DUPLICATE_OF_UPSTREAM_FIXED",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "REPORTED_WARNING_OR_SILENCE",
+        "compiler": "GCC 13.1.0（工单版本）",
+        "language": "c11",
+        "summary": "公开材料描述 -Wint-conversion 及带 -w 时无消息，无完整原始双流及退出码。"
+      },
+      "official_id": "123232",
+      "oracle_scope": "这个样例的实质是将整型实参传给 printf 的有原型的格式形参。V2-09 只处理固定原型实参数量，不能评价该转换或抑制策略。",
+      "paper_status": "Confirmed",
+      "public": {
+        "discussion": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123232#c1",
+        "dupe_of": 106416,
+        "is_confirmed": false,
+        "metadata": "https://gcc.gnu.org/bugzilla/rest/bug/123232",
+        "report": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123232#c0",
+        "resolution": "DUPLICATE",
+        "severity": "normal",
+        "status": "RESOLVED",
+        "target_milestone": "---",
+        "tracker": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123232",
+        "version": "13.1.0"
+      },
+      "root": "gcc-106416"
+    },
+    {
+      "c11": [
+        "6.7.9p11",
+        "6.5.16.1p1",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "DUPLICATE_OF_UPSTREAM_FIXED",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "PUBLIC_DIAGNOSTIC_EXCERPT",
+        "compiler": "GCC 13.1.0（工单版本）",
+        "diagnostic_excerpt": "makes integer from pointer without a cast",
+        "language": "c11",
+        "location": {
+          "column": 16,
+          "line": 5
+        },
+        "reported_returncode": 0,
+        "summary": "GCC 报告中的 -Wint-conversion 警告与用于对比的 Clang 错误片段。没有独立绑定的完整双侧回执。"
+      },
+      "official_id": "123395",
+      "oracle_scope": "从初始化到简单赋值约束可确立相容性问题；V2-17 和 V2-21 分别检查常量性和 VLA，当前不核验这类指针转整数。",
+      "paper_status": "Confirmed",
+      "public": {
+        "discussion": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123395#c1",
+        "dupe_of": 106416,
+        "is_confirmed": false,
+        "metadata": "https://gcc.gnu.org/bugzilla/rest/bug/123395",
+        "report": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123395#c0",
+        "resolution": "DUPLICATE",
+        "severity": "normal",
+        "status": "RESOLVED",
+        "target_milestone": "---",
+        "tracker": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123395",
+        "version": "13.1.0"
+      },
+      "root": "gcc-106416"
+    },
+    {
+      "c11": [
+        "5.1.2.2.1p1",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "UNCONFIRMED",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "REPORTED_SEVERITY_COMPARISON",
+        "compiler": "GCC 15.1.0（工单版本）",
+        "language": "c11",
+        "summary": "公开描述 main 第二形参的 warning 与 Clang error，缺原始完整流及实现定义的 main 形式依据。"
+      },
+      "official_id": "123928",
+      "oracle_scope": "宿主实现允许其他实现定义形式；现有 Oracle 没有主程序签名或相应严重性策略模型。",
+      "paper_status": "Confirmed",
+      "public": {
+        "dupe_of": null,
+        "is_confirmed": false,
+        "metadata": "https://gcc.gnu.org/bugzilla/rest/bug/123928",
+        "report": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123928#c0",
+        "resolution": "",
+        "severity": "normal",
+        "status": "UNCONFIRMED",
+        "target_milestone": "---",
+        "tracker": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123928",
+        "version": "15.1.0"
+      },
+      "root": "gcc-123928"
+    },
+    {
+      "c11": [
+        "6.8.6.1p1",
+        "5.1.1.3p1"
+      ],
+      "compiler_receipt_pair_bound": false,
+      "confirmation": "UPSTREAM_CONFIRMED_LOCATION_ENHANCEMENT",
+      "defect_metric_eligible": false,
+      "independent_oracle_eligible": false,
+      "observed": {
+        "capture": "PUBLIC_DIAGNOSTIC_EXCERPT",
+        "compiler": "GCC 15.1.0（工单版本）",
+        "diagnostic_excerpt": "error: label 'lbl_missing' used but not defined",
+        "language": null,
+        "location": {
+          "column": 5,
+          "line": 13
+        },
+        "summary": "维护者确认位置值得改进，并未规定应选首次、末次或全部引用；报告命令没有 C11 模式参数。"
+      },
+      "official_id": "124017",
+      "oracle_scope": "V3-01 必须有同一标签的唯一直接引用。此例有多处 goto，不在支持域；最低义务也不能推出多条诊断。",
+      "paper_status": "Confirmed",
+      "public": {
+        "discussion": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124017#c1",
+        "dupe_of": null,
+        "is_confirmed": true,
+        "metadata": "https://gcc.gnu.org/bugzilla/rest/bug/124017",
+        "report": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124017#c0",
+        "resolution": "",
+        "severity": "enhancement",
+        "status": "NEW",
+        "target_milestone": "---",
+        "tracker": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124017",
+        "version": "15.1.0"
+      },
+      "root": "gcc-124017"
+    }
+  ],
+  "classification": "Publicly recorded symptom and developer status; no new compilation or historical receipt replay",
+  "counts": {
+    "distinct_public_issue_families": 6,
+    "independent_oracle_eligible": 0,
+    "issue_families_with_upstream_verified_fix_or_confirmation": 3,
+    "paper_confirmed_reports": 7
+  },
+  "official_duplicate_root": {
+    "gcc-106416": {
+      "dupe_of": null,
+      "is_confirmed": true,
+      "metadata": "https://gcc.gnu.org/bugzilla/rest/bug/106416",
+      "resolution": "FIXED",
+      "severity": "normal",
+      "status": "RESOLVED",
+      "target_milestone": "14.0",
+      "tracker": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106416",
+      "version": "13.0"
+    }
+  },
+  "paper": {
+    "sha256": "c20c9f81de80b6a32c03a6ad1a400369fdf9a11525f18ea669a871267c4b0672",
+    "table": "III, page 9",
+    "title": "Detecting Error Diagnostic Defects in C Compiler via Invalid Program Mutation"
+  },
+  "previous_local_index": {
+    "path": "second_point/evidence/mr_v2_diagnostic_quality/README.md",
+    "sha256": "694d776a74727dcfead3ad742ca4208a1022fa0a850117bb404dc570a9a871a3"
+  },
+  "source_date": "2026-12-14",
+  "standard": "https://www.sigbus.info/n1570"
+}

@@ -356,6 +356,10 @@ def score(workbook_path, mapping_path, *, schema=SCHEMA, sample_count=48):
         raise ValueError("映射协议或样本数不符")
     samples = mapping["samples"]
     labels = load_labels(workbook_path, samples)
+    return score_labels(labels, samples, schema)
+
+
+def score_labels(labels, samples, schema):
     axes = {axis: [] for axis in AXES}
     all_human = all_paired = all_agree = 0
     for sample_id, label_row in labels.items():
