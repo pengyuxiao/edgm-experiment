@@ -1,0 +1,338 @@
+{
+  "recorded_date_asia_shanghai": "2026-12-17",
+  "working_directory": "/home/pyx/edgm-experiment",
+  "locale": "C",
+  "versions": {
+    "gcc": {
+      "argv": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "gcc (GCC) 15.1.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    "clang": {
+      "argv": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "clang version 22.1.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/llvm-22.1.0/bin\n",
+      "stderr": ""
+    }
+  },
+  "sources": {
+    "39491": {
+      "path": "39491/prog.c",
+      "official_source": "https://github.com/llvm/llvm-project/issues/39491",
+      "sha256": "e3ec52646646b5f68eb7ac065c20660ec4cd322acfe24dd897dd4ef1ad4c3d76",
+      "archived_path": "second_point/evidence/stage8a/bugs/clang/clang-39491/trigger.c",
+      "archived_sha256": "e3ec52646646b5f68eb7ac065c20660ec4cd322acfe24dd897dd4ef1ad4c3d76",
+      "same_bytes_as_archive": true
+    },
+    "39272": {
+      "path": "39272/prog.c",
+      "official_source": "https://github.com/llvm/llvm-project/issues/39272",
+      "sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "archived_path": "second_point/evidence/stage8a/bugs/clang/clang-39272/trigger.c",
+      "archived_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "same_bytes_as_archive": true
+    },
+    "28814": {
+      "path": "28814/main.c",
+      "official_source": "https://gist.github.com/clockley/eb42964003a2e4fe6de97d5b192d61d3/043cb4e47d9866e59f54548b8d26d41124906ff9",
+      "sha256": "bb8eb43fcc35b9cf1849ce128334a7293f633c819cc65dc26d5b933a1b5c4589",
+      "archived_path": "second_point/evidence/stage8a/bugs/clang/clang-28814/trigger.c",
+      "archived_sha256": "e8f65a65ed60629f78897d30285c3a8def4eb2ef0ebac6a58babde465dc78f60",
+      "same_bytes_as_archive": false
+    }
+  },
+  "runs": [
+    {
+      "issue": 39491,
+      "compiler": "gcc",
+      "profile": "original_flags",
+      "source_sha256": "e3ec52646646b5f68eb7ac065c20660ec4cd322acfe24dd897dd4ef1ad4c3d76",
+      "argv": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-fsyntax-only",
+        "-Wall",
+        "-Wextra",
+        "-std=c11",
+        "-pedantic-errors",
+        "second_point/evidence/known_clang_diagnostic_regression/39491/prog.c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "diagnostics": [],
+      "counts": {
+        "error": 0,
+        "fatal error": 0,
+        "warning": 0,
+        "note": 0
+      },
+      "historical_symptom": "NOT_REPRODUCED"
+    },
+    {
+      "issue": 39491,
+      "compiler": "clang",
+      "profile": "original_flags",
+      "source_sha256": "e3ec52646646b5f68eb7ac065c20660ec4cd322acfe24dd897dd4ef1ad4c3d76",
+      "argv": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-fsyntax-only",
+        "-Wall",
+        "-Wextra",
+        "-std=c11",
+        "-pedantic-errors",
+        "second_point/evidence/known_clang_diagnostic_regression/39491/prog.c"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "second_point/evidence/known_clang_diagnostic_regression/39491/prog.c:1:9: error: a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]\n    1 | int main()\n      |         ^\n      |          void\nsecond_point/evidence/known_clang_diagnostic_regression/39491/prog.c:4:16: error: typedef redefinition with different types ('void (int (*)[*])' vs 'void (int (*)[*])')\n    4 |   typedef void t(int (*)[*]);\n      |                ^\nsecond_point/evidence/known_clang_diagnostic_regression/39491/prog.c:3:16: note: previous definition is here\n    3 |   typedef void t(int (*)[*]);\n      |                ^\n2 errors generated.\n",
+      "diagnostics": [
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39491/prog.c",
+          "line": 1,
+          "column": 9,
+          "severity": "error",
+          "message": "a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39491/prog.c",
+          "line": 4,
+          "column": 16,
+          "severity": "error",
+          "message": "typedef redefinition with different types ('void (int (*)[*])' vs 'void (int (*)[*])')"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39491/prog.c",
+          "line": 3,
+          "column": 16,
+          "severity": "note",
+          "message": "previous definition is here"
+        }
+      ],
+      "counts": {
+        "error": 2,
+        "fatal error": 0,
+        "warning": 0,
+        "note": 1
+      },
+      "historical_symptom": "REPRODUCED"
+    },
+    {
+      "issue": 39272,
+      "compiler": "gcc",
+      "profile": "original_flags",
+      "source_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "argv": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-fsyntax-only",
+        "-std=c11",
+        "-pedantic-errors",
+        "-w",
+        "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "diagnostics": [],
+      "counts": {
+        "error": 0,
+        "fatal error": 0,
+        "warning": 0,
+        "note": 0
+      },
+      "historical_symptom": "NOT_REPRODUCED"
+    },
+    {
+      "issue": 39272,
+      "compiler": "clang",
+      "profile": "original_flags",
+      "source_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "argv": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-fsyntax-only",
+        "-std=c11",
+        "-pedantic-errors",
+        "-w",
+        "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c:11:8: error: redefinition of 'T'\n   11 | struct T {\n      |        ^\nsecond_point/evidence/known_clang_diagnostic_regression/39272/prog.c:5:12: note: previous definition is here\n    5 |     struct T {\n      |            ^\n1 error generated.\n",
+      "diagnostics": [
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 11,
+          "column": 8,
+          "severity": "error",
+          "message": "redefinition of 'T'"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 5,
+          "column": 12,
+          "severity": "note",
+          "message": "previous definition is here"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "fatal error": 0,
+        "warning": 0,
+        "note": 1
+      },
+      "historical_symptom": "REPRODUCED"
+    },
+    {
+      "issue": 39272,
+      "compiler": "gcc",
+      "profile": "warnings_visible",
+      "source_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "argv": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-fsyntax-only",
+        "-std=c11",
+        "-pedantic-errors",
+        "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c:5:12: warning: 'struct T' declared inside parameter list will not be visible outside of this definition or declaration\n    5 |     struct T {\n      |            ^\nsecond_point/evidence/known_clang_diagnostic_regression/39272/prog.c:4:10: warning: 'struct S' declared inside parameter list will not be visible outside of this definition or declaration\n    4 |   struct S {\n      |          ^\n",
+      "diagnostics": [
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 5,
+          "column": 12,
+          "severity": "warning",
+          "message": "'struct T' declared inside parameter list will not be visible outside of this definition or declaration"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 4,
+          "column": 10,
+          "severity": "warning",
+          "message": "'struct S' declared inside parameter list will not be visible outside of this definition or declaration"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "fatal error": 0,
+        "warning": 2,
+        "note": 0
+      },
+      "historical_symptom": "NOT_REPRODUCED"
+    },
+    {
+      "issue": 39272,
+      "compiler": "clang",
+      "profile": "warnings_visible",
+      "source_sha256": "e808917db7a14d3b41a145f220c05714a255043d5bf6006f0f13b81338920bab",
+      "argv": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-fsyntax-only",
+        "-std=c11",
+        "-pedantic-errors",
+        "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c:4:10: warning: declaration of 'struct S' will not be visible outside of this function [-Wvisibility]\n    4 |   struct S {\n      |          ^\nsecond_point/evidence/known_clang_diagnostic_regression/39272/prog.c:11:8: error: redefinition of 'T'\n   11 | struct T {\n      |        ^\nsecond_point/evidence/known_clang_diagnostic_regression/39272/prog.c:5:12: note: previous definition is here\n    5 |     struct T {\n      |            ^\nsecond_point/evidence/known_clang_diagnostic_regression/39272/prog.c:15:9: error: a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]\n   15 | int main()\n      |         ^\n      |          void\n1 warning and 2 errors generated.\n",
+      "diagnostics": [
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 4,
+          "column": 10,
+          "severity": "warning",
+          "message": "declaration of 'struct S' will not be visible outside of this function [-Wvisibility]"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 11,
+          "column": 8,
+          "severity": "error",
+          "message": "redefinition of 'T'"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 5,
+          "column": 12,
+          "severity": "note",
+          "message": "previous definition is here"
+        },
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/39272/prog.c",
+          "line": 15,
+          "column": 9,
+          "severity": "error",
+          "message": "a function declaration without a prototype is deprecated in all versions of C [-Werror,-Wstrict-prototypes]"
+        }
+      ],
+      "counts": {
+        "error": 2,
+        "fatal error": 0,
+        "warning": 1,
+        "note": 1
+      },
+      "historical_symptom": "REPRODUCED"
+    },
+    {
+      "issue": 28814,
+      "compiler": "gcc",
+      "profile": "c11_default_diagnostics",
+      "source_sha256": "bb8eb43fcc35b9cf1849ce128334a7293f633c819cc65dc26d5b933a1b5c4589",
+      "argv": [
+        "/opt/gcc-15.1.0/bin/gcc",
+        "-fsyntax-only",
+        "-std=c11",
+        "second_point/evidence/known_clang_diagnostic_regression/28814/main.c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "diagnostics": [],
+      "counts": {
+        "error": 0,
+        "fatal error": 0,
+        "warning": 0,
+        "note": 0
+      },
+      "historical_symptom": "NOT_REPRODUCED"
+    },
+    {
+      "issue": 28814,
+      "compiler": "clang",
+      "profile": "c11_default_diagnostics",
+      "source_sha256": "bb8eb43fcc35b9cf1849ce128334a7293f633c819cc65dc26d5b933a1b5c4589",
+      "argv": [
+        "/opt/llvm-22.1.0/bin/clang-22",
+        "-fsyntax-only",
+        "-std=c11",
+        "second_point/evidence/known_clang_diagnostic_regression/28814/main.c"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "second_point/evidence/known_clang_diagnostic_regression/28814/main.c:1:40: error: illegal initializer type '_Atomic(unsigned long long)'\n    1 | static _Atomic(unsigned long long) i = {0};\n      |                                        ^\n1 error generated.\n",
+      "diagnostics": [
+        {
+          "file": "second_point/evidence/known_clang_diagnostic_regression/28814/main.c",
+          "line": 1,
+          "column": 40,
+          "severity": "error",
+          "message": "illegal initializer type '_Atomic(unsigned long long)'"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "fatal error": 0,
+        "warning": 0,
+        "note": 0
+      },
+      "historical_symptom": "REPRODUCED"
+    }
+  ]
+}
