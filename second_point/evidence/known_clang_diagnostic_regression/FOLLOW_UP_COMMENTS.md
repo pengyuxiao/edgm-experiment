@@ -4,23 +4,20 @@ Each section is a separate comment draft for the linked LLVM issue. The examples
 
 ## LLVM #39491
 
-This still reproduces with Clang 22.1.0. The variant uses an int-returning function typedef with a pointer to a char VLA as its parameter. The containing function has a prototype, so the output isolates the typedef diagnostic. [Original report](https://github.com/llvm/llvm-project/issues/39491)
+Clang 22.1.0 also reproduces the diagnostic when a single file-scope declaration has two comma-separated declarators for the same function-pointer typedef. The function takes a pointer to a VLA of unspecified size. [Original report](https://github.com/llvm/llvm-project/issues/39491)
 
-**Minimal Reproducible Example (`test_typedef_vla.c`)**
+**Minimal Reproducible Example (`test_typedef_callback.c`)**
 
 ```c
-void check(void)
-{
-    typedef int callback(char (*)[*]);
-    typedef int callback(char (*)[*]);
-}
+typedef int (*RowHandler)(short (*)[*]),
+            (*RowHandler)(short (*)[*]);
 ```
 
 **Tested Compilation Configuration**
 
 ```bash
-/opt/llvm-22.1.0/bin/clang-22 -std=c11 -fsyntax-only -Wall -Wextra -pedantic-errors test_typedef_vla.c
-/opt/gcc-15.1.0/bin/gcc -std=c11 -fsyntax-only -Wall -Wextra -pedantic-errors test_typedef_vla.c
+/opt/llvm-22.1.0/bin/clang-22 -std=c11 -fsyntax-only -Wall -Wextra -pedantic-errors test_typedef_callback.c
+/opt/gcc-15.1.0/bin/gcc -std=c11 -fsyntax-only -Wall -Wextra -pedantic-errors test_typedef_callback.c
 ```
 
 **Actual Results**
@@ -30,12 +27,12 @@ Clang 22.1.0
 Exit code: 1
 stdout: empty
 stderr:
-test_typedef_vla.c:4:17: error: typedef redefinition with different types ('int (char (*)[*])' vs 'int (char (*)[*])')
-    4 |     typedef int callback(char (*)[*]);
-      |                 ^
-test_typedef_vla.c:3:17: note: previous definition is here
-    3 |     typedef int callback(char (*)[*]);
-      |                 ^
+test_typedef_callback.c:2:15: error: typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')
+    2 |             (*RowHandler)(short (*)[*]);
+      |               ^
+test_typedef_callback.c:1:15: note: previous definition is here
+    1 | typedef int (*RowHandler)(short (*)[*]),
+      |               ^
 1 error generated.
 
 GCC 15.1.0
@@ -46,7 +43,7 @@ stderr: empty
 
 **Expected Result**
 
-Accept the repeated typedef for this case, consistent with the maintainer’s follow-up interpretation.
+Accept the two identical function-pointer typedef declarators under the same interpretation discussed for the original case.
 
 ## LLVM #39272
 
@@ -102,19 +99,23 @@ Accept the translation unit. The tag defined inside the function prototype has p
 
 ## LLVM #28814
 
-This still reproduces with Clang 22.1.0 for an explicit nonzero initializer of an atomic int. [Original report](https://github.com/llvm/llvm-project/issues/28814)
+Clang 22.1.0 also reproduces the diagnostic when a designated aggregate initializer initializes an atomic struct member. [Original report](https://github.com/llvm/llvm-project/issues/28814)
 
-**Minimal Reproducible Example (`test_atomic_initializer.c`)**
+**Minimal Reproducible Example (`test_atomic_member.c`)**
 
 ```c
-static _Atomic(int) count = { 7 };
+struct Meter {
+    _Atomic(int) samples;
+};
+
+struct Meter meter = { .samples = { 7 } };
 ```
 
 **Tested Compilation Configuration**
 
 ```bash
-/opt/llvm-22.1.0/bin/clang-22 -std=c11 -fsyntax-only test_atomic_initializer.c
-/opt/gcc-15.1.0/bin/gcc -std=c11 -fsyntax-only test_atomic_initializer.c
+/opt/llvm-22.1.0/bin/clang-22 -std=c11 -fsyntax-only test_atomic_member.c
+/opt/gcc-15.1.0/bin/gcc -std=c11 -fsyntax-only test_atomic_member.c
 ```
 
 **Actual Results**
@@ -124,17 +125,21 @@ Clang 22.1.0
 Exit code: 1
 stdout: empty
 stderr:
-test_atomic_initializer.c:1:29: error: illegal initializer type '_Atomic(int)'
-    1 | static _Atomic(int) count = { 7 };
-      |                             ^
+test_atomic_member.c:5:35: error: illegal initializer type '_Atomic(int)'
+    5 | struct Meter meter = { .samples = { 7 } };
+      |                                   ^
 1 error generated.
 
 GCC 15.1.0
 Exit code: 0
 stdout: empty
-stderr: empty
+stderr:
+test_atomic_member.c:5:8: warning: braces around scalar initializer
+    5 | struct Meter meter = { .samples = { 7 } };
+      |        ^~~~~
+test_atomic_member.c:5:8: note: (near initialization for 'meter.samples')
 ```
 
 **Expected Result**
 
-Accept the braced single-expression initializer in this front-end check.
+Accept the braced single-expression initializer for the atomic scalar member.
