@@ -1,11 +1,13 @@
 import json
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 import unittest
 
 from edgm_second.clang23_calibration import evaluate_receipt
 from edgm_second.environment import PROJECT
 from edgm_second.llm_provider import ChatProvider, DOUBLE, config_from_env
-from edgm_second.real_feature_audit import FeatureAuditContract, call, score
+from edgm_second.real_feature_audit import FeatureAuditContract, call, progress, score, usage_summary
 from edgm_second.legal_semantic_features import FIELDS
 
 PANEL = PROJECT / "evidence/clang23_real_calibration"
@@ -82,3 +84,32 @@ class FeatureMetricTests(unittest.TestCase):
         provider = ChatProvider(config, "placeholder", contract=FeatureAuditContract(),
                                 evidence_kind=DOUBLE, transport=transport)
         self.assertEqual(call(provider, {"witnesses": {}})["output"], expected)
+
+    def test_usage_survives_schema_failure_and_truncation(self):
+        env = dict(LLM_BASE_URL="https://provider.example/v1", LLM_MODEL="fixture",
+                   LLM_API_KEY="test-secret")
+        envelope = dict(id="test-secret", model="fixture",
+                        usage=dict(prompt_tokens=12, completion_tokens=3, total_tokens=15),
+                        choices=[dict(finish_reason="stop", message=dict(content="{}"))])
+        provider = ChatProvider(config_from_env(env), env["LLM_API_KEY"],
+                                evidence_kind=DOUBLE, contract=FeatureAuditContract(),
+                                transport=lambda *args: json.dumps(envelope))
+        invalid = call(provider, {})
+        self.assertEqual(invalid["status"], "INVALID_SCHEMA")
+        self.assertEqual(invalid["schema_failure"], "CONTRACT_VIOLATION")
+        self.assertEqual(invalid["response_id"], "<REDACTED>")
+        self.assertEqual(invalid["returned_model"], "fixture")
+        self.assertEqual(invalid["usage"]["total_tokens"], 15)
+        envelope["choices"][0]["finish_reason"] = "length"
+        envelope["usage"] = dict(prompt_tokens=12, completion_tokens=True, total_tokens=-1)
+        incomplete = call(provider, {})
+        self.assertEqual(incomplete["status"], "INCOMPLETE_OUTPUT")
+        self.assertEqual(incomplete["usage"], {"prompt_tokens": 12})
+        self.assertEqual(usage_summary([invalid, incomplete])["total_tokens"],
+                         dict(observed=15, reported_requests=1, complete=False))
+        stream = StringIO()
+        with redirect_stderr(stream):
+            progress("control.c", 1, 2, 2, 16, incomplete)
+        self.assertIn("completed=2/16 status=INCOMPLETE_OUTPUT elapsed=", stream.getvalue())
+        self.assertIn("completion_tokens=unknown", stream.getvalue())
+        self.assertNotIn(env["LLM_API_KEY"], stream.getvalue())

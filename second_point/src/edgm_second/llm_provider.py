@@ -21,6 +21,16 @@ from .source_edit import digest
 REAL='REAL_LLM'
 DOUBLE='LLM_TEST_DOUBLE'
 
+TOKEN_FIELDS = ("prompt_tokens", "completion_tokens", "total_tokens")
+
+
+def token_usage(envelope):
+    usage = envelope.get("usage")
+    if not isinstance(usage, dict):
+        return {}
+    return {field: usage[field] for field in TOKEN_FIELDS
+            if type(usage.get(field)) is int and usage[field] >= 0}
+
 
 class LLMProvider(Protocol):
     kind:str
@@ -114,15 +124,25 @@ class ChatProvider:
         except (TimeoutError,socket.timeout):raise ProviderError('TIMEOUT',True) from None
         except (urllib.error.URLError,OSError):raise ProviderError('NETWORK_ERROR',True) from None
         safe=self.sanitize(raw)
+        metadata = {}
         try:
-            envelope=json.loads(safe);choice=envelope['choices'][0];message=choice['message']
-            if message.get('refusal'):return dict(request=body,raw_response=safe,content='',status='REFUSAL',retryable=False)
-            if choice.get('finish_reason')!='stop':return dict(request=body,raw_response=safe,content='',status='INCOMPLETE_OUTPUT',retryable=True)
+            envelope = json.loads(safe)
+            if not isinstance(envelope, dict):
+                raise ValueError("INVALID_ENVELOPE")
+            metadata = dict(usage=token_usage(envelope), response_id=envelope.get("id"),
+                            returned_model=envelope.get("model"),
+                            reported_model_version=envelope.get("system_fingerprint") or "not_reported")
+            choice = envelope["choices"][0]
+            message = choice["message"]
+            if not isinstance(message, dict):
+                raise ValueError("INVALID_MESSAGE")
+            metadata["finish_reason"] = choice.get("finish_reason")
+            if message.get('refusal'):return dict(request=body,raw_response=safe,content='',status='REFUSAL',retryable=False,**metadata)
+            if choice.get('finish_reason')!='stop':return dict(request=body,raw_response=safe,content='',status='INCOMPLETE_OUTPUT',retryable=True,**metadata)
             content=message['content']
             if not isinstance(content,str):raise ValueError('NON_TEXT_CONTENT')
-            return dict(request=body,raw_response=safe,content=content,status='RECEIVED',retryable=False,
-                returned_model=envelope.get('model'),reported_model_version=envelope.get('system_fingerprint') or 'not_reported')
-        except (ValueError,KeyError,IndexError,TypeError):return dict(request=body,raw_response=safe,content='',status='INVALID_WIRE_RESPONSE',retryable=True)
+            return dict(request=body,raw_response=safe,content=content,status='RECEIVED',retryable=False,**metadata)
+        except (ValueError,KeyError,IndexError,TypeError):return dict(request=body,raw_response=safe,content='',status='INVALID_WIRE_RESPONSE',retryable=True,**metadata)
 
 
 class FixedTestProvider:
