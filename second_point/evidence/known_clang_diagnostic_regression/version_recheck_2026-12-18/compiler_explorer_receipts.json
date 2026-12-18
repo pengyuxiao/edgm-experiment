@@ -1,0 +1,261 @@
+{
+  "version": {
+    "id": "cclang_trunk",
+    "name": "x86-64 clang (trunk)",
+    "fullVersion": "clang version 24.0.0git (https://github.com/llvm/llvm-project.git db883809348f472bc5f16f29015581e4e2978af1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /cefs/1d/1d0656da2841227a0d49ff1b_clang-trunk-20261213/bin\n",
+    "exe": "/opt/compiler-explorer/clang-trunk/bin/clang"
+  },
+  "runs": [
+    {
+      "filename": "test_typedef_callback.c",
+      "sha256": "1421655b5fecdea74d8861b49a30e4fdf71b0c3792485de27fdad3fa1d256df4",
+      "flags": "-std=c11 -fsyntax-only -Wall -Wextra -pedantic-errors",
+      "public_link": "https://godbolt.org/z/fxYMz11dc",
+      "response": {
+        "inputFilename": "example.c",
+        "code": 1,
+        "okToCache": true,
+        "timedOut": false,
+        "stdout": [],
+        "stderr": [
+          {
+            "text": "clang: \u001b[0;1;35mwarning: \u001b[0m\u001b[1margument unused during compilation: '-S' [-Wunused-command-line-argument]\u001b[0m"
+          },
+          {
+            "text": "\u001b[1m<source>:2:15: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mtypedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')\u001b[0m",
+            "tag": {
+              "line": 2,
+              "column": 15,
+              "text": "error: typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')",
+              "severity": 3,
+              "file": "example.c"
+            }
+          },
+          {
+            "text": "    2 |             (*RowHandler)(\u001b[0;34mshort\u001b[0m (*)[*]);\u001b[0m"
+          },
+          {
+            "text": "      | \u001b[0;1;32m              ^"
+          },
+          {
+            "text": "\u001b[0m\u001b[1m<source>:1:15: \u001b[0m\u001b[0;1;36mnote: \u001b[0mprevious definition is here\u001b[0m",
+            "tag": {
+              "line": 1,
+              "column": 15,
+              "text": "note: previous definition is here",
+              "severity": 1,
+              "file": "example.c"
+            }
+          },
+          {
+            "text": "    1 | \u001b[0;34mtypedef\u001b[0m \u001b[0;34mint\u001b[0m (*RowHandler)(\u001b[0;34mshort\u001b[0m (*)[*]),\u001b[0m"
+          },
+          {
+            "text": "      | \u001b[0;1;32m              ^"
+          },
+          {
+            "text": "\u001b[0m1 error generated."
+          }
+        ],
+        "truncated": false,
+        "execTime": 74,
+        "processExecutionResultTime": 0.06494301557540894,
+        "instructionSet": "amd64",
+        "compilationOptions": [
+          "-g",
+          "-o",
+          "/app/output.s",
+          "-mllvm",
+          "--x86-asm-syntax=intel",
+          "-fno-verbose-asm",
+          "-S",
+          "--gcc-toolchain=/opt/compiler-explorer/gcc-snapshot",
+          "-fcolor-diagnostics",
+          "-fno-crash-diagnostics",
+          "-std=c11",
+          "-fsyntax-only",
+          "-Wall",
+          "-Wextra",
+          "-pedantic-errors",
+          "/app/example.c"
+        ],
+        "downloads": [],
+        "buildEnvSetupTime": 0,
+        "tools": [],
+        "asm": [
+          {
+            "text": "<Compilation failed>",
+            "source": null,
+            "labels": []
+          }
+        ],
+        "optOutput": [],
+        "labelDefinitions": {},
+        "parsingTime": 0,
+        "filteredCount": 0,
+        "popularArguments": {},
+        "queueTime": 4
+      }
+    },
+    {
+      "filename": "test_atomic_member.c",
+      "sha256": "25dea5062e149622d17c6c6d2142f6ac5ad24552e2a46c1388cc8559f3a4f9f5",
+      "flags": "-std=c11 -fsyntax-only",
+      "public_link": "https://godbolt.org/z/7b5b9ehWo",
+      "response": {
+        "inputFilename": "example.c",
+        "code": 1,
+        "okToCache": true,
+        "timedOut": false,
+        "stdout": [],
+        "stderr": [
+          {
+            "text": "clang: \u001b[0;1;35mwarning: \u001b[0m\u001b[1margument unused during compilation: '-S' [-Wunused-command-line-argument]\u001b[0m"
+          },
+          {
+            "text": "\u001b[1m<source>:5:35: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1millegal initializer type '_Atomic(int)'\u001b[0m",
+            "tag": {
+              "line": 5,
+              "column": 35,
+              "text": "error: illegal initializer type '_Atomic(int)'",
+              "severity": 3,
+              "file": "example.c"
+            }
+          },
+          {
+            "text": "    5 | \u001b[0;34mstruct\u001b[0m Meter meter = { .samples = { \u001b[0;32m7\u001b[0m } };\u001b[0m"
+          },
+          {
+            "text": "      | \u001b[0;1;32m                                  ^"
+          },
+          {
+            "text": "\u001b[0m1 error generated."
+          }
+        ],
+        "truncated": false,
+        "execTime": 68,
+        "processExecutionResultTime": 0.04890100006014109,
+        "instructionSet": "amd64",
+        "compilationOptions": [
+          "-g",
+          "-o",
+          "/app/output.s",
+          "-mllvm",
+          "--x86-asm-syntax=intel",
+          "-fno-verbose-asm",
+          "-S",
+          "--gcc-toolchain=/opt/compiler-explorer/gcc-snapshot",
+          "-fcolor-diagnostics",
+          "-fno-crash-diagnostics",
+          "-std=c11",
+          "-fsyntax-only",
+          "/app/example.c"
+        ],
+        "downloads": [],
+        "buildEnvSetupTime": 0,
+        "tools": [],
+        "asm": [
+          {
+            "text": "<Compilation failed>",
+            "source": null,
+            "labels": []
+          }
+        ],
+        "optOutput": [],
+        "labelDefinitions": {},
+        "parsingTime": 0,
+        "filteredCount": 0,
+        "popularArguments": {},
+        "queueTime": 3
+      }
+    },
+    {
+      "filename": "test_prototype_tag.c",
+      "sha256": "e895cabd8ce2ae3bced501befb74b1cee3781961c5b7f41d76790f4d5c9b1039",
+      "flags": "-std=c11 -fsyntax-only -pedantic-errors -w",
+      "public_link": "https://godbolt.org/z/741sjePM4",
+      "response": {
+        "inputFilename": "example.c",
+        "code": 1,
+        "okToCache": true,
+        "timedOut": false,
+        "stdout": [],
+        "stderr": [
+          {
+            "text": "\u001b[1m<source>:9:8: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mredefinition of 'Node'\u001b[0m",
+            "tag": {
+              "line": 9,
+              "column": 8,
+              "text": "error: redefinition of 'Node'",
+              "severity": 3,
+              "file": "example.c"
+            }
+          },
+          {
+            "text": "    9 | \u001b[0;34mstruct\u001b[0m Node {\u001b[0m"
+          },
+          {
+            "text": "      | \u001b[0;1;32m       ^"
+          },
+          {
+            "text": "\u001b[0m\u001b[1m<source>:4:12: \u001b[0m\u001b[0;1;36mnote: \u001b[0mprevious definition is here\u001b[0m",
+            "tag": {
+              "line": 4,
+              "column": 12,
+              "text": "note: previous definition is here",
+              "severity": 1,
+              "file": "example.c"
+            }
+          },
+          {
+            "text": "    4 |     \u001b[0;34mstruct\u001b[0m Node {\u001b[0m"
+          },
+          {
+            "text": "      | \u001b[0;1;32m           ^"
+          },
+          {
+            "text": "\u001b[0m1 error generated."
+          }
+        ],
+        "truncated": false,
+        "execTime": 98,
+        "processExecutionResultTime": 0.07717199996113777,
+        "instructionSet": "amd64",
+        "compilationOptions": [
+          "-g",
+          "-o",
+          "/app/output.s",
+          "-mllvm",
+          "--x86-asm-syntax=intel",
+          "-fno-verbose-asm",
+          "-S",
+          "--gcc-toolchain=/opt/compiler-explorer/gcc-snapshot",
+          "-fcolor-diagnostics",
+          "-fno-crash-diagnostics",
+          "-std=c11",
+          "-fsyntax-only",
+          "-pedantic-errors",
+          "-w",
+          "/app/example.c"
+        ],
+        "downloads": [],
+        "buildEnvSetupTime": 0,
+        "tools": [],
+        "asm": [
+          {
+            "text": "<Compilation failed>",
+            "source": null,
+            "labels": []
+          }
+        ],
+        "optOutput": [],
+        "labelDefinitions": {},
+        "parsingTime": 0,
+        "filteredCount": 0,
+        "popularArguments": {},
+        "retreivedFromCache": true,
+        "retreivedFromCacheTime": 26.896466970443726
+      }
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "created_at": "2026-12-18T03:08:02.609565+00:00",
+  "locale": "C",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "distribution": "Ubuntu 24.04.4 LTS"
+  },
+  "cwd": "/home/pyx/edgm-experiment/second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/sources",
+  "historical_source_record": "second_point/evidence/known_clang_diagnostic_regression/FOLLOW_UP_COMMENTS.md",
+  "historical_git_head": "2ae107a989087b43901b395dc3aedeb1f2448364",
+  "historical_record_sha256": "816e63bf788c41a811162bcf22dbf4e7502971634ad58b803da4c7a15420db37",
+  "sources": {
+    "test_typedef_callback.c": {
+      "sha256": "1421655b5fecdea74d8861b49a30e4fdf71b0c3792485de27fdad3fa1d256df4",
+      "bytes": 82,
+      "original_issue": 39491,
+      "argv_after_driver": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-Wall",
+        "-Wextra",
+        "-pedantic-errors",
+        "test_typedef_callback.c"
+      ],
+      "historical_clang_22_1_0": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "test_typedef_callback.c:2:15: error: typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')\n    2 |             (*RowHandler)(short (*)[*]);\n      |               ^\ntest_typedef_callback.c:1:15: note: previous definition is here\n    1 | typedef int (*RowHandler)(short (*)[*]),\n      |               ^\n1 error generated.\n"
+      }
+    },
+    "test_atomic_member.c": {
+      "sha256": "25dea5062e149622d17c6c6d2142f6ac5ad24552e2a46c1388cc8559f3a4f9f5",
+      "bytes": 88,
+      "original_issue": 28814,
+      "argv_after_driver": [
+        "-std=c11",
+        "-fsyntax-only",
+        "test_atomic_member.c"
+      ],
+      "historical_clang_22_1_0": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "test_atomic_member.c:5:35: error: illegal initializer type '_Atomic(int)'\n    5 | struct Meter meter = { .samples = { 7 } };\n      |                                   ^\n1 error generated.\n"
+      }
+    },
+    "test_prototype_tag.c": {
+      "sha256": "e895cabd8ce2ae3bced501befb74b1cee3781961c5b7f41d76790f4d5c9b1039",
+      "bytes": 143,
+      "original_issue": 39272,
+      "argv_after_driver": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-pedantic-errors",
+        "-w",
+        "test_prototype_tag.c"
+      ],
+      "historical_clang_22_1_0": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "test_prototype_tag.c:9:8: error: redefinition of 'Node'\n    9 | struct Node {\n      |        ^\ntest_prototype_tag.c:4:12: note: previous definition is here\n    4 |     struct Node {\n      |            ^\n1 error generated.\n"
+      }
+    }
+  },
+  "llvm_release_url": "https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.8",
+  "llvm_main_head_observed": {
+    "sha": "18539b25f9dfca6337da29c5c02e61e93af42cf1",
+    "date": "2026-12-18T03:03:40Z"
+  },
+  "llvm_main_tested_commit_date": "2026-12-17T08:11:49Z",
+  "llvm_main_head_vs_tested": 228,
+  "packages": [
+    {
+      "series": "23",
+      "name": "clang-23",
+      "version": "1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-23/clang-23_23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108_amd64.deb",
+      "sha256": "352aee753982760045d204853e9aa2b954c1ea34633a5bf4a9ef0dc7e2b4efae",
+      "size": 184664
+    },
+    {
+      "series": "23",
+      "name": "libclang-common-23-dev",
+      "version": "1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-23/libclang-common-23-dev_23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108_amd64.deb",
+      "sha256": "b6b1dc9b3de01e6e60ec9248fe87b2db987d55e58987fdc598c9735ebe4afd65",
+      "size": 826394
+    },
+    {
+      "series": "23",
+      "name": "libclang-cpp23",
+      "version": "1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-23/libclang-cpp23_23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108_amd64.deb",
+      "sha256": "7dc57d579a41b7fb43d50702317a6d0d8d2660cb7bf315ddc44670d04043448f",
+      "size": 14872466
+    },
+    {
+      "series": "23",
+      "name": "libllvm23",
+      "version": "1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-23/libllvm23_23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108_amd64.deb",
+      "sha256": "db429d708795d37738dfce574217e2d63714bc57c99380fc8ef30a86dc0f6d8b",
+      "size": 33757816
+    },
+    {
+      "series": "main",
+      "name": "clang-24",
+      "version": "1:24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-snapshot/clang-24_24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998_amd64.deb",
+      "sha256": "4beee8da188eef0f5d9a7ea73b603723d52127bf27511e1cdce1a1fb4da00341",
+      "size": 187686
+    },
+    {
+      "series": "main",
+      "name": "libclang-common-24-dev",
+      "version": "1:24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-snapshot/libclang-common-24-dev_24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998_amd64.deb",
+      "sha256": "f081e8a2701d33f14429a24bfd61073cf091d1844afc77c81812109ae48c5f79",
+      "size": 849274
+    },
+    {
+      "series": "main",
+      "name": "libclang-cpp24",
+      "version": "1:24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-snapshot/libclang-cpp24_24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998_amd64.deb",
+      "sha256": "f3fcfeb2122fd45e6cede2ca883c8e4bfb756cf0c5f3988fdac0aaf962d7b5f6",
+      "size": 19217846
+    },
+    {
+      "series": "main",
+      "name": "libllvm24",
+      "version": "1:24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998",
+      "url": "https://apt.llvm.org/noble/pool/main/l/llvm-toolchain-snapshot/libllvm24_24~++20261217082459+938f89e12658-1~exp1~20261217082512.1998_amd64.deb",
+      "sha256": "54ee8bc16e1b28deeb4dd4429c9fbcaa571058fcbb8cc7211572178ae87ecc5c",
+      "size": 35540812
+    }
+  ],
+  "compilers": {
+    "23": {
+      "version": {
+        "argv": [
+          "/tmp/edgm-llvm-version-check/range-download/23/root/usr/bin/clang-23",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /tmp/edgm-llvm-version-check/range-download/23/root/usr/lib/llvm-23/bin\n",
+        "stderr": ""
+      },
+      "target": {
+        "argv": [
+          "/tmp/edgm-llvm-version-check/range-download/23/root/usr/bin/clang-23",
+          "-print-target-triple"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64-pc-linux-gnu\n",
+        "stderr": ""
+      },
+      "commit": "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3",
+      "library_path": "/tmp/edgm-llvm-version-check/range-download/23/root/usr/lib/x86_64-linux-gnu:/tmp/edgm-llvm-version-check/range-download/23/root/usr/lib/llvm-23/lib:/tmp/edgm-llvm-version-check/support/usr/lib/x86_64-linux-gnu",
+      "results": {
+        "test_typedef_callback.c": {
+          "argv": [
+            "/tmp/edgm-llvm-version-check/range-download/23/root/usr/bin/clang-23",
+            "-std=c11",
+            "-fsyntax-only",
+            "-Wall",
+            "-Wextra",
+            "-pedantic-errors",
+            "test_typedef_callback.c"
+          ],
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "test_typedef_callback.c:2:15: error: typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')\n    2 |             (*RowHandler)(short (*)[*]);\n      |               ^\ntest_typedef_callback.c:1:15: note: previous definition is here\n    1 | typedef int (*RowHandler)(short (*)[*]),\n      |               ^\n1 error generated.\n",
+          "diagnostics": [
+            {
+              "file": "test_typedef_callback.c",
+              "line": 2,
+              "column": 15,
+              "severity": "error",
+              "message": "typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')"
+            },
+            {
+              "file": "test_typedef_callback.c",
+              "line": 1,
+              "column": 15,
+              "severity": "note",
+              "message": "previous definition is here"
+            }
+          ],
+          "counts": {
+            "error": 1,
+            "fatal error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "matches_historical_streams_and_status": true
+        },
+        "test_atomic_member.c": {
+          "argv": [
+            "/tmp/edgm-llvm-version-check/range-download/23/root/usr/bin/clang-23",
+            "-std=c11",
+            "-fsyntax-only",
+            "test_atomic_member.c"
+          ],
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "test_atomic_member.c:5:35: error: illegal initializer type '_Atomic(int)'\n    5 | struct Meter meter = { .samples = { 7 } };\n      |                                   ^\n1 error generated.\n",
+          "diagnostics": [
+            {
+              "file": "test_atomic_member.c",
+              "line": 5,
+              "column": 35,
+              "severity": "error",
+              "message": "illegal initializer type '_Atomic(int)'"
+            }
+          ],
+          "counts": {
+            "error": 1,
+            "fatal error": 0,
+            "warning": 0,
+            "note": 0
+          },
+          "matches_historical_streams_and_status": true
+        },
+        "test_prototype_tag.c": {
+          "argv": [
+            "/tmp/edgm-llvm-version-check/range-download/23/root/usr/bin/clang-23",
+            "-std=c11",
+            "-fsyntax-only",
+            "-pedantic-errors",
+            "-w",
+            "test_prototype_tag.c"
+          ],
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "test_prototype_tag.c:9:8: error: redefinition of 'Node'\n    9 | struct Node {\n      |        ^\ntest_prototype_tag.c:4:12: note: previous definition is here\n    4 |     struct Node {\n      |            ^\n1 error generated.\n",
+          "diagnostics": [
+            {
+              "file": "test_prototype_tag.c",
+              "line": 9,
+              "column": 8,
+              "severity": "error",
+              "message": "redefinition of 'Node'"
+            },
+            {
+              "file": "test_prototype_tag.c",
+              "line": 4,
+              "column": 12,
+              "severity": "note",
+              "message": "previous definition is here"
+            }
+          ],
+          "counts": {
+            "error": 1,
+            "fatal error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "matches_historical_streams_and_status": true
+        }
+      }
+    },
+    "main": {
+      "version": {
+        "argv": [
+          "/tmp/edgm-llvm-version-check/range-download/main/root/usr/bin/clang-24",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "Ubuntu clang version 24.0.0 (++20261217082459+938f89e12658-1~exp1~20261217082512.1998)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /tmp/edgm-llvm-version-check/range-download/main/root/usr/lib/llvm-24/bin\n",
+        "stderr": ""
+      },
+      "target": {
+        "argv": [
+          "/tmp/edgm-llvm-version-check/range-download/main/root/usr/bin/clang-24",
+          "-print-target-triple"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64-pc-linux-gnu\n",
+        "stderr": ""
+      },
+      "commit": "938f89e126589c09a48a35384633d9620ebb0af9",
+      "library_path": "/tmp/edgm-llvm-version-check/range-download/main/root/usr/lib/x86_64-linux-gnu:/tmp/edgm-llvm-version-check/range-download/main/root/usr/lib/llvm-24/lib:/tmp/edgm-llvm-version-check/support/usr/lib/x86_64-linux-gnu",
+      "results": {
+        "test_typedef_callback.c": {
+          "argv": [
+            "/tmp/edgm-llvm-version-check/range-download/main/root/usr/bin/clang-24",
+            "-std=c11",
+            "-fsyntax-only",
+            "-Wall",
+            "-Wextra",
+            "-pedantic-errors",
+            "test_typedef_callback.c"
+          ],
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "test_typedef_callback.c:2:15: error: typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')\n    2 |             (*RowHandler)(short (*)[*]);\n      |               ^\ntest_typedef_callback.c:1:15: note: previous definition is here\n    1 | typedef int (*RowHandler)(short (*)[*]),\n      |               ^\n1 error generated.\n",
+          "diagnostics": [
+            {
+              "file": "test_typedef_callback.c",
+              "line": 2,
+              "column": 15,
+              "severity": "error",
+              "message": "typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')"
+            },
+            {
+              "file": "test_typedef_callback.c",
+              "line": 1,
+              "column": 15,
+              "severity": "note",
+              "message": "previous definition is here"
+            }
+          ],
+          "counts": {
+            "error": 1,
+            "fatal error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "matches_historical_streams_and_status": true
+        },
+        "test_atomic_member.c": {
+          "argv": [
+            "/tmp/edgm-llvm-version-check/range-download/main/root/usr/bin/clang-24",
+            "-std=c11",
+            "-fsyntax-only",
+            "test_atomic_member.c"
+          ],
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "test_atomic_member.c:5:35: error: illegal initializer type '_Atomic(int)'\n    5 | struct Meter meter = { .samples = { 7 } };\n      |                                   ^\n1 error generated.\n",
+          "diagnostics": [
+            {
+              "file": "test_atomic_member.c",
+              "line": 5,
+              "column": 35,
+              "severity": "error",
+              "message": "illegal initializer type '_Atomic(int)'"
+            }
+          ],
+          "counts": {
+            "error": 1,
+            "fatal error": 0,
+            "warning": 0,
+            "note": 0
+          },
+          "matches_historical_streams_and_status": true
+        },
+        "test_prototype_tag.c": {
+          "argv": [
+            "/tmp/edgm-llvm-version-check/range-download/main/root/usr/bin/clang-24",
+            "-std=c11",
+            "-fsyntax-only",
+            "-pedantic-errors",
+            "-w",
+            "test_prototype_tag.c"
+          ],
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "test_prototype_tag.c:9:8: error: redefinition of 'Node'\n    9 | struct Node {\n      |        ^\ntest_prototype_tag.c:4:12: note: previous definition is here\n    4 |     struct Node {\n      |            ^\n1 error generated.\n",
+          "diagnostics": [
+            {
+              "file": "test_prototype_tag.c",
+              "line": 9,
+              "column": 8,
+              "severity": "error",
+              "message": "redefinition of 'Node'"
+            },
+            {
+              "file": "test_prototype_tag.c",
+              "line": 4,
+              "column": 12,
+              "severity": "note",
+              "message": "previous definition is here"
+            }
+          ],
+          "counts": {
+            "error": 1,
+            "fatal error": 0,
+            "warning": 0,
+            "note": 1
+          },
+          "matches_historical_streams_and_status": true
+        }
+      }
+    }
+  }
+}
