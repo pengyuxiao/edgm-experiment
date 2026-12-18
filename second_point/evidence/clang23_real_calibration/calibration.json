@@ -1,0 +1,619 @@
+{
+  "plan_sha256": "042e9197ce5fb051278a28ccf03dcf5ac185382ca7636ede7373c268e9f2f47b",
+  "environment": {
+    "created_utc": "2026-12-18T17:33:44.277508+00:00",
+    "python": "/usr/bin/python3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "compilers": {
+      "gcc": {
+        "requested": "/opt/gcc-15.1.0/bin/gcc",
+        "path": "/opt/gcc-15.1.0/bin/gcc",
+        "expected_version": "15.1.0",
+        "status": "ok",
+        "diagnostic_category_profile": "available",
+        "version_check": {
+          "command": [
+            "/opt/gcc-15.1.0/bin/gcc",
+            "--version"
+          ],
+          "returncode": 0,
+          "stdout": "gcc (GCC) 15.1.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 0.0015836157836019993
+        },
+        "version": "gcc (GCC) 15.1.0",
+        "version_matches": true,
+        "expected_build": null,
+        "observed_build": null,
+        "build_matches": true,
+        "binary_path": "/opt/gcc-15.1.0/bin/gcc",
+        "binary_sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+        "target_check": {
+          "command": [
+            "/opt/gcc-15.1.0/bin/gcc",
+            "-dumpmachine"
+          ],
+          "returncode": 0,
+          "stdout": "x86_64-pc-linux-gnu\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 0.0014680239837616682
+        }
+      },
+      "clang": {
+        "requested": "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+        "path": "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+        "expected_version": "23.1.8",
+        "status": "ok",
+        "diagnostic_category_profile": "unverified",
+        "version_check": {
+          "command": [
+            "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+            "--version"
+          ],
+          "returncode": 0,
+          "stdout": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /home/pyx/edgm-experiment/venv/toolchains/clang-23.1.8/usr/lib/llvm-23/bin\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 0.017751384992152452
+        },
+        "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+        "version_matches": true,
+        "expected_build": "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3",
+        "observed_build": "8bd1f7f0e771",
+        "build_matches": true,
+        "binary_path": "/home/pyx/edgm-experiment/venv/toolchains/clang-23.1.8/usr/lib/llvm-23/bin/clang",
+        "binary_sha256": "54e51b11126d501989ae7af676af5100795161aba2d75d8c7517efe8158ba81b",
+        "target_check": {
+          "command": [
+            "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+            "-dumpmachine"
+          ],
+          "returncode": 0,
+          "stdout": "x86_64-pc-linux-gnu\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 0.018243977101519704
+        }
+      }
+    },
+    "runtime": {
+      "path": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "header": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime/csmith.h",
+      "available": true
+    },
+    "libclang": {
+      "status": "ok",
+      "binding_path": "/home/pyx/.local/lib/python3.12/site-packages/clang/cindex.py",
+      "probe_diagnostics": [],
+      "library_name": "libclang.so",
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "loaded_library_paths": [
+        "/usr/lib/x86_64-linux-gnu/libclang-18.so.18"
+      ]
+    },
+    "ready": true
+  },
+  "new_clang23": [
+    {
+      "id": 0,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "/tmp/edgm-fixed-clang23-vmcn247o/0-V2-03-standalone-P0.c"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "ok",
+        "exception": null,
+        "elapsed_seconds": 0.02475112397223711
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "NO_ERROR_OBSERVED",
+        "category": "UNKNOWN",
+        "location": "UNKNOWN",
+        "content": "UNKNOWN",
+        "errors": [],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {}
+      }
+    },
+    {
+      "id": 1,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-w",
+          "/tmp/edgm-fixed-clang23-vmcn247o/1-V2-03-standalone-P1.c"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "/tmp/edgm-fixed-clang23-vmcn247o/1-V2-03-standalone-P1.c:2:92: error: passing 'struct B' to parameter of incompatible type 'Param' (aka 'struct A')\n    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(keep)+keep.x;}\n      |                                                                                            ^~~~\n/tmp/edgm-fixed-clang23-vmcn247o/1-V2-03-standalone-P1.c:2:20: note: passing argument to parameter 'p' here\n    2 | static int f(Param p){return p.x;} int g(void){struct A a={1}; struct B keep={2}; return f(keep)+keep.x;}\n      |                    ^\n1 error generated.\n",
+        "status": "nonzero",
+        "exception": null,
+        "elapsed_seconds": 0.026674147928133607
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "MATCH",
+        "location": "MATCH",
+        "content": "UNKNOWN",
+        "errors": [
+          {
+            "severity": "error",
+            "file": "/tmp/edgm-fixed-clang23-vmcn247o/1-V2-03-standalone-P1.c",
+            "line": 2,
+            "column": 92,
+            "byte_offset": 153,
+            "raw_message": "passing 'struct B' to parameter of incompatible type 'Param' (aka 'struct A')",
+            "exact": true,
+            "category": "incompatible_struct_argument",
+            "facts": {
+              "actual_type": "struct B",
+              "parameter_alias": "Param",
+              "formal_type": "struct A"
+            },
+            "notes": [
+              {
+                "severity": "note",
+                "file": "/tmp/edgm-fixed-clang23-vmcn247o/1-V2-03-standalone-P1.c",
+                "line": 2,
+                "column": 20,
+                "byte_offset": 81,
+                "raw_message": "passing argument to parameter 'p' here",
+                "exact": true
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {
+          "actual_type": "MATCH",
+          "callee_name": "UNEXPRESSED",
+          "formal_type": "MATCH",
+          "parameter_index": "UNEXPRESSED"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-w",
+          "/tmp/edgm-fixed-clang23-vmcn247o/2-V2-13-standalone-P1.c"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "/tmp/edgm-fixed-clang23-vmcn247o/2-V2-13-standalone-P1.c:1:38: error: cannot jump from this goto statement to its label\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                      ^\n/tmp/edgm-fixed-clang23-vmcn247o/2-V2-13-standalone-P1.c:1:53: note: jump bypasses initialization of variable length array\n    1 | int f(int n) { if (n <= 0) return 0; goto done; int a[n]; done: a[0] = 0; return a[0]; }\n      |                                                     ^\n1 error generated.\n",
+        "status": "nonzero",
+        "exception": null,
+        "elapsed_seconds": 0.021852341946214437
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "MATCH",
+        "location": "MATCH",
+        "content": "MATCH",
+        "errors": [
+          {
+            "severity": "error",
+            "file": "/tmp/edgm-fixed-clang23-vmcn247o/2-V2-13-standalone-P1.c",
+            "line": 1,
+            "column": 38,
+            "byte_offset": 37,
+            "raw_message": "cannot jump from this goto statement to its label",
+            "exact": true,
+            "category": "goto_enters_vm_scope",
+            "facts": {
+              "goto_enters_vm_scope": true
+            },
+            "notes": [
+              {
+                "severity": "note",
+                "file": "/tmp/edgm-fixed-clang23-vmcn247o/2-V2-13-standalone-P1.c",
+                "line": 1,
+                "column": 53,
+                "byte_offset": 52,
+                "raw_message": "jump bypasses initialization of variable length array",
+                "exact": true
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {
+          "goto_enters_vm_scope": "MATCH"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-w",
+          "/tmp/edgm-fixed-clang23-vmcn247o/3-V2-18-standalone-P1.c"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "ok",
+        "exception": null,
+        "elapsed_seconds": 0.020325274905189872
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "NO_ERROR_OBSERVED",
+        "category": "UNKNOWN",
+        "location": "UNKNOWN",
+        "content": "UNKNOWN",
+        "errors": [],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {}
+      }
+    },
+    {
+      "id": 4,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-pedantic",
+          "/tmp/edgm-fixed-clang23-vmcn247o/4-V2-18-standalone-P1.c"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/tmp/edgm-fixed-clang23-vmcn247o/4-V2-18-standalone-P1.c:2:12: warning: zero size arrays are an extension [-Wzero-length-array]\n    2 | int values[width];\n      |            ^~~~~\n1 warning generated.\n",
+        "status": "ok",
+        "exception": null,
+        "elapsed_seconds": 0.020495466887950897
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "NO_ERROR_OBSERVED",
+        "category": "UNKNOWN",
+        "location": "UNKNOWN",
+        "content": "UNKNOWN",
+        "errors": [],
+        "warnings": [
+          {
+            "severity": "warning",
+            "file": "/tmp/edgm-fixed-clang23-vmcn247o/4-V2-18-standalone-P1.c",
+            "line": 2,
+            "column": 12,
+            "byte_offset": 31,
+            "raw_message": "zero size arrays are an extension [-Wzero-length-array]",
+            "exact": true,
+            "notes": []
+          }
+        ],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {}
+      }
+    },
+    {
+      "id": 5,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-w",
+          "/tmp/edgm-fixed-clang23-vmcn247o/5-V2-23-standalone-P1.c"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "/tmp/edgm-fixed-clang23-vmcn247o/5-V2-23-standalone-P1.c:2:10: error: pointer to function type 'Fn' (aka 'int (void)') may not be 'restrict' qualified\n    2 | int f(Fn * restrict p) { return p != 0; }\n      |          ^\n1 error generated.\n",
+        "status": "nonzero",
+        "exception": null,
+        "elapsed_seconds": 0.02430197410285473
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "MATCH",
+        "location": "MISMATCH",
+        "content": "MATCH",
+        "errors": [
+          {
+            "severity": "error",
+            "file": "/tmp/edgm-fixed-clang23-vmcn247o/5-V2-23-standalone-P1.c",
+            "line": 2,
+            "column": 10,
+            "byte_offset": 31,
+            "raw_message": "pointer to function type 'Fn' (aka 'int (void)') may not be 'restrict' qualified",
+            "exact": true,
+            "category": "invalid_restrict_type",
+            "facts": {
+              "restricted_pointee_is_function": true
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {
+          "restricted_pointee_is_function": "MATCH"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "receipt": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-include",
+          "edgm-calibration-missing-header.h",
+          "/tmp/edgm-fixed-clang23-vmcn247o/6-V2-03-standalone-P0.c"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "<built-in>:1:10: fatal error: 'edgm-calibration-missing-header.h' file not found\n    1 | #include \"edgm-calibration-missing-header.h\"\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+        "status": "nonzero",
+        "exception": null,
+        "elapsed_seconds": 0.020705742063000798
+      },
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "UNKNOWN",
+        "location": "UNKNOWN",
+        "content": "UNKNOWN",
+        "errors": [
+          {
+            "severity": "fatal error",
+            "file": "/home/pyx/edgm-experiment/<built-in>",
+            "line": 1,
+            "column": 10,
+            "byte_offset": null,
+            "raw_message": "'edgm-calibration-missing-header.h' file not found",
+            "exact": false,
+            "category": "UNKNOWN",
+            "facts": {},
+            "notes": []
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {}
+      }
+    }
+  ],
+  "archived_clang23": [
+    {
+      "file": "test_typedef_callback.c",
+      "version": "23.1.8",
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "MATCH",
+        "location": "MATCH",
+        "content": "UNKNOWN",
+        "errors": [
+          {
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/sources/test_typedef_callback.c",
+            "line": 2,
+            "column": 15,
+            "byte_offset": 55,
+            "raw_message": "typedef redefinition with different types ('int (*)(short (*)[*])' vs 'int (*)(short (*)[*])')",
+            "exact": true,
+            "category": "typedef_redefinition_report",
+            "facts": {
+              "first_type": "int (*)(short (*)[*])",
+              "second_type": "int (*)(short (*)[*])"
+            },
+            "notes": [
+              {
+                "severity": "note",
+                "file": "/home/pyx/edgm-experiment/second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/sources/test_typedef_callback.c",
+                "line": 1,
+                "column": 15,
+                "byte_offset": 14,
+                "raw_message": "previous definition is here",
+                "exact": true
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {}
+      }
+    },
+    {
+      "file": "test_atomic_member.c",
+      "version": "23.1.8",
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "MATCH",
+        "location": "MATCH",
+        "content": "UNKNOWN",
+        "errors": [
+          {
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/sources/test_atomic_member.c",
+            "line": 5,
+            "column": 35,
+            "byte_offset": 79,
+            "raw_message": "illegal initializer type '_Atomic(int)'",
+            "exact": true,
+            "category": "illegal_initializer_type_report",
+            "facts": {
+              "reported_type": "_Atomic(int)"
+            },
+            "notes": []
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {}
+      }
+    },
+    {
+      "file": "test_prototype_tag.c",
+      "version": "23.1.8",
+      "evaluation": {
+        "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+        "capture": "ERROR_OBSERVED",
+        "category": "MATCH",
+        "location": "MATCH",
+        "content": "MATCH",
+        "errors": [
+          {
+            "severity": "error",
+            "file": "/home/pyx/edgm-experiment/second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/sources/test_prototype_tag.c",
+            "line": 9,
+            "column": 8,
+            "byte_offset": 117,
+            "raw_message": "redefinition of 'Node'",
+            "exact": true,
+            "category": "tag_redefinition_report",
+            "facts": {
+              "tag": "Node"
+            },
+            "notes": [
+              {
+                "severity": "note",
+                "file": "/home/pyx/edgm-experiment/second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/sources/test_prototype_tag.c",
+                "line": 4,
+                "column": 12,
+                "byte_offset": 62,
+                "raw_message": "previous definition is here",
+                "exact": true
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "orphan_notes": [],
+        "duplicate_errors": 0,
+        "preamble": [],
+        "unparsed": [],
+        "assessed_facts": {
+          "tag": "MATCH"
+        }
+      }
+    }
+  ],
+  "archived_gcc_duplicate_control": {
+    "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+    "capture": "ERROR_OBSERVED",
+    "category": "UNKNOWN",
+    "location": "UNKNOWN",
+    "content": "UNKNOWN",
+    "errors": [
+      {
+        "severity": "error",
+        "file": "/tmp/edgm-fixed-corpus-xsjl4xij/V2-23-standalone-P1.c",
+        "line": 2,
+        "column": 1,
+        "byte_offset": 22,
+        "raw_message": "invalid use of 'restrict'",
+        "exact": true,
+        "category": "UNKNOWN",
+        "facts": {},
+        "notes": []
+      },
+      {
+        "severity": "error",
+        "file": "/tmp/edgm-fixed-corpus-xsjl4xij/V2-23-standalone-P1.c",
+        "line": 2,
+        "column": 1,
+        "byte_offset": 22,
+        "raw_message": "invalid use of 'restrict'",
+        "exact": true,
+        "category": "UNKNOWN",
+        "facts": {},
+        "notes": []
+      }
+    ],
+    "warnings": [],
+    "orphan_notes": [],
+    "duplicate_errors": 1,
+    "preamble": [],
+    "unparsed": [],
+    "assessed_facts": {}
+  },
+  "failed_capture_control": {
+    "receipt": {
+      "command": [
+        "/tmp/edgm-fixed-clang23-vmcn247o/absent-executable",
+        "/tmp/edgm-fixed-clang23-vmcn247o/missing-driver.c"
+      ],
+      "returncode": null,
+      "stdout": "",
+      "stderr": "",
+      "status": "execution_failed",
+      "exception": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/edgm-fixed-clang23-vmcn247o/absent-executable'",
+      "elapsed_seconds": 0.0005315910093486309
+    },
+    "evaluation": {
+      "profile": "clang-23.1.8-8bd1f7f0e771-fixed-text-v1",
+      "capture": "CAPTURE_FAILED",
+      "category": "UNKNOWN",
+      "location": "UNKNOWN",
+      "content": "UNKNOWN",
+      "errors": [],
+      "warnings": [],
+      "orphan_notes": [],
+      "duplicate_errors": 0,
+      "preamble": [],
+      "unparsed": [],
+      "assessed_facts": {}
+    }
+  }
+}

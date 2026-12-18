@@ -39,8 +39,10 @@ def config_from_env(env=None):
     try:
         config['temperature']=None if temperature=='omit' else float(temperature)
         config['max_tokens']=int(env.get('LLM_MAX_OUTPUT_TOKENS','2048'))
+        config['timeout_seconds']=float(env.get('LLM_TIMEOUT_SECONDS','45'))
     except (ValueError,TypeError):raise ValueError('INVALID_INFERENCE_PARAMETERS') from None
     if (config['temperature'] is not None and (not math.isfinite(config['temperature']) or not 0<=config['temperature']<=2)) or config['max_tokens']<1:raise ValueError('INVALID_INFERENCE_PARAMETERS')
+    if not math.isfinite(config['timeout_seconds']) or config['timeout_seconds']<=0:raise ValueError('INVALID_TIMEOUT')
     config['token_parameter']=env.get('LLM_TOKEN_PARAMETER','max_tokens');config['retry_delays_seconds']=[1,2]
     if config['token_parameter'] not in ('max_tokens','max_completion_tokens'):raise ValueError('INVALID_TOKEN_PARAMETER')
     if config['output_mode'] not in ('prompt_json','json_object','json_schema'):raise ValueError('OUTPUT_MODE_NOT_SUPPORTED')

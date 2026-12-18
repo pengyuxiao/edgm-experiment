@@ -1,0 +1,188 @@
+{
+  "schema": "fixed-clang23-calibration-v1",
+  "archived_23_1_8_receipt": "second_point/evidence/known_clang_diagnostic_regression/version_recheck_2026-12-18/local_receipts.json",
+  "archived_23_1_8_sha256": "c772461dcb0b3e4ea1d378c61367f3992892b7a9ce0e1141a77900a9f5665664",
+  "archive": "second_point/evidence/mr_fixed_corpus_acceptance.json.gz",
+  "archive_sha256": "bdb6207f648f053e3baa9dc086ac6ab25294a7c61b0cc605c00485449133d5cd",
+  "cases": [
+    {
+      "id": 0,
+      "case": "V2-03-standalone",
+      "arm": "P0",
+      "source_sha256": "011a90f3de3f431d9ef2a388262e52c6b38ea5b5ae17ef9da8e463995ad0566b",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only"
+      ],
+      "expected": {}
+    },
+    {
+      "id": 1,
+      "case": "V2-03-standalone",
+      "arm": "P1",
+      "source_sha256": "adfaf19200771078b167d175b9a53485742781e6526e6279dadd818fbb0563a5",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-w"
+      ],
+      "expected": {
+        "category": "incompatible_struct_argument",
+        "anchors": [
+          [
+            2,
+            92
+          ],
+          [
+            2,
+            90
+          ]
+        ],
+        "facts": {
+          "actual_type": "struct B",
+          "callee_name": "f",
+          "formal_type": "struct A",
+          "parameter_index": 1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "case": "V2-13-standalone",
+      "arm": "P1",
+      "source_sha256": "17dd82ce6869baed52b15a3f007f920f048eb41bc0b5ac76b9b8e872121aaad1",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-w"
+      ],
+      "expected": {
+        "category": "goto_enters_vm_scope",
+        "anchors": [
+          [
+            1,
+            38
+          ]
+        ],
+        "facts": {
+          "goto_enters_vm_scope": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "case": "V2-18-standalone",
+      "arm": "P1",
+      "source_sha256": "9f558ca208ba6f1328c58e40efbed501b47b0520072a0c2d72ac9cc3b4d9b29e",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-w"
+      ],
+      "expected": {
+        "category": "nonpositive_array_bound",
+        "anchors": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            12
+          ]
+        ],
+        "facts": {
+          "constant_array_bound_value": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "case": "V2-18-standalone",
+      "arm": "P1",
+      "source_sha256": "9f558ca208ba6f1328c58e40efbed501b47b0520072a0c2d72ac9cc3b4d9b29e",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-pedantic"
+      ],
+      "expected": {}
+    },
+    {
+      "id": 5,
+      "case": "V2-23-standalone",
+      "arm": "P1",
+      "source_sha256": "26ab67d31e2b6d4dd787359e582e5ee6eb611dc8129a27d34d0e661576e599cd",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-w"
+      ],
+      "expected": {
+        "category": "invalid_restrict_type",
+        "anchors": [
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            21
+          ]
+        ],
+        "facts": {
+          "restricted_pointee_is_function": true
+        }
+      }
+    },
+    {
+      "id": 6,
+      "case": "V2-03-standalone",
+      "arm": "P0",
+      "source_sha256": "011a90f3de3f431d9ef2a388262e52c6b38ea5b5ae17ef9da8e463995ad0566b",
+      "flags": [
+        "-std=c11",
+        "-fsyntax-only",
+        "-include",
+        "edgm-calibration-missing-header.h"
+      ],
+      "expected": {}
+    }
+  ],
+  "published_expectations": {
+    "test_typedef_callback.c": {
+      "category": "typedef_redefinition_report",
+      "anchors": [
+        [
+          2,
+          15
+        ]
+      ]
+    },
+    "test_atomic_member.c": {
+      "category": "illegal_initializer_type_report",
+      "anchors": [
+        [
+          5,
+          35
+        ]
+      ]
+    },
+    "test_prototype_tag.c": {
+      "category": "tag_redefinition_report",
+      "anchors": [
+        [
+          9,
+          8
+        ]
+      ],
+      "facts": {
+        "tag": "Node"
+      }
+    }
+  }
+}

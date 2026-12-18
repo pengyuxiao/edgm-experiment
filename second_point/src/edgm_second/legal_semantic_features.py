@@ -80,6 +80,32 @@ def project(path, runtime):
                 witnesses=witnesses)
 
 
+def project_with_attributes(path, runtime):
+    """Add independently inspectable scope identities for the bounded witnesses."""
+    from clang.cindex import CursorKind as K
+
+    path = Path(path).resolve()
+    raw = path.read_bytes()
+    payload = project(path, runtime)
+    if hashlib.sha256(raw).hexdigest() != payload["source_sha256"]:
+        raise ValueError("source changed while projecting attributes")
+    tu = parse_translation_unit(path, runtime, source_bytes=raw)
+    graph = list(main_file_nodes(tu, path))
+    for witness in payload["witnesses"].values():
+        binding = witness.get("declaration_offset", witness.get("previous_offset"))
+        if binding is None:
+            continue
+        declaration = next((n for n, _ in graph if n.location.offset == binding and n.kind in
+                            (K.ENUM_CONSTANT_DECL, K.TYPEDEF_DECL)), None)
+        if declaration is None:
+            continue
+        scope = next((n for n in ancestors(declaration, graph)
+                      if n.kind in (K.COMPOUND_STMT, K.TRANSLATION_UNIT)), None)
+        if scope is not None:
+            witness["scope"] = "file" if scope.kind == K.TRANSLATION_UNIT else f"block@{scope.extent.start.offset}"
+    return payload
+
+
 def ancestors(node, graph):
     while (parent := next((parent for cursor, parent in graph if cursor == node), None)) is not None:
         yield parent
