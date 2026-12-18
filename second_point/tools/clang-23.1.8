@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+workspace=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+prefix=${EDGM_CLANG23_ROOT:-"$workspace/venv/toolchains/clang-23.1.8"}/usr
+export LD_LIBRARY_PATH="$prefix/lib/x86_64-linux-gnu:$prefix/lib/llvm-23/lib"
+exec "$prefix/lib/llvm-23/bin/clang-23" "$@"

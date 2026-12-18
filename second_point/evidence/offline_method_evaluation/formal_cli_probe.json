@@ -1,0 +1,257 @@
+{
+  "stage": 1,
+  "config": {
+    "gcc": "/opt/gcc-15.1.0/bin/gcc",
+    "clang": "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+    "expected_versions": {
+      "gcc": "15.1.0",
+      "clang": "23.1.8"
+    },
+    "runtime": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+    "seed_dirs": [
+      "data/seeds/clean",
+      "data/seeds/diverse/clean_diversify_syntax"
+    ],
+    "timeout_seconds": 20,
+    "expected_builds": {
+      "clang": "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3"
+    }
+  },
+  "environment": {
+    "created_utc": "2026-12-18T16:52:42.258293+00:00",
+    "python": "/usr/bin/python3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "compilers": {
+      "gcc": {
+        "requested": "/opt/gcc-15.1.0/bin/gcc",
+        "path": "/opt/gcc-15.1.0/bin/gcc",
+        "expected_version": "15.1.0",
+        "status": "ok",
+        "diagnostic_category_profile": "available",
+        "version_check": {
+          "command": [
+            "/opt/gcc-15.1.0/bin/gcc",
+            "--version"
+          ],
+          "returncode": 0,
+          "stdout": "gcc (GCC) 15.1.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 0.04205520101822913
+        },
+        "version": "gcc (GCC) 15.1.0",
+        "version_matches": true,
+        "expected_build": null,
+        "observed_build": null,
+        "build_matches": true,
+        "binary_path": "/opt/gcc-15.1.0/bin/gcc",
+        "binary_sha256": "4f86e9cd0e60145cc582f591d4bd9a5efb896d0c02d391a3572c6c50ff6388a4",
+        "target_check": {
+          "command": [
+            "/opt/gcc-15.1.0/bin/gcc",
+            "-dumpmachine"
+          ],
+          "returncode": 0,
+          "stdout": "x86_64-pc-linux-gnu\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 0.001468457980081439
+        }
+      },
+      "clang": {
+        "requested": "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+        "path": "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+        "expected_version": "23.1.8",
+        "status": "ok",
+        "diagnostic_category_profile": "unverified",
+        "version_check": {
+          "command": [
+            "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+            "--version"
+          ],
+          "returncode": 0,
+          "stdout": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /home/pyx/edgm-experiment/venv/toolchains/clang-23.1.8/usr/lib/llvm-23/bin\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 4.032233726000413
+        },
+        "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+        "version_matches": true,
+        "expected_build": "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3",
+        "observed_build": "8bd1f7f0e771",
+        "build_matches": true,
+        "binary_path": "/home/pyx/edgm-experiment/venv/toolchains/clang-23.1.8/usr/lib/llvm-23/bin/clang",
+        "binary_sha256": "54e51b11126d501989ae7af676af5100795161aba2d75d8c7517efe8158ba81b",
+        "target_check": {
+          "command": [
+            "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+            "-dumpmachine"
+          ],
+          "returncode": 0,
+          "stdout": "x86_64-pc-linux-gnu\n",
+          "stderr": "",
+          "status": "ok",
+          "exception": null,
+          "elapsed_seconds": 1.160144389839843
+        }
+      }
+    },
+    "runtime": {
+      "path": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+      "header": "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime/csmith.h",
+      "available": true
+    },
+    "libclang": {
+      "status": "ok",
+      "binding_path": "/home/pyx/.local/lib/python3.12/site-packages/clang/cindex.py",
+      "probe_diagnostics": [],
+      "library_name": "libclang.so",
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "loaded_library_paths": [
+        "/usr/lib/x86_64-linux-gnu/libclang-18.so.18"
+      ]
+    },
+    "ready": true
+  },
+  "seed_discovery": [],
+  "provenance": "explicit_input",
+  "validation": {
+    "source": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+    "status": "valid",
+    "checks": {
+      "gcc": {
+        "command": [
+          "/opt/gcc-15.1.0/bin/gcc",
+          "-std=c11",
+          "-fsyntax-only",
+          "-w",
+          "-I",
+          "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+          "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "ok",
+        "exception": null,
+        "elapsed_seconds": 0.326248527970165
+      },
+      "clang": {
+        "command": [
+          "/home/pyx/edgm-experiment/second_point/tools/clang-23.1.8",
+          "-std=c11",
+          "-fsyntax-only",
+          "-w",
+          "-I",
+          "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime",
+          "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "status": "ok",
+        "exception": null,
+        "elapsed_seconds": 2.160395200131461
+      }
+    },
+    "sha256": "0ba0cc4c429c46d237dab6f859aef57b3667f35020d4348251c0045ac1cb2f17",
+    "source_unchanged": true
+  },
+  "ast": {
+    "source": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+    "status": "ok",
+    "nodes": [
+      {
+        "id": 0,
+        "parent_id": null,
+        "kind": "ENUM_DECL",
+        "spelling": "enum (unnamed at /home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c:1:1)",
+        "file": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+        "line": 1,
+        "column": 1,
+        "offset": 0,
+        "start_offset": 0,
+        "end_offset": 23,
+        "depth": 1,
+        "clang_line": 1,
+        "clang_column": 1
+      },
+      {
+        "id": 1,
+        "parent_id": 0,
+        "kind": "ENUM_CONSTANT_DECL",
+        "spelling": "slot_count",
+        "file": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+        "line": 1,
+        "column": 8,
+        "offset": 7,
+        "start_offset": 7,
+        "end_offset": 21,
+        "depth": 2,
+        "clang_line": 1,
+        "clang_column": 8
+      },
+      {
+        "id": 2,
+        "parent_id": 1,
+        "kind": "INTEGER_LITERAL",
+        "spelling": "",
+        "file": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+        "line": 1,
+        "column": 21,
+        "offset": 20,
+        "start_offset": 20,
+        "end_offset": 21,
+        "depth": 3,
+        "clang_line": 1,
+        "clang_column": 21
+      },
+      {
+        "id": 3,
+        "parent_id": null,
+        "kind": "VAR_DECL",
+        "spelling": "slots",
+        "file": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+        "line": 2,
+        "column": 5,
+        "offset": 29,
+        "start_offset": 25,
+        "end_offset": 46,
+        "depth": 1,
+        "clang_line": 2,
+        "clang_column": 5
+      },
+      {
+        "id": 4,
+        "parent_id": 3,
+        "kind": "DECL_REF_EXPR",
+        "spelling": "slot_count",
+        "file": "/home/pyx/edgm-experiment/second_point/legal_relation_controls/enum_array_bound.c",
+        "line": 2,
+        "column": 11,
+        "offset": 35,
+        "start_offset": 35,
+        "end_offset": 45,
+        "depth": 2,
+        "clang_line": 2,
+        "clang_column": 11
+      }
+    ],
+    "diagnostics": [],
+    "args": [
+      "-x",
+      "c",
+      "-std=c11",
+      "-w",
+      "-I",
+      "/home/pyx/edgm-experiment/src/csmithedge/csmith/runtime"
+    ],
+    "coordinate_system": "1-based physical byte line/column; 0-based byte offsets; [start,end)",
+    "depth_convention": "TranslationUnit=0, direct child=1",
+    "sha256": "0ba0cc4c429c46d237dab6f859aef57b3667f35020d4348251c0045ac1cb2f17"
+  },
+  "success": true
+}
