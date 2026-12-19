@@ -187,7 +187,7 @@ def decision_vector(output, metric, grounding):
     return features_vector({field: {"value": output["features"][field]} for field in FIELDS})
 
 
-def _call(provider, payload):
+def _call(provider, payload, decoder):
     try:
         wire = provider.generate(payload)
     except ProviderError as exc:
@@ -197,7 +197,7 @@ def _call(provider, payload):
     if wire["status"] != "RECEIVED":
         return dict(status=wire["status"], **metadata)
     try:
-        return dict(status="SCHEMA_VALID", output=FeatureAuditContract.decode(wire["content"]), **metadata)
+        return dict(status="SCHEMA_VALID", output=decoder(wire["content"]), **metadata)
     except json.JSONDecodeError:
         return dict(status="INVALID_SCHEMA", schema_failure="INVALID_JSON", schema_path="$", **metadata)
     except SchemaViolation as exc:
@@ -206,9 +206,9 @@ def _call(provider, payload):
         return dict(status="INVALID_SCHEMA", schema_failure=str(exc), schema_path="$", **metadata)
 
 
-def call(provider, payload):
+def call(provider, payload, *, decoder=FeatureAuditContract.decode):
     started = perf_counter()
-    result = _call(provider, payload)
+    result = _call(provider, payload, decoder)
     return dict(result, elapsed_seconds=round(perf_counter() - started, 3))
 
 
