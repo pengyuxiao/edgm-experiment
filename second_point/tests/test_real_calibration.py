@@ -7,7 +7,10 @@ import unittest
 from edgm_second.clang23_calibration import evaluate_receipt
 from edgm_second.environment import PROJECT
 from edgm_second.llm_provider import ChatProvider, DOUBLE, config_from_env
-from edgm_second.real_feature_audit import FeatureAuditContract, call, progress, score, usage_summary
+from edgm_second.real_feature_audit import (FeatureAuditContract, call, comparison_metrics, decision_vector,
+                                            evidence_issues, progress, reference_output,
+                                            score, usage_summary)
+from edgm_second.offline_bandit import OfflineLinUCB
 from edgm_second.legal_semantic_features import FIELDS
 
 PANEL = PROJECT / "evidence/clang23_real_calibration"
@@ -45,8 +48,7 @@ class FeatureMetricTests(unittest.TestCase):
             {"witness": "known", "type": "long", "binding_offset": 7, "scope": None},
             {"witness": "unknown", "type": "int", "binding_offset": None, "scope": None},
         ])
-        output = FeatureAuditContract.decode(json.dumps(result))
-        metrics = score(output, reference, {"known": {"type": "int", "binding_offset": 7, "scope": "file"}})
+        metrics = score(result, reference, {"known": {"type": "int", "binding_offset": 7, "scope": "file"}})
         self.assertEqual(metrics["axes"]["semantic"]["incorrect"], 1)
         self.assertEqual(metrics["axes"]["type"]["incorrect"], 1)
         self.assertEqual(metrics["axes"]["type"]["unsupported"], 1)
@@ -68,18 +70,20 @@ class FeatureMetricTests(unittest.TestCase):
         config = config_from_env({"LLM_BASE_URL": "https://provider.example/v1",
                                   "LLM_MODEL": "fixture", "LLM_API_KEY": "placeholder",
                                   "LLM_TIMEOUT_SECONDS": "12", "LLM_TEMPERATURE": "omit",
-                                  "LLM_OUTPUT_MODE": "json_schema"})
+                                  "LLM_OUTPUT_MODE": "json_schema", "LLM_ENABLE_THINKING": "false"})
         expected = dict(features=dict.fromkeys(FIELDS, False), claims=[])
+        wire_output = dict(features=dict.fromkeys(FIELDS, "absent"), claims=[])
 
         def transport(url, body, key, timeout):
             request = json.loads(body)
             self.assertEqual(url, "https://provider.example/v1/chat/completions")
             self.assertNotIn("temperature", request)
             self.assertEqual(timeout, 12)
+            self.assertIs(request["enable_thinking"], False)
             self.assertEqual(request["response_format"]["json_schema"]["schema"],
                              FeatureAuditContract.output_schema())
             return json.dumps({"model": "fixture", "choices": [{"finish_reason": "stop",
-                               "message": {"content": json.dumps(expected)}}]})
+                               "message": {"content": json.dumps(wire_output)}}]})
 
         provider = ChatProvider(config, "placeholder", contract=FeatureAuditContract(),
                                 evidence_kind=DOUBLE, transport=transport)
@@ -96,7 +100,9 @@ class FeatureMetricTests(unittest.TestCase):
                                 transport=lambda *args: json.dumps(envelope))
         invalid = call(provider, {})
         self.assertEqual(invalid["status"], "INVALID_SCHEMA")
-        self.assertEqual(invalid["schema_failure"], "CONTRACT_VIOLATION")
+        self.assertEqual(invalid["schema_failure"], "REQUIRED_FIELD_MISSING")
+        self.assertEqual(invalid["schema_path"], "$.features")
+        self.assertNotIn(env["LLM_API_KEY"], invalid["raw_response"])
         self.assertEqual(invalid["response_id"], "<REDACTED>")
         self.assertEqual(invalid["returned_model"], "fixture")
         self.assertEqual(invalid["usage"]["total_tokens"], 15)
@@ -113,3 +119,69 @@ class FeatureMetricTests(unittest.TestCase):
         self.assertIn("completed=2/16 status=INCOMPLETE_OUTPUT elapsed=", stream.getvalue())
         self.assertIn("completion_tokens=unknown", stream.getvalue())
         self.assertNotIn(env["LLM_API_KEY"], stream.getvalue())
+
+    def test_local_validation_has_field_paths_and_preserves_abstentions(self):
+        features = dict.fromkeys(FIELDS, "absent")
+        features[FIELDS[0]] = "unknown"
+        features[FIELDS[1]] = "not_applicable"
+        output = FeatureAuditContract.decode(json.dumps(dict(features=features, claims=[])))
+        self.assertIsNone(output["features"][FIELDS[0]])
+        self.assertEqual(output["features"][FIELDS[1]], "not_applicable")
+        features[FIELDS[0]] = False
+        with self.assertRaisesRegex(ValueError, r"features\.enum_array_bound: INVALID_STATE"):
+            FeatureAuditContract.decode(json.dumps(dict(features=features, claims=[])))
+
+    def test_offline_admission_rejects_missing_and_unsupported_features(self):
+        payload = dict(witnesses={"w0": dict(relation=FIELDS[0], declaration_offset=3,
+                                             type="int", scope="file")})
+        reference = {key: key == FIELDS[0] for key in FIELDS}
+        output = reference_output(payload)
+        metric = score(output, reference, {})
+        vector = decision_vector(output, metric, evidence_issues(output, payload))
+        self.assertEqual(vector, [1, 0, 0, 0, 0, 0])
+        for prefix in ([1], [1, .5]):
+            learner = OfflineLinUCB(len(prefix) + len(vector), seed=0)
+            self.assertEqual(learner.choose({"checked": prefix + vector}), "checked")
+            self.assertEqual(learner.model.update_count, 0)
+        output["claims"].clear()
+        self.assertIsNone(decision_vector(output, metric, evidence_issues(output, payload)))
+        for missing in (None, "not_applicable"):
+            output = reference_output(payload)
+            output["features"][FIELDS[1]] = missing
+            metric = score(output, reference, {})
+            self.assertIsNone(decision_vector(output, metric, evidence_issues(output, payload)))
+
+    def test_http_error_body_is_retained_without_credentials(self):
+        import io
+        from urllib.error import HTTPError
+
+        key = "local-fixture-key"
+        config = config_from_env(dict(LLM_BASE_URL="https://provider.example/v1",
+                                      LLM_MODEL="fixture", LLM_API_KEY=key))
+        config["capture_http_error_body"] = True
+
+        def transport(*args):
+            body = io.BytesIO(json.dumps({"message": f"Bearer {key}", "code": "invalid"}).encode())
+            raise HTTPError("https://provider.example", 400, "Error", {}, body)
+
+        provider = ChatProvider(config, key, evidence_kind=DOUBLE, transport=transport)
+        result = call(provider, {})
+        self.assertEqual(result["status"], "HTTP_400")
+        self.assertEqual(json.loads(result["raw_response"])["code"], "invalid")
+        self.assertNotIn(key, result["raw_response"])
+
+    def test_metrics_keep_unavailable_and_unknown_denominators_separate(self):
+        reference = dict.fromkeys(FIELDS, False)
+        output = dict(features={**reference, FIELDS[0]: None, FIELDS[1]: "not_applicable"},
+                      claims=[])
+        valid = dict(output=output, evidence_issues=[{"reason": "RELATION_APPLIES_TO_FROZEN_FILE"}],
+                     decision_vector=None)
+        metrics = comparison_metrics([valid, {}], [valid], [], score(output, reference, {})["axes"])
+        self.assertEqual(metrics["schema_pass"]["rate"], .5)
+        self.assertEqual(metrics["answered"], dict(count=4, denominator=12, rate=4 / 12))
+        self.assertEqual(metrics["answered_accuracy"]["rate"], 1)
+        self.assertEqual(metrics["unknown_among_valid"]["count"], 1)
+        self.assertEqual(metrics["not_applicable_among_valid"]["count"], 1)
+        self.assertEqual(metrics["unavailable_schema_fields"], 6)
+        self.assertIsNone(metrics["repeat_equal"]["rate"])
+        self.assertEqual(metrics["eligible"]["count"], 0)

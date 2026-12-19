@@ -28,8 +28,15 @@ def token_usage(envelope):
     usage = envelope.get("usage")
     if not isinstance(usage, dict):
         return {}
-    return {field: usage[field] for field in TOKEN_FIELDS
-            if type(usage.get(field)) is int and usage[field] >= 0}
+    counts = {field: usage[field] for field in TOKEN_FIELDS
+              if type(usage.get(field)) is int and usage[field] >= 0}
+    for group, field in (("prompt_tokens_details", "cached_tokens"),
+                         ("completion_tokens_details", "reasoning_tokens")):
+        details = usage.get(group)
+        value = details.get(field) if isinstance(details, dict) else None
+        if type(value) is int and value >= 0:
+            counts[field] = value
+    return counts
 
 
 class LLMProvider(Protocol):
@@ -56,6 +63,10 @@ def config_from_env(env=None):
     config['token_parameter']=env.get('LLM_TOKEN_PARAMETER','max_tokens');config['retry_delays_seconds']=[1,2]
     if config['token_parameter'] not in ('max_tokens','max_completion_tokens'):raise ValueError('INVALID_TOKEN_PARAMETER')
     if config['output_mode'] not in ('prompt_json','json_object','json_schema'):raise ValueError('OUTPUT_MODE_NOT_SUPPORTED')
+    if (thinking := env.get("LLM_ENABLE_THINKING")) is not None:
+        if thinking not in ("true", "false"):
+            raise ValueError("INVALID_ENABLE_THINKING")
+        config["enable_thinking"] = thinking == "true"
     if config['base_url']:
         u=urlsplit(config['base_url'])
         if u.scheme not in ('https','http') or not u.netloc or u.username or u.password or u.query or u.fragment:raise ValueError('UNSAFE_BASE_URL_CONFIG')
@@ -90,7 +101,11 @@ def http_transport(url,body,key,timeout):
 
 
 class ProviderError(Exception):
-    def __init__(self,code,retryable):self.code=code;self.retryable=retryable;super().__init__(code)
+    def __init__(self, code, retryable, raw_response=None):
+        self.code = code
+        self.retryable = retryable
+        self.raw_response = raw_response
+        super().__init__(code)
 
 
 class ChatProvider:
@@ -120,7 +135,15 @@ class ChatProvider:
         elif mode=='json_schema':body['response_format']=dict(type='json_schema',json_schema=dict(name='c11_semantic_grades',strict=True,schema=schema))
         try:
             raw=self.transport(self.config['base_url'].rstrip('/')+self.config['chat_path'],canonical(body),self._key,self.config['timeout_seconds'])
-        except urllib.error.HTTPError as exc:raise ProviderError('HTTP_'+str(exc.code),exc.code==429 or 500<=exc.code<=599) from None
+        except urllib.error.HTTPError as exc:
+            raw_error = None
+            if self.config.get("capture_http_error_body"):
+                try:
+                    raw_error = self.sanitize(exc.read().decode("utf-8", errors="replace"))
+                except (OSError, AttributeError):
+                    pass
+            raise ProviderError("HTTP_" + str(exc.code), exc.code == 429 or 500 <= exc.code <= 599,
+                                raw_error) from None
         except (TimeoutError,socket.timeout):raise ProviderError('TIMEOUT',True) from None
         except (urllib.error.URLError,OSError):raise ProviderError('NETWORK_ERROR',True) from None
         safe=self.sanitize(raw)
